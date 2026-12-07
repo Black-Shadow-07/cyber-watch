@@ -25,10 +25,12 @@ header p{margin:4px 0 0;color:#dce8f8}
 .bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0}
 #dailyBar{grid-template-columns:repeat(2,1fr)}
 .more-bar{display:flex;justify-content:center}
-.pager{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;align-items:center;margin-top:16px}
-.pager button{width:auto;min-width:36px;padding:7px 10px}
-.pager button:disabled{opacity:.4;cursor:default}
-.pager button.on{background:#fff;color:var(--accent);border-color:#fff;font-weight:700}
+.pager{display:flex;flex-wrap:nowrap;gap:2px;justify-content:center;align-items:center;margin-top:14px}
+.pager button{width:auto;min-width:0;padding:2px 7px;font-size:13px;background:transparent;border:1px solid transparent;color:var(--muted);box-shadow:none;border-radius:6px}
+.pager button:hover{color:var(--ink)}
+.pager .pg-nav{font-size:16px;padding:0 8px}
+.pager button.on{background:var(--active);border-color:#7fa2d6;color:var(--ink);font-weight:700;box-shadow:none}
+.pager button:disabled{opacity:.3;cursor:default}
 .bar button{width:100%}
 button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s}
 button:hover{background:var(--hover);border-color:#7fa2d6}
@@ -114,15 +116,18 @@ const PAGE = 8;
 // Desktop shows 8 cards per page, phones 5. Arrows and numbered pages sit below the list.
 function pageSize(){ return window.matchMedia('(max-width:620px)').matches ? 5 : PAGE; }
 let curPage = 1;
+let numBlock = 0; // which block of 5 page numbers is showing; moves with the arrows only
 function pagerHtml(total, size){
   const pages = Math.ceil(total / size);
   if (pages <= 1) return '';
-  // Show up to 5 page numbers at a time: 1-5, then 6-10, and so on. The block follows the current page.
-  const from = Math.floor((curPage - 1) / 5) * 5 + 1;
+  const blocks = Math.ceil(pages / 5);
+  numBlock = Math.max(0, Math.min(numBlock, blocks - 1));
+  const from = numBlock * 5 + 1;
   const to = Math.min(pages, from + 4);
-  let b = `<button class="pg-nav" data-p="${curPage - 1}" aria-label="Previous page"${curPage <= 1 ? ' disabled' : ''}>&#8249;</button>`;
+  // Left arrow shows higher numbers (6-10), right arrow shows lower ones (1-5).
+  let b = `<button class="pg-nav" data-dir="1" aria-label="Next numbers"${numBlock >= blocks - 1 ? ' disabled' : ''}>&#8249;</button>`;
   for (let i = from; i <= to; i++) b += `<button class="pg${i === curPage ? ' on' : ''}" data-p="${i}">${i}</button>`;
-  b += `<button class="pg-nav" data-p="${curPage + 1}" aria-label="Next page"${curPage >= pages ? ' disabled' : ''}>&#8250;</button>`;
+  b += `<button class="pg-nav" data-dir="-1" aria-label="Previous numbers"${numBlock === 0 ? ' disabled' : ''}>&#8250;</button>`;
   return `<div class="pager">${b}</div>`;
 }
 function pageSlice(items, size){
@@ -277,7 +282,9 @@ function cardWithCopy(i, idx){
   return `<div class="cell">` + cardInner(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
 }
 document.getElementById('reports').addEventListener('click', e => {
-  const pg = e.target.closest('.pg, .pg-nav');
+  const nav = e.target.closest('.pg-nav');
+  if (nav) { numBlock += Number(nav.dataset.dir); render(); return; }
+  const pg = e.target.closest('.pg');
   if (!pg) return;
   curPage = Number(pg.dataset.p);
   render();
@@ -398,7 +405,7 @@ function render(){
 }
 
 function replay(id){ const el = document.getElementById(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
-function go(v){ view = v; curPage = 1; if (v === 'daily') dailyMode = 'latest'; render(); replay('reports'); replay('stats'); }
+function go(v){ view = v; curPage = 1; numBlock = 0; if (v === 'daily') dailyMode = 'latest'; render(); replay('reports'); replay('stats'); }
 document.getElementById('btnDaily').addEventListener('click', () => go('daily'));
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
 document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
