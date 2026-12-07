@@ -163,6 +163,7 @@ def main():
         fields = extract_fields(item)
         store["incidents"].insert(0, {
             "found_at": run_time,
+            "found_iso": now.astimezone(dt.timezone.utc).isoformat(),
             "date": item["pub"] or run_time,
             "title": item["title"],
             "source": item["link"],

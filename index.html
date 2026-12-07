@@ -16,17 +16,10 @@ header p{margin:4px 0 0;color:var(--muted)}
 .notice{margin:16px 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;font-size:.92rem}
 .lastattack{margin:16px 0;padding:12px 16px;background:var(--card);border-radius:10px;text-align:center}
 .lastattack b{color:#ffc857}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
-button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer}
-.glance{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
-.glance div{background:var(--card);border-radius:12px;padding:14px 16px}
-.glance small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
-.glance b{display:block;font-size:1.15rem;margin-top:4px}
-.g-ongoing b{color:#7fd1ff}
-.g-attacks b{color:#ffc857}
-.g-group b{color:#ff8fa3}
-.g-theme b{color:#9ee6a0}
-@media(max-width:560px){.glance{grid-template-columns:1fr}}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
+button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:6px 14px;border-radius:6px;cursor:pointer}
+button.on{background:#eef3fb;color:#1f3354;border-color:#eef3fb}
+.hidden{display:none}
 .report{margin:20px 0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .report-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .brand-word{font-weight:900;color:#ffc857;font-size:1.05rem}
@@ -44,8 +37,9 @@ tr:last-child th,tr:last-child td{border-bottom:none}
 .claimed{background:#a06a00}
 .reported{background:#2a6fb8}
 .nothing{padding:24px 16px;text-align:center;color:var(--muted);font-weight:600;background:var(--card);border-radius:12px;margin:20px 0}
+.foot{margin-top:24px;text-align:center}
 a{color:#cfe0ff;word-break:break-all}
-footer{margin-top:32px;font-size:.85rem;color:var(--muted);text-align:center}
+footer{margin-top:24px;font-size:.85rem;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -59,22 +53,25 @@ footer{margin-top:32px;font-size:.85rem;color:var(--muted);text-align:center}
 
 <div class="lastattack">Last attack: <b id="lastAttack">—</b></div>
 
-<div class="toolbar">
-<button id="check">Check now</button>
-<button id="latest">Latest news</button>
-<button id="all">Show all</button>
-<button id="copyText">Copy text (WhatsApp/Facebook)</button>
-<button id="copyImg">Copy as image</button>
+<div class="bar" id="tabs">
+<button class="tab on" data-view="daily">1. Daily</button>
+<button class="tab" data-view="weekly">2. Weekly</button>
+<button class="tab" data-view="monthly">3. Monthly</button>
 </div>
 
-<div class="glance">
-<div class="g-ongoing"><small>Ongoing incidents</small><b id="g1">—</b></div>
-<div class="g-attacks"><small>Attacks total</small><b id="g2">—</b></div>
-<div class="g-group"><small>Most active group</small><b id="g3">—</b></div>
-<div class="g-theme"><small>Main theme</small><b id="g4">—</b></div>
+<div class="bar" id="dailyBtns">
+<button id="liveBtn">4. Live Watch</button>
+<button id="lastBtn">5. Last Watch</button>
 </div>
+
+<div id="live-note" class="foot" style="font-size:.9rem;color:var(--muted)"></div>
 
 <div id="reports"></div>
+
+<div class="foot bar">
+<button id="copyText">6. Copy text (WhatsApp/Facebook)</button>
+<button id="copyImg">7. Copy as image</button>
+</div>
 
 <footer id="status"></footer>
 </div>
@@ -82,6 +79,7 @@ footer{margin-top:32px;font-size:.85rem;color:var(--muted);text-align:center}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HOUR = 3600e3;
 
 // Wrap the first occurrence of `key` in a coloured span. Key is a short term, not the whole line.
 function hl(text, key, cls){
@@ -108,27 +106,31 @@ function whenOf(i){
   return Date.parse(i.date) || Date.parse(i.found_at) || 0;
 }
 
-let all = [];      // every stored incident, newest first
-let shown = [];    // what the page is currently showing (used by copy buttons)
-let lastRun = '';  // run time string from data.json
-
-function renderGlance(items){
-  const set = (id, v) => { document.getElementById(id).textContent = v; };
-  set('g1', items.length || '—');
-  set('g2', items.length || '—');
-  set('g3', topOf(items.map(i => i.group)));
-  set('g4', topOf(items.map(i => i.impact_key)));
+// Dhaka calendar date as YYYY-MM-DD.
+function dhakaYMD(ms){
+  return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Dhaka', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(ms));
 }
 
-function renderLastAttack(items){
-  const el = document.getElementById('lastAttack');
-  const newest = items[0];
-  if (!newest){ el.textContent = '—'; return; }
-  const t = whenOf(newest);
-  el.textContent = t
-    ? new Date(t).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'Asia/Dhaka'})
-    : (newest.date || '—');
+function fmtDhaka(ms, opts){
+  return new Date(ms).toLocaleString('en-GB', Object.assign({timeZone:'Asia/Dhaka'}, opts));
 }
+
+// The latest completed Live Watch window (08–09, 13–14, 22–23 Dhaka), as UTC milliseconds.
+function liveWindow(){
+  const now = Date.now();
+  const today = dhakaYMD(now);
+  const starts = [8, 13, 22].map(h => Date.parse(`${today}T${String(h - 6).padStart(2, '0')}:00:00Z`));
+  let start = null;
+  for (const s of starts) if (s <= now) start = s;
+  if (start === null) start = Date.parse(`${today}T16:00:00Z`) - 24 * HOUR; // yesterday 22:00 Dhaka
+  return {start, end: start + HOUR};
+}
+
+let all = [];       // every stored incident, newest first
+let lastRun = '';   // run time string from data.json
+let shown = [];     // incidents on screen (for copy text)
+let copyText = '';  // text the copy button will use
+let view = 'daily';
 
 function card(i){
   return `
@@ -145,36 +147,6 @@ function card(i){
 </section>`;
 }
 
-// Show a list of cards, or the "Nothing found" message when the list is empty.
-function showList(list){
-  shown = list;
-  document.getElementById('reports').innerHTML = list.length
-    ? list.map(card).join('')
-    : `<div class="nothing">Nothing found</div>`;
-}
-
-async function load(){
-  const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
-  const data = await r.json();
-  all = [...(data.incidents || [])].sort((a, b) => whenOf(b) - whenOf(a));
-  lastRun = data.last_run || '';
-  renderGlance(all);
-  renderLastAttack(all);
-  document.getElementById('status').textContent = lastRun ? `Last checked: ${lastRun}` : '';
-}
-
-// Check now: only incidents found in the latest run. Empty means nothing new.
-document.getElementById('check').addEventListener('click', async () => {
-  try { await load(); showList(all.filter(i => i.found_at === lastRun)); }
-  catch (e) { document.getElementById('status').textContent = 'Could not load data.json'; }
-});
-
-// Latest news: the newest stored incident, even if it is a few days old.
-document.getElementById('latest').addEventListener('click', () => showList(all.slice(0, 1)));
-
-// Show all: every stored incident, newest first.
-document.getElementById('all').addEventListener('click', () => showList(all));
-
 function textOf(list){
   if (!list.length) return 'Nothing found';
   return list.map(i => [
@@ -189,15 +161,127 @@ function textOf(list){
   ].filter(Boolean).join('\n')).join('\n\n');
 }
 
+// Show a list of incident cards, or "Nothing found".
+function showList(list, note){
+  shown = list;
+  copyText = textOf(list);
+  document.getElementById('live-note').textContent = note || '';
+  document.getElementById('reports').innerHTML = list.length
+    ? list.map(card).join('')
+    : `<div class="nothing">Nothing found</div>`;
+}
+
+// Weekly / Monthly: one summary card per period.
+function groupBy(list, keyFn){
+  const m = new Map();
+  list.forEach(i => {
+    const k = keyFn(whenOf(i));
+    if (!k) return;
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(i);
+  });
+  return [...m.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+}
+
+function weekKey(ms){
+  if (!ms) return '';
+  const [y, mo, d] = dhakaYMD(ms).split('-').map(Number);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  dt.setUTCDate(dt.getUTCDate() - ((dt.getUTCDay() + 6) % 7)); // back to Monday
+  return dt.toISOString().slice(0, 10);
+}
+
+function monthKey(ms){
+  return ms ? dhakaYMD(ms).slice(0, 7) : '';
+}
+
+function periodCard(label, items){
+  return `
+<section class="report">
+<div class="report-head"><span><b class="brand-word">${esc(label)}</b></span><span class="tag reported">${items.length} incidents</span></div>
+<table>
+<tr><th>Incidents</th><td>${items.length}</td></tr>
+<tr><th>Most active group</th><td>${esc(topOf(items.map(i => i.group)))}</td></tr>
+<tr><th>Top country</th><td>${esc(topOf(items.map(i => i.country)))}</td></tr>
+<tr><th>Main theme</th><td>${esc(topOf(items.map(i => i.impact_key)))}</td></tr>
+</table>
+</section>`;
+}
+
+function showPeriods(kind){
+  const isWeek = kind === 'weekly';
+  const groups = groupBy(all, isWeek ? weekKey : monthKey);
+  const box = document.getElementById('reports');
+  shown = all;
+  if (!groups.length){
+    box.innerHTML = `<div class="nothing">Nothing found</div>`;
+    copyText = 'Nothing found';
+    document.getElementById('live-note').textContent = '';
+    return;
+  }
+  const labelOf = key => isWeek
+    ? 'Week of ' + fmtDhaka(Date.parse(key + 'T00:00:00Z'), {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'})
+    : fmtDhaka(Date.parse(key + '-01T00:00:00Z'), {month:'long', year:'numeric', timeZone:'UTC'});
+  box.innerHTML = groups.map(([k, items]) => periodCard(labelOf(k), items)).join('');
+  copyText = groups.map(([k, items]) => [
+    `*${labelOf(k)}*`,
+    `*Incidents:* ${items.length}`,
+    `*Most active group:* ${topOf(items.map(i => i.group))}`,
+    `*Top country:* ${topOf(items.map(i => i.country))}`,
+    `*Main theme:* ${topOf(items.map(i => i.impact_key))}`
+  ].join('\n')).join('\n\n');
+  document.getElementById('live-note').textContent = '';
+}
+
+function setView(v){
+  view = v;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  document.getElementById('dailyBtns').classList.toggle('hidden', v !== 'daily');
+  if (v === 'daily') showList(all, '');
+  else showPeriods(v);
+}
+
+async function load(){
+  const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
+  const data = await r.json();
+  all = [...(data.incidents || [])].sort((a, b) => whenOf(b) - whenOf(a));
+  lastRun = data.last_run || '';
+  const newest = all[0];
+  document.getElementById('lastAttack').textContent = newest
+    ? (whenOf(newest) ? fmtDhaka(whenOf(newest), {day:'numeric', month:'short', year:'numeric'}) : (newest.date || '—'))
+    : '—';
+  document.getElementById('status').textContent = lastRun ? `Last checked: ${lastRun}` : '';
+}
+
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+// Live Watch: incidents found inside the latest completed window (08–09, 13–14, 22–23 Dhaka).
+document.getElementById('liveBtn').addEventListener('click', async () => {
+  try { await load(); } catch (e) { document.getElementById('status').textContent = 'Could not load data.json'; return; }
+  const {start, end} = liveWindow();
+  const list = all.filter(i => {
+    const t = Date.parse(i.found_iso || '');
+    return t >= start && t < end;
+  });
+  const label = `Live window: ${fmtDhaka(start, {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} – ${fmtDhaka(end, {hour:'2-digit', minute:'2-digit'})} (Dhaka)`;
+  showList(list, label);
+});
+
+// Last Watch: the single most recent incident.
+document.getElementById('lastBtn').addEventListener('click', async () => {
+  try { await load(); } catch (e) { document.getElementById('status').textContent = 'Could not load data.json'; return; }
+  showList(all.slice(0, 1), 'Last Watch: most recent incident');
+});
+
 document.getElementById('copyText').addEventListener('click', async () => {
   const btn = document.getElementById('copyText');
-  try { await navigator.clipboard.writeText(textOf(shown)); btn.textContent = 'Copied ✓'; }
+  try { await navigator.clipboard.writeText(copyText); btn.textContent = 'Copied ✓'; }
   catch (e) { btn.textContent = 'Copy failed — select the text manually'; }
 });
 
 document.getElementById('copyImg').addEventListener('click', async () => {
   const btn = document.getElementById('copyImg');
-  const hide = ['.toolbar','footer','.notice','.lastattack'].map(s => document.querySelector(s));
+  const hide = ['.bar','footer','.notice'].flatMap(s => [...document.querySelectorAll(s)]);
   try {
     hide.forEach(el => el.style.display = 'none');
     const canvas = await html2canvas(document.querySelector('.wrap'), {backgroundColor:'#1f3354', scale:2});
@@ -211,9 +295,9 @@ document.getElementById('copyImg').addEventListener('click', async () => {
   }
 });
 
-// On open: load the data and show the latest news by default.
+// On open: load the data and show the Daily news list.
 load()
-  .then(() => showList(all.slice(0, 1)))
+  .then(() => setView('daily'))
   .catch(() => { document.getElementById('status').textContent = 'Could not load data.json'; });
 </script>
 </body>
