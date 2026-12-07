@@ -171,8 +171,6 @@ def main():
 
     for item in new:
         fields = extract_fields(item)
-        if not fields["country"]:  # no named country: not an incident we can report
-            continue
         store["incidents"].insert(0, {
             "found_at": run_time,
             "found_iso": now.astimezone(dt.timezone.utc).isoformat(),
