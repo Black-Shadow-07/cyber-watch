@@ -25,6 +25,9 @@ header p{margin:4px 0 0;color:#dce8f8}
 .bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0}
 #dailyBar{grid-template-columns:repeat(2,1fr)}
 .more-bar{display:flex;justify-content:center}
+.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.pager button{min-width:42px;padding:8px 12px}
+.pager button.on{background:#fff;color:var(--accent);border-color:#fff;font-weight:700}
 .bar button{width:100%}
 button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s}
 button:hover{background:var(--hover);border-color:#7fa2d6}
@@ -107,14 +110,21 @@ a{color:#cfe0ff;word-break:break-all}
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAGE = 10;
-// Phones show 5 per page, bigger screens 10.
+// Phones show 5 cards per page, bigger screens 10. Numbered pages sit below the list.
 function pageSize(){ return window.matchMedia('(max-width:620px)').matches ? 5 : PAGE; }
-function moreButton(total, shownNow){
-  return total > shownNow ? `<div class="bar more-bar"><button id="more">Load more</button></div>` : '';
+let curPage = 1;
+function pagerHtml(total, size){
+  const pages = Math.ceil(total / size);
+  if (pages <= 1) return '';
+  let b = '';
+  for (let i = 1; i <= pages; i++) b += `<button class="pg${i === curPage ? ' on' : ''}" data-p="${i}">${i}</button>`;
+  return `<div class="bar pager">${b}</div>`;
 }
-function wireMore(onMore){
-  const b = document.getElementById('more');
-  if (b) b.addEventListener('click', () => { shown += pageSize(); onMore(); });
+function pageSlice(items, size){
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  if (curPage > pages) curPage = pages;
+  const from = (curPage - 1) * size;
+  return items.slice(from, from + size);
 }
 
 function hl(text, key, cls){
@@ -218,7 +228,6 @@ function textOf(i){
 let all = [];
 let view = 'daily';      // daily | weekly | monthly | all | predict
 let dailyMode = 'latest'; // latest | live  (Daily only)
-let shown = 0; // how many cards the current view shows; 0 means 'first page'
 
 // Period text for the stats box: "01 Dec 2026 – 07 Dec 2026"
 function fmtYMD(ymd){
@@ -262,6 +271,13 @@ let dailyItems = [];
 function cardWithCopy(i, idx){
   return `<div class="cell">` + cardInner(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
 }
+document.getElementById('reports').addEventListener('click', e => {
+  const pg = e.target.closest('.pg');
+  if (!pg) return;
+  curPage = Number(pg.dataset.p);
+  render();
+  document.getElementById('reports').scrollIntoView({behavior:'smooth', block:'start'});
+});
 document.getElementById('reports').addEventListener('click', async e => {
   const t = e.target;
   if (!t.matches('.cpt, .cpi, .shr')) return;
@@ -332,20 +348,18 @@ function renderGroups(isWeek){
   }
   const [firstKey, firstItems] = groups[0];
   statsFor(firstItems, periodOfGroup(firstKey, isWeek));
-  if (!shown) shown = pageSize();
+  const size = pageSize();
   const flat = groups.flatMap(([k, items]) => items);
-  document.getElementById('reports').innerHTML = flat.slice(0, shown).map(card).join('') + moreButton(flat.length, shown);
-  wireMore(() => render());
+  document.getElementById('reports').innerHTML = pageSlice(flat, size).map(card).join('') + pagerHtml(flat.length, size);
   return groups.map(([k, items]) => `*${isWeek ? weekLabel(k) : monthLabel(k)}* (${items.length} incidents)\n` + items.map(textOf).join('\n\n')).join('\n\n');
 }
 
 function renderAll(){
   const items = all;
   statsFor(items, periodOfItems(items));
-  if (!shown) shown = pageSize();
-  const page = items.slice(0, shown);
-  document.getElementById('reports').innerHTML = (page.length ? page.map(card).join('') : nothing()) + moreButton(items.length, shown);
-  wireMore(() => render());
+  const size = pageSize();
+  const page = pageSlice(items, size);
+  document.getElementById('reports').innerHTML = (page.length ? page.map(card).join('') : nothing()) + pagerHtml(items.length, size);
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
 
@@ -379,7 +393,7 @@ function render(){
 }
 
 function replay(id){ const el = document.getElementById(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
-function go(v){ view = v; shown = 0; if (v === 'daily') dailyMode = 'latest'; render(); replay('reports'); replay('stats'); }
+function go(v){ view = v; curPage = 1; if (v === 'daily') dailyMode = 'latest'; render(); replay('reports'); replay('stats'); }
 document.getElementById('btnDaily').addEventListener('click', () => go('daily'));
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
 document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
