@@ -7,6 +7,7 @@ incidents. No API key needed. Runs on GitHub Actions three times a day.
 """
 
 import datetime as dt
+import email.utils
 import html
 import json
 import re
@@ -96,6 +97,15 @@ ATTACK_WORDS = [
 ]
 
 
+def normal_date(pub, fallback):
+    """Turn an RSS pubDate into a plain Dhaka date such as '06 Dec 2026'."""
+    try:
+        d = email.utils.parsedate_to_datetime(pub)
+        return d.astimezone(dt.timezone(dt.timedelta(hours=6))).strftime("%d %b %Y")
+    except Exception:
+        return fallback
+
+
 def matches(item, keywords):
     """Keep an item only if it has both an attack word and a government/military target word."""
     text = (item["title"] + " " + item["summary"]).lower()
@@ -161,10 +171,12 @@ def main():
 
     for item in new:
         fields = extract_fields(item)
+        if not fields["country"]:  # no named country: not an incident we can report
+            continue
         store["incidents"].insert(0, {
             "found_at": run_time,
             "found_iso": now.astimezone(dt.timezone.utc).isoformat(),
-            "date": item["pub"] or run_time,
+            "date": normal_date(item["pub"], run_time),
             "title": item["title"],
             "source": item["link"],
             **fields,

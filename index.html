@@ -146,17 +146,27 @@ function monthLabel(key){
   return new Date(Date.parse(key + '-01T00:00:00Z')).toLocaleDateString('en-GB', {month:'long', year:'numeric', timeZone:'UTC'});
 }
 
+// Short words to colour when the collector did not mark one itself.
+const IMPACT_HINTS = ['FBI','hackers','artificial intelligence','AI','cyberattack','ransomware','breach','offline','leak','exposed','DDoS','defaced','wiped'];
+function impactKey(i){
+  if (i.impact_key) return i.impact_key;
+  const t = String(i.impact || '').toLowerCase();
+  const hit = IMPACT_HINTS.find(w => t.includes(w.toLowerCase()));
+  return hit || '';
+}
+function row(label, html){ return html ? `<tr><th>${label}</th><td>${html}</td></tr>` : ''; }
 function card(i){
+  const impactHtml = hl(i.impact, impactKey(i), 'k-impact');
   return `
 <section class="report">
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
-<tr><th>Date</th><td>${esc(i.date || i.found_at)}</td></tr>
-<tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || '—'}</td></tr>
-<tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || '—'}</td></tr>
-<tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || '—'}</td></tr>
-<tr><th>Loss / impact</th><td>${hl(i.impact, i.impact_key, 'k-impact') || '—'}</td></tr>
-<tr><th>Source</th><td>${i.source ? `<a href="${esc(i.source)}" rel="noopener">${esc(i.source)}</a>` : '—'}</td></tr>
+${row('Date', esc(i.date || i.found_at))}
+${row('Country', hl(i.country, i.country, 'k-country'))}
+${row('Target', hl(i.target, i.target_key, 'k-target'))}
+${row('Hacked by', hl(i.group, i.group_key, 'k-actor'))}
+${row('Loss / impact', impactHtml)}
+${row('Source', i.source ? `<a href="${esc(i.source)}" rel="noopener">${esc(i.source)}</a>` : '')}
 </table>
 </section>`;
 }
