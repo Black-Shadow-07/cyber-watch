@@ -361,7 +361,7 @@ function renderDaily(){
 }
 
 function renderGroups(isWeek){
-  // Weekly shows only this week's incidents, Monthly only this month's. Each view opens with its summary.
+  // Weekly shows only this week's incidents, Monthly only this month's. Summaries live in the Report view.
   const now = Date.now();
   const key = isWeek ? weekKey(now) : monthKey(now);
   const items = all.filter(i => whenOf(i) && (isWeek ? weekKey(whenOf(i)) : monthKey(whenOf(i))) === key);
@@ -370,12 +370,8 @@ function renderGroups(isWeek){
     : `${fmtYMD(key + '-01')} – ${fmtYMD(dhakaYMD(now))}`;
   statsFor(items, period);
   const size = pageSize();
-  const lines = reportLines(items, isWeek ? 'weekly' : 'monthly');
-  const summary = items.length
-    ? `<section class="report rpt"><h3>${isWeek ? 'Weekly' : 'Monthly'} summary — ${esc(period)}</h3><ol>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol></section>`
-    : nothing();
   const pager = pagerHtml(items.length, size);
-  document.getElementById('reports').innerHTML = summary + pageSlice(items, size).map(card).join('') + pager;
+  document.getElementById('reports').innerHTML = (items.length ? pageSlice(items, size).map(card).join('') : nothing()) + pager;
   return items.map(textOf).join('\n\n');
 }
 
