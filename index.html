@@ -357,19 +357,22 @@ function renderDaily(){
 }
 
 function renderGroups(isWeek){
-  const groups = groupBy(all, isWeek ? weekKey : monthKey);
-  if (!groups.length){
-    statsFor([]);
-    document.getElementById('reports').innerHTML = nothing();
-    return 'Nothing found';
-  }
-  const [firstKey, firstItems] = groups[0];
-  statsFor(firstItems, periodOfGroup(firstKey, isWeek));
+  // Weekly shows only this week's incidents, Monthly only this month's. Each view opens with its summary.
+  const now = Date.now();
+  const key = isWeek ? weekKey(now) : monthKey(now);
+  const items = all.filter(i => whenOf(i) && (isWeek ? weekKey(whenOf(i)) : monthKey(whenOf(i))) === key);
+  const period = isWeek
+    ? `${fmtYMD(key)} – ${fmtYMD(dhakaYMD(now))}`
+    : `${fmtYMD(key + '-01')} – ${fmtYMD(dhakaYMD(now))}`;
+  statsFor(items, period);
   const size = pageSize();
-  const flat = groups.flatMap(([k, items]) => items);
-  const pager = pagerHtml(flat.length, size);
-  document.getElementById('reports').innerHTML = pager + pageSlice(flat, size).map(card).join('') + pager;
-  return groups.map(([k, items]) => `*${isWeek ? weekLabel(k) : monthLabel(k)}* (${items.length} incidents)\n` + items.map(textOf).join('\n\n')).join('\n\n');
+  const lines = reportLines(items, isWeek ? 'weekly' : 'monthly');
+  const summary = items.length
+    ? `<section class="report rpt"><h3>${isWeek ? 'Weekly' : 'Monthly'} summary — ${esc(period)}</h3><ol>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol></section>`
+    : nothing();
+  const pager = pagerHtml(items.length, size);
+  document.getElementById('reports').innerHTML = summary + pager + pageSlice(items, size).map(card).join('') + pager;
+  return items.map(textOf).join('\n\n');
 }
 
 function renderAll(){
