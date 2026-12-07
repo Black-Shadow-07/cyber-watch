@@ -92,7 +92,7 @@ function topOf(list){
 }
 
 function renderGlance(items){
-  const set = (id, v) => { document.querySelector(`#${id} b`).textContent = v; };
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
   set('g1', items.length || '—');
   set('g2', items.length || '—');
   set('g3', topOf(items.map(i => i.group)));
