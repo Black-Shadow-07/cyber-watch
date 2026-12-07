@@ -25,10 +25,10 @@ header p{margin:4px 0 0;color:#dce8f8}
 .bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0}
 #dailyBar{grid-template-columns:repeat(2,1fr)}
 .more-bar{display:flex;justify-content:center}
-.pager{display:flex;flex-wrap:nowrap;gap:2px;justify-content:center;align-items:center;margin-top:14px}
-.pager button{width:auto;min-width:0;padding:4px 9px;font-size:17px;background:transparent;border:1px solid transparent;color:var(--muted);box-shadow:none;border-radius:6px}
+.pager{display:flex;flex-wrap:nowrap;gap:10px;justify-content:center;align-items:center;margin:12px 0}
+.pager button{width:auto;min-width:0;padding:6px 11px;font-size:20px;background:transparent;border:1px solid transparent;color:var(--muted);box-shadow:none;border-radius:6px}
 .pager button:hover{color:var(--ink)}
-.pager .pg-nav{font-size:28px;font-weight:700;line-height:1;padding:2px 12px;color:var(--ink)}
+.pager .pg-nav{font-size:34px;font-weight:700;line-height:1;padding:2px 14px;color:var(--ink)}
 .rpt{margin-bottom:0}
 .rpt h3{margin:0 0 10px;font-size:1.1rem;color:var(--ink)}
 .rpt ol{margin:0;padding:6px 18px 6px 34px;line-height:1.75;color:var(--ink)}
@@ -367,7 +367,8 @@ function renderGroups(isWeek){
   statsFor(firstItems, periodOfGroup(firstKey, isWeek));
   const size = pageSize();
   const flat = groups.flatMap(([k, items]) => items);
-  document.getElementById('reports').innerHTML = pageSlice(flat, size).map(card).join('') + pagerHtml(flat.length, size);
+  const pager = pagerHtml(flat.length, size);
+  document.getElementById('reports').innerHTML = pager + pageSlice(flat, size).map(card).join('') + pager;
   return groups.map(([k, items]) => `*${isWeek ? weekLabel(k) : monthLabel(k)}* (${items.length} incidents)\n` + items.map(textOf).join('\n\n')).join('\n\n');
 }
 
@@ -376,7 +377,8 @@ function renderAll(){
   statsFor(items, periodOfItems(items));
   const size = pageSize();
   const page = pageSlice(items, size);
-  document.getElementById('reports').innerHTML = (page.length ? page.map(card).join('') : nothing()) + pagerHtml(items.length, size);
+  const pager = pagerHtml(items.length, size);
+  document.getElementById('reports').innerHTML = pager + (page.length ? page.map(card).join('') : nothing()) + pager;
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
 
