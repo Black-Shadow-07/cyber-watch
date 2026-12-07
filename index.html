@@ -24,8 +24,6 @@ button.on{background:var(--active);border-color:#7fa2d6}
 .stats b{display:block;font-size:1.15rem;margin-top:4px}
 .s-total b{color:#7fd1ff}
 .s-attacks b{color:#ffc857}
-.s-notrep b{color:#ff8fa3}
-.s-main b{color:#9ee6a0}
 .plabel{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:8px}
 .sub{margin:22px 0 4px;font-weight:700;color:#ffc857}
 .report{margin:14px 0 0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
@@ -77,8 +75,6 @@ a{color:#cfe0ff;word-break:break-all}
 <div class="stats" id="stats">
 <div class="s-total"><small>Total incidents</small><b id="sTotal">—</b></div>
 <div class="s-attacks"><small>Total attacks</small><b id="sAttacks">—</b></div>
-<div class="s-notrep"><small>Not reported (group)</small><b id="sNotRep">—</b></div>
-<div class="s-main"><small>Time</small><b id="sMain">—</b></div>
 </div>
 
 <div id="reports"></div>
@@ -224,10 +220,9 @@ function periodOfItems(items){
 function statsFor(items, period){
   document.getElementById('sTotal').textContent = items.length;
   document.getElementById('sAttacks').textContent = items.length;
-  document.getElementById('sNotRep').textContent = items.filter(i => /^Not (confirmed|reported)/.test(i.group || 'Not confirmed')).length;
-  document.getElementById('sMain').textContent = items.length ? (period || '—') : '—';
+  // The time range shows on the line above the boxes.
+  document.getElementById('statsLabel').textContent = items.length ? (period || '') : '';
 }
-function setLabel(t){ document.getElementById('statsLabel').textContent = t || ''; }
 function nothing(){ return `<div class="nothing">Nothing found</div>`; }
 
 // Each Daily card gets its own Copy text / Copy as image buttons.
@@ -262,7 +257,6 @@ function renderDaily(){
   // Latest: the 3 newest incidents, whatever their date. Live: only the newest one from today.
   dailyItems = isLive ? live.slice(0, 1) : all.slice(0, 3);
   statsFor(dailyItems, fmtYMD(today));
-  setLabel(`Daily — ${today}`);
   let html;
   if (dailyItems.length) {
     html = dailyItems.map(cardWithCopy).join('');
@@ -276,13 +270,12 @@ function renderDaily(){
 function renderGroups(isWeek){
   const groups = groupBy(all, isWeek ? weekKey : monthKey);
   if (!groups.length){
-    statsFor([]); setLabel('');
+    statsFor([]);
     document.getElementById('reports').innerHTML = nothing();
     return 'Nothing found';
   }
   const [firstKey, firstItems] = groups[0];
   statsFor(firstItems, periodOfGroup(firstKey, isWeek));
-  setLabel(isWeek ? weekLabel(firstKey) : monthLabel(firstKey));
   document.getElementById('reports').innerHTML = groups.map(([k, items]) =>
     `<div class="sub">${esc(isWeek ? weekLabel(k) : monthLabel(k))} — ${items.length} incidents</div>` + items.map(card).join('')
   ).join('');
@@ -292,7 +285,6 @@ function renderGroups(isWeek){
 function renderAll(){
   const items = all;
   statsFor(items, periodOfItems(items));
-  setLabel('All incidents');
   const page = items.slice(0, shown);
   const more = items.length > shown ? `<div class="bar"><button id="more">Load more</button></div>` : '';
   document.getElementById('reports').innerHTML = (page.length ? page.map(card).join('') : nothing()) + more;
