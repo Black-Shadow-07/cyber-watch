@@ -361,18 +361,8 @@ function renderDaily(){
 }
 
 function renderGroups(isWeek){
-  // Each page is one week (Weekly) or one month (Monthly). Page 1 is the latest period, then older ones.
-  const groups = groupBy(all, isWeek ? weekKey : monthKey);
-  if (!groups.length){
-    statsFor([]);
-    document.getElementById('reports').innerHTML = nothing();
-    return 'Nothing found';
-  }
-  if (curPage > groups.length) curPage = groups.length;
-  const [key, items] = groups[curPage - 1];
-  statsFor(items, periodOfGroup(key, isWeek));
-  document.getElementById('reports').innerHTML = items.map(card).join('') + pagerHtml(groups.length, 1);
-  return items.map(textOf).join('\n\n');
+  // Weekly and Monthly show all incidents in pages of 8 (5 on phones), numbered below the list.
+  return renderAll();
 }
 
 function renderAll(){
