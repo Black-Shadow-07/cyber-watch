@@ -251,13 +251,17 @@ function nothing(){ return `<div class="nothing">Nothing found</div>`; }
 // Each Daily card gets its own Copy text / Copy as image buttons.
 let dailyItems = [];
 function cardWithCopy(i, idx){
-  return `<div class="cell">` + cardInner(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button></div></div>`;
+  return `<div class="cell">` + cardInner(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
 }
 document.getElementById('reports').addEventListener('click', async e => {
   const t = e.target;
-  if (!t.matches('.cpt, .cpi')) return;
+  if (!t.matches('.cpt, .cpi, .shr')) return;
   const item = dailyItems[Number(t.dataset.idx)];
   if (!item) return;
+  if (t.classList.contains('shr')) {
+    try { await shareCardImage(t, item); } catch (err) { t.textContent = 'Share failed'; }
+    return;
+  }
   if (t.classList.contains('cpt')) {
     try { await navigator.clipboard.writeText(textOf(item)); t.textContent = 'Copied ✓'; }
     catch (err) { t.textContent = 'Copy failed'; }
@@ -272,6 +276,25 @@ document.getElementById('reports').addEventListener('click', async e => {
     t.textContent = 'Image copied ✓';
   } catch (err) { t.textContent = 'Image copy blocked here'; }
 });
+
+// Share: on phones this opens the system share sheet with the card image (WhatsApp, Telegram, etc.).
+// Where file sharing is not supported, the image is downloaded instead.
+async function shareCardImage(t, item){
+  const sec = t.parentElement.previousElementSibling;
+  const canvas = await html2canvas(sec, {backgroundColor:'#1f3354', scale:2});
+  const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+  const file = new File([blob], 'cyber-watch-' + (item.date || 'report').replace(/\s+/g, '-') + '.png', {type:'image/png'});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], title:'Cyber Watch', text:'Cyber Watch'}); t.textContent = 'Shared ✓'; }
+    catch (err) { if (err && err.name === 'AbortError') { t.textContent = 'Share'; return; } throw err; }
+    return;
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  t.textContent = 'Image saved ✓';
+}
 
 function renderDaily(){
   const today = dhakaYMD(Date.now());
