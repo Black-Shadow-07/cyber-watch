@@ -25,8 +25,8 @@ header p{margin:4px 0 0;color:#dce8f8}
 .bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0}
 #dailyBar{grid-template-columns:repeat(2,1fr)}
 .more-bar{display:flex;justify-content:center}
-.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:16px}
-.pager button{width:auto;min-width:40px;padding:8px 12px}
+.pager{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;align-items:center;margin-top:16px}
+.pager button{width:auto;min-width:36px;padding:7px 10px}
 .pager button:disabled{opacity:.4;cursor:default}
 .pager button.on{background:#fff;color:var(--accent);border-color:#fff;font-weight:700}
 .bar button{width:100%}
@@ -117,8 +117,11 @@ let curPage = 1;
 function pagerHtml(total, size){
   const pages = Math.ceil(total / size);
   if (pages <= 1) return '';
+  // Show up to 5 page numbers at a time: 1-5, then 6-10, and so on. The block follows the current page.
+  const from = Math.floor((curPage - 1) / 5) * 5 + 1;
+  const to = Math.min(pages, from + 4);
   let b = `<button class="pg-nav" data-p="${curPage - 1}" aria-label="Previous page"${curPage <= 1 ? ' disabled' : ''}>&#8249;</button>`;
-  for (let i = 1; i <= pages; i++) b += `<button class="pg${i === curPage ? ' on' : ''}" data-p="${i}">${i}</button>`;
+  for (let i = from; i <= to; i++) b += `<button class="pg${i === curPage ? ' on' : ''}" data-p="${i}">${i}</button>`;
   b += `<button class="pg-nav" data-p="${curPage + 1}" aria-label="Next page"${curPage >= pages ? ' disabled' : ''}>&#8250;</button>`;
   return `<div class="pager">${b}</div>`;
 }
