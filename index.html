@@ -287,7 +287,7 @@ function renderGroups(isWeek){
   const [firstKey, firstItems] = groups[0];
   statsFor(firstItems, periodOfGroup(firstKey, isWeek));
   document.getElementById('reports').innerHTML = groups.map(([k, items]) =>
-    `<div class="sub">${esc(isWeek ? weekLabel(k) : monthLabel(k))} — ${items.length} incidents</div>` + items.map(card).join('')
+    items.map(card).join('')
   ).join('');
   return groups.map(([k, items]) => `*${isWeek ? weekLabel(k) : monthLabel(k)}* (${items.length} incidents)\n` + items.map(textOf).join('\n\n')).join('\n\n');
 }
