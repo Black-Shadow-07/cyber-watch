@@ -16,13 +16,11 @@ header p{margin:4px 0 0;color:var(--muted)}
 .notice{margin:16px 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;font-size:.92rem}
 .lastattack{margin:16px 0;padding:12px 16px;background:var(--card);border-radius:10px;text-align:center}
 .lastattack b{color:#ffc857}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.hidden{display:none}
 button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer}
 button.on{background:#eef3fb;color:#1f3354;border-color:#eef3fb}
-.main{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:start}
-.side{display:flex;flex-direction:column;gap:10px}
-.side button{width:100%}
-.report{margin:0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.report + .report{margin-top:16px}
+.report{margin:16px 0 0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .report-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .brand-word{font-weight:900;color:#ffc857;font-size:1.05rem}
 .k{font-weight:700}
@@ -38,7 +36,7 @@ tr:last-child th,tr:last-child td{border-bottom:none}
 .verified{background:#2e8a45}
 .claimed{background:#a06a00}
 .reported{background:#2a6fb8}
-.nothing{padding:24px 16px;text-align:center;color:var(--muted);font-weight:600;background:var(--card);border-radius:12px}
+.nothing{margin-top:16px;padding:24px 16px;text-align:center;color:var(--muted);font-weight:600;background:var(--card);border-radius:12px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
 .stats div{background:var(--card);border-radius:12px;padding:14px 16px}
 .stats small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
@@ -51,7 +49,7 @@ tr:last-child th,tr:last-child td{border-bottom:none}
 .note{margin-top:8px;text-align:center;color:var(--muted);font-size:.9rem}
 a{color:#cfe0ff;word-break:break-all}
 footer{margin-top:24px;font-size:.85rem;color:var(--muted);text-align:center}
-@media(max-width:620px){.main{grid-template-columns:1fr}.side{flex-direction:row}.side button{width:auto;flex:1}.stats{grid-template-columns:1fr}}
+@media(max-width:620px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -65,14 +63,11 @@ footer{margin-top:24px;font-size:.85rem;color:var(--muted);text-align:center}
 
 <div class="lastattack">Last attack: <b id="lastAttack">—</b></div>
 
-<div class="main">
+<div class="bar noshot"><button id="btnDaily">Daily</button></div>
+<div class="bar noshot hidden" id="dailyBar"><button id="btnLive">Live</button><button id="btnLatest">Latest</button></div>
+<div class="bar noshot"><button id="btnMonthly">Monthly Report</button><button id="btnWeekly">Weekly Report</button><button id="btnAll">Show all</button></div>
+
 <div id="reports"></div>
-<div class="side noshot">
-<button id="btnMonthly">Monthly Report</button>
-<button id="btnWeekly">Weekly Report</button>
-<button id="btnAll">Show all</button>
-</div>
-</div>
 
 <div class="stats">
 <div class="s-total"><small>Total incidents</small><b id="sTotal">—</b></div>
@@ -95,7 +90,7 @@ footer{margin-top:24px;font-size:.85rem;color:var(--muted);text-align:center}
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// Wrap the first occurrence of `key` in a coloured span. Key is a short term, not the whole line.
+// Colour only the first occurrence of a short key term.
 function hl(text, key, cls){
   const t = String(text ?? '');
   if (!key) return esc(t);
@@ -105,7 +100,7 @@ function hl(text, key, cls){
 }
 
 function statusClass(st){
-  return {Verified:"verified",Claimed:"claimed",Reported:"reported"}[st] || "reported";
+  return {Verified:'verified', Claimed:'claimed', Reported:'reported'}[st] || 'reported';
 }
 
 function topOf(list){
@@ -115,27 +110,25 @@ function topOf(list){
   return best ? best[0] : '—';
 }
 
-// Sort key: the incident's own date if it parses, otherwise when it was found.
+// Plain dates like "03 Dec 2026" are Dhaka dates, so parse them as UTC midnight to avoid shifting the day.
 function whenOf(i){
-  return Date.parse(i.date) || Date.parse(i.found_at) || 0;
+  const d = String(i.date || '');
+  const ms = /^\d{1,2} \w{3} \d{4}$/.test(d) ? Date.parse(d + ' UTC') : Date.parse(d);
+  return ms || Date.parse(i.found_at) || 0;
 }
 
 function dhakaYMD(ms){
   return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Dhaka', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(ms));
 }
 
-function fmtDhaka(ms, opts){
-  return new Date(ms).toLocaleString('en-GB', Object.assign({timeZone:'Asia/Dhaka'}, opts));
-}
-
-let all = [];       // every stored incident, newest first
-let copyText = '';  // what the Copy text button copies
+let all = [];
+let copyText = '';
 let mode = 'latest';
 
 function card(i){
   return `
 <section class="report">
-<div class="report-head"><span><b class="brand-word">Cyber Watch</b> — Run Time: ${esc(i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
+<div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
 <tr><th>Date</th><td>${esc(i.date || i.found_at)}</td></tr>
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || '—'}</td></tr>
@@ -149,18 +142,17 @@ function card(i){
 
 function textOf(i){
   return [
-    `*Cyber Watch* — Run Time: ${i.found_at}`,
+    `*Cyber Watch*`,
     `*Date:* ${i.date || i.found_at}`,
     `*Country:* ${i.country || '—'}`,
     `*Target:* ${i.target || '—'}`,
     `*Hacked by:* ${i.group || '—'}`,
     `*Loss / impact:* ${i.impact || '—'}`,
-    `*Source:*`,
-    i.source ? `1. ${i.source}` : ''
-  ].filter(Boolean).join('\n');
+    `*Status:* ${i.status || 'Reported'}`,
+    `*Source:* ${i.source || '—'}`
+  ].join('\n');
 }
 
-// Groups for Weekly (Monday of each week, Dhaka) and Monthly.
 function groupBy(list, keyFn){
   const m = new Map();
   list.forEach(i => {
@@ -197,18 +189,43 @@ function periodCard(label, items){
 </section>`;
 }
 
+function setBox(html){
+  document.getElementById('reports').innerHTML = html;
+}
+
+function nothing(){
+  setBox(`<div class="nothing">Nothing found</div>`);
+  copyText = 'Nothing found';
+}
+
+function renderLatest(){
+  if (!all.length) return nothing();
+  setBox(card(all[0]));
+  copyText = textOf(all[0]);
+}
+
+// Live = today's (Dhaka date) incidents, stacked one box after another.
+function renderLive(){
+  const today = dhakaYMD(Date.now());
+  const list = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today);
+  if (!list.length) return nothing();
+  setBox(list.map(card).join(''));
+  copyText = list.map(textOf).join('\n\n');
+}
+
+function renderAll(){
+  if (!all.length) return nothing();
+  setBox(all.map(card).join(''));
+  copyText = all.map(textOf).join('\n\n');
+}
+
 function renderPeriods(isWeek){
   const groups = groupBy(all, isWeek ? weekKey : monthKey);
-  const box = document.getElementById('reports');
-  if (!groups.length){
-    box.innerHTML = `<div class="nothing">Nothing found</div>`;
-    copyText = 'Nothing found';
-    return;
-  }
+  if (!groups.length) return nothing();
   const labelOf = key => isWeek
     ? 'Week of ' + new Date(Date.parse(key + 'T00:00:00Z')).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'})
     : new Date(Date.parse(key + '-01T00:00:00Z')).toLocaleDateString('en-GB', {month:'long', year:'numeric', timeZone:'UTC'});
-  box.innerHTML = groups.map(([k, items]) => periodCard(labelOf(k), items)).join('');
+  setBox(groups.map(([k, items]) => periodCard(labelOf(k), items)).join(''));
   copyText = groups.map(([k, items]) => [
     `*${labelOf(k)}*`,
     `*Incidents:* ${items.length}`,
@@ -218,46 +235,36 @@ function renderPeriods(isWeek){
   ].join('\n')).join('\n\n');
 }
 
-function renderAll(){
-  const box = document.getElementById('reports');
-  box.innerHTML = all.length ? all.map(card).join('') : `<div class="nothing">Nothing found</div>`;
-  copyText = all.length ? all.map(textOf).join('\n\n') : 'Nothing found';
+function renderStats(){
+  document.getElementById('sTotal').textContent = all.length;
+  document.getElementById('sAttacks').textContent = all.length;
+  document.getElementById('sNotRep').textContent = all.filter(i => /^Not (confirmed|reported)/.test(i.group || 'Not confirmed')).length;
+  document.getElementById('sMain').textContent = topOf(all.map(i => i.impact_key));
 }
 
-function renderLatest(){
-  const box = document.getElementById('reports');
-  box.innerHTML = all.length ? card(all[0]) : `<div class="nothing">Nothing found</div>`;
-  copyText = all.length ? textOf(all[0]) : 'Nothing found';
+const SUB = ['btnLive','btnLatest'];
+function paint(){
+  ['btnDaily','btnMonthly','btnWeekly','btnAll',...SUB].forEach(id => document.getElementById(id).classList.remove('on'));
+  document.getElementById('dailyBar').classList.toggle('hidden', !['live','latest'].includes(mode));
+  const on = {live:'btnLive', latest:'btnLatest', all:'btnAll', weekly:'btnWeekly', monthly:'btnMonthly'}[mode];
+  if (on) document.getElementById(on).classList.add('on');
+  if (['live','latest'].includes(mode)) document.getElementById('btnDaily').classList.add('on');
 }
 
 function setMode(m){
   mode = m;
-  ['btnMonthly','btnWeekly','btnAll'].forEach(id => document.getElementById(id).classList.remove('on'));
-  if (m === 'monthly') { document.getElementById('btnMonthly').classList.add('on'); renderPeriods(false); }
-  else if (m === 'weekly') { document.getElementById('btnWeekly').classList.add('on'); renderPeriods(true); }
-  else if (m === 'all') { document.getElementById('btnAll').classList.add('on'); renderAll(); }
-  else renderLatest();
+  paint();
+  if (m === 'live') renderLive();
+  else if (m === 'latest') renderLatest();
+  else if (m === 'all') renderAll();
+  else if (m === 'weekly') renderPeriods(true);
+  else if (m === 'monthly') renderPeriods(false);
 }
 
-function renderStats(){
-  document.getElementById('sTotal').textContent = all.length || '—';
-  document.getElementById('sAttacks').textContent = all.length || '—';
-  document.getElementById('sNotRep').textContent = all.filter(i => !i.group || i.group === 'Not reported').length;
-  document.getElementById('sMain').textContent = topOf(all.map(i => i.impact_key));
-}
-
-async function load(){
-  const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
-  const data = await r.json();
-  all = [...(data.incidents || [])].sort((a, b) => whenOf(b) - whenOf(a));
-  const newest = all[0];
-  document.getElementById('lastAttack').textContent = newest
-    ? (whenOf(newest) ? fmtDhaka(whenOf(newest), {day:'numeric', month:'short', year:'numeric'}) : (newest.date || '—'))
-    : '—';
-  renderStats();
-  document.getElementById('status').textContent = data.last_run ? `Last checked: ${data.last_run}` : '';
-}
-
+// Daily opens the Live / Latest choice and shows the latest item.
+document.getElementById('btnDaily').addEventListener('click', () => setMode('latest'));
+document.getElementById('btnLive').addEventListener('click', () => setMode('live'));
+document.getElementById('btnLatest').addEventListener('click', () => setMode('latest'));
 document.getElementById('btnMonthly').addEventListener('click', () => setMode(mode === 'monthly' ? 'latest' : 'monthly'));
 document.getElementById('btnWeekly').addEventListener('click', () => setMode(mode === 'weekly' ? 'latest' : 'weekly'));
 document.getElementById('btnAll').addEventListener('click', () => setMode(mode === 'all' ? 'latest' : 'all'));
@@ -288,6 +295,15 @@ document.getElementById('copyImg').addEventListener('click', async () => {
 document.getElementById('predict').addEventListener('click', () => {
   document.getElementById('predictNote').textContent = 'Predict analysis is coming later. It will show patterns from past data, not certain forecasts.';
 });
+
+async function load(){
+  const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
+  const data = await r.json();
+  all = [...(data.incidents || [])].sort((a, b) => whenOf(b) - whenOf(a));
+  document.getElementById('lastAttack').textContent = all.length ? (all[0].date || all[0].found_at) : '—';
+  renderStats();
+  document.getElementById('status').textContent = data.last_run ? `Last checked: ${data.last_run}` : '';
+}
 
 load()
   .then(() => setMode('latest'))
