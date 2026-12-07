@@ -14,6 +14,10 @@ header{text-align:center}
 header h1{margin:0;font-size:2rem;font-weight:900;letter-spacing:.3px}
 header p{margin:4px 0 0;color:var(--muted)}
 .notice{margin:16px 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;font-size:.92rem}
+.lastattack{margin:16px 0;padding:12px 16px;background:var(--card);border-radius:10px;text-align:center}
+.lastattack b{color:#ffc857}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
+button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer}
 .glance{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
 .glance div{background:var(--card);border-radius:12px;padding:14px 16px}
 .glance small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
@@ -23,8 +27,6 @@ header p{margin:4px 0 0;color:var(--muted)}
 .g-group b{color:#ff8fa3}
 .g-theme b{color:#9ee6a0}
 @media(max-width:560px){.glance{grid-template-columns:1fr}}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
-button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer}
 .report{margin:20px 0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .report-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .brand-word{font-weight:900;color:#ffc857;font-size:1.05rem}
@@ -55,8 +57,12 @@ footer{margin-top:32px;font-size:.85rem;color:var(--muted);text-align:center}
 
 <div class="notice">This is an automated summary. Check every incident against its source. "Claimed" means a claim by a hacker group or a single source, not yet verified.</div>
 
+<div class="lastattack">Last attack: <b id="lastAttack">—</b></div>
+
 <div class="toolbar">
-<button id="update">Update</button>
+<button id="check">Check now</button>
+<button id="latest">Latest news</button>
+<button id="all">Show all</button>
 <button id="copyText">Copy text (WhatsApp/Facebook)</button>
 <button id="copyImg">Copy as image</button>
 </div>
@@ -79,11 +85,11 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 // Wrap the first occurrence of `key` in a coloured span. Key is a short term, not the whole line.
 function hl(text, key, cls){
-  const t = esc(text);
-  if (!key) return t;
-  const i = String(text).indexOf(key);
-  if (i < 0) return t;
-  return esc(text.slice(0, i)) + `<span class="k ${cls}">${esc(key)}</span>` + esc(text.slice(i + key.length));
+  const t = String(text ?? '');
+  if (!key) return esc(t);
+  const i = t.indexOf(key);
+  if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + `<span class="k ${cls}">${esc(key)}</span>` + esc(t.slice(i + key.length));
 }
 
 function statusClass(st){
@@ -97,6 +103,15 @@ function topOf(list){
   return best ? best[0] : '—';
 }
 
+// Sort key: the incident's own date if it parses, otherwise when it was found.
+function whenOf(i){
+  return Date.parse(i.date) || Date.parse(i.found_at) || 0;
+}
+
+let all = [];      // every stored incident, newest first
+let shown = [];    // what the page is currently showing (used by copy buttons)
+let lastRun = '';  // run time string from data.json
+
 function renderGlance(items){
   const set = (id, v) => { document.getElementById(id).textContent = v; };
   set('g1', items.length || '—');
@@ -105,65 +120,84 @@ function renderGlance(items){
   set('g4', topOf(items.map(i => i.impact_key)));
 }
 
-function render(data){
-  const box = document.getElementById('reports');
-  const items = data.incidents || [];
-  renderGlance(items);
-  if (!items.length){
-    box.innerHTML = `<div class="nothing">Nothing found</div>`;
-  } else {
-    box.innerHTML = items.map(i => `
+function renderLastAttack(items){
+  const el = document.getElementById('lastAttack');
+  const newest = items[0];
+  if (!newest){ el.textContent = '—'; return; }
+  const t = whenOf(newest);
+  el.textContent = t
+    ? new Date(t).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'Asia/Dhaka'})
+    : (newest.date || '—');
+}
+
+function card(i){
+  return `
 <section class="report">
-<div class="report-head"><span><b class="brand-word">Cyber Watch</b> — Run Time: ${esc(i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || "Reported")}</span></div>
+<div class="report-head"><span><b class="brand-word">Cyber Watch</b> — Run Time: ${esc(i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
 <tr><th>Date</th><td>${esc(i.date || i.found_at)}</td></tr>
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || '—'}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || '—'}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || '—'}</td></tr>
 <tr><th>Loss / impact</th><td>${hl(i.impact, i.impact_key, 'k-impact') || '—'}</td></tr>
-<tr><th>Source</th><td>${(i.source ? `<a href="${esc(i.source)}" rel="noopener">${esc(i.source)}</a>` : '')}</td></tr>
+<tr><th>Source</th><td>${i.source ? `<a href="${esc(i.source)}" rel="noopener">${esc(i.source)}</a>` : '—'}</td></tr>
 </table>
-</section>`).join('');
-  }
-  const st = document.getElementById('status');
-  st.textContent = data.last_run ? `Last checked: ${data.last_run}` : '';
+</section>`;
+}
+
+// Show a list of cards, or the "Nothing found" message when the list is empty.
+function showList(list){
+  shown = list;
+  document.getElementById('reports').innerHTML = list.length
+    ? list.map(card).join('')
+    : `<div class="nothing">Nothing found</div>`;
 }
 
 async function load(){
-  try{
-    const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
-    current = await r.json();
-    render(current);
-  }catch(e){
-    document.getElementById('status').textContent = 'Could not load data.json';
-  }
+  const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
+  const data = await r.json();
+  all = [...(data.incidents || [])].sort((a, b) => whenOf(b) - whenOf(a));
+  lastRun = data.last_run || '';
+  renderGlance(all);
+  renderLastAttack(all);
+  document.getElementById('status').textContent = lastRun ? `Last checked: ${lastRun}` : '';
 }
 
-function textOf(data){
-  const items = data.incidents || [];
-  if (!items.length) return 'Nothing found';
-  return items.map(i => [
+// Check now: only incidents found in the latest run. Empty means nothing new.
+document.getElementById('check').addEventListener('click', async () => {
+  try { await load(); showList(all.filter(i => i.found_at === lastRun)); }
+  catch (e) { document.getElementById('status').textContent = 'Could not load data.json'; }
+});
+
+// Latest news: the newest stored incident, even if it is a few days old.
+document.getElementById('latest').addEventListener('click', () => showList(all.slice(0, 1)));
+
+// Show all: every stored incident, newest first.
+document.getElementById('all').addEventListener('click', () => showList(all));
+
+function textOf(list){
+  if (!list.length) return 'Nothing found';
+  return list.map(i => [
     `*Cyber Watch* — Run Time: ${i.found_at}`,
     `*Date:* ${i.date || i.found_at}`,
-    `*Country:* ${i.country}`,
-    `*Target:* ${i.target}`,
-    `*Hacked by:* ${i.group}`,
-    `*Loss / impact:* ${i.impact}`,
+    `*Country:* ${i.country || '—'}`,
+    `*Target:* ${i.target || '—'}`,
+    `*Hacked by:* ${i.group || '—'}`,
+    `*Loss / impact:* ${i.impact || '—'}`,
     `*Source:*`,
     i.source ? `1. ${i.source}` : ''
   ].filter(Boolean).join('\n')).join('\n\n');
 }
 
-let current = {};
-document.getElementById('update').addEventListener('click', async () => { await load(); });
 document.getElementById('copyText').addEventListener('click', async () => {
   const btn = document.getElementById('copyText');
-  try { await navigator.clipboard.writeText(textOf(current)); btn.textContent = 'Copied ✓'; }
+  try { await navigator.clipboard.writeText(textOf(shown)); btn.textContent = 'Copied ✓'; }
   catch (e) { btn.textContent = 'Copy failed — select the text manually'; }
 });
+
 document.getElementById('copyImg').addEventListener('click', async () => {
   const btn = document.getElementById('copyImg');
-  const hide = ['.toolbar','footer','.notice'].map(s => document.querySelector(s));
+  const hide = ['.toolbar','footer','.notice','.lastattack'].map(s => document.querySelector(s));
   try {
     hide.forEach(el => el.style.display = 'none');
     const canvas = await html2canvas(document.querySelector('.wrap'), {backgroundColor:'#1f3354', scale:2});
@@ -177,7 +211,10 @@ document.getElementById('copyImg').addEventListener('click', async () => {
   }
 });
 
-fetch('data.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => { current = d; render(d); }).catch(() => {});
+// On open: load the data and show the latest news by default.
+load()
+  .then(() => showList(all.slice(0, 1)))
+  .catch(() => { document.getElementById('status').textContent = 'Could not load data.json'; });
 </script>
 </body>
 </html>
