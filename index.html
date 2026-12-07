@@ -95,6 +95,10 @@ a{color:#cfe0ff;word-break:break-all}
 <button id="btnLive">Live (Refresh)</button>
 </div>
 
+<div class="bar noshot hidden rpt-bar" id="reportBar">
+<button class="rpt-sub" data-m="weekly">Weekly Summary</button>
+<button class="rpt-sub" data-m="monthly">Monthly Summary</button>
+</div>
 <div class="plabel" id="statsLabel"></div>
 <div class="stats" id="stats">
 <div class="s-total"><small>Total incidents</small><b id="sTotal">—</b></div>
@@ -390,6 +394,7 @@ function setActive(){
   const map = {daily:'btnDaily', monthly:'btnMonthly', weekly:'btnWeekly', all:'btnAll', report:'btnReport', predict:'btnPredict'};
   document.getElementById(map[view]).classList.add('on');
   document.getElementById('dailyBar').classList.toggle('hidden', view !== 'daily');
+  document.getElementById('reportBar').classList.toggle('hidden', view !== 'report');
   document.getElementById('btnLatest').classList.toggle('on', dailyMode === 'latest');
   document.getElementById('btnLive').classList.toggle('on', dailyMode === 'live');
 }
@@ -419,10 +424,14 @@ function topN(values, n){
 function listOf(pairs){
   return pairs.length ? pairs.map(([k, c]) => `${k} (${c})`).join(', ') : 'Not confirmed';
 }
+const GOV_TARGET = /ministry|department|army|navy|air force|armed forces|defen[cs]e|government|agency|parliament|police|authority|military|senate|bank/i;
+function cleanTarget(t){
+  return String(t || '').replace(/\s+(Begins|Starts|Launches|Says|Confirms|Is|Has|Was|Will|Reports)\b.*$/i, '').trim();
+}
 function reportLines(items, mode){
   const total = items.length;
   const kinds = topN(items.map(kindOf), 3);
-  const groups = topN(items.map(i => i.group), 5);
+  const groups = topN(items.map(i => i.group).filter(g => g && !/^not confirmed$/i.test(g)), 5);
   const top = kinds.length ? kinds[0] : null;
   if (mode === 'weekly'){
     return [
@@ -432,7 +441,7 @@ function reportLines(items, mode){
       top ? `Overall: this week ${total} incidents were reported. Most were ${top[0].toLowerCase()} (${top[1]} of ${total}).` : 'Overall: no incidents this week yet.'
     ];
   }
-  const targets = topN(items.map(i => i.target), 5);
+  const targets = topN(items.map(i => cleanTarget(i.target)).filter(t => GOV_TARGET.test(t)), 5);
   const countries = topN(items.map(i => i.country), 5);
   return [
     `Total attacks this month: ${total}`,
@@ -461,11 +470,8 @@ function renderReport(){
   const lines = reportLines(items, reportMode);
   rptText = [`*${title}* (${period})`, ...lines.map((l, n) => `${n + 1}. ${l}`)].join('\n');
   const bodyLines = items.length ? lines.map(l => `<li>${esc(l)}</li>`).join('') : '<li>No incidents in this period yet.</li>';
+  document.querySelectorAll('#reportBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === reportMode));
   document.getElementById('reports').innerHTML = `
-<div class="bar rpt-bar">
-<button class="rpt-sub${reportMode === 'weekly' ? ' on' : ''}" data-m="weekly">Weekly Summary</button>
-<button class="rpt-sub${reportMode === 'monthly' ? ' on' : ''}" data-m="monthly">Monthly Summary</button>
-</div>
 <section class="report rpt" id="rptBox">
 <h3>${esc(title)} — ${esc(period)}</h3>
 <ol>${bodyLines}</ol>
@@ -500,9 +506,11 @@ document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'
 document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
 document.getElementById('btnAll').addEventListener('click', () => go('all'));
 document.getElementById('btnReport').addEventListener('click', () => go('report'));
-document.getElementById('reports').addEventListener('click', async e => {
+document.getElementById('reportBar').addEventListener('click', e => {
   const sub = e.target.closest('.rpt-sub');
-  if (sub) { reportMode = sub.dataset.m; render(); return; }
+  if (sub) { reportMode = sub.dataset.m; render(); }
+});
+document.getElementById('reports').addEventListener('click', async e => {
   const txt = e.target.closest('.rpt-text');
   if (txt) {
     try { await navigator.clipboard.writeText(rptText); txt.textContent = 'Copied ✓'; }
