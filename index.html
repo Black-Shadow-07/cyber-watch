@@ -230,22 +230,47 @@ function statsFor(items, period){
 function setLabel(t){ document.getElementById('statsLabel').textContent = t || ''; }
 function nothing(){ return `<div class="nothing">Nothing found</div>`; }
 
+// Each Daily card gets its own Copy text / Copy as image buttons.
+let dailyItems = [];
+function cardWithCopy(i, idx){
+  return card(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button></div>`;
+}
+document.getElementById('reports').addEventListener('click', async e => {
+  const t = e.target;
+  if (!t.matches('.cpt, .cpi')) return;
+  const item = dailyItems[Number(t.dataset.idx)];
+  if (!item) return;
+  if (t.classList.contains('cpt')) {
+    try { await navigator.clipboard.writeText(textOf(item)); t.textContent = 'Copied ✓'; }
+    catch (err) { t.textContent = 'Copy failed'; }
+    return;
+  }
+  try {
+    const sec = t.closest('.report');
+    const canvas = await html2canvas(sec, {backgroundColor:'#1f3354', scale:2});
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+    t.textContent = 'Image copied ✓';
+  } catch (err) { t.textContent = 'Image copy blocked here'; }
+});
+
 function renderDaily(){
   const today = dhakaYMD(Date.now());
   const live = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today);
   const latest = all[0];
   const isLive = dailyMode === 'live';
-  const items = isLive ? live : (latest ? [latest] : []);
-  statsFor(items, fmtYMD(today));
+  // Latest: the 3 newest incidents, whatever their date. Live: only the newest one from today.
+  dailyItems = isLive ? live.slice(0, 1) : all.slice(0, 3);
+  statsFor(dailyItems, fmtYMD(today));
   setLabel(`Daily — ${today}`);
   let html;
-  if (isLive) {
-    html = live.length ? live.map(card).join('') : `<div class="nothing">Nothing new yet</div>`;
+  if (dailyItems.length) {
+    html = dailyItems.map(cardWithCopy).join('');
   } else {
-    html = latest ? card(latest) : nothing();
+    html = isLive ? `<div class="nothing">Nothing new yet</div>` : nothing();
   }
   document.getElementById('reports').innerHTML = html;
-  return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
+  return dailyItems.length ? dailyItems.map(textOf).join('\n\n') : 'Nothing found';
 }
 
 function renderGroups(isWeek){
@@ -291,7 +316,7 @@ function render(){
   const isPredict = view === 'predict';
   document.getElementById('stats').classList.toggle('hidden', isPredict);
   document.getElementById('statsLabel').classList.toggle('hidden', isPredict);
-  document.getElementById('foot').classList.toggle('hidden', isPredict);
+  document.getElementById('foot').classList.toggle('hidden', isPredict || view === 'daily');
   document.getElementById('copyImg').classList.toggle('hidden', view === 'weekly' || view === 'monthly' || isPredict);
   document.getElementById('predictNote').textContent = '';
   if (isPredict){
