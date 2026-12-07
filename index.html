@@ -61,16 +61,15 @@ a{color:#cfe0ff;word-break:break-all}
 
 <div class="bar noshot">
 <button id="btnDaily">Daily</button>
-<button id="btnMonthly">Monthly</button>
 <button id="btnWeekly">Weekly</button>
+<button id="btnMonthly">Monthly</button>
 <button id="btnAll">Show all</button>
 <button id="btnPredict">Predict analysis</button>
 </div>
 
-<div class="bar noshot hidden" id="rangeBar">
-<button id="rng7">Last 7 days</button>
-<button id="rng30">Last 1 month</button>
-<button id="rngAll">All</button>
+<div class="bar noshot hidden" id="dailyBar">
+<button id="btnLatest">Latest</button>
+<button id="btnLive">Live (Refresh)</button>
 </div>
 
 <div class="plabel" id="statsLabel"></div>
@@ -175,8 +174,8 @@ function textOf(i){
 }
 
 let all = [];
-let view = 'daily';      // daily | monthly | weekly | all | predict
-let range = 'all';       // 7 | 30 | all  (Show all only)
+let view = 'daily';      // daily | weekly | monthly | all | predict
+let dailyMode = 'latest'; // latest | live  (Daily only)
 let shown = PAGE;
 
 function statsFor(items){
@@ -192,12 +191,16 @@ function renderDaily(){
   const today = dhakaYMD(Date.now());
   const live = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today);
   const latest = all[0];
-  const showLatest = latest && !live.includes(latest);
-  const items = [...live, ...(showLatest ? [latest] : [])];
+  const isLive = dailyMode === 'live';
+  const items = isLive ? live : (latest ? [latest] : []);
   statsFor(items);
   setLabel(`Daily — ${today}`);
-  let html = `<div class="sub">Live (today)</div>` + (live.length ? live.map(card).join('') : nothing());
-  html += `<div class="sub">Latest</div>` + (latest ? card(latest) : nothing());
+  let html;
+  if (isLive) {
+    html = live.length ? live.map(card).join('') : `<div class="nothing">Nothing new yet</div>`;
+  } else {
+    html = latest ? card(latest) : nothing();
+  }
   document.getElementById('reports').innerHTML = html;
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
@@ -219,11 +222,9 @@ function renderGroups(isWeek){
 }
 
 function renderAll(){
-  const now = Date.now();
-  const days = range === '7' ? 7 : range === '30' ? 30 : null;
-  const items = all.filter(i => days === null || (whenOf(i) && now - whenOf(i) <= days * 86400000));
+  const items = all;
   statsFor(items);
-  setLabel(range === '7' ? 'Last 7 days' : range === '30' ? 'Last 1 month' : 'All incidents');
+  setLabel('All incidents');
   const page = items.slice(0, shown);
   const more = items.length > shown ? `<div class="bar"><button id="more">Load more</button></div>` : '';
   document.getElementById('reports').innerHTML = (page.length ? page.map(card).join('') : nothing()) + more;
@@ -236,9 +237,9 @@ function setActive(){
   ['btnDaily','btnMonthly','btnWeekly','btnAll','btnPredict'].forEach(id => document.getElementById(id).classList.remove('on'));
   const map = {daily:'btnDaily', monthly:'btnMonthly', weekly:'btnWeekly', all:'btnAll', predict:'btnPredict'};
   document.getElementById(map[view]).classList.add('on');
-  document.getElementById('rangeBar').classList.toggle('hidden', view !== 'all');
-  ['rng7','rng30','rngAll'].forEach(id => document.getElementById(id).classList.remove('on'));
-  document.getElementById({7:'rng7', 30:'rng30', all:'rngAll'}[range]).classList.add('on');
+  document.getElementById('dailyBar').classList.toggle('hidden', view !== 'daily');
+  document.getElementById('btnLatest').classList.toggle('on', dailyMode === 'latest');
+  document.getElementById('btnLive').classList.toggle('on', dailyMode === 'live');
 }
 
 let copyText = '';
@@ -261,15 +262,21 @@ function render(){
   else copyText = renderAll();
 }
 
-function go(v){ view = v; shown = PAGE; render(); }
+function go(v){ view = v; shown = PAGE; if (v === 'daily') dailyMode = 'latest'; render(); }
 document.getElementById('btnDaily').addEventListener('click', () => go('daily'));
-document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
+document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
 document.getElementById('btnAll').addEventListener('click', () => go('all'));
 document.getElementById('btnPredict').addEventListener('click', () => go('predict'));
-document.getElementById('rng7').addEventListener('click', () => { range = '7'; shown = PAGE; render(); });
-document.getElementById('rng30').addEventListener('click', () => { range = '30'; shown = PAGE; render(); });
-document.getElementById('rngAll').addEventListener('click', () => { range = 'all'; shown = PAGE; render(); });
+document.getElementById('btnLatest').addEventListener('click', () => { dailyMode = 'latest'; render(); });
+document.getElementById('btnLive').addEventListener('click', async () => {
+  const btn = document.getElementById('btnLive');
+  btn.textContent = 'Refreshing…';
+  try { await load(); } catch (e) { /* keep current data if refresh fails */ }
+  btn.textContent = 'Live (Refresh)';
+  dailyMode = 'live';
+  render();
+});
 
 document.getElementById('copyText').addEventListener('click', async () => {
   const btn = document.getElementById('copyText');
