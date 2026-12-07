@@ -7,6 +7,11 @@ on:
     - cron: "0 7 * * *"
     - cron: "0 16 * * *"
   workflow_dispatch:
+    inputs:
+      window:
+        description: "How far back to search, e.g. 2d or 20d (use 20d once for the backfill)"
+        required: false
+        default: "2d"
 
 permissions:
   contents: write
@@ -22,6 +27,8 @@ jobs:
           python-version: "3.12"
 
       - name: Collect new incidents
+        env:
+          BACKFILL_WINDOW: ${{ github.event.inputs.window || '2d' }}
         run: python scripts/collect.py
 
       - name: Commit changes

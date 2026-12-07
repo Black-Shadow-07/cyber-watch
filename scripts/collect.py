@@ -12,6 +12,8 @@ import html
 import json
 import re
 import sys
+import os
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -25,6 +27,22 @@ FEEDS = [
     "https://feeds.feedburner.com/TheHackersNews",
     "https://dig.watch/feed/",
 ]
+
+# Google News search feeds catch stories from many publishers in one place.
+# The time window comes from the BACKFILL_WINDOW env var (set by the workflow); default is the last 2 days.
+GN_QUERIES = [
+    "government cyberattack",
+    "ministry hacked",
+    "military cyberattack",
+    "defence ministry hackers",
+    "government website hacked",
+    "hackers target government",
+]
+
+def gn_url(query, window):
+    q = f"{query} when:{window}"
+    return "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+        {"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"})
 
 UA = {"User-Agent": "Mozilla/5.0 (cyber-watch collector)"}
 
@@ -153,25 +171,35 @@ def main():
     store = load_json(DATA, {"incidents": [], "seen": []})
     seen = set(store.get("seen", []))
 
+    window = os.environ.get("BACKFILL_WINDOW", "2d")
+    feeds = FEEDS + [gn_url(q, window) for q in GN_QUERIES]
+    known_titles = {x.get("title", "").lower() for x in store["incidents"]}
+
     new = []
-    for feed in FEEDS:
+    for feed in feeds:
         try:
             for item in parse_items(fetch(feed)):
+                # Google News titles end with " - Publisher"; drop that part for matching and storage.
+                item["title"] = re.sub(r"\s+-\s+[^-]{2,60}$", "", item["title"]) if "news.google.com" in feed else item["title"]
                 k = item["link"] or item["title"]
-                if not k or k in seen:
+                if not k or k in seen or item["title"].lower() in known_titles:
                     continue
                 seen.add(k)
+                known_titles.add(item["title"].lower())
                 if matches(item, keywords):
                     new.append(item)
         except Exception as e:  # keep going if one feed fails
-            print(f"feed failed: {feed}: {e}", file=sys.stderr)
+            print(f"feed failed: {feed[:80]}: {e}", file=sys.stderr)
 
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
     run_time = now.strftime("%d %b %Y, %H:%M (Dhaka)")
 
+    # New items go to "pending" first. The page shows only "incidents", so a person checks
+    # each pending item before it is moved over.
+    store.setdefault("pending", [])
     for item in new:
         fields = extract_fields(item)
-        store["incidents"].insert(0, {
+        store["pending"].insert(0, {
             "found_at": run_time,
             "found_iso": now.astimezone(dt.timezone.utc).isoformat(),
             "date": normal_date(item["pub"], run_time),
@@ -180,11 +208,12 @@ def main():
             **fields,
         })
 
+    store["pending"] = store["pending"][:300]
     store["seen"] = sorted(seen)[-2000:]
     store["last_run"] = run_time
     store["last_new_count"] = len(new)
     DATA.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"new items: {len(new)}")
+    print(f"new items to pending: {len(new)}")
 
 
 if __name__ == "__main__":
