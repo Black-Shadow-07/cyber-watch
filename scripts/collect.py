@@ -26,6 +26,11 @@ FEEDS = [
     "https://www.bleepingcomputer.com/feed/",
     "https://feeds.feedburner.com/TheHackersNews",
     "https://dig.watch/feed/",
+    "https://therecord.media/feed/",
+    "https://www.securityweek.com/feed/",
+    "https://hackread.com/feed/",
+    "https://cyberscoop.com/feed/",
+    "https://www.darkreading.com/rss.xml",
 ]
 
 # Google News search feeds catch stories from many publishers in one place.
@@ -37,6 +42,14 @@ GN_QUERIES = [
     "defence ministry hackers",
     "government website hacked",
     "hackers target government",
+    "army hacked",
+    "navy cyberattack",
+    "air force hackers",
+    "Bangladesh government hackers",
+    "India government website hacked",
+    "Pakistan government hackers",
+    "Ukraine government cyberattack",
+    "Ukraine military hackers",
 ]
 
 def gn_url(query, window):
@@ -194,26 +207,30 @@ def main():
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
     run_time = now.strftime("%d %b %Y, %H:%M (Dhaka)")
 
-    # New items go to "pending" first. The page shows only "incidents", so a person checks
-    # each pending item before it is moved over.
-    store.setdefault("pending", [])
+    # New matched items go straight onto the page (top of the list).
+    # Older items left in "pending" by earlier runs are checked against the same filter and moved too.
+    store["incidents"] = [x for x in store["incidents"] if x.get("title")]
+    for old in store.pop("pending", []):
+        if matches({"title": old.get("title", ""), "summary": old.get("impact", "")}, keywords):
+            new.insert(0, {"title": old["title"], "link": old.get("source", ""), "summary": old.get("impact", ""), "pub": "", "_date": old.get("date", "")})
+    fresh = []
     for item in new:
         fields = extract_fields(item)
-        store["pending"].insert(0, {
+        fresh.append({
             "found_at": run_time,
             "found_iso": now.astimezone(dt.timezone.utc).isoformat(),
-            "date": normal_date(item["pub"], run_time),
+            "date": item.get("_date") or normal_date(item["pub"], run_time),
             "title": item["title"],
             "source": item["link"],
             **fields,
         })
+    store["incidents"] = fresh + store["incidents"]
 
-    store["pending"] = store["pending"][:300]
     store["seen"] = sorted(seen)[-2000:]
     store["last_run"] = run_time
-    store["last_new_count"] = len(new)
+    store["last_new_count"] = len(fresh)
     DATA.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"new items to pending: {len(new)}")
+    print(f"new incidents added: {len(fresh)}")
 
 
 if __name__ == "__main__":
