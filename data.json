@@ -2,6 +2,22 @@
   "incidents": [
     {
       "found_at": "Backfill (real news, Nov–Dec 2026)",
+      "date": "06 Dec 2026",
+      "title": "Iran-linked hackers publish family photos and addresses of Gadi Eisenkot (single republished report, unverified)",
+      "source": "https://www.newsbeep.com/837845/",
+      "summary": "Single republished report (Jerusalem Post content). Original article not found. Handala claims it published family photos and personal details of Gadi Eisenkot and family. Israel's National Cyber Directorate declined to comment.",
+      "country": "Israel",
+      "target": "Gadi Eisenkot and family",
+      "target_key": "Gadi Eisenkot and family",
+      "group": "Handala (Iran-linked, unconfirmed)",
+      "group_key": "Handala",
+      "impact": "Family photos and personal details published by the group, per its claim; not independently verified",
+      "impact_key": "family details published (claimed)",
+      "status": "Claimed",
+      "backfill": true
+    },
+    {
+      "found_at": "Backfill (real news, Nov–Dec 2026)",
       "date": "03 Dec 2026",
       "title": "Cybersecurity centre reports no new breaches from apparent attack on federal networks",
       "source": "https://www.cp24.com/news/canada/2026/12/03/cybersecurity-centre-reports-no-new-breaches-from-apparent-attack-on-federal-networks/",
@@ -171,7 +187,8 @@
     "https://socradar.io/data-breach/indonesia-passport-database-hyflock-2026/",
     "https://www.cyberdaily.au/security/14478-new-zealand-defence-force-website-remains-down-days-after-data-breach-disclosure",
     "https://www.nst.com.my/amp/news/nation/2026/11/1577818/health-ministry-reports-cyber-breach-facility-services-unaffected",
-    "https://streamlinefeed.co.ke/news/austrian-foreign-ministry-says-hackers-viewed-staff-contact-records"
+    "https://streamlinefeed.co.ke/news/austrian-foreign-ministry-says-hackers-viewed-staff-contact-records",
+    "https://www.newsbeep.com/837845/"
   ],
   "last_run": "07 Dec 2026, 13:58 (Dhaka)",
   "last_new_count": 0
