@@ -71,7 +71,7 @@ a{color:#cfe0ff;word-break:break-all}
 .note{margin-top:14px;text-align:center;color:var(--muted);font-size:.9rem}
 .nc{color:#ff8fa3;font-weight:700}
 .disclaimer{margin-top:24px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;font-size:.9rem}
-@media(max-width:620px){.stats{grid-template-columns:1fr}.bar button{flex:1 1 40%}th{width:110px}}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr}header h1{font-size:1.9rem}header svg{width:64px;height:64px}table,tbody,tr,th,td{display:block;width:100%}th{padding:8px 14px 2px;background:var(--label);font-size:.8rem}td{padding:6px 14px 10px;border-bottom:1px solid var(--line)}td a{word-break:break-all}}
 </style>
 </head>
 <body>
@@ -361,17 +361,17 @@ function renderDaily(){
 }
 
 function renderGroups(isWeek){
-  // Weekly shows only this week's incidents, Monthly only this month's. Summaries live in the Report view.
-  const now = Date.now();
-  const key = isWeek ? weekKey(now) : monthKey(now);
-  const items = all.filter(i => whenOf(i) && (isWeek ? weekKey(whenOf(i)) : monthKey(whenOf(i))) === key);
-  const period = isWeek
-    ? `${fmtYMD(key)} – ${fmtYMD(dhakaYMD(now))}`
-    : `${fmtYMD(key + '-01')} – ${fmtYMD(dhakaYMD(now))}`;
-  statsFor(items, period);
-  const size = pageSize();
-  const pager = pagerHtml(items.length, size);
-  document.getElementById('reports').innerHTML = (items.length ? pageSlice(items, size).map(card).join('') : nothing()) + pager;
+  // Each page is one week (Weekly) or one month (Monthly). Page 1 is the latest period, then older ones.
+  const groups = groupBy(all, isWeek ? weekKey : monthKey);
+  if (!groups.length){
+    statsFor([]);
+    document.getElementById('reports').innerHTML = nothing();
+    return 'Nothing found';
+  }
+  if (curPage > groups.length) curPage = groups.length;
+  const [key, items] = groups[curPage - 1];
+  statsFor(items, periodOfGroup(key, isWeek));
+  document.getElementById('reports').innerHTML = items.map(card).join('') + pagerHtml(groups.length, 1);
   return items.map(textOf).join('\n\n');
 }
 
