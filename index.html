@@ -29,6 +29,10 @@ header p{margin:4px 0 0;color:#dce8f8}
 .pager button{width:auto;min-width:0;padding:4px 9px;font-size:17px;background:transparent;border:1px solid transparent;color:var(--muted);box-shadow:none;border-radius:6px}
 .pager button:hover{color:var(--ink)}
 .pager .pg-nav{font-size:28px;font-weight:700;line-height:1;padding:2px 12px;color:var(--ink)}
+.rpt{margin-bottom:0}
+.rpt h3{margin:0 0 10px;font-size:1.1rem;color:var(--ink)}
+.rpt ol{margin:0;padding:6px 18px 6px 34px;line-height:1.75;color:var(--ink)}
+.rpt-bar{margin-bottom:14px}
 .pager button.on{background:var(--active);border-color:#7fa2d6;color:var(--ink);font-weight:700;box-shadow:none}
 .pager button:disabled{opacity:.3;cursor:default}
 .bar button{width:100%}
@@ -82,6 +86,7 @@ a{color:#cfe0ff;word-break:break-all}
 <button id="btnWeekly">Weekly</button>
 <button id="btnMonthly">Monthly</button>
 <button id="btnAll">Show all</button>
+<button id="btnReport">Report</button>
 <button id="btnPredict">Predict analysis</button>
 </div>
 
@@ -376,8 +381,8 @@ function renderAll(){
 }
 
 function setActive(){
-  ['btnDaily','btnMonthly','btnWeekly','btnAll','btnPredict'].forEach(id => document.getElementById(id).classList.remove('on'));
-  const map = {daily:'btnDaily', monthly:'btnMonthly', weekly:'btnWeekly', all:'btnAll', predict:'btnPredict'};
+  ['btnDaily','btnMonthly','btnWeekly','btnAll','btnReport','btnPredict'].forEach(id => document.getElementById(id).classList.remove('on'));
+  const map = {daily:'btnDaily', monthly:'btnMonthly', weekly:'btnWeekly', all:'btnAll', report:'btnReport', predict:'btnPredict'};
   document.getElementById(map[view]).classList.add('on');
   document.getElementById('dailyBar').classList.toggle('hidden', view !== 'daily');
   document.getElementById('btnLatest').classList.toggle('on', dailyMode === 'latest');
@@ -385,12 +390,90 @@ function setActive(){
 }
 
 let copyText = '';
+
+// ---------- Report (Weekly Summary / Monthly Summary) ----------
+let reportMode = 'weekly';   // weekly | monthly
+let rptText = '';            // plain text of the report currently on screen
+
+function kindOf(i){
+  const t = ((i.title || '') + ' ' + (i.impact || '') + ' ' + (i.impact_key || '')).toLowerCase();
+  if (t.includes('ransomware')) return 'Ransomware';
+  if (t.includes('ddos')) return 'DDoS attack';
+  if (/\b(breach|breached|leak|leaked|stolen|exposed)\b/.test(t)) return 'Data breach or leak';
+  if (/\bdefac/.test(t)) return 'Website defacement';
+  if (/\b(offline|outage|disrupt|disrupted|wiped)\b/.test(t)) return 'Service disruption';
+  if (t.includes('espionage')) return 'Espionage';
+  if (/\bai\b/.test(t)) return 'AI-assisted attack';
+  return 'Other cyberattack';
+}
+function topN(values, n){
+  const c = {};
+  values.forEach(v => { if (v) c[v] = (c[v] || 0) + 1; });
+  return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n);
+}
+function listOf(pairs){
+  return pairs.length ? pairs.map(([k, c]) => `${k} (${c})`).join(', ') : 'Not confirmed';
+}
+function reportLines(items, mode){
+  const total = items.length;
+  const kinds = topN(items.map(kindOf), 3);
+  const groups = topN(items.map(i => i.group), 5);
+  const top = kinds.length ? kinds[0] : null;
+  if (mode === 'weekly'){
+    return [
+      `Total incidents this week: ${total}`,
+      `Types of attack: ${listOf(kinds)}`,
+      `Groups active: ${listOf(groups)}`,
+      top ? `Overall: this week ${total} incidents were reported. Most were ${top[0].toLowerCase()} (${top[1]} of ${total}).` : 'Overall: no incidents this week yet.'
+    ];
+  }
+  const targets = topN(items.map(i => i.target), 5);
+  const countries = topN(items.map(i => i.country), 5);
+  return [
+    `Total attacks this month: ${total}`,
+    `Most common types: ${listOf(kinds)}`,
+    `Most targeted institutions: ${listOf(targets)}`,
+    `Most affected countries: ${listOf(countries)}`,
+    `Groups carrying out attacks: ${listOf(groups)}`
+  ];
+}
+function renderReport(){
+  const now = Date.now();
+  const today = dhakaYMD(now);
+  let items, period, title;
+  if (reportMode === 'weekly'){
+    const wk = weekKey(now);
+    items = all.filter(i => whenOf(i) && weekKey(whenOf(i)) === wk);
+    period = `${fmtYMD(wk)} – ${fmtYMD(today)}`;
+    title = 'Weekly Summary';
+  } else {
+    const mk = monthKey(now);
+    items = all.filter(i => whenOf(i) && monthKey(whenOf(i)) === mk);
+    period = `${fmtYMD(mk + '-01')} – ${fmtYMD(today)}`;
+    title = 'Monthly Summary';
+  }
+  statsFor(items, period);
+  const lines = reportLines(items, reportMode);
+  rptText = [`*${title}* (${period})`, ...lines.map((l, n) => `${n + 1}. ${l}`)].join('\n');
+  const bodyLines = items.length ? lines.map(l => `<li>${esc(l)}</li>`).join('') : '<li>No incidents in this period yet.</li>';
+  document.getElementById('reports').innerHTML = `
+<div class="bar rpt-bar">
+<button class="rpt-sub${reportMode === 'weekly' ? ' on' : ''}" data-m="weekly">Weekly Summary</button>
+<button class="rpt-sub${reportMode === 'monthly' ? ' on' : ''}" data-m="monthly">Monthly Summary</button>
+</div>
+<section class="report rpt" id="rptBox">
+<h3>${esc(title)} — ${esc(period)}</h3>
+<ol>${bodyLines}</ol>
+</section>
+<div class="foot card-foot"><button class="rpt-text">Text</button><button class="rpt-share">Share</button></div>`;
+}
+
 function render(){
   setActive();
   const isPredict = view === 'predict';
   document.getElementById('stats').classList.toggle('hidden', isPredict);
   document.getElementById('statsLabel').classList.toggle('hidden', isPredict);
-  document.getElementById('foot').classList.toggle('hidden', isPredict || view === 'daily');
+  document.getElementById('foot').classList.toggle('hidden', isPredict || view === 'daily' || view === 'report');
   document.getElementById('copyImg').classList.toggle('hidden', view === 'weekly' || view === 'monthly' || isPredict);
   document.getElementById('predictNote').textContent = '';
   if (isPredict){
@@ -401,6 +484,7 @@ function render(){
   if (view === 'daily') copyText = renderDaily();
   else if (view === 'weekly') copyText = renderGroups(true);
   else if (view === 'monthly') copyText = renderGroups(false);
+  else if (view === 'report') { renderReport(); copyText = ''; }
   else copyText = renderAll();
 }
 
@@ -410,6 +494,35 @@ document.getElementById('btnDaily').addEventListener('click', () => go('daily'))
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
 document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
 document.getElementById('btnAll').addEventListener('click', () => go('all'));
+document.getElementById('btnReport').addEventListener('click', () => go('report'));
+document.getElementById('reports').addEventListener('click', async e => {
+  const sub = e.target.closest('.rpt-sub');
+  if (sub) { reportMode = sub.dataset.m; render(); return; }
+  const txt = e.target.closest('.rpt-text');
+  if (txt) {
+    try { await navigator.clipboard.writeText(rptText); txt.textContent = 'Copied ✓'; }
+    catch (err) { txt.textContent = 'Copy failed'; }
+    return;
+  }
+  const shr = e.target.closest('.rpt-share');
+  if (!shr) return;
+  try {
+    const canvas = await html2canvas(document.getElementById('rptBox'), {backgroundColor:'#1f3354', scale:2});
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    const file = new File([blob], 'cyber-watch-' + reportMode + '-summary.png', {type:'image/png'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      try { await navigator.share({files:[file], title:'Cyber Watch'}); shr.textContent = 'Shared ✓'; }
+      catch (err) { if (err && err.name === 'AbortError') { shr.textContent = 'Share'; return; } throw err; }
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    shr.textContent = 'Image saved ✓';
+  } catch (err) { shr.textContent = 'Share failed'; }
+});
+
 document.getElementById('btnPredict').addEventListener('click', () => go('predict'));
 document.getElementById('btnLatest').addEventListener('click', () => { dailyMode = 'latest'; render(); });
 document.getElementById('btnLive').addEventListener('click', async () => {
