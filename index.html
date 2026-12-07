@@ -133,10 +133,10 @@ function pagerHtml(total, size){
   numBlock = Math.max(0, Math.min(numBlock, blocks - 1));
   const from = numBlock * 5 + 1;
   const to = Math.min(pages, from + 4);
-  // Left arrow shows higher numbers (6-10), right arrow shows lower ones (1-5).
-  let b = `<button class="pg-nav" data-dir="1" aria-label="Next numbers"${numBlock >= blocks - 1 ? ' disabled' : ''}>&#8249;</button>`;
+  // Right arrow moves forward to the next block (6-10), left arrow moves back (1-5).
+  let b = `<button class="pg-nav" data-dir="-1" aria-label="Previous numbers"${numBlock === 0 ? ' disabled' : ''}>&#8249;</button>`;
   for (let i = from; i <= to; i++) b += `<button class="pg${i === curPage ? ' on' : ''}" data-p="${i}">${i}</button>`;
-  b += `<button class="pg-nav" data-dir="-1" aria-label="Previous numbers"${numBlock === 0 ? ' disabled' : ''}>&#8250;</button>`;
+  b += `<button class="pg-nav" data-dir="1" aria-label="Next numbers"${numBlock >= blocks - 1 ? ' disabled' : ''}>&#8250;</button>`;
   return `<div class="pager">${b}</div>`;
 }
 function pageSlice(items, size){
