@@ -160,6 +160,11 @@ function markAll(text, keys, cls){
   return out + esc(t.slice(last));
 }
 const NC = '<span class="nc">Not confirmed</span>';
+// Up to 3 source links per incident, one per line. Older items have a single "source".
+function srcList(i){
+  const list = Array.isArray(i.sources) && i.sources.length ? i.sources : (i.source ? [i.source] : []);
+  return list.filter(Boolean).slice(0, 3);
+}
 function card(i){
   return `
 <section class="report">
@@ -170,7 +175,7 @@ function card(i){
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
 <tr><th>Loss / impact</th><td>${markAll(i.impact, [i.impact_key, ...IMPACT_HINTS], 'k-impact') || NC}</td></tr>
-<tr><th>Source</th><td>${i.source ? `<a href="${esc(i.source)}" target="_blank" rel="noopener noreferrer">${esc(i.source)}</a>` : '—'}</td></tr>
+<tr><th>Source</th><td>${srcList(i).length ? srcList(i).map(u => `<div><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></div>`).join('') : '—'}</td></tr>
 </table>
 </section>`;
 }
@@ -183,7 +188,7 @@ function textOf(i){
     `*Hacked by:* ${i.group || '—'}`,
     `*Loss / impact:* ${i.impact || '—'}`,
     `*Status:* ${i.status || 'Reported'}`,
-    `*Source:* ${i.source || '—'}`
+    `*Source:*\n${srcList(i).join('\n') || '—'}`
   ].join('\n');
 }
 
