@@ -1,9 +1,9 @@
 """Cyber Watch collector.
 
 Reads free cyber-news RSS feeds, keeps items that match government / military
-keywords, skips items already stored in data.json, and appends new incidents.
-
-Free: no API key needed. Runs on GitHub Actions three times a day.
+keywords, skips items already stored in data.json, pulls out the key fields
+(country, target, hacker group, impact) with simple rules, and appends new
+incidents. No API key needed. Runs on GitHub Actions three times a day.
 """
 
 import datetime as dt
@@ -26,6 +26,40 @@ FEEDS = [
 ]
 
 UA = {"User-Agent": "Mozilla/5.0 (cyber-watch collector)"}
+
+COUNTRIES = [
+    "Afghanistan", "Albania", "Algeria", "Argentina", "Armenia", "Australia", "Austria",
+    "Azerbaijan", "Bangladesh", "Belarus", "Belgium", "Brazil", "Bulgaria", "Canada", "Chile",
+    "China", "Colombia", "Croatia", "Cyprus", "Czech Republic", "Denmark", "Egypt", "Estonia",
+    "Finland", "France", "Georgia", "Germany", "Ghana", "Greece", "Hungary", "India",
+    "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Japan", "Jordan", "Kenya",
+    "Latvia", "Lebanon", "Lithuania", "Malaysia", "Mexico", "Moldova", "Morocco", "Nepal",
+    "Netherlands", "New Zealand", "Nigeria", "North Korea", "Norway", "Pakistan", "Philippines",
+    "Poland", "Portugal", "Qatar", "Romania", "Russia", "Saudi Arabia", "Serbia", "Singapore",
+    "Slovakia", "Slovenia", "South Africa", "South Korea", "Spain", "Sri Lanka", "Sweden",
+    "Switzerland", "Syria", "Taiwan", "Thailand", "Tunisia", "Turkey", "Ukraine",
+    "United Arab Emirates", "United Kingdom", "UK", "United States", "US", "USA", "Vietnam",
+    "Yemen",
+]
+
+TARGET_PATTERNS = [
+    r"(?:Ministry of [A-Z][\w ]{2,40})",
+    r"(?:[A-Z][\w]+ Ministry)",
+    r"(?:Department of [A-Z][\w ]{2,40})",
+    r"(?:[A-Z][\w]+ (?:Army|Navy|Air Force|Police|Parliament|Senate))",
+    r"(?:Defen[cs]e [A-Z][\w ]{2,30})",
+    r"(?:National [A-Z][\w ]{2,40}(?:Agency|Authority|Service|Bank))",
+]
+
+GROUP_PATTERNS = [
+    r"\b((?!The\b)[A-Z][\w-]+(?: [A-Z][\w-]+)? (?:group|Group|gang|Gang|team|Team))\b",
+    r"\b(?:by|from) (?:the )?([A-Z][\w-]{2,30})\b(?! (?:hackers|group))",
+]
+
+IMPACT_WORDS = [
+    "offline", "down", "leak", "leaked", "breach", "breached", "stolen", "wiped",
+    "ransomware", "defaced", "disrupted", "outage", "exposed", "encrypted", "DDoS",
+]
 
 
 def load_json(path, default):
@@ -56,13 +90,52 @@ def parse_items(xml_bytes):
         }
 
 
+ATTACK_WORDS = [
+    "hack", "breach", "attack", "ransomware", "cyberattack", "cyber attack", "leak",
+    "ddos", "defac", "intrusion", "compromis", "malware", "espionage",
+]
+
+
 def matches(item, keywords):
+    """Keep an item only if it has both an attack word and a government/military target word."""
     text = (item["title"] + " " + item["summary"]).lower()
-    return any(k.lower() in text for k in keywords)
+    has_attack = any(w in text for w in ATTACK_WORDS)
+    has_target = any(k.lower() in text for k in keywords)
+    return has_attack and has_target
 
 
-def key_of(item):
-    return item["link"] or item["title"]
+def extract_fields(item):
+    text = item["title"] + ". " + item["summary"]
+    country = next((c for c in COUNTRIES if re.search(r"\b" + re.escape(c) + r"\b", text)), "")
+
+    target = ""
+    for pat in TARGET_PATTERNS:
+        m = re.search(pat, text)
+        if m:
+            target = re.split(r"\s+(?:in|on|of the|from|by)\s", m.group(0).strip())[0]
+            break
+
+    group = ""
+    for pat in GROUP_PATTERNS:
+        m = re.search(pat, text)
+        if m:
+            group = m.group(1).strip()
+            break
+
+    impact_key = ""
+    sentence = next((s for s in re.split(r"(?<=[.!?])\s+", text) if any(w.lower() in s.lower() for w in IMPACT_WORDS)), "")
+    if sentence:
+        impact_key = sentence.strip()[:80]
+
+    return {
+        "country": country,
+        "target": target,
+        "target_key": target,
+        "group": group,
+        "group_key": group,
+        "impact": item["summary"][:300] or item["title"],
+        "impact_key": next((w for w in IMPACT_WORDS if w.lower() in text.lower()), ""),
+    }
 
 
 def main():
@@ -74,7 +147,7 @@ def main():
     for feed in FEEDS:
         try:
             for item in parse_items(fetch(feed)):
-                k = key_of(item)
+                k = item["link"] or item["title"]
                 if not k or k in seen:
                     continue
                 seen.add(k)
@@ -87,15 +160,13 @@ def main():
     run_time = now.strftime("%d %b %Y, %H:%M (Dhaka)")
 
     for item in new:
+        fields = extract_fields(item)
         store["incidents"].insert(0, {
             "found_at": run_time,
+            "date": item["pub"] or run_time,
             "title": item["title"],
             "source": item["link"],
-            "summary": item["summary"][:400],
-            "country": "",
-            "target": "",
-            "group": "",
-            "impact": "",
+            **fields,
         })
 
     store["seen"] = sorted(seen)[-2000:]

@@ -14,6 +14,15 @@ header{text-align:center}
 header h1{margin:0;font-size:2rem;font-weight:900;letter-spacing:.3px}
 header p{margin:4px 0 0;color:var(--muted)}
 .notice{margin:16px 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;font-size:.92rem}
+.glance{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.glance div{background:var(--card);border-radius:12px;padding:14px 16px}
+.glance small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+.glance b{display:block;font-size:1.15rem;margin-top:4px}
+.g-ongoing b{color:#7fd1ff}
+.g-attacks b{color:#ffc857}
+.g-group b{color:#ff8fa3}
+.g-theme b{color:#9ee6a0}
+@media(max-width:560px){.glance{grid-template-columns:1fr}}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
 button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer}
 .report{margin:20px 0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
@@ -50,6 +59,13 @@ footer{margin-top:32px;font-size:.85rem;color:var(--muted);text-align:center}
 <button id="copyImg">Copy as image</button>
 </div>
 
+<div class="glance">
+<div class="g-ongoing"><small>Ongoing incidents</small><b id="g1">—</b></div>
+<div class="g-attacks"><small>Attacks total</small><b id="g2">—</b></div>
+<div class="g-group"><small>Most active group</small><b id="g3">—</b></div>
+<div class="g-theme"><small>Main theme</small><b id="g4">—</b></div>
+</div>
+
 <div id="reports"></div>
 
 <footer id="status"></footer>
@@ -68,9 +84,25 @@ function hl(text, key, cls){
   return esc(text.slice(0, i)) + `<span class="k ${cls}">${esc(key)}</span>` + esc(text.slice(i + key.length));
 }
 
+function topOf(list){
+  const c = {};
+  list.forEach(v => { if (v) c[v] = (c[v] || 0) + 1; });
+  const best = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
+  return best ? best[0] : '—';
+}
+
+function renderGlance(items){
+  const set = (id, v) => { document.querySelector(`#${id} b`).textContent = v; };
+  set('g1', items.length || '—');
+  set('g2', items.length || '—');
+  set('g3', topOf(items.map(i => i.group)));
+  set('g4', topOf(items.map(i => i.impact_key)));
+}
+
 function render(data){
   const box = document.getElementById('reports');
-  const items = (data.incidents || []).filter(i => i.country || i.target || i.group || i.impact);
+  const items = data.incidents || [];
+  renderGlance(items);
   if (!items.length){
     box.innerHTML = `<div class="nothing">Nothing found</div>`;
   } else {
@@ -79,10 +111,10 @@ function render(data){
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — Run Time: ${esc(i.found_at)}</span><span class="tag verified">Verified</span></div>
 <table>
 <tr><th>Date</th><td>${esc(i.date || i.found_at)}</td></tr>
-<tr><th>Country</th><td>${hl(i.country, i.country, 'k-country')}</td></tr>
-<tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target')}</td></tr>
-<tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor')}</td></tr>
-<tr><th>Loss / impact</th><td>${hl(i.impact, i.impact_key, 'k-impact')}</td></tr>
+<tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || '—'}</td></tr>
+<tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || '—'}</td></tr>
+<tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || '—'}</td></tr>
+<tr><th>Loss / impact</th><td>${hl(i.impact, i.impact_key, 'k-impact') || '—'}</td></tr>
 <tr><th>Source</th><td>${(i.source ? `<a href="${esc(i.source)}" rel="noopener">${esc(i.source)}</a>` : '')}</td></tr>
 </table>
 </section>`).join('');
@@ -102,7 +134,7 @@ async function load(){
 }
 
 function textOf(data){
-  const items = (data.incidents || []).filter(i => i.country || i.target || i.group || i.impact);
+  const items = data.incidents || [];
   if (!items.length) return 'Nothing found';
   return items.map(i => [
     `*Cyber Watch* — Run Time: ${i.found_at}`,
