@@ -48,6 +48,7 @@ tr:last-child th,tr:last-child td{border-bottom:none}
 a{color:#cfe0ff;word-break:break-all}
 .foot{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .note{margin-top:14px;text-align:center;color:var(--muted);font-size:.9rem}
+.nc{color:#ff8fa3;font-weight:700}
 .disclaimer{margin-top:24px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;font-size:.9rem}
 @media(max-width:620px){.stats{grid-template-columns:1fr}.bar button{flex:1 1 40%}}
 </style>
@@ -77,7 +78,7 @@ a{color:#cfe0ff;word-break:break-all}
 <div class="s-total"><small>Total incidents</small><b id="sTotal">—</b></div>
 <div class="s-attacks"><small>Total attacks</small><b id="sAttacks">—</b></div>
 <div class="s-notrep"><small>Not reported (group)</small><b id="sNotRep">—</b></div>
-<div class="s-main"><small>Main exposures</small><b id="sMain">—</b></div>
+<div class="s-main"><small>Period</small><b id="sMain">—</b></div>
 </div>
 
 <div id="reports"></div>
@@ -160,16 +161,17 @@ function markAll(text, keys, cls){
   }
   return out + esc(t.slice(last));
 }
+const NC = '<span class="nc">Not confirmed</span>';
 function card(i){
   return `
 <section class="report">
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
 <tr><th>Date</th><td>${esc(i.date || i.found_at)}</td></tr>
-<tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || '—'}</td></tr>
-<tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || '—'}</td></tr>
-<tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || '—'}</td></tr>
-<tr><th>Loss / impact</th><td>${markAll(i.impact, [i.impact_key, ...IMPACT_HINTS], 'k-impact') || '—'}</td></tr>
+<tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
+<tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
+<tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
+<tr><th>Loss / impact</th><td>${markAll(i.impact, [i.impact_key, ...IMPACT_HINTS], 'k-impact') || NC}</td></tr>
 <tr><th>Source</th><td>${i.source ? `<a href="${esc(i.source)}" rel="noopener">${esc(i.source)}</a>` : '—'}</td></tr>
 </table>
 </section>`;
@@ -192,11 +194,38 @@ let view = 'daily';      // daily | weekly | monthly | all | predict
 let dailyMode = 'latest'; // latest | live  (Daily only)
 let shown = PAGE;
 
-function statsFor(items){
+// Period text for the stats box: "01 Dec 2026 – 07 Dec 2026"
+function fmtYMD(ymd){
+  return new Date(Date.parse(ymd + 'T00:00:00Z')).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric', timeZone:'UTC'});
+}
+function ymdAdd(ymd, n){
+  const d = new Date(Date.parse(ymd + 'T00:00:00Z'));
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function monthEnd(firstYmd){
+  const d = new Date(Date.parse(firstYmd + 'T00:00:00Z'));
+  d.setUTCMonth(d.getUTCMonth() + 1);
+  d.setUTCDate(0);
+  return d.toISOString().slice(0, 10);
+}
+function periodOfGroup(key, isWeek){
+  const today = dhakaYMD(Date.now());
+  let start = isWeek ? key : key + '-01';
+  let end = isWeek ? ymdAdd(key, 6) : monthEnd(start);
+  if (end > today) end = today;
+  return `${fmtYMD(start)} – ${fmtYMD(end)}`;
+}
+function periodOfItems(items){
+  const days = items.map(i => whenOf(i)).filter(Boolean).map(dhakaYMD).sort();
+  if (!days.length) return '—';
+  return `${fmtYMD(days[0])} – ${fmtYMD(days[days.length - 1])}`;
+}
+function statsFor(items, period){
   document.getElementById('sTotal').textContent = items.length;
   document.getElementById('sAttacks').textContent = items.length;
   document.getElementById('sNotRep').textContent = items.filter(i => /^Not (confirmed|reported)/.test(i.group || 'Not confirmed')).length;
-  document.getElementById('sMain').textContent = items.length ? topOf(items.map(i => i.impact_key)) : '—';
+  document.getElementById('sMain').textContent = items.length ? (period || '—') : '—';
 }
 function setLabel(t){ document.getElementById('statsLabel').textContent = t || ''; }
 function nothing(){ return `<div class="nothing">Nothing found</div>`; }
@@ -207,7 +236,7 @@ function renderDaily(){
   const latest = all[0];
   const isLive = dailyMode === 'live';
   const items = isLive ? live : (latest ? [latest] : []);
-  statsFor(items);
+  statsFor(items, fmtYMD(today));
   setLabel(`Daily — ${today}`);
   let html;
   if (isLive) {
@@ -227,7 +256,7 @@ function renderGroups(isWeek){
     return 'Nothing found';
   }
   const [firstKey, firstItems] = groups[0];
-  statsFor(firstItems);
+  statsFor(firstItems, periodOfGroup(firstKey, isWeek));
   setLabel(isWeek ? weekLabel(firstKey) : monthLabel(firstKey));
   document.getElementById('reports').innerHTML = groups.map(([k, items]) =>
     `<div class="sub">${esc(isWeek ? weekLabel(k) : monthLabel(k))} — ${items.length} incidents</div>` + items.map(card).join('')
@@ -237,7 +266,7 @@ function renderGroups(isWeek){
 
 function renderAll(){
   const items = all;
-  statsFor(items);
+  statsFor(items, periodOfItems(items));
   setLabel('All incidents');
   const page = items.slice(0, shown);
   const more = items.length > shown ? `<div class="bar"><button id="more">Load more</button></div>` : '';
