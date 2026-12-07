@@ -25,6 +25,8 @@ button.on{background:var(--active);border-color:#7fa2d6}
 .s-total b{color:#7fd1ff}
 .s-attacks b{color:#ffc857}
 .plabel{text-align:center;color:#9ee6a0;font-size:1.15rem;font-weight:800;margin:6px 0 10px;letter-spacing:.3px}
+.plabel .pm{color:#ffc857}
+.plabel .pd{color:#7fd1ff}
 .sub{margin:22px 0 4px;font-weight:700;color:#ffc857}
 .report{margin:14px 0 0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .report-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
@@ -221,7 +223,9 @@ function statsFor(items, period){
   document.getElementById('sTotal').textContent = items.length;
   document.getElementById('sAttacks').textContent = items.length;
   // The time range shows on the line above the boxes.
-  document.getElementById('statsLabel').textContent = items.length ? (period || '') : '';
+  // Month names and the dash get their own colours.
+  const styled = esc(period || '').replace(/([A-Za-z]{3})/g, '<span class="pm">$1</span>').replace('–', '<span class="pd">–</span>');
+  document.getElementById('statsLabel').innerHTML = items.length ? styled : '';
 }
 function nothing(){ return `<div class="nothing">Nothing found</div>`; }
 
