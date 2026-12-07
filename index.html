@@ -107,6 +107,15 @@ a{color:#cfe0ff;word-break:break-all}
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAGE = 10;
+// Phones show 5 per page, bigger screens 10.
+function pageSize(){ return window.matchMedia('(max-width:620px)').matches ? 5 : PAGE; }
+function moreButton(total, shownNow){
+  return total > shownNow ? `<div class="bar more-bar"><button id="more">Load more</button></div>` : '';
+}
+function wireMore(onMore){
+  const b = document.getElementById('more');
+  if (b) b.addEventListener('click', () => { shown += pageSize(); onMore(); });
+}
 
 function hl(text, key, cls){
   const t = String(text ?? '');
@@ -209,7 +218,7 @@ function textOf(i){
 let all = [];
 let view = 'daily';      // daily | weekly | monthly | all | predict
 let dailyMode = 'latest'; // latest | live  (Daily only)
-let shown = PAGE;
+let shown = 0; // how many cards the current view shows; 0 means 'first page'
 
 // Period text for the stats box: "01 Dec 2026 – 07 Dec 2026"
 function fmtYMD(ymd){
@@ -323,20 +332,20 @@ function renderGroups(isWeek){
   }
   const [firstKey, firstItems] = groups[0];
   statsFor(firstItems, periodOfGroup(firstKey, isWeek));
-  document.getElementById('reports').innerHTML = groups.map(([k, items]) =>
-    items.map(card).join('')
-  ).join('');
+  if (!shown) shown = pageSize();
+  const flat = groups.flatMap(([k, items]) => items);
+  document.getElementById('reports').innerHTML = flat.slice(0, shown).map(card).join('') + moreButton(flat.length, shown);
+  wireMore(() => render());
   return groups.map(([k, items]) => `*${isWeek ? weekLabel(k) : monthLabel(k)}* (${items.length} incidents)\n` + items.map(textOf).join('\n\n')).join('\n\n');
 }
 
 function renderAll(){
   const items = all;
   statsFor(items, periodOfItems(items));
+  if (!shown) shown = pageSize();
   const page = items.slice(0, shown);
-  const more = items.length > shown ? `<div class="bar more-bar"><button id="more">Load more</button></div>` : '';
-  document.getElementById('reports').innerHTML = (page.length ? page.map(card).join('') : nothing()) + more;
-  const more_btn = document.getElementById('more');
-  if (more_btn) more_btn.addEventListener('click', () => { shown += PAGE; render(); });
+  document.getElementById('reports').innerHTML = (page.length ? page.map(card).join('') : nothing()) + moreButton(items.length, shown);
+  wireMore(() => render());
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
 
@@ -370,7 +379,7 @@ function render(){
 }
 
 function replay(id){ const el = document.getElementById(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
-function go(v){ view = v; shown = PAGE; if (v === 'daily') dailyMode = 'latest'; render(); replay('reports'); replay('stats'); }
+function go(v){ view = v; shown = 0; if (v === 'daily') dailyMode = 'latest'; render(); replay('reports'); replay('stats'); }
 document.getElementById('btnDaily').addEventListener('click', () => go('daily'));
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
 document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
