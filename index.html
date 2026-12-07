@@ -15,7 +15,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 @media(min-width:1200px){body{font-size:17px}}
 header{text-align:center}
 .brand{display:flex;align-items:center;justify-content:center;gap:12px}
-header h1{margin:0;font-size:2rem;font-weight:900;letter-spacing:.3px}
+header h1{margin:0;font-size:2.6rem;font-weight:900;letter-spacing:.3px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.enter{animation:rise .45s ease both}
+@media (prefers-reduced-motion:reduce){.enter{animation:none}}
+button.on{box-shadow:inset 0 0 0 1px #cfe0ff}
 header p{margin:4px 0 0;color:#dce8f8}
 .hidden{display:none !important}
 .bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0}
@@ -63,7 +67,7 @@ a{color:#cfe0ff;word-break:break-all}
 <body>
 <div class="wrap">
 <header>
-<div class="brand"><svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2f5597" stroke="#ffffff" stroke-width="2.5"/><path d="M32 12 L48 18 V32 C48 42 41 49 32 53 C23 49 16 42 16 32 V18 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#ffffff">ACG</text></svg><h1>Cyber Watch</h1></div>
+<div class="brand"><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2f5597" stroke="#ffffff" stroke-width="2.5"/><path d="M32 12 L48 18 V32 C48 42 41 49 32 53 C23 49 16 42 16 32 V18 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#ffffff">ACG</text></svg><h1>Cyber Watch</h1></div>
 <p>New Cyber Incidents Affecting Government &amp; Military Targets</p>
 </header>
 
@@ -342,7 +346,8 @@ function render(){
   else copyText = renderAll();
 }
 
-function go(v){ view = v; shown = PAGE; if (v === 'daily') dailyMode = 'latest'; render(); }
+function replay(id){ const el = document.getElementById(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
+function go(v){ view = v; shown = PAGE; if (v === 'daily') dailyMode = 'latest'; render(); replay('reports'); replay('stats'); }
 document.getElementById('btnDaily').addEventListener('click', () => go('daily'));
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
 document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
