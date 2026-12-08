@@ -220,7 +220,9 @@ const IMPACT_HINTS = ['FBI','warning','warns','hackers','hacker','artificial int
 const COUNTRY_PAIRS = [['Afghanistan','Afghan'],['Albania','Albanian'],['Algeria','Algerian'],['Argentina','Argentine'],['Armenia','Armenian'],['Australia','Australian'],['Austria','Austrian'],['Azerbaijan','Azerbaijani'],['Bangladesh','Bangladeshi'],['Belarus','Belarusian'],['Belgium','Belgian'],['Brazil','Brazilian'],['Bulgaria','Bulgarian'],['Canada','Canadian'],['Chile','Chilean'],['China','Chinese'],['Colombia','Colombian'],['Croatia','Croatian'],['Cyprus','Cypriot'],['Czech Republic','Czech'],['Denmark','Danish'],['Egypt','Egyptian'],['Estonia','Estonian'],['Finland','Finnish'],['France','French'],['Germany','German'],['Ghana','Ghanaian'],['Greece','Greek'],['Hungary','Hungarian'],['India','Indian'],['Indonesia','Indonesian'],['Iran','Iranian'],['Iraq','Iraqi'],['Ireland','Irish'],['Israel','Israeli'],['Italy','Italian'],['Japan','Japanese'],['Jordan','Jordanian'],['Kazakhstan','Kazakh'],['Kenya','Kenyan'],['Latvia','Latvian'],['Lebanon','Lebanese'],['Lithuania','Lithuanian'],['Malaysia','Malaysian'],['Mexico','Mexican'],['Morocco','Moroccan'],['Nepal','Nepali'],['Netherlands','Dutch'],['New Zealand','New Zealander'],['Nigeria','Nigerian'],['North Korea','North Korean'],['Norway','Norwegian'],['Pakistan','Pakistani'],['Philippines','Filipino'],['Poland','Polish'],['Portugal','Portuguese'],['Qatar','Qatari'],['Romania','Romanian'],['Russia','Russian'],['Saudi Arabia','Saudi'],['Serbia','Serbian'],['Singapore','Singaporean'],['Slovakia','Slovak'],['Slovenia','Slovenian'],['South Africa','South African'],['South Korea','South Korean'],['Spain','Spanish'],['Sri Lanka','Sri Lankan'],['Sweden','Swedish'],['Switzerland','Swiss'],['Syria','Syrian'],['Taiwan','Taiwanese'],['Thailand','Thai'],['Tunisia','Tunisian'],['Turkey','Turkish'],['Ukraine','Ukrainian'],['United Arab Emirates','Emirati'],['United Kingdom','British'],['United States','American'],['Vietnam','Vietnamese'],['Yemen','Yemeni']];
 const COUNTRY_WORDS = COUNTRY_PAIRS.flat();
 // "Last update" line: the later of the last scheduled run and the last Live click.
-let lastScheduledMs = 0, lastLiveMs = 0;
+let lastScheduledMs = 0;
+// The last Live click is kept in the browser, so a page refresh does not lose it.
+let lastLiveMs = (() => { try { return Number(localStorage.getItem('cwLastLive')) || 0; } catch (e) { return 0; } })();
 function parseLastRun(s){
   const m = String(s || '').match(/(\d{1,2}) (\w{3}) (\d{4}), (\d{2}):(\d{2})/);
   return m ? Date.parse(`${m[1]} ${m[2]} ${m[3]} ${m[4]}:${m[5]}:00 GMT+0600`) : NaN;
@@ -666,6 +668,7 @@ document.getElementById('btnLive').addEventListener('click', async () => {
   const btn = document.getElementById('btnLive');
   btn.textContent = 'Refreshing…';
   lastLiveMs = Date.now();
+  try { localStorage.setItem('cwLastLive', String(lastLiveMs)); } catch (e) { /* storage blocked: keep it for this tab only */ }
   try { await load(); } catch (e) { /* keep current data if refresh fails */ }
   updateLine();
   btn.textContent = 'Live (Refresh)';
