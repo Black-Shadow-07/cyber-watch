@@ -378,7 +378,7 @@ def main():
     window = os.environ.get("BACKFILL_WINDOW", "2d")
     feeds = [(u, "en") for u in FEEDS]
     feeds += [(gn_url(q, window), "en") for q in GN_QUERIES]
-    feeds += [(gn_url(q, window, hl, gl, ceid), lang) for q, hl, gl, ceid, lang in ML_QUERIES]
+    # Non-English searches are paused until a translation service is chosen (see the project task list).
     new = []
     for feed, lang in feeds:
         try:
