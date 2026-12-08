@@ -58,7 +58,7 @@ button.on{background:var(--active);border-color:#7fa2d6}
 .plabel{text-align:center;color:#9ee6a0;font-size:1.15rem;font-weight:800;margin:6px 0 10px;letter-spacing:.3px}
 .plabel .pm{color:#7fd1ff}
 .plabel .pd{color:#7fd1ff}
-.status-line{text-align:center;color:var(--muted);font-size:.9rem;margin:6px 0 2px}
+.status-line{text-align:center;color:var(--muted);font-size:1.05rem;font-weight:700;margin:6px 0 2px}
 .status-line .sd{color:#9ee6a0;font-weight:700}
 .status-line .st{color:#7fd1ff;font-weight:700}
 .sub{margin:22px 0 4px;font-weight:700;color:#ffc857}
@@ -223,11 +223,11 @@ function stampHtml(ms){
   const date = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', year:'numeric'}).format(ms);
   const time = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true}).format(ms);
   // Whole date in green, whole time in blue; "(Dhaka)" stays plain.
-  return `<span class="sd">${esc(date)}</span>, <span class="st">${esc(time)}</span> (Dhaka)`;
+  return `<span class="sd">${esc(date)}</span>, <span class="st">${esc(time)}</span> <b>(Dhaka)</b>`;
 }
 function updateLine(){
   const ms = Math.max(lastScheduledMs || 0, lastLiveMs || 0);
-  document.getElementById('status').innerHTML = ms ? 'Last update: ' + stampHtml(ms) : '';
+  document.getElementById('status').innerHTML = ms ? '<b>Last update:</b> ' + stampHtml(ms) : '';
 }
 // Several coloured groups in one text: [[keys, cls], ...]. The first group that lists a word wins.
 function markMulti(text, groups){
