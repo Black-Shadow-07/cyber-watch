@@ -207,6 +207,24 @@ function monthLabel(key){
 
 // Short words coloured inside the impact text (all matches, whole words, case-insensitive).
 const IMPACT_HINTS = ['FBI','warning','warns','hackers','hacker','artificial intelligence','AI','cyberattacks','cyberattack','attacks','attack','ransomware','breach','breached','offline','leak','leaked','exposed','DDoS','defaced','wiped','espionage'];
+// Country names and their adjective forms (Canada / Canadian), coloured like the Country row.
+const COUNTRY_PAIRS = [['Afghanistan','Afghan'],['Albania','Albanian'],['Algeria','Algerian'],['Argentina','Argentine'],['Armenia','Armenian'],['Australia','Australian'],['Austria','Austrian'],['Azerbaijan','Azerbaijani'],['Bangladesh','Bangladeshi'],['Belarus','Belarusian'],['Belgium','Belgian'],['Brazil','Brazilian'],['Bulgaria','Bulgarian'],['Canada','Canadian'],['Chile','Chilean'],['China','Chinese'],['Colombia','Colombian'],['Croatia','Croatian'],['Cyprus','Cypriot'],['Czech Republic','Czech'],['Denmark','Danish'],['Egypt','Egyptian'],['Estonia','Estonian'],['Finland','Finnish'],['France','French'],['Germany','German'],['Ghana','Ghanaian'],['Greece','Greek'],['Hungary','Hungarian'],['India','Indian'],['Indonesia','Indonesian'],['Iran','Iranian'],['Iraq','Iraqi'],['Ireland','Irish'],['Israel','Israeli'],['Italy','Italian'],['Japan','Japanese'],['Jordan','Jordanian'],['Kazakhstan','Kazakh'],['Kenya','Kenyan'],['Latvia','Latvian'],['Lebanon','Lebanese'],['Lithuania','Lithuanian'],['Malaysia','Malaysian'],['Mexico','Mexican'],['Morocco','Moroccan'],['Nepal','Nepali'],['Netherlands','Dutch'],['New Zealand','New Zealander'],['Nigeria','Nigerian'],['North Korea','North Korean'],['Norway','Norwegian'],['Pakistan','Pakistani'],['Philippines','Filipino'],['Poland','Polish'],['Portugal','Portuguese'],['Qatar','Qatari'],['Romania','Romanian'],['Russia','Russian'],['Saudi Arabia','Saudi'],['Serbia','Serbian'],['Singapore','Singaporean'],['Slovakia','Slovak'],['Slovenia','Slovenian'],['South Africa','South African'],['South Korea','South Korean'],['Spain','Spanish'],['Sri Lanka','Sri Lankan'],['Sweden','Swedish'],['Switzerland','Swiss'],['Syria','Syrian'],['Taiwan','Taiwanese'],['Thailand','Thai'],['Tunisia','Tunisian'],['Turkey','Turkish'],['Ukraine','Ukrainian'],['United Arab Emirates','Emirati'],['United Kingdom','British'],['United States','American'],['Vietnam','Vietnamese'],['Yemen','Yemeni']];
+const COUNTRY_WORDS = COUNTRY_PAIRS.flat();
+// Several coloured groups in one text: [[keys, cls], ...]. The first group that lists a word wins.
+function markMulti(text, groups){
+  const t = String(text ?? '');
+  const map = new Map();
+  groups.forEach(([keys, cls]) => keys.filter(Boolean).forEach(k => { const lk = k.toLowerCase(); if (!map.has(lk)) map.set(lk, cls); }));
+  const list = [...map.keys()].sort((a, b) => b.length - a.length);
+  if (!list.length) return esc(t);
+  const re = new RegExp('\\b(?:' + list.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi');
+  let out = '', last = 0, m;
+  while ((m = re.exec(t))) {
+    out += esc(t.slice(last, m.index)) + `<span class="k ${map.get(m[0].toLowerCase())}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(t.slice(last));
+}
 function markAll(text, keys, cls){
   const t = String(text ?? '');
   const list = [...new Set(keys.filter(Boolean))].sort((a, b) => b.length - a.length);
@@ -238,7 +256,7 @@ ${i.orig_title ? `<tr><th>Headline</th><td>${esc(i.title)}</td></tr><tr><th>Orig
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
-<tr><th>Loss / impact</th><td>${markAll(i.impact, [i.impact_key, ...IMPACT_HINTS], 'k-impact') || NC}</td></tr>
+<tr><th>Loss / impact</th><td>${markMulti(i.impact, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact']]) || NC}</td></tr>
 <tr><th>Source</th><td>${srcList(i).length ? srcList(i).map(u => `<div><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></div>`).join('') : '—'}</td></tr>
 </table>
 </section>`;
