@@ -350,22 +350,25 @@ async function shareCardImage(t, item){
   t.textContent = 'Image saved ✓';
 }
 
+const foundMs = i => (i.found_iso ? Date.parse(i.found_iso) : 0);
+const fmtDhakaTime = ms => new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:false}).format(ms);
 function renderDaily(){
   const today = dhakaYMD(Date.now());
-  const live = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today);
-  const latest = all[0];
-  const isLive = dailyMode === 'live';
-  // Latest: the 3 newest incidents, whatever their date. Live: only the newest one from today.
-  dailyItems = isLive ? live.slice(0, 1) : all.slice(0, 3);
-  // Total boxes show all of today's incidents, not just the cards on screen.
-  statsFor(live, fmtYMD(today));
-  let html;
-  if (dailyItems.length) {
-    html = dailyItems.map(cardWithCopy).join('');
-  } else {
-    html = isLive ? `<div class="nothing">Nothing new yet</div>` : nothing();
+  if (dailyMode === 'live'){
+    // Live: incidents found after the last automatic run, up to the moment Live was clicked.
+    const liveItems = all.filter(i => { const t = foundMs(i); return t > liveStart && t <= liveEnd; })
+                         .sort((a, b) => foundMs(b) - foundMs(a));
+    dailyItems = liveItems.slice(0, 1);
+    const period = liveStart ? `${fmtDhakaTime(liveStart)} – ${fmtDhakaTime(liveEnd)}` : fmtDhakaTime(liveEnd);
+    statsFor(liveItems, period);
+    document.getElementById('reports').innerHTML = dailyItems.length ? dailyItems.map(cardWithCopy).join('') : `<div class="nothing">Not found</div>`;
+    return dailyItems.length ? dailyItems.map(textOf).join('\n\n') : 'Not found';
   }
-  document.getElementById('reports').innerHTML = html;
+  // Latest: the 3 newest incidents, whatever their date. Total boxes show all of today's incidents.
+  const todays = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today);
+  dailyItems = all.slice(0, 3);
+  statsFor(todays, fmtYMD(today));
+  document.getElementById('reports').innerHTML = dailyItems.length ? dailyItems.map(cardWithCopy).join('') : nothing();
   return dailyItems.length ? dailyItems.map(textOf).join('\n\n') : 'Nothing found';
 }
 
@@ -397,6 +400,8 @@ function setActive(){
 
 let copyText = '';
 let pageCopyText = '';
+let runs = [];              // times (ms) of the automatic collection runs, oldest first
+let liveStart = 0, liveEnd = 0; // Live window: last run before the Live click, up to the click
 
 // ---------- Report (Weekly Summary / Monthly Summary) ----------
 let reportMode = 'weekly';   // weekly | monthly
@@ -560,6 +565,8 @@ document.getElementById('btnLive').addEventListener('click', async () => {
   btn.textContent = 'Refreshing…';
   try { await load(); } catch (e) { /* keep current data if refresh fails */ }
   btn.textContent = 'Live (Refresh)';
+  liveEnd = Date.now();
+  liveStart = runs.filter(r => r <= liveEnd).pop() || 0;
   dailyMode = 'live';
   render();
 });
@@ -580,6 +587,9 @@ async function load(){
   const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
   const data = await r.json();
   all = [...(data.incidents || [])].sort((a, b) => whenOf(b) - whenOf(a));
+  // Run times come from the collector's list; until that exists, use the times items were found.
+  const runList = (data.runs && data.runs.length) ? data.runs : [...new Set((data.incidents || []).map(i => i.found_iso).filter(Boolean))];
+  runs = runList.map(r => Date.parse(r)).filter(Number.isFinite).sort((a, b) => a - b);
   document.getElementById('status').textContent = data.last_run ? `Last checked: ${data.last_run}` : '';
 }
 load()

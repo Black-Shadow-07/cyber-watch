@@ -228,6 +228,7 @@ def main():
 
     store["seen"] = sorted(seen)[-2000:]
     store["last_run"] = run_time
+    store["runs"] = (store.get("runs", []) + [now.astimezone(dt.timezone.utc).isoformat()])[-200:]
     store["last_new_count"] = len(fresh)
     DATA.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"new incidents added: {len(fresh)}")
