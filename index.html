@@ -357,7 +357,8 @@ function renderDaily(){
   const isLive = dailyMode === 'live';
   // Latest: the 3 newest incidents, whatever their date. Live: only the newest one from today.
   dailyItems = isLive ? live.slice(0, 1) : all.slice(0, 3);
-  statsFor(dailyItems, fmtYMD(today));
+  // Total boxes show all of today's incidents, not just the cards on screen.
+  statsFor(live, fmtYMD(today));
   let html;
   if (dailyItems.length) {
     html = dailyItems.map(cardWithCopy).join('');
