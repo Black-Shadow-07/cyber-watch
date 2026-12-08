@@ -848,12 +848,21 @@ async function load(){
 
 // ---------- Bell: new items since this browser last opened the panel ----------
 const BELL_KEY = 'cw_bell_seen';
-let bellMem = 0;            // kept in the page itself, so it works even if browser storage is blocked
+let bellMem = 0;
 let bellSaveFailed = false;
+// Cookie helpers — persist 400 days even when localStorage is cleared on close
+function bellCookieGet(){
+  const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + BELL_KEY + '=([^;]+)'));
+  return m ? Number(m[1]) || 0 : 0;
+}
+function bellCookieSet(ms){
+  document.cookie = BELL_KEY + '=' + ms + ';path=/;max-age=34560000;SameSite=Lax';
+}
 function bellSeen(){
   let stored = 0;
   try { stored = Number(localStorage.getItem(BELL_KEY)) || 0; } catch (e) {}
   if (!stored) { try { stored = Number(sessionStorage.getItem(BELL_KEY)) || 0; } catch (e) {} }
+  if (!stored) { stored = bellCookieGet(); }
   return Math.max(bellMem, stored);
 }
 function bellSetSeen(ms){
@@ -861,6 +870,7 @@ function bellSetSeen(ms){
   let ok = false;
   try { localStorage.setItem(BELL_KEY, String(ms)); ok = true; } catch (e) {}
   try { sessionStorage.setItem(BELL_KEY, String(ms)); ok = true; } catch (e) {}
+  try { bellCookieSet(ms); ok = true; } catch (e) {}
   bellSaveFailed = !ok;
 }
 function bellNew(){
