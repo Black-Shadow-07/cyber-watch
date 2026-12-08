@@ -47,6 +47,10 @@ FEEDS = [
 # Google News search feeds (English). The first 14 are the original government/military searches (kept as a backup);
 # the last 4 are general searches for all cyber attacks.
 # The time window comes from the BACKFILL_WINDOW env var (set by the workflow); default is the last 2 days.
+# Searches for Bangladesh. A headline from these must also name Bangladesh or a Bangladeshi city.
+BD_QUERIES = ["Bangladesh cyberattack", "Bangladesh hackers", "Bangladesh data breach", "Dhaka cyberattack"]
+BD_NAME_RE = re.compile(r"\b(Bangladesh\w*|Bangla|Dhaka|Chattogram|Chittagong|Khulna|Rajshahi|Sylhet|Barishal|Barisal|Rangpur|Mymensingh|Cumilla|Comilla|Narayanganj|Gazipur|Bogura|Bogra)\b", re.I)
+
 GN_QUERIES = [
     "government cyberattack",
     "ministry hacked",
@@ -401,6 +405,8 @@ def main():
     window = os.environ.get("BACKFILL_WINDOW", "2d")
     feeds = [(u, "en") for u in FEEDS]
     feeds += [(gn_url(q, window), "en") for q in GN_QUERIES]
+    bd_feeds = {gn_url(q, window) for q in BD_QUERIES}
+    feeds += [(f, "en") for f in bd_feeds]
     # Non-English searches are paused until a translation service is chosen (see the project task list).
     new = []
     for feed, lang in feeds:
@@ -413,6 +419,8 @@ def main():
                     continue
                 seen.add(k)
                 if lang == "en" and not is_attack(item["title"]):
+                    continue
+                if feed in bd_feeds and not BD_NAME_RE.search(item["title"]):
                     continue
                 # Non-English items come from a search in their own language, so they are kept here
                 # and checked after translation.
