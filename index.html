@@ -191,7 +191,12 @@ function hl(text, key, cls){
   if (i < 0) return esc(t);
   return esc(t.slice(0, i)) + `<span class="k ${cls}">${esc(key)}</span>` + esc(t.slice(i + key.length));
 }
-function statusClass(st){ return {Verified:'verified', Claimed:'claimed', Reported:'reported'}[st] || 'reported'; }
+function statusClass(st){
+  // Confirmed and Verified mean the same thing (checked by 2+ sources): both green.
+  // Claimed (a group's claim, not checked) is amber. Reported (one source) and anything else is blue.
+  const s = (st || '').split(' by ')[0];
+  return {Confirmed:'verified', Verified:'verified', Claimed:'claimed', Reported:'reported'}[s] || 'reported';
+}
 function topOf(list){
   const c = {};
   list.forEach(v => { if (v) c[v] = (c[v] || 0) + 1; });
