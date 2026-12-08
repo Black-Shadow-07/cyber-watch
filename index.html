@@ -93,7 +93,7 @@ a{color:#cfe0ff;word-break:break-all}
 .note{margin-top:14px;text-align:center;color:var(--ink);font-size:1.05rem;line-height:1.8}
 .nc{color:#ff8fa3;font-weight:700}
 .disclaimer{margin-top:24px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;font-size:.9rem}
-@media(max-width:620px){.stats{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr}.bar button:last-child:nth-child(odd){grid-column:span 2}header h1{font-size:1.9rem}header svg{width:64px;height:64px}table,tbody,tr,th,td{display:block;width:100%}th{padding:8px 14px 2px;background:var(--label);font-size:.8rem}td{padding:6px 14px 10px;border-bottom:1px solid var(--line)}td a{word-break:break-all}}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr}.bar button:last-child:nth-child(odd){grid-column:span 2}header h1{font-size:1.9rem}header svg{width:64px;height:64px}table,tbody,tr,th,td{display:block;width:100%}th{padding:8px 14px 2px;background:var(--label);font-size:.8rem}td{padding:6px 14px 10px;border-bottom:1px solid var(--line)}td a{word-break:break-all}.bell-panel{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;max-height:75vh;border-radius:14px 14px 0 0;padding:16px;z-index:999}}
 .cw-box{background:#2c4166;border-radius:12px;padding:16px 20px;margin:10px 0}
 .cw-box h3{margin:0 0 10px;color:#ffd166}
 .cw-box h4{margin:12px 0 6px;color:#7fd1ff}
@@ -108,7 +108,7 @@ a{color:#cfe0ff;word-break:break-all}
 .bell-wrap{position:relative;display:flex;justify-content:flex-end;max-width:1100px;margin:6px auto 0;padding:0 12px}
 .bell{background:transparent;border:0;color:#ffc857;font-size:22px;cursor:pointer;position:relative;padding:4px 8px}
 .bell-badge{position:absolute;top:-4px;right:-4px;background:#ff8fa3;color:#1f3354;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;text-align:center;padding:0 5px}
-.bell-panel{position:absolute;top:100%;right:12px;width:min(440px,92vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left;scrollbar-width:thin;scrollbar-color:var(--accent) var(--card)}
+.bell-panel{position:absolute;top:100%;right:12px;width:min(440px,92vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left;scrollbar-width:thin;scrollbar-color:var(--accent) var(--card)}
 .bell-panel::-webkit-scrollbar{width:8px}
 .bell-panel::-webkit-scrollbar-track{background:var(--card)}
 .bell-panel::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
@@ -536,6 +536,7 @@ function setActive(){
 let copyText = '';
 let pageCopyText = '';
 let runs = [];              // times (ms) of the automatic collection runs, oldest first
+let lastNewCount = 0;       // items found in the latest collector run (from data.json)
 let liveStart = 0, liveEnd = 0; // Live window: last run before the Live click, up to the click
 
 // ---------- Report (Weekly Summary / Monthly Summary) ----------
@@ -842,6 +843,7 @@ async function load(){
   runs = runList.map(r => Date.parse(r)).filter(Number.isFinite).sort((a, b) => a - b);
   const lastRunIso = (data.runs && data.runs.length) ? data.runs[data.runs.length - 1] : '';
   lastScheduledMs = Date.parse(lastRunIso) || parseLastRun(data.last_run) || 0;
+  lastNewCount = data.last_new_count || 0;
   updateLine();
   updateBell();
 }
@@ -874,9 +876,21 @@ function bellSetSeen(ms){
   bellSaveFailed = !ok;
 }
 function bellNew(){
-  const seen = bellSeen();
-  if (!seen) return [];   // first visit: start counting from now
-  return all.filter(i => foundMs(i) > seen);
+  const seenRunMs = bellSeen();
+  const lastRunMs = runs.length ? runs[runs.length - 1] : 0;
+  // User already saw the latest run → nothing new
+  if (seenRunMs >= lastRunMs && lastRunMs > 0) return [];
+  // First visit (no stored value): show items from the latest run only
+  if (!seenRunMs) {
+    if (runs.length >= 2) {
+      const prevRunMs = runs[runs.length - 2];
+      return all.filter(i => foundMs(i) > prevRunMs);
+    }
+    // Only one run exists — show last_new_count items (sorted newest first)
+    return lastNewCount > 0 ? all.slice(0, lastNewCount) : [];
+  }
+  // Show items found after the run the user last acknowledged
+  return all.filter(i => foundMs(i) > seenRunMs);
 }
 function updateBell(){
   const n = bellNew().length;
@@ -933,7 +947,7 @@ setInterval(async () => {
   const panel = document.getElementById('bellPanel');
   if (!panel.classList.contains('hidden')) {
     panel.innerHTML = renderBellPanel();   // shows the new items
-    bellSetSeen(Date.now());                // and counts them as read
+    bellSetSeen(runs[runs.length - 1] || Date.now());  // mark latest run as seen
     updateBell();
   }
 }, 5 * 60 * 1000);
@@ -943,7 +957,7 @@ document.getElementById('bellBtn').addEventListener('click', (e) => {
   if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); return; }
   panel.innerHTML = renderBellPanel();
   panel.classList.remove('hidden');
-  bellSetSeen(Date.now());   // opening the panel marks everything up to now as seen
+  bellSetSeen(runs[runs.length - 1] || Date.now());   // mark latest run as seen
   updateBell();
 });
 // Clicking anywhere outside the bell and panel closes the panel. Clicks inside the panel keep it open.
