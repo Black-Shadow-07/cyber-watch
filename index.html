@@ -100,7 +100,9 @@ a{color:#cfe0ff;word-break:break-all}
 <button id="btnWeekly">Weekly</button>
 <button id="btnMonthly">Monthly</button>
 <button id="btnAll">Show all</button>
+<button id="btnAbc">ABC</button>
 <button id="btnReport">Report</button>
+<button id="btnXyz">XYZ</button>
 <button id="btnPredict">Predictive analysis</button>
 </div>
 
@@ -112,6 +114,16 @@ a{color:#cfe0ff;word-break:break-all}
 <div class="bar noshot hidden rpt-bar" id="reportBar">
 <button class="rpt-sub" data-m="weekly">Weekly Summary</button>
 <button class="rpt-sub" data-m="monthly">Monthly Summary</button>
+</div>
+<div class="bar noshot hidden" id="abcBar">
+<button class="sub-btn" data-grp="abc" data-sub="1">1</button>
+<button class="sub-btn" data-grp="abc" data-sub="2">2</button>
+<button class="sub-btn" data-grp="abc" data-sub="3">3</button>
+</div>
+<div class="bar noshot hidden" id="xyzBar">
+<button class="sub-btn" data-grp="xyz" data-sub="1">1</button>
+<button class="sub-btn" data-grp="xyz" data-sub="2">2</button>
+<button class="sub-btn" data-grp="xyz" data-sub="3">3</button>
 </div>
 <div class="plabel" id="statsLabel"></div>
 <div class="stats" id="stats">
@@ -469,12 +481,17 @@ function renderAll(){
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
 
+let abcSub = 1, xyzSub = 1; // which 1/2/3 sub-button is active in ABC and XYZ
 function setActive(){
-  ['btnDaily','btnMonthly','btnWeekly','btnAll','btnReport','btnPredict'].forEach(id => document.getElementById(id).classList.remove('on'));
-  const map = {daily:'btnDaily', monthly:'btnMonthly', weekly:'btnWeekly', all:'btnAll', report:'btnReport', predict:'btnPredict'};
+  ['btnDaily','btnMonthly','btnWeekly','btnAll','btnAbc','btnReport','btnXyz','btnPredict'].forEach(id => document.getElementById(id).classList.remove('on'));
+  const map = {daily:'btnDaily', monthly:'btnMonthly', weekly:'btnWeekly', all:'btnAll', abc:'btnAbc', report:'btnReport', xyz:'btnXyz', predict:'btnPredict'};
   document.getElementById(map[view]).classList.add('on');
   document.getElementById('dailyBar').classList.toggle('hidden', view !== 'daily');
   document.getElementById('reportBar').classList.toggle('hidden', view !== 'report');
+  document.getElementById('abcBar').classList.toggle('hidden', view !== 'abc');
+  document.getElementById('xyzBar').classList.toggle('hidden', view !== 'xyz');
+  document.querySelectorAll('#abcBar .sub-btn').forEach(b => b.classList.toggle('on', Number(b.dataset.sub) === abcSub));
+  document.querySelectorAll('#xyzBar .sub-btn').forEach(b => b.classList.toggle('on', Number(b.dataset.sub) === xyzSub));
   document.getElementById('btnLatest').classList.toggle('on', dailyMode === 'latest');
   document.getElementById('btnLive').classList.toggle('on', dailyMode === 'live');
 }
@@ -579,9 +596,10 @@ function renderReport(){
 function render(){
   setActive();
   const isPredict = view === 'predict';
-  document.getElementById('stats').classList.toggle('hidden', isPredict);
-  document.getElementById('statsLabel').classList.toggle('hidden', isPredict);
-  document.getElementById('foot').classList.toggle('hidden', isPredict || view === 'daily' || view === 'report');
+  const isPlaceholder = view === 'abc' || view === 'xyz';
+  document.getElementById('stats').classList.toggle('hidden', isPredict || isPlaceholder);
+  document.getElementById('statsLabel').classList.toggle('hidden', isPredict || isPlaceholder);
+  document.getElementById('foot').classList.toggle('hidden', isPredict || isPlaceholder || view === 'daily' || view === 'report');
   document.getElementById('predictNote').textContent = '';
   // On Predictive analysis the disclaimer and "Last checked" line are hidden.
   document.getElementById('disclaimer').classList.toggle('hidden', isPredict);
@@ -589,6 +607,13 @@ function render(){
   if (isPredict){
     document.getElementById('reports').innerHTML = '';
     document.getElementById('predictNote').innerHTML = 'Predictive analysis is coming soon.<br>We are collecting incident data now. Once enough history is available, this page will show patterns and trends, not certain forecasts.<br>We will update this page soon.';
+    return;
+  }
+  if (isPlaceholder){
+    // ABC and XYZ: the sections are not defined yet, so each sub-button shows a placeholder.
+    const sub = view === 'abc' ? abcSub : xyzSub;
+    document.getElementById('reports').innerHTML = `<div class="nothing">${view === 'abc' ? 'ABC' : 'XYZ'} · ${sub} — content to be added</div>`;
+    copyText = '';
     return;
   }
   if (view === 'daily') copyText = renderDaily();
@@ -608,6 +633,16 @@ document.getElementById('btnDaily').addEventListener('click', () => go('daily'))
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
 document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
 document.getElementById('btnAll').addEventListener('click', () => go('all'));
+document.getElementById('btnAbc').addEventListener('click', () => go('abc'));
+document.getElementById('btnXyz').addEventListener('click', () => go('xyz'));
+document.getElementById('abcBar').addEventListener('click', e => {
+  const b = e.target.closest('.sub-btn'); if (!b) return;
+  abcSub = Number(b.dataset.sub); render();
+});
+document.getElementById('xyzBar').addEventListener('click', e => {
+  const b = e.target.closest('.sub-btn'); if (!b) return;
+  xyzSub = Number(b.dataset.sub); render();
+});
 document.getElementById('btnReport').addEventListener('click', () => go('report'));
 document.getElementById('reportBar').addEventListener('click', e => {
   const sub = e.target.closest('.rpt-sub');
