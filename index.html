@@ -97,7 +97,7 @@ a{color:#cfe0ff;word-break:break-all}
 <button id="btnMonthly">Monthly</button>
 <button id="btnAll">Show all</button>
 <button id="btnReport">Report</button>
-<button id="btnPredict">Predict analysis</button>
+<button id="btnPredict">Predictive analysis</button>
 </div>
 
 <div class="bar noshot hidden" id="dailyBar">
@@ -550,7 +550,7 @@ function render(){
   document.getElementById('status').classList.toggle('hidden', isPredict);
   if (isPredict){
     document.getElementById('reports').innerHTML = '';
-    document.getElementById('predictNote').innerHTML = 'Predict analysis is coming soon.<br>We are collecting incident data now. Once enough history is available, this page will show patterns and trends, not certain forecasts.<br>We will update this page soon.';
+    document.getElementById('predictNote').innerHTML = 'Predictive analysis is coming soon.<br>We are collecting incident data now. Once enough history is available, this page will show patterns and trends, not certain forecasts.<br>We will update this page soon.';
     return;
   }
   if (view === 'daily') copyText = renderDaily();
