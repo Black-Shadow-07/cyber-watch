@@ -231,7 +231,7 @@ function cardInner(i){
 <section class="report">
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
-<tr><th>Date</th><td>${esc(i.date || i.found_at)}${i.found_iso ? `<span class="collected">Collected ${fmtDhakaTime(Date.parse(i.found_iso))}</span>` : ''}</td></tr>
+<tr><th>Date</th><td>${esc(i.date || i.found_at)}${i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : ''}</td></tr>
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
@@ -352,6 +352,7 @@ async function shareCardImage(t, item){
 }
 
 const foundMs = i => (i.found_iso ? Date.parse(i.found_iso) : 0);
+const fmtDhakaClock = ms => new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true}).format(ms);
 const fmtDhakaTime = ms => new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:false}).format(ms);
 function renderDaily(){
   const today = dhakaYMD(Date.now());
