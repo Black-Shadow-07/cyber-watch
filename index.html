@@ -39,6 +39,14 @@ header p{margin:4px 0 0;color:#dce8f8}
 .rpt .cat-group{color:#ff9ec7;font-weight:700}
 .rpt .tot-inc{color:#7fd1ff;font-weight:700}
 .rpt .tot-att{color:#ffd166;font-weight:700}
+.rpt .rc0{color:#7fd1ff;font-weight:700}
+.rpt .rc1{color:#ffc857;font-weight:700}
+.rpt .rc2{color:#ff8fa3;font-weight:700}
+.rpt .rc3{color:#9ee6a0;font-weight:700}
+.rpt .rc4{color:#c9a7ff;font-weight:700}
+.rpt .rc5{color:#ffb36b;font-weight:700}
+.rpt .rc6{color:#7ee8c7;font-weight:700}
+.rpt .rc7{color:#f5f08a;font-weight:700}
 .collected{color:var(--muted);font-size:.85rem;margin-left:12px}
 .grp-head{margin:20px 0 10px;padding:6px 0;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}
 .grp-head span{color:var(--muted);font-weight:400}
@@ -582,7 +590,9 @@ function renderReport(){
     const tot = /^Total incidents/.test(l) ? 'tot-inc' : /^Total attacks/.test(l) ? 'tot-att' : null;
     if (tot) { const j = l.indexOf(': '); return esc(l.slice(0, j + 2)) + `<span class="${tot}">${esc(l.slice(j + 2))}</span>`; }
     const c = catOf(l), i = l.indexOf(': ');
-    if (c && i > 0) return esc(l.slice(0, i + 2)) + `<span class="cat-${c}">${esc(l.slice(i + 2))}</span>`;
+    // Each comma-separated item in a list line gets its own colour, cycling through 8 colours,
+    // so neighbouring items never share one. Only colours change; the text is the same.
+    if (c && i > 0) return esc(l.slice(0, i + 2)) + l.slice(i + 2).split(', ').map((it, k) => `<span class="rc${k % 8}">${esc(it)}</span>`).join(', ');
     return esc(l).replace(/\d+/g, '<span class="num">$&</span>');
   };
   const bodyLines = items.length ? lines.map(l => `<li>${fmtLine(l)}</li>`).join('') : '<li>No incidents in this period yet.</li>';
