@@ -90,6 +90,11 @@ a{color:#cfe0ff;word-break:break-all}
 .cw-box h4{margin:12px 0 6px;color:#7fd1ff}
 .cw-box ul{margin:0;padding-left:20px;line-height:1.7}
 .cw-note{font-size:.85rem;color:#9fb0cc;margin:8px 0 0}
+.sub-btn.c-bd{background:#1f7a5a}
+.sub-btn.c-in{background:#7b3f9e}
+.sub-btn.c-mm{background:#b5652b}
+.cw-n1{color:#7fd1ff}
+.cw-n2{color:#ffb36b}
 </style>
 </head>
 <body>
@@ -120,9 +125,9 @@ a{color:#cfe0ff;word-break:break-all}
 <button class="rpt-sub" data-m="monthly">Monthly Summary</button>
 </div>
 <div class="bar noshot hidden" id="xyzBar">
-<button class="sub-btn" data-grp="xyz" data-sub="bd">Bangladesh</button>
-<button class="sub-btn" data-grp="xyz" data-sub="in">India</button>
-<button class="sub-btn" data-grp="xyz" data-sub="mm">Myanmar</button>
+<button class="sub-btn c-bd" data-grp="xyz" data-sub="bd">Bangladesh</button>
+<button class="sub-btn c-in" data-grp="xyz" data-sub="in">India</button>
+<button class="sub-btn c-mm" data-grp="xyz" data-sub="mm">Myanmar</button>
 </div>
 <div class="plabel" id="statsLabel"></div>
 <div class="stats" id="stats">
@@ -613,10 +618,10 @@ function countryWatchHtml(key){
   const types = cwTally(typed.map(i => cwTargetType(i.target)));
   const analysis = `
     <ul>
-      <li>Attacks this week: <b>${week}</b></li>
-      <li>Attacks this month: <b>${month}</b></li>
-      <li>Attacker groups: ${groups.length ? esc(groups.slice(0, 3).map(g => g[0] + ' (' + g[1] + ')').join(', ')) : 'Not confirmed'}</li>
-      <li>Target types: ${types.length ? types.map(t => esc(t[0]) + ' (' + t[1] + ')' + ' — ' + CW_MOTIVE[t[0]]).join('; ') : 'Not confirmed'}</li>
+      <li>Attacks this week: <b class="cw-n1">${week}</b></li>
+      <li>Attacks this month: <b class="cw-n2">${month}</b></li>
+      <li>Attacker groups: ${groups.length ? esc(groups.slice(0, 3).map(g => '<span class="k-actor">' + esc(g[0]) + '</span> (' + g[1] + ')').join(', ')) : 'Not confirmed'}</li>
+      <li>Target types: ${types.length ? types.map(t => '<span class="k-target">' + esc(t[0]) + '</span> (' + t[1] + ') — <span class="k-impact">' + CW_MOTIVE[t[0]] + '</span>').join('; ') : 'Not confirmed'}</li>
     </ul>`;
   const recent = cwTally(typed.filter(i => cwAgeDays(i) <= 30).map(i => cwTargetType(i.target)));
   const before = cwTally(typed.filter(i => cwAgeDays(i) > 30 && cwAgeDays(i) <= 60).map(i => cwTargetType(i.target)));
@@ -625,11 +630,11 @@ function countryWatchHtml(key){
   if (list.length < 5) {
     prediction = '<ul><li>Not enough data yet to show a trend. This section fills in as more incidents are collected.</li></ul>';
   } else {
-    const rising = recent.filter(([t, n]) => n >= 2 && n > (prevMap[t] || 0)).map(([t, n]) => `${esc(t)} (${n} in last 30 days)`);
+    const rising = recent.filter(([t, n]) => n >= 2 && n > (prevMap[t] || 0)).map(([t, n]) => `<span class="k-target">${esc(t)}</span> (${n} in last 30 days)`);
     prediction = `<ul>${rising.length ? '<li>Sectors with rising attacks: ' + rising.join(', ') + '</li>' : '<li>No sector shows a clear rise yet.</li>'}</ul>`;
   }
   return `<div class="cw-box">
-    <h3>${esc(name)}</h3>
+    <h3><span class="k-country">${esc(name)}</span></h3>
     <div class="cw-part"><h4>Analysis</h4>${analysis}</div>
     <div class="cw-part"><h4>Prediction</h4>${prediction}<p class="cw-note">This is based only on past trends. It is not a certain forecast.</p></div>
   </div>`;
