@@ -120,6 +120,11 @@ a{color:#cfe0ff;word-break:break-all}
 .bell-panel .bn-empty{font-size:13px;color:var(--muted)}
 .bell-panel .bn-link{display:block;text-decoration:none;cursor:pointer}
 .bell-panel .bn-link:hover{background:var(--hover);border-radius:6px}
+.sel-cb{position:absolute;top:8px;right:8px;width:22px;height:22px;accent-color:#ffc857;cursor:pointer;z-index:2}
+.cell{position:relative}
+.cell.selected{outline:2px solid #ffc857;border-radius:12px}
+.sel-float{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#ffc857;color:#1f3354;font-weight:700;font-size:15px;padding:12px 24px;border:none;border-radius:999px;cursor:pointer;z-index:900;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.sel-float.show{display:block}
 @media(max-width:620px){.bell-panel{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;max-height:75vh;border-radius:14px 14px 0 0;padding:16px;z-index:9999;border:1px solid var(--line);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}body.bell-open{overflow:hidden;position:fixed;width:100%;height:100%}.bell-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9998}body.bell-open .bell-overlay{display:block}}
 </style>
 </head>
@@ -174,6 +179,7 @@ a{color:#cfe0ff;word-break:break-all}
 </div>
 <div class="note noshot" id="predictNote"></div>
 
+<button id="selFloat" class="sel-float noshot">Copy Selected (0)</button>
 <div class="disclaimer" id="disclaimer">This is an automated summary. Check every incident against its source. "Claimed" means a claim by a hacker group or a single source, not yet verified.</div>
 
 </div>
@@ -314,7 +320,11 @@ function srcList(i){
   const list = Array.isArray(i.sources) && i.sources.length ? i.sources : (i.source ? [i.source] : []);
   return list.filter(Boolean).slice(0, 3);
 }
-function card(i){
+function card(i, selectable){
+  if (selectable) {
+    const idx = all.indexOf(i);
+    return `<div class="cell" data-sel="${idx}"><input type="checkbox" class="sel-cb" data-sel="${idx}">` + cardInner(i) + `</div>`;
+  }
   return `<div class="cell">` + cardInner(i) + `</div>`;
 }
 function cardInner(i){
@@ -516,9 +526,10 @@ function renderAll(){
         prev = k;
       }
     }
-    html += card(i);
+    html += card(i, true);
   });
   document.getElementById('reports').innerHTML = (page.length ? html : nothing()) + pagerHtml(items.length, size);
+  updateSelFloat();
   pageCopyText = page.length ? page.map(textOf).join('\n\n') : 'Nothing found';
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
@@ -770,7 +781,7 @@ function render(){
 }
 
 function replay(id){ const el = document.getElementById(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
-function go(v){ view = v; curPage = 1; numBlock = 0; if (v === 'daily') dailyMode = 'latest'; render(); replay('reports'); replay('stats'); }
+function go(v){ view = v; curPage = 1; numBlock = 0; if (v === 'daily') dailyMode = 'latest'; document.querySelectorAll('.sel-cb:checked').forEach(cb => { cb.checked = false; const c = cb.closest('.cell'); if (c) c.classList.remove('selected'); }); updateSelFloat(); render(); replay('reports'); replay('stats'); }
 document.getElementById('btnDaily').addEventListener('click', () => go('daily'));
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
 document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
@@ -992,6 +1003,36 @@ document.getElementById('bellOverlay').addEventListener('click', () => {
   document.getElementById('bellPanel').classList.add('hidden');
   bellCloseBody();
 });
+// ---------- Checkbox Select + Copy Selected ----------
+function updateSelFloat(){
+  const checked = document.querySelectorAll('.sel-cb:checked');
+  const btn = document.getElementById('selFloat');
+  if (!btn) return;
+  btn.textContent = `Copy Selected (${checked.length})`;
+  btn.classList.toggle('show', checked.length > 0);
+}
+document.getElementById('reports').addEventListener('change', (e) => {
+  if (!e.target.classList.contains('sel-cb')) return;
+  const cell = e.target.closest('.cell');
+  if (cell) cell.classList.toggle('selected', e.target.checked);
+  updateSelFloat();
+});
+document.getElementById('selFloat').addEventListener('click', () => {
+  const checked = document.querySelectorAll('.sel-cb:checked');
+  if (!checked.length) return;
+  const texts = [];
+  checked.forEach(cb => {
+    const idx = parseInt(cb.dataset.sel, 10);
+    if (!isNaN(idx) && all[idx]) texts.push(textOf(all[idx]));
+  });
+  navigator.clipboard.writeText(texts.join('\n\n')).then(() => {
+    const btn = document.getElementById('selFloat');
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.textContent = orig; }, 1500);
+  });
+});
+
 load()
   .then(() => render())
   .catch(() => { document.getElementById('status').textContent = 'Could not load data.json'; });
