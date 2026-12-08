@@ -545,7 +545,7 @@ function render(){
   document.getElementById('statsLabel').classList.toggle('hidden', isPredict);
   document.getElementById('foot').classList.toggle('hidden', isPredict || view === 'daily' || view === 'report');
   document.getElementById('predictNote').textContent = '';
-  // On Predict analysis the disclaimer and "Last checked" line are hidden.
+  // On Predictive analysis the disclaimer and "Last checked" line are hidden.
   document.getElementById('disclaimer').classList.toggle('hidden', isPredict);
   document.getElementById('status').classList.toggle('hidden', isPredict);
   if (isPredict){
