@@ -707,7 +707,7 @@ function render(){
   document.getElementById('status').classList.toggle('hidden', isPredict);
   if (isPredict){
     document.getElementById('reports').innerHTML = '';
-    document.getElementById('predictNote').innerHTML = '<div class="cw-box"><ul><li>Predictive analysis is coming soon.</li><li>We are collecting incident data now. Once enough history is available, this page will show patterns and trends, not certain forecasts.</li><li>We will update this page soon.</li></ul></div>';
+    document.getElementById('predictNote').innerHTML = '<div class="cw-box"><p style="margin:0 0 8px">Predictive analysis is coming soon.</p><p style="margin:0 0 8px">We are collecting incident data now. Once enough history is available, this page will show patterns and trends, not certain forecasts.</p><p style="margin:0">We will update this page soon.</p></div>';
     return;
   }
   if (isPlaceholder){
