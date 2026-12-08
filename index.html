@@ -848,11 +848,21 @@ async function load(){
 
 // ---------- Bell: new items since this browser last opened the panel ----------
 const BELL_KEY = 'cw_bell_seen';
+let bellMem = 0;            // kept in the page itself, so it works even if browser storage is blocked
+let bellSaveFailed = false;
 function bellSeen(){
-  try { const v = Number(localStorage.getItem(BELL_KEY)); if (v) return v; } catch (e) {}
-  return 0;
+  let stored = 0;
+  try { stored = Number(localStorage.getItem(BELL_KEY)) || 0; } catch (e) {}
+  if (!stored) { try { stored = Number(sessionStorage.getItem(BELL_KEY)) || 0; } catch (e) {} }
+  return Math.max(bellMem, stored);
 }
-function bellSetSeen(ms){ try { localStorage.setItem(BELL_KEY, String(ms)); } catch (e) {} }
+function bellSetSeen(ms){
+  bellMem = ms;
+  let ok = false;
+  try { localStorage.setItem(BELL_KEY, String(ms)); ok = true; } catch (e) {}
+  try { sessionStorage.setItem(BELL_KEY, String(ms)); ok = true; } catch (e) {}
+  bellSaveFailed = !ok;
+}
 function bellNew(){
   const seen = bellSeen();
   if (!seen) return [];   // first visit: start counting from now
@@ -903,6 +913,7 @@ function renderBellPanel(){
     ? bd.slice(0, 5).map(bellLine).join('')
     : `<div class="bn-empty">Nothing new about Bangladesh.</div>`;
   h += `<div class="bn-empty" style="margin-top:8px">New since last look: <span class="rc3"><b>${items.length}</b></span></div>`;
+  if (bellSaveFailed) h += `<div class="bn-empty" style="margin-top:6px;color:#ffb36b">Browser storage is blocked, so the count may return after a refresh.</div>`;
   return h;
 }
 // Keep the bell live: reload data every 5 minutes and refresh the badge (and the open panel).
@@ -912,13 +923,22 @@ setInterval(async () => {
   const panel = document.getElementById('bellPanel');
   if (!panel.classList.contains('hidden')) panel.innerHTML = renderBellPanel();
 }, 5 * 60 * 1000);
-document.getElementById('bellBtn').addEventListener('click', () => {
+document.getElementById('bellBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
   const panel = document.getElementById('bellPanel');
   if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); return; }
   panel.innerHTML = renderBellPanel();
   panel.classList.remove('hidden');
   bellSetSeen(Date.now());   // opening the panel marks everything up to now as seen
   updateBell();
+});
+// Clicking anywhere outside the bell and panel closes the panel. Clicks inside the panel keep it open.
+document.addEventListener('click', (e) => {
+  const wrap = document.querySelector('.bell-wrap');
+  const panel = document.getElementById('bellPanel');
+  if (!panel || panel.classList.contains('hidden')) return;
+  if (wrap && wrap.contains(e.target)) return;
+  panel.classList.add('hidden');
 });
 load()
   .then(() => render())
