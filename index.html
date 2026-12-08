@@ -93,7 +93,7 @@ a{color:#cfe0ff;word-break:break-all}
 .note{margin-top:14px;text-align:center;color:var(--ink);font-size:1.05rem;line-height:1.8}
 .nc{color:#ff8fa3;font-weight:700}
 .disclaimer{margin-top:24px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;font-size:.9rem}
-@media(max-width:620px){.stats{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr}.bar button:last-child:nth-child(odd){grid-column:span 2}header h1{font-size:1.9rem}header svg{width:64px;height:64px}table,tbody,tr,th,td{display:block;width:100%}th{padding:8px 14px 2px;background:var(--label);font-size:.8rem}td{padding:6px 14px 10px;border-bottom:1px solid var(--line)}td a{word-break:break-all}.bell-panel{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;max-height:75vh;border-radius:14px 14px 0 0;padding:16px;z-index:999}}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr}.bar button:last-child:nth-child(odd){grid-column:span 2}header h1{font-size:1.9rem}header svg{width:64px;height:64px}table,tbody,tr,th,td{display:block;width:100%}th{padding:8px 14px 2px;background:var(--label);font-size:.8rem}td{padding:6px 14px 10px;border-bottom:1px solid var(--line)}td a{word-break:break-all}.bell-panel{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;max-height:75vh;border-radius:14px 14px 0 0;padding:16px;z-index:9999;border:1px solid var(--line)}}
 .cw-box{background:#2c4166;border-radius:12px;padding:16px 20px;margin:10px 0}
 .cw-box h3{margin:0 0 10px;color:#ffd166}
 .cw-box h4{margin:12px 0 6px;color:#7fd1ff}
@@ -105,7 +105,7 @@ a{color:#cfe0ff;word-break:break-all}
 .cw-n4{color:#7ee8c7}
 .cw-n5{color:#f5f08a}
 
-.bell-wrap{position:relative;display:flex;justify-content:flex-end;max-width:1100px;margin:6px auto 0;padding:0 12px}
+.bell-wrap{position:relative;z-index:999;display:flex;justify-content:flex-end;max-width:1100px;margin:6px auto 0;padding:0 12px}
 .bell{background:transparent;border:0;color:#ffc857;font-size:22px;cursor:pointer;position:relative;padding:4px 8px}
 .bell-badge{position:absolute;top:-4px;right:-4px;background:#ff8fa3;color:#1f3354;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;text-align:center;padding:0 5px}
 .bell-panel{position:absolute;top:100%;right:12px;width:min(440px,92vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left;scrollbar-width:thin;scrollbar-color:var(--accent) var(--card)}
