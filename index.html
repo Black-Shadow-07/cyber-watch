@@ -380,7 +380,22 @@ function renderGroups(isWeek){
 
 function renderAll(){
   const items = all;
-  statsFor(items, periodOfItems(items));
+  // Totals and the date line follow the view: this week (Sun to today), this month, or everything.
+  const now = Date.now(), today = dhakaYMD(now);
+  let shown, period;
+  if (view === 'weekly'){
+    const wk = weekKey(now);
+    shown = items.filter(i => whenOf(i) && weekKey(whenOf(i)) === wk);
+    period = `${fmtYMD(wk)} – ${fmtYMD(today)}`;
+  } else if (view === 'monthly'){
+    const mk = monthKey(now);
+    shown = items.filter(i => whenOf(i) && monthKey(whenOf(i)) === mk);
+    period = `${fmtYMD(mk + '-01')} – ${fmtYMD(today)}`;
+  } else {
+    shown = items;
+    period = periodOfItems(items);
+  }
+  statsFor(shown, period);
   const size = pageSize();
   const page = pageSlice(items, size);
   const pager = pagerHtml(items.length, size);
