@@ -120,10 +120,10 @@ a{color:#cfe0ff;word-break:break-all}
 .bell-panel .bn-empty{font-size:13px;color:var(--muted)}
 .bell-panel .bn-link{display:block;text-decoration:none;cursor:pointer}
 .bell-panel .bn-link:hover{background:var(--hover);border-radius:6px}
-.sel-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;cursor:pointer;border-top:1px solid var(--line);margin-top:4px;user-select:none}
-.sel-bar:hover{background:rgba(255,255,255,.04);border-radius:0 0 10px 10px}
-.sel-cb{width:18px;height:18px;accent-color:#ffc857;cursor:pointer;margin:0}
-.sel-label{font-size:14px;color:var(--muted);font-weight:500}
+.sel-wrap{display:inline-flex;align-items:center;gap:6px;float:right;margin-top:4px;cursor:pointer;user-select:none}
+.sel-cb{width:16px;height:16px;accent-color:#ffc857;cursor:pointer;margin:0}
+.sel-label{font-size:13px;color:var(--muted);font-weight:500}
+.sel-wrap:hover .sel-label{color:var(--ink)}
 .cell.selected{outline:2px solid var(--accent);border-radius:12px}
 .sel-float{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#ffc857;color:#1f3354;font-weight:700;font-size:15px;padding:12px 24px;border:none;border-radius:999px;cursor:pointer;z-index:900;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 .sel-float.show{display:block}
@@ -325,11 +325,11 @@ function srcList(i){
 function card(i, selectable){
   if (selectable) {
     const idx = all.indexOf(i);
-    return `<div class="cell" data-sel="${idx}">` + cardInner(i) + `<label class="sel-bar"><input type="checkbox" class="sel-cb" data-sel="${idx}"><span class="sel-label">☐ Select this news</span></label></div>`;
+    return `<div class="cell" data-sel="${idx}">` + cardInner(i, idx) + `</div>`;
   }
-  return `<div class="cell">` + cardInner(i) + `</div>`;
+  return `<div class="cell">` + cardInner(i, -1) + `</div>`;
 }
-function cardInner(i){
+function cardInner(i, selIdx){
   return `
 <section class="report">
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
@@ -340,7 +340,7 @@ ${i.orig_title ? `<tr><th>Headline</th><td>${esc(i.title)}</td></tr><tr><th>Orig
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
 <tr><th>Loss / impact</th><td>${markMulti(i.impact, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact']]) || NC}</td></tr>
-<tr><th>Source</th><td>${srcList(i).length ? srcList(i).map((u, k) => `<div style="margin:0 0 10px">${k + 1}. <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></div>`).join('') : '—'}</td></tr>
+<tr><th>Source</th><td>${selIdx >= 0 ? `<label class="sel-wrap"><input type="checkbox" class="sel-cb" data-sel="${selIdx}"><span class="sel-label">Select</span></label>` : ''}${srcList(i).length ? srcList(i).map((u, k) => `<div style="margin:0 0 10px">${k + 1}. <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></div>`).join('') : '—'}</td></tr>
 </table>
 </section>`;
 }
@@ -401,7 +401,7 @@ function nothing(){ return `<div class="nothing">Nothing found</div>`; }
 // Each Daily card gets its own Copy text / Copy as image buttons.
 let dailyItems = [];
 function cardWithCopy(i, idx){
-  return `<div class="cell">` + cardInner(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
+  return `<div class="cell">` + cardInner(i, -1) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
 }
 document.getElementById('reports').addEventListener('click', e => {
   const nav = e.target.closest('.pg-nav');
@@ -1018,7 +1018,7 @@ document.getElementById('reports').addEventListener('change', (e) => {
   const cell = e.target.closest('.cell');
   if (cell) cell.classList.toggle('selected', e.target.checked);
   const lbl = e.target.parentElement.querySelector('.sel-label');
-  if (lbl) lbl.textContent = e.target.checked ? '☑ Selected' : '☐ Select this news';
+  if (lbl) lbl.textContent = e.target.checked ? 'Selected' : 'Select';
   updateSelFloat();
 });
 document.getElementById('selFloat').addEventListener('click', () => {
