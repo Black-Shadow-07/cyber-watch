@@ -37,6 +37,8 @@ header p{margin:4px 0 0;color:#dce8f8}
 .rpt .cat-country{color:#9be39b;font-weight:700}
 .rpt .cat-org{color:#ffd166;font-weight:700}
 .rpt .cat-group{color:#ff9ec7;font-weight:700}
+.rpt .tot-inc{color:#7fd1ff;font-weight:700}
+.rpt .tot-att{color:#ffd166;font-weight:700}
 .rpt-bar{margin-bottom:14px}
 .pager button.on{background:var(--active);border-color:#7fa2d6;color:var(--ink);font-weight:700;box-shadow:none}
 .pager button:disabled{opacity:.3;cursor:default}
@@ -470,6 +472,9 @@ function renderReport(){
     : /^Most targeted institutions:/.test(l) ? 'org'
     : /^Groups/.test(l) ? 'group' : null;
   const fmtLine = l => {
+    // "Total incidents" and "Total attacks" numbers use the same colours as the boxes above.
+    const tot = /^Total incidents/.test(l) ? 'tot-inc' : /^Total attacks/.test(l) ? 'tot-att' : null;
+    if (tot) { const j = l.indexOf(': '); return esc(l.slice(0, j + 2)) + `<span class="${tot}">${esc(l.slice(j + 2))}</span>`; }
     const c = catOf(l), i = l.indexOf(': ');
     if (c && i > 0) return esc(l.slice(0, i + 2)) + `<span class="cat-${c}">${esc(l.slice(i + 2))}</span>`;
     return esc(l).replace(/\d+/g, '<span class="num">$&</span>');
