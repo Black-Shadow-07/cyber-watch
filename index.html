@@ -491,9 +491,12 @@ function render(){
   document.getElementById('statsLabel').classList.toggle('hidden', isPredict);
   document.getElementById('foot').classList.toggle('hidden', isPredict || view === 'daily' || view === 'report');
   document.getElementById('predictNote').textContent = '';
+  // On Predict analysis the disclaimer and "Last checked" line are hidden.
+  document.getElementById('disclaimer').classList.toggle('hidden', isPredict);
+  document.getElementById('status').classList.toggle('hidden', isPredict);
   if (isPredict){
     document.getElementById('reports').innerHTML = '';
-    document.getElementById('predictNote').textContent = 'Predict analysis is coming later. It will show patterns from past data, not certain forecasts.';
+    document.getElementById('predictNote').innerHTML = 'Predict analysis is coming soon.<br>We are collecting incident data now. Once enough history is available, this page will show patterns and trends, not certain forecasts.<br>We will update this page soon.';
     return;
   }
   if (view === 'daily') copyText = renderDaily();
