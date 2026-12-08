@@ -608,6 +608,15 @@ function cwTargetType(t){
   return 'Business';
 }
 const CW_MOTIVE = {Government: 'likely espionage, data theft or service disruption', Hospital: 'likely service disruption for ransom', Finance: 'likely money theft or payment disruption', Education: 'likely data theft', Business: 'likely ransom or data theft'};
+const CW_CITIES = {
+  Bangladesh: ['Dhaka', 'Chattogram', 'Chittagong', 'Sylhet', 'Khulna', 'Rajshahi', 'Barishal', 'Rangpur'],
+  India: ['New Delhi', 'Delhi', 'Mumbai', 'Bengaluru', 'Bangalore', 'Kolkata', 'Chennai', 'Hyderabad', 'Pune', 'Ahmedabad'],
+  Myanmar: ['Yangon', 'Naypyidaw', 'Mandalay']
+};
+function cwPlace(name, i){
+  const text = (i.title || '') + ' ' + (i.impact || '');
+  return (CW_CITIES[name] || []).find(c => new RegExp('\\b' + c + '\\b', 'i').test(text)) || '';
+}
 function countryWatchHtml(key){
   const name = CW_COUNTRIES[key];
   const list = all.filter(i => i.country === name);
@@ -616,13 +625,25 @@ function countryWatchHtml(key){
   const groups = cwTally(list.map(i => i.group));
   const typed = list.filter(i => i.target);
   const types = cwTally(typed.map(i => cwTargetType(i.target)));
+  const rows = list.slice().sort((a, b) => cwAgeDays(a) - cwAgeDays(b)).slice(0, 20).map(i => {
+    const d = i.date || (i.found_iso || '').slice(0, 10);
+    const place = cwPlace(name, i);
+    const target = i.target
+      ? `<span class="k-target">${esc(i.target)}</span> (${esc(cwTargetType(i.target))})`
+      : `Target: <span class="k-target">Not confirmed</span>`;
+    const group = i.group ? ` · <span class="k-actor">${esc(i.group)}</span>` : '';
+    const where = place ? ` · Place: <span class="k-country">${esc(place)}</span>` : '';
+    return `<li><span class="cw-n1">${esc(d)}</span> · ${target}${where}${group} · <span class="k-impact">${esc((i.impact || '').slice(0, 140))}</span></li>`;
+  });
   const analysis = `
     <ul>
       <li>Attacks this week: <b class="cw-n1">${week}</b></li>
       <li>Attacks this month: <b class="cw-n2">${month}</b></li>
       <li>Attacker groups: ${groups.length ? groups.slice(0, 3).map(g => '<span class="k-actor">' + esc(g[0]) + '</span> (<span class="cw-n3">' + g[1] + '</span>)').join(', ') : 'Not confirmed'}</li>
       <li>Target types: ${types.length ? types.map(t => '<span class="k-target">' + esc(t[0]) + '</span> (<span class="cw-n4">' + t[1] + '</span>) — <span class="k-impact">' + CW_MOTIVE[t[0]] + '</span>').join('; ') : 'Not confirmed'}</li>
-    </ul>`;
+    </ul>
+    <h4>Recent attacks (latest 20)</h4>
+    <ul>${rows.length ? rows.join('') : '<li>No attacks yet.</li>'}</ul>`;
   const recent = cwTally(typed.filter(i => cwAgeDays(i) <= 30).map(i => cwTargetType(i.target)));
   const before = cwTally(typed.filter(i => cwAgeDays(i) > 30 && cwAgeDays(i) <= 60).map(i => cwTargetType(i.target)));
   const prevMap = Object.fromEntries(before);
