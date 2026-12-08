@@ -104,6 +104,16 @@ a{color:#cfe0ff;word-break:break-all}
 .cw-n3{color:#c9a7ff}
 .cw-n4{color:#7ee8c7}
 .cw-n5{color:#f5f08a}
+
+.bell-wrap{position:relative;display:flex;justify-content:flex-end;max-width:1100px;margin:6px auto 0;padding:0 12px}
+.bell{background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;position:relative;padding:4px 8px}
+.bell-badge{position:absolute;top:-4px;right:-4px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;text-align:center;padding:0 5px}
+.bell-panel{position:absolute;top:100%;right:12px;width:min(420px,92vw);max-height:70vh;overflow:auto;background:#24406e;border:1px solid #3d5f96;border-radius:10px;padding:12px 14px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left}
+.bell-panel h4{margin:10px 0 6px;font-size:13px;color:#ffc857}
+.bell-panel h4:first-child{margin-top:0}
+.bell-panel .bn-item{font-size:13px;padding:5px 0;border-bottom:1px solid #3d5f96;color:#e6eefc}
+.bell-panel .bn-item small{color:#9fb6d9}
+.bell-panel .bn-empty{font-size:13px;color:#9fb6d9}
 </style>
 </head>
 <body>
@@ -112,6 +122,10 @@ a{color:#cfe0ff;word-break:break-all}
 <div class="brand"><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2f5597" stroke="#ffffff" stroke-width="2.5"/><path d="M32 12 L48 18 V32 C48 42 41 49 32 53 C23 49 16 42 16 32 V18 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#ffffff">ACG</text></svg><h1>Cyber Watch</h1></div>
 <p>New Cyber Attacks Around the World</p>
 <div id="status" class="status-line"></div>
+<div class="bell-wrap">
+<button id="bellBtn" class="bell" aria-label="Notifications">&#128276;<span id="bellCount" class="bell-badge hidden">0</span></button>
+<div id="bellPanel" class="bell-panel hidden"></div>
+</div>
 </header>
 
 <div class="bar noshot">
@@ -824,7 +838,50 @@ async function load(){
   const lastRunIso = (data.runs && data.runs.length) ? data.runs[data.runs.length - 1] : '';
   lastScheduledMs = Date.parse(lastRunIso) || parseLastRun(data.last_run) || 0;
   updateLine();
+  updateBell();
 }
+
+// ---------- Bell: new items since this browser last opened the panel ----------
+const BELL_KEY = 'cw_bell_seen';
+function bellSeen(){
+  try { const v = Number(localStorage.getItem(BELL_KEY)); if (v) return v; } catch (e) {}
+  return 0;
+}
+function bellSetSeen(ms){ try { localStorage.setItem(BELL_KEY, String(ms)); } catch (e) {} }
+function bellNew(){
+  const seen = bellSeen();
+  if (!seen) return [];   // first visit: start counting from now
+  return all.filter(i => foundMs(i) > seen);
+}
+function updateBell(){
+  const n = bellNew().length;
+  const badge = document.getElementById('bellCount');
+  badge.textContent = n > 99 ? '99+' : String(n);
+  badge.classList.toggle('hidden', n === 0);
+}
+function bellLine(i){
+  return `<div class="bn-item">${esc(i.country || '—')} · ${esc(i.impact || i.target || '')} <small>${esc(i.date || '')}</small></div>`;
+}
+function renderBellPanel(){
+  const items = bellNew();
+  const today = dhakaYMD(Date.now());
+  const todayCount = items.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today).length;
+  const bd = items.filter(i => /bangladesh/i.test(i.country || ''));
+  const rest = items.filter(i => !/bangladesh/i.test(i.country || ''));
+  if (!items.length) return `<div class="bn-empty">Nothing new since your last visit.</div>`;
+  let h = `<h4>Daily summary</h4><div class="bn-item">New since you last looked: <b>${items.length}</b> · Dated today: <b>${todayCount}</b></div>`;
+  h += `<h4>Bangladesh</h4>` + (bd.length ? bd.slice(0, 10).map(bellLine).join('') : `<div class="bn-empty">No new Bangladesh items.</div>`);
+  h += `<h4>Other new items</h4>` + (rest.length ? rest.slice(0, 15).map(bellLine).join('') : `<div class="bn-empty">No other new items.</div>`);
+  return h;
+}
+document.getElementById('bellBtn').addEventListener('click', () => {
+  const panel = document.getElementById('bellPanel');
+  if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); return; }
+  panel.innerHTML = renderBellPanel();
+  panel.classList.remove('hidden');
+  bellSetSeen(Date.now());   // opening the panel marks everything up to now as seen
+  updateBell();
+});
 load()
   .then(() => render())
   .catch(() => { document.getElementById('status').textContent = 'Could not load data.json'; });
