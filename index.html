@@ -221,8 +221,10 @@ const COUNTRY_PAIRS = [['Afghanistan','Afghan'],['Albania','Albanian'],['Algeria
 const COUNTRY_WORDS = COUNTRY_PAIRS.flat();
 // "Last update" line: the later of the last scheduled run and the last Live click.
 let lastScheduledMs = 0;
-// The last Live click is kept in the browser, so a page refresh does not lose it.
-let lastLiveMs = (() => { try { return Number(localStorage.getItem('cwLastLive')) || 0; } catch (e) { return 0; } })();
+// The last Live click is saved on a small shared service (Google Apps Script, see scripts/live-time.gs),
+// so every visitor and every browser sees the same time. Paste the web app URL here.
+const LIVE_API = '';
+let lastLiveMs = 0;
 function parseLastRun(s){
   const m = String(s || '').match(/(\d{1,2}) (\w{3}) (\d{4}), (\d{2}):(\d{2})/);
   return m ? Date.parse(`${m[1]} ${m[2]} ${m[3]} ${m[4]}:${m[5]}:00 GMT+0600`) : NaN;
@@ -668,7 +670,7 @@ document.getElementById('btnLive').addEventListener('click', async () => {
   const btn = document.getElementById('btnLive');
   btn.textContent = 'Refreshing…';
   lastLiveMs = Date.now();
-  try { localStorage.setItem('cwLastLive', String(lastLiveMs)); } catch (e) { /* storage blocked: keep it for this tab only */ }
+  if (LIVE_API) fetch(LIVE_API + '?set=' + lastLiveMs, {cache: 'no-store'}).catch(() => {});
   try { await load(); } catch (e) { /* keep current data if refresh fails */ }
   updateLine();
   btn.textContent = 'Live (Refresh)';
@@ -699,6 +701,16 @@ async function load(){
   runs = runList.map(r => Date.parse(r)).filter(Number.isFinite).sort((a, b) => a - b);
   const lastRunIso = (data.runs && data.runs.length) ? data.runs[data.runs.length - 1] : '';
   lastScheduledMs = Date.parse(lastRunIso) || parseLastRun(data.last_run) || 0;
+  // Shared Live time from the service, so a new browser shows the same "Last update".
+  if (LIVE_API) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    try {
+      const j = await (await fetch(LIVE_API, {cache: 'no-store', signal: ctl.signal})).json();
+      lastLiveMs = Math.max(lastLiveMs, Number(j.last_live) || 0);
+    } catch (e) { /* service unreachable: show what we have */ }
+    clearTimeout(timer);
+  }
   updateLine();
 }
 load()
