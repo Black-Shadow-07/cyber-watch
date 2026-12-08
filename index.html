@@ -89,6 +89,7 @@ a{color:#cfe0ff;word-break:break-all}
 <header>
 <div class="brand"><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2f5597" stroke="#ffffff" stroke-width="2.5"/><path d="M32 12 L48 18 V32 C48 42 41 49 32 53 C23 49 16 42 16 32 V18 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#ffffff">ACG</text></svg><h1>Cyber Watch</h1></div>
 <p>New Cyber Attacks Around the World</p>
+<div id="status" class="status-line"></div>
 </header>
 
 <div class="bar noshot">
@@ -125,7 +126,6 @@ a{color:#cfe0ff;word-break:break-all}
 
 <div class="disclaimer" id="disclaimer">This is an automated summary. Check every incident against its source. "Claimed" means a claim by a hacker group or a single source, not yet verified.</div>
 
-<footer id="status" style="margin-top:20px;font-size:.85rem;color:var(--muted);text-align:center"></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -210,6 +210,13 @@ const IMPACT_HINTS = ['FBI','warning','warns','hackers','hacker','artificial int
 // Country names and their adjective forms (Canada / Canadian), coloured like the Country row.
 const COUNTRY_PAIRS = [['Afghanistan','Afghan'],['Albania','Albanian'],['Algeria','Algerian'],['Argentina','Argentine'],['Armenia','Armenian'],['Australia','Australian'],['Austria','Austrian'],['Azerbaijan','Azerbaijani'],['Bangladesh','Bangladeshi'],['Belarus','Belarusian'],['Belgium','Belgian'],['Brazil','Brazilian'],['Bulgaria','Bulgarian'],['Canada','Canadian'],['Chile','Chilean'],['China','Chinese'],['Colombia','Colombian'],['Croatia','Croatian'],['Cyprus','Cypriot'],['Czech Republic','Czech'],['Denmark','Danish'],['Egypt','Egyptian'],['Estonia','Estonian'],['Finland','Finnish'],['France','French'],['Germany','German'],['Ghana','Ghanaian'],['Greece','Greek'],['Hungary','Hungarian'],['India','Indian'],['Indonesia','Indonesian'],['Iran','Iranian'],['Iraq','Iraqi'],['Ireland','Irish'],['Israel','Israeli'],['Italy','Italian'],['Japan','Japanese'],['Jordan','Jordanian'],['Kazakhstan','Kazakh'],['Kenya','Kenyan'],['Latvia','Latvian'],['Lebanon','Lebanese'],['Lithuania','Lithuanian'],['Malaysia','Malaysian'],['Mexico','Mexican'],['Morocco','Moroccan'],['Nepal','Nepali'],['Netherlands','Dutch'],['New Zealand','New Zealander'],['Nigeria','Nigerian'],['North Korea','North Korean'],['Norway','Norwegian'],['Pakistan','Pakistani'],['Philippines','Filipino'],['Poland','Polish'],['Portugal','Portuguese'],['Qatar','Qatari'],['Romania','Romanian'],['Russia','Russian'],['Saudi Arabia','Saudi'],['Serbia','Serbian'],['Singapore','Singaporean'],['Slovakia','Slovak'],['Slovenia','Slovenian'],['South Africa','South African'],['South Korea','South Korean'],['Spain','Spanish'],['Sri Lanka','Sri Lankan'],['Sweden','Swedish'],['Switzerland','Swiss'],['Syria','Syrian'],['Taiwan','Taiwanese'],['Thailand','Thai'],['Tunisia','Tunisian'],['Turkey','Turkish'],['Ukraine','Ukrainian'],['United Arab Emirates','Emirati'],['United Kingdom','British'],['United States','American'],['Vietnam','Vietnamese'],['Yemen','Yemeni']];
 const COUNTRY_WORDS = COUNTRY_PAIRS.flat();
+// "08 Dec 2026, 08:51 (Dhaka)" -> "08 Dec 2026, 8:51 AM (Dhaka)"
+function to12Hour(s){
+  return String(s).replace(/(\d{1,2}):(\d{2})\s*(\([^)]*\))?\s*$/, (m, h, mi, zone) => {
+    const hh = Number(h), ap = hh >= 12 ? 'PM' : 'AM';
+    return `${((hh + 11) % 12) + 1}:${mi} ${ap}${zone ? ' ' + zone : ''}`;
+  });
+}
 // Several coloured groups in one text: [[keys, cls], ...]. The first group that lists a word wins.
 function markMulti(text, groups){
   const t = String(text ?? '');
@@ -652,7 +659,7 @@ async function load(){
   // Run times come from the collector's list; until that exists, use the times items were found.
   const runList = (data.runs && data.runs.length) ? data.runs : [...new Set((data.incidents || []).map(i => i.found_iso).filter(Boolean))];
   runs = runList.map(r => Date.parse(r)).filter(Number.isFinite).sort((a, b) => a - b);
-  document.getElementById('status').textContent = data.last_run ? `Last checked: ${data.last_run}` : '';
+  document.getElementById('status').textContent = data.last_run ? `Last checked: ${to12Hour(data.last_run)}` : '';
 }
 load()
   .then(() => render())
