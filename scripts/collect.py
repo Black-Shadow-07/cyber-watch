@@ -31,6 +31,9 @@ FEEDS = [
     "https://hackread.com/feed/",
     "https://cyberscoop.com/feed/",
     "https://www.darkreading.com/rss.xml",
+    "https://krebsonsecurity.com/feed/",
+    "https://www.cybersecuritydive.com/feeds/news/",
+    "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/spotlight/cybersecurity/rss.xml",
 ]
 
 # Google News search feeds catch stories from many publishers in one place.
