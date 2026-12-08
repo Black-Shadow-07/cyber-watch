@@ -39,6 +39,7 @@ header p{margin:4px 0 0;color:#dce8f8}
 .rpt .cat-group{color:#ff9ec7;font-weight:700}
 .rpt .tot-inc{color:#7fd1ff;font-weight:700}
 .rpt .tot-att{color:#ffd166;font-weight:700}
+.collected{color:var(--muted);font-size:.85rem;margin-left:12px}
 .rpt-bar{margin-bottom:14px}
 .pager button.on{background:var(--active);border-color:#7fa2d6;color:var(--ink);font-weight:700;box-shadow:none}
 .pager button:disabled{opacity:.3;cursor:default}
@@ -230,7 +231,7 @@ function cardInner(i){
 <section class="report">
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
-<tr><th>Date</th><td>${esc(i.date || i.found_at)}</td></tr>
+<tr><th>Date</th><td>${esc(i.date || i.found_at)}${i.found_iso ? `<span class="collected">Collected ${fmtDhakaTime(Date.parse(i.found_iso))}</span>` : ''}</td></tr>
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
