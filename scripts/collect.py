@@ -98,7 +98,7 @@ UA = {"User-Agent": "Mozilla/5.0 (cyber-watch collector)"}
 
 COUNTRIES = [
     "Afghanistan", "Albania", "Algeria", "Argentina", "Armenia", "Australia", "Austria",
-    "Azerbaijan", "Bangladesh", "Belarus", "Belgium", "Brazil", "Bulgaria", "Canada", "Chile",
+    "Azerbaijan", "Bangladesh", "Myanmar", "Belarus", "Belgium", "Brazil", "Bulgaria", "Canada", "Chile",
     "China", "Colombia", "Croatia", "Cyprus", "Czech Republic", "Denmark", "Egypt", "Estonia",
     "Finland", "France", "Georgia", "Germany", "Ghana", "Greece", "Hungary", "India",
     "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Japan", "Jordan", "Kenya",
@@ -113,7 +113,7 @@ COUNTRIES = [
 
 # Adjective forms ("Canadian" -> Canada), used when the country name itself is not in the text.
 DEMONYMS = {
-    "Afghan": "Afghanistan", "Albanian": "Albania", "Algerian": "Algeria", "Argentine": "Argentina",
+    "Burmese": "Myanmar", "Afghan": "Afghanistan", "Albanian": "Albania", "Algerian": "Algeria", "Argentine": "Argentina",
     "Armenian": "Armenia", "Australian": "Australia", "Austrian": "Austria", "Azerbaijani": "Azerbaijan",
     "Bangladeshi": "Bangladesh", "Belarusian": "Belarus", "Belgian": "Belgium", "Brazilian": "Brazil",
     "Bulgarian": "Bulgaria", "Canadian": "Canada", "Chilean": "Chile", "Chinese": "China",

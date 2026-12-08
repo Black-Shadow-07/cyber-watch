@@ -85,6 +85,11 @@ a{color:#cfe0ff;word-break:break-all}
 .nc{color:#ff8fa3;font-weight:700}
 .disclaimer{margin-top:24px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;font-size:.9rem}
 @media(max-width:620px){.stats{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr}header h1{font-size:1.9rem}header svg{width:64px;height:64px}table,tbody,tr,th,td{display:block;width:100%}th{padding:8px 14px 2px;background:var(--label);font-size:.8rem}td{padding:6px 14px 10px;border-bottom:1px solid var(--line)}td a{word-break:break-all}}
+.cw-box{background:#2c4166;border-radius:12px;padding:16px 20px;margin:10px 0}
+.cw-box h3{margin:0 0 10px;color:#ffd166}
+.cw-box h4{margin:12px 0 6px;color:#7fd1ff}
+.cw-box ul{margin:0;padding-left:20px;line-height:1.7}
+.cw-note{font-size:.85rem;color:#9fb0cc;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -101,7 +106,7 @@ a{color:#cfe0ff;word-break:break-all}
 <button id="btnMonthly">Monthly</button>
 <button id="btnAll">Show all</button>
 <button id="btnReport">Report</button>
-<button id="btnXyz">XYZ</button>
+<button id="btnXyz">Country Watch</button>
 <button id="btnPredict">Predictive analysis</button>
 </div>
 
@@ -115,9 +120,9 @@ a{color:#cfe0ff;word-break:break-all}
 <button class="rpt-sub" data-m="monthly">Monthly Summary</button>
 </div>
 <div class="bar noshot hidden" id="xyzBar">
-<button class="sub-btn" data-grp="xyz" data-sub="1">1</button>
-<button class="sub-btn" data-grp="xyz" data-sub="2">2</button>
-<button class="sub-btn" data-grp="xyz" data-sub="3">3</button>
+<button class="sub-btn" data-grp="xyz" data-sub="bd">Bangladesh</button>
+<button class="sub-btn" data-grp="xyz" data-sub="in">India</button>
+<button class="sub-btn" data-grp="xyz" data-sub="mm">Myanmar</button>
 </div>
 <div class="plabel" id="statsLabel"></div>
 <div class="stats" id="stats">
@@ -217,7 +222,7 @@ function monthLabel(key){
 // Short words coloured inside the impact text (all matches, whole words, case-insensitive).
 const IMPACT_HINTS = ['FBI','warning','warns','hackers','hacker','artificial intelligence','AI','cyberattacks','cyberattack','attacks','attack','ransomware','breach','breached','offline','leak','leaked','exposed','DDoS','defaced','wiped','espionage'];
 // Country names and their adjective forms (Canada / Canadian), coloured like the Country row.
-const COUNTRY_PAIRS = [['Afghanistan','Afghan'],['Albania','Albanian'],['Algeria','Algerian'],['Argentina','Argentine'],['Armenia','Armenian'],['Australia','Australian'],['Austria','Austrian'],['Azerbaijan','Azerbaijani'],['Bangladesh','Bangladeshi'],['Belarus','Belarusian'],['Belgium','Belgian'],['Brazil','Brazilian'],['Bulgaria','Bulgarian'],['Canada','Canadian'],['Chile','Chilean'],['China','Chinese'],['Colombia','Colombian'],['Croatia','Croatian'],['Cyprus','Cypriot'],['Czech Republic','Czech'],['Denmark','Danish'],['Egypt','Egyptian'],['Estonia','Estonian'],['Finland','Finnish'],['France','French'],['Germany','German'],['Ghana','Ghanaian'],['Greece','Greek'],['Hungary','Hungarian'],['India','Indian'],['Indonesia','Indonesian'],['Iran','Iranian'],['Iraq','Iraqi'],['Ireland','Irish'],['Israel','Israeli'],['Italy','Italian'],['Japan','Japanese'],['Jordan','Jordanian'],['Kazakhstan','Kazakh'],['Kenya','Kenyan'],['Latvia','Latvian'],['Lebanon','Lebanese'],['Lithuania','Lithuanian'],['Malaysia','Malaysian'],['Mexico','Mexican'],['Morocco','Moroccan'],['Nepal','Nepali'],['Netherlands','Dutch'],['New Zealand','New Zealander'],['Nigeria','Nigerian'],['North Korea','North Korean'],['Norway','Norwegian'],['Pakistan','Pakistani'],['Philippines','Filipino'],['Poland','Polish'],['Portugal','Portuguese'],['Qatar','Qatari'],['Romania','Romanian'],['Russia','Russian'],['Saudi Arabia','Saudi'],['Serbia','Serbian'],['Singapore','Singaporean'],['Slovakia','Slovak'],['Slovenia','Slovenian'],['South Africa','South African'],['South Korea','South Korean'],['Spain','Spanish'],['Sri Lanka','Sri Lankan'],['Sweden','Swedish'],['Switzerland','Swiss'],['Syria','Syrian'],['Taiwan','Taiwanese'],['Thailand','Thai'],['Tunisia','Tunisian'],['Turkey','Turkish'],['Ukraine','Ukrainian'],['United Arab Emirates','Emirati'],['United Kingdom','British'],['United States','American'],['Vietnam','Vietnamese'],['Yemen','Yemeni']];
+const COUNTRY_PAIRS = [['Afghanistan','Afghan'],['Albania','Albanian'],['Algeria','Algerian'],['Argentina','Argentine'],['Armenia','Armenian'],['Australia','Australian'],['Austria','Austrian'],['Azerbaijan','Azerbaijani'],['Bangladesh','Bangladeshi'],['Myanmar','Burmese'],['Belarus','Belarusian'],['Belgium','Belgian'],['Brazil','Brazilian'],['Bulgaria','Bulgarian'],['Canada','Canadian'],['Chile','Chilean'],['China','Chinese'],['Colombia','Colombian'],['Croatia','Croatian'],['Cyprus','Cypriot'],['Czech Republic','Czech'],['Denmark','Danish'],['Egypt','Egyptian'],['Estonia','Estonian'],['Finland','Finnish'],['France','French'],['Germany','German'],['Ghana','Ghanaian'],['Greece','Greek'],['Hungary','Hungarian'],['India','Indian'],['Indonesia','Indonesian'],['Iran','Iranian'],['Iraq','Iraqi'],['Ireland','Irish'],['Israel','Israeli'],['Italy','Italian'],['Japan','Japanese'],['Jordan','Jordanian'],['Kazakhstan','Kazakh'],['Kenya','Kenyan'],['Latvia','Latvian'],['Lebanon','Lebanese'],['Lithuania','Lithuanian'],['Malaysia','Malaysian'],['Mexico','Mexican'],['Morocco','Moroccan'],['Nepal','Nepali'],['Netherlands','Dutch'],['New Zealand','New Zealander'],['Nigeria','Nigerian'],['North Korea','North Korean'],['Norway','Norwegian'],['Pakistan','Pakistani'],['Philippines','Filipino'],['Poland','Polish'],['Portugal','Portuguese'],['Qatar','Qatari'],['Romania','Romanian'],['Russia','Russian'],['Saudi Arabia','Saudi'],['Serbia','Serbian'],['Singapore','Singaporean'],['Slovakia','Slovak'],['Slovenia','Slovenian'],['South Africa','South African'],['South Korea','South Korean'],['Spain','Spanish'],['Sri Lanka','Sri Lankan'],['Sweden','Swedish'],['Switzerland','Swiss'],['Syria','Syrian'],['Taiwan','Taiwanese'],['Thailand','Thai'],['Tunisia','Tunisian'],['Turkey','Turkish'],['Ukraine','Ukrainian'],['United Arab Emirates','Emirati'],['United Kingdom','British'],['United States','American'],['Vietnam','Vietnamese'],['Yemen','Yemeni']];
 const COUNTRY_WORDS = COUNTRY_PAIRS.flat();
 // "Last update" line: the last scheduled run saved in data.json, the same for every visitor.
 let lastScheduledMs = 0;
@@ -475,7 +480,7 @@ function renderAll(){
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
 
-let xyzSub = 1; // which 1/2/3 sub-button is active in XYZ
+let xyzSub = 'bd'; // active Country Watch sub-button: bd, in or mm
 function setActive(){
   ['btnDaily','btnMonthly','btnWeekly','btnAll','btnReport','btnXyz','btnPredict'].forEach(id => document.getElementById(id).classList.remove('on'));
   const map = {daily:'btnDaily', monthly:'btnMonthly', weekly:'btnWeekly', all:'btnAll', report:'btnReport', xyz:'btnXyz', predict:'btnPredict'};
@@ -483,7 +488,7 @@ function setActive(){
   document.getElementById('dailyBar').classList.toggle('hidden', view !== 'daily');
   document.getElementById('reportBar').classList.toggle('hidden', view !== 'report');
   document.getElementById('xyzBar').classList.toggle('hidden', view !== 'xyz');
-  document.querySelectorAll('#xyzBar .sub-btn').forEach(b => b.classList.toggle('on', Number(b.dataset.sub) === xyzSub));
+  document.querySelectorAll('#xyzBar .sub-btn').forEach(b => b.classList.toggle('on', b.dataset.sub === xyzSub));
   document.getElementById('btnLatest').classList.toggle('on', dailyMode === 'latest');
   document.getElementById('btnLive').classList.toggle('on', dailyMode === 'live');
 }
@@ -585,6 +590,51 @@ function renderReport(){
 <div class="foot card-foot"><button class="rpt-text">Text</button><button class="rpt-share">Share</button></div>`;
 }
 
+// ---- Country Watch: per-country Analysis and Prediction, built from the stored cards ----
+const CW_COUNTRIES = {bd: 'Bangladesh', in: 'India', mm: 'Myanmar'};
+function cwAgeDays(i){ const t = Date.parse(i.found_iso); return isNaN(t) ? 9999 : (Date.now() - t) / 86400000; }
+function cwTally(arr){ const c = {}; arr.forEach(v => { if (v) c[v] = (c[v] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]); }
+function cwTargetType(t){
+  const s = (t || '').toLowerCase();
+  if (/ministry|department|army|navy|police|parliament|senate|government|agency|authority|defen/.test(s)) return 'Government';
+  if (/hospital|health|clinic|medical/.test(s)) return 'Hospital';
+  if (/bank|finance|payment|insurance|fund/.test(s)) return 'Finance';
+  if (/university|school|college/.test(s)) return 'Education';
+  return 'Business';
+}
+const CW_MOTIVE = {Government: 'likely espionage, data theft or service disruption', Hospital: 'likely service disruption for ransom', Finance: 'likely money theft or payment disruption', Education: 'likely data theft', Business: 'likely ransom or data theft'};
+function countryWatchHtml(key){
+  const name = CW_COUNTRIES[key];
+  const list = all.filter(i => i.country === name);
+  const week = list.filter(i => cwAgeDays(i) <= 7).length;
+  const month = list.filter(i => cwAgeDays(i) <= 30).length;
+  const groups = cwTally(list.map(i => i.group));
+  const typed = list.filter(i => i.target);
+  const types = cwTally(typed.map(i => cwTargetType(i.target)));
+  const analysis = `
+    <ul>
+      <li>Attacks this week: <b>${week}</b></li>
+      <li>Attacks this month: <b>${month}</b></li>
+      <li>Attacker groups: ${groups.length ? esc(groups.slice(0, 3).map(g => g[0] + ' (' + g[1] + ')').join(', ')) : 'Not confirmed'}</li>
+      <li>Target types: ${types.length ? types.map(t => esc(t[0]) + ' (' + t[1] + ')' + ' — ' + CW_MOTIVE[t[0]]).join('; ') : 'Not confirmed'}</li>
+    </ul>`;
+  const recent = cwTally(typed.filter(i => cwAgeDays(i) <= 30).map(i => cwTargetType(i.target)));
+  const before = cwTally(typed.filter(i => cwAgeDays(i) > 30 && cwAgeDays(i) <= 60).map(i => cwTargetType(i.target)));
+  const prevMap = Object.fromEntries(before);
+  let prediction;
+  if (list.length < 5) {
+    prediction = '<ul><li>Not enough data yet to show a trend. This section fills in as more incidents are collected.</li></ul>';
+  } else {
+    const rising = recent.filter(([t, n]) => n >= 2 && n > (prevMap[t] || 0)).map(([t, n]) => `${esc(t)} (${n} in last 30 days)`);
+    prediction = `<ul>${rising.length ? '<li>Sectors with rising attacks: ' + rising.join(', ') + '</li>' : '<li>No sector shows a clear rise yet.</li>'}</ul>`;
+  }
+  return `<div class="cw-box">
+    <h3>${esc(name)}</h3>
+    <div class="cw-part"><h4>Analysis</h4>${analysis}</div>
+    <div class="cw-part"><h4>Prediction</h4>${prediction}<p class="cw-note">This is based only on past trends. It is not a certain forecast.</p></div>
+  </div>`;
+}
+
 function render(){
   setActive();
   const isPredict = view === 'predict';
@@ -603,7 +653,7 @@ function render(){
   }
   if (isPlaceholder){
     // XYZ: the sections are not defined yet, so each sub-button shows a placeholder.
-    document.getElementById('reports').innerHTML = `<div class="nothing">XYZ · ${xyzSub} — content to be added</div>`;
+    document.getElementById('reports').innerHTML = countryWatchHtml(xyzSub);
     copyText = '';
     return;
   }
@@ -627,7 +677,7 @@ document.getElementById('btnAll').addEventListener('click', () => go('all'));
 document.getElementById('btnXyz').addEventListener('click', () => go('xyz'));
 document.getElementById('xyzBar').addEventListener('click', e => {
   const b = e.target.closest('.sub-btn'); if (!b) return;
-  xyzSub = Number(b.dataset.sub); render();
+  xyzSub = b.dataset.sub; render();
 });
 document.getElementById('btnReport').addEventListener('click', () => go('report'));
 document.getElementById('reportBar').addEventListener('click', e => {
