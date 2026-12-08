@@ -111,7 +111,6 @@ a{color:#cfe0ff;word-break:break-all}
 <div class="foot noshot" id="foot">
 <button id="copyPage" class="hidden">Copy this page news</button>
 <button id="copyText">Copy text</button>
-<button id="copyImg">Copy as image</button>
 </div>
 <div class="note noshot" id="predictNote"></div>
 
@@ -476,7 +475,6 @@ function render(){
   document.getElementById('stats').classList.toggle('hidden', isPredict);
   document.getElementById('statsLabel').classList.toggle('hidden', isPredict);
   document.getElementById('foot').classList.toggle('hidden', isPredict || view === 'daily' || view === 'report');
-  document.getElementById('copyImg').classList.toggle('hidden', view === 'weekly' || view === 'monthly' || isPredict);
   document.getElementById('predictNote').textContent = '';
   if (isPredict){
     document.getElementById('reports').innerHTML = '';
@@ -552,22 +550,6 @@ document.getElementById('copyText').addEventListener('click', async () => {
   const btn = document.getElementById('copyText');
   try { await navigator.clipboard.writeText(copyText); btn.textContent = 'Copied ✓'; }
   catch (e) { btn.textContent = 'Copy failed — select the text manually'; }
-});
-
-document.getElementById('copyImg').addEventListener('click', async () => {
-  const btn = document.getElementById('copyImg');
-  const hide = [...document.querySelectorAll('.noshot')];
-  try {
-    hide.forEach(el => el.style.display = 'none');
-    const canvas = await html2canvas(document.querySelector('.wrap'), {backgroundColor:'#1f3354', scale:2});
-    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-    await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
-    btn.textContent = 'Image copied ✓';
-  } catch (e) {
-    btn.textContent = 'Image copy blocked here — use Copy text';
-  } finally {
-    hide.forEach(el => el.style.display = '');
-  }
 });
 
 async function load(){
