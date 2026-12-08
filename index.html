@@ -112,7 +112,7 @@ a{color:#cfe0ff;word-break:break-all}
 <button id="btnAll">Show all</button>
 <button id="btnReport">Report</button>
 <button id="btnXyz">Country Watch</button>
-<button id="btnPredict">Predictive analysis</button>
+<button id="btnPredict">PREDICTIVE ANALYSIS</button>
 </div>
 
 <div class="bar noshot hidden" id="dailyBar">
@@ -707,7 +707,7 @@ function render(){
   document.getElementById('status').classList.toggle('hidden', isPredict);
   if (isPredict){
     document.getElementById('reports').innerHTML = '';
-    document.getElementById('predictNote').innerHTML = 'Predictive analysis is coming soon.<br>We are collecting incident data now. Once enough history is available, this page will show patterns and trends, not certain forecasts.<br>We will update this page soon.';
+    document.getElementById('predictNote').innerHTML = '<div class="cw-box"><ul><li>Predictive analysis is coming soon.</li><li>We are collecting incident data now. Once enough history is available, this page will show patterns and trends, not certain forecasts.</li><li>We will update this page soon.</li></ul></div>';
     return;
   }
   if (isPlaceholder){
