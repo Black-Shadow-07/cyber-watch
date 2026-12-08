@@ -146,6 +146,15 @@ TARGET_PATTERNS = [
     r"(?:[A-Z][\w&.-]+(?: [A-Z][\w&.-]+){0,2}) (?:probes|probing|investigates|investigating|hit by|hacked|breached|suffers|suffered)",
     r"(?:[A-Z][\w&.-]+(?: [A-Z][\w&.-]+){0,2}) (?:Hospital|Bank|University|Airlines|Airways|Railways|Telecom|Insurance|Electricity)",
 ]
+# Names of companies and organisations, e.g. "Acme Corp", "Sonali Bank", "Dhaka Medical Hospital".
+ORG_SUFFIX = r"(?:Inc|Ltd|Limited|Corp|Corporation|Bank|Hospital|University|Airlines|Telecom|Electric|Energy|Insurance|Pharma|Systems|Technologies|Motors)"
+TARGET_PATTERNS += [
+    r"(?:[A-Z][\w&.-]+(?: [A-Z][\w&.-]+){0,3}) " + ORG_SUFFIX + r"\b",
+    r"(?:attack on|attacks on|attack against|breach at|breach of|hit|targets|targeted) (?:the )?([A-Z][\w&.-]+(?: [A-Z][\w&.-]+){0,3})",
+]
+# Sector words used when no organisation name is in the headline, so the sector can still be counted.
+SECTOR_WORDS = {"hospital": "Hospital", "bank": "Bank", "university": "University", "airline": "Airline",
+                "power grid": "Power grid", "water utility": "Water utility", "telecom": "Telecom"}
 TARGET_EXCLUDE = {"The", "Hackers", "Hacker", "Ransomware", "Cyber", "Cyberattack", "US", "Police", "Army"}
 
 GROUP_PATTERNS = [
@@ -253,6 +262,10 @@ def extract_fields(item):
             if cand and cand not in TARGET_EXCLUDE:
                 target = cand
                 break
+
+    if not target:
+        low = text.lower()
+        target = next((label for word, label in SECTOR_WORDS.items() if re.search(r"\b" + word + r"\b", low)), "")
 
     group = ""
     for pat in GROUP_PATTERNS:
