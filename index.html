@@ -39,14 +39,15 @@ header p{margin:4px 0 0;color:#dce8f8}
 .rpt .cat-group{color:#ff9ec7;font-weight:700}
 .rpt .tot-inc{color:#7fd1ff;font-weight:700}
 .rpt .tot-att{color:#ffd166;font-weight:700}
-.rpt .rc0{color:#7fd1ff;font-weight:700}
-.rpt .rc1{color:#ffc857;font-weight:700}
-.rpt .rc2{color:#ff8fa3;font-weight:700}
-.rpt .rc3{color:#9ee6a0;font-weight:700}
-.rpt .rc4{color:#c9a7ff;font-weight:700}
-.rpt .rc5{color:#ffb36b;font-weight:700}
-.rpt .rc6{color:#7ee8c7;font-weight:700}
-.rpt .rc7{color:#f5f08a;font-weight:700}
+.rpt [class^="rc"]{font-weight:700}
+.rc0{color:#7fd1ff}
+.rc1{color:#ffc857}
+.rc2{color:#ff8fa3}
+.rc3{color:#9ee6a0}
+.rc4{color:#c9a7ff}
+.rc5{color:#ffb36b}
+.rc6{color:#7ee8c7}
+.rc7{color:#f5f08a}
 .collected{color:var(--muted);font-size:.85rem;margin-left:12px}
 .grp-head{margin:20px 0 10px;padding:6px 0;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}
 .grp-head span{color:var(--muted);font-weight:400}
@@ -670,19 +671,20 @@ function countryWatchHtml(key){
   const rows = list.slice().sort((a, b) => cwAgeDays(a) - cwAgeDays(b)).slice(0, 20).map(i => {
     const d = i.date || (i.found_iso || '').slice(0, 10);
     const place = cwPlace(name, i);
+    // Each part of the line has its own colour; neighbouring parts never share one.
     const target = i.target
-      ? `<span class="k-target">${esc(i.target)}</span> (${esc(cwTargetType(i.target))})`
-      : `Target: <span class="k-target">Not confirmed</span>`;
-    const group = i.group ? ` · <span class="k-actor">${esc(i.group)}</span>` : '';
-    const where = place ? ` · Place: <span class="k-country">${esc(place)}</span>` : '';
-    return `<li><span class="cw-n1">${esc(d)}</span> · ${target}${where}${group} · <span class="k-impact">${esc((i.impact || '').slice(0, 140))}</span></li>`;
+      ? `<span class="rc1">${esc(i.target)}</span> (<span class="rc2">${esc(cwTargetType(i.target))}</span>)`
+      : `Target: <span class="rc1">Not confirmed</span>`;
+    const group = i.group ? ` · <span class="rc4">${esc(i.group)}</span>` : '';
+    const where = place ? ` · Place: <span class="rc3">${esc(place)}</span>` : '';
+    return `<li><span class="rc0">${esc(d)}</span> · ${target}${where}${group} · <span class="rc5">${esc((i.impact || '').slice(0, 140))}</span></li>`;
   });
   const analysis = `
     <ul>
       <li>Attacks this week: <b class="cw-n1">${week}</b></li>
       <li>Attacks this month: <b class="cw-n2">${month}</b></li>
-      <li>Attacker groups: ${groups.length ? groups.slice(0, 3).map(g => '<span class="k-actor">' + esc(g[0]) + '</span> (<span class="cw-n3">' + g[1] + '</span>)').join(', ') : 'Not confirmed'}</li>
-      <li>Target types: ${types.length ? types.map(t => '<span class="k-target">' + esc(t[0]) + '</span> (<span class="cw-n4">' + t[1] + '</span>) — <span class="k-impact">' + CW_MOTIVE[t[0]] + '</span>').join('; ') : 'Not confirmed'}</li>
+      <li>Attacker groups: ${groups.length ? groups.slice(0, 3).map((g, k) => '<span class="rc' + (k % 8) + '">' + esc(g[0]) + ' (' + g[1] + ')</span>').join(', ') : 'Not confirmed'}</li>
+      <li>Target types: ${types.length ? types.map((t, k) => '<span class="rc' + (k % 8) + '">' + esc(t[0]) + ' (' + t[1] + ')</span> — <span class="rc' + ((k + 4) % 8) + '">' + CW_MOTIVE[t[0]] + '</span>').join('; ') : 'Not confirmed'}</li>
     </ul>
     <h4>Recent attacks (latest 20)</h4>
     <ul>${rows.length ? rows.join('') : '<li>No attacks yet.</li>'}</ul>`;
@@ -693,7 +695,7 @@ function countryWatchHtml(key){
   if (list.length < 5) {
     prediction = '<ul><li>Not enough data yet to show a trend. This section fills in as more incidents are collected.</li></ul>';
   } else {
-    const rising = recent.filter(([t, n]) => n >= 2 && n > (prevMap[t] || 0)).map(([t, n]) => `<span class="k-target">${esc(t)}</span> (<span class="cw-n5">${n}</span> in last 30 days)`);
+    const rising = recent.filter(([t, n]) => n >= 2 && n > (prevMap[t] || 0)).map(([t, n], k) => `<span class="rc${k % 8}">${esc(t)} (${n} in last 30 days)</span>`);
     prediction = `<ul>${rising.length ? '<li>Sectors with rising attacks: ' + rising.join(', ') + '</li>' : '<li>No sector shows a clear rise yet.</li>'}</ul>`;
   }
   return `<div class="cw-box">
