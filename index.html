@@ -106,14 +106,17 @@ a{color:#cfe0ff;word-break:break-all}
 .cw-n5{color:#f5f08a}
 
 .bell-wrap{position:relative;display:flex;justify-content:flex-end;max-width:1100px;margin:6px auto 0;padding:0 12px}
-.bell{background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;position:relative;padding:4px 8px}
-.bell-badge{position:absolute;top:-4px;right:-4px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;text-align:center;padding:0 5px}
-.bell-panel{position:absolute;top:100%;right:12px;width:min(420px,92vw);max-height:70vh;overflow:auto;background:#24406e;border:1px solid #3d5f96;border-radius:10px;padding:12px 14px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left}
-.bell-panel h4{margin:10px 0 6px;font-size:13px;color:#ffc857}
+.bell{background:transparent;border:0;color:#ffc857;font-size:22px;cursor:pointer;position:relative;padding:4px 8px}
+.bell-badge{position:absolute;top:-4px;right:-4px;background:#ff8fa3;color:#1f3354;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;text-align:center;padding:0 5px}
+.bell-panel{position:absolute;top:100%;right:12px;width:min(440px,92vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left;scrollbar-width:thin;scrollbar-color:var(--accent) var(--card)}
+.bell-panel::-webkit-scrollbar{width:8px}
+.bell-panel::-webkit-scrollbar-track{background:var(--card)}
+.bell-panel::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+.bell-panel h4{margin:10px 0 6px;font-size:13px;color:#ffc857;border-bottom:1px solid var(--line);padding-bottom:4px}
 .bell-panel h4:first-child{margin-top:0}
-.bell-panel .bn-item{font-size:13px;padding:5px 0;border-bottom:1px solid #3d5f96;color:#e6eefc}
-.bell-panel .bn-item small{color:#9fb6d9}
-.bell-panel .bn-empty{font-size:13px;color:#9fb6d9}
+.bell-panel .bn-item{font-size:13px;padding:5px 0;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.5}
+.bell-panel .bn-item b{font-weight:700}
+.bell-panel .bn-empty{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -859,8 +862,18 @@ function updateBell(){
   badge.textContent = n > 99 ? '99+' : String(n);
   badge.classList.toggle('hidden', n === 0);
 }
+function bellNums(text){
+  const m = String(text || '').match(/\d[\d.,]*\s*(?:million|billion|thousand|lakh|crore|k|m|bn)?/gi) || [];
+  return m.slice(0, 2).map(x => x.trim());
+}
 function bellLine(i){
-  return `<div class="bn-item">${esc(i.country || '—')} · ${esc(i.impact || i.target || '')} <small>${esc(i.date || '')}</small></div>`;
+  const parts = [];
+  parts.push(`<span class="rc0">${esc(fmtDhakaTime(foundMs(i)))}</span>`);
+  if (i.country) parts.push(`<span class="rc1">${esc(i.country)}</span>`);
+  if (i.target) parts.push(`<span class="rc2">${esc(i.target)}</span>`);
+  if (i.group) parts.push(`<span class="rc3">${esc(i.group)}</span>`);
+  bellNums(i.impact).forEach(n => parts.push(`<span class="rc4"><b>${esc(n)}</b></span>`));
+  return `<div class="bn-item">${parts.join(' · ')}</div>`;
 }
 function renderBellPanel(){
   const items = bellNew();
@@ -869,11 +882,18 @@ function renderBellPanel(){
   const bd = items.filter(i => /bangladesh/i.test(i.country || ''));
   const rest = items.filter(i => !/bangladesh/i.test(i.country || ''));
   if (!items.length) return `<div class="bn-empty">Nothing new since your last visit.</div>`;
-  let h = `<h4>Daily summary</h4><div class="bn-item">New since you last looked: <b>${items.length}</b> · Dated today: <b>${todayCount}</b></div>`;
+  let h = `<h4>Daily summary</h4><div class="bn-item"><span class="rc0">New since last look: <b>${items.length}</b></span> · <span class="rc3">Dated today: <b>${todayCount}</b></span></div>`;
   h += `<h4>Bangladesh</h4>` + (bd.length ? bd.slice(0, 10).map(bellLine).join('') : `<div class="bn-empty">No new Bangladesh items.</div>`);
   h += `<h4>Other new items</h4>` + (rest.length ? rest.slice(0, 15).map(bellLine).join('') : `<div class="bn-empty">No other new items.</div>`);
   return h;
 }
+// Keep the bell live: reload data every 5 minutes and refresh the badge (and the open panel).
+setInterval(async () => {
+  try { await load(); } catch (e) { return; }
+  updateBell();
+  const panel = document.getElementById('bellPanel');
+  if (!panel.classList.contains('hidden')) panel.innerHTML = renderBellPanel();
+}, 5 * 60 * 1000);
 document.getElementById('bellBtn').addEventListener('click', () => {
   const panel = document.getElementById('bellPanel');
   if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); return; }
