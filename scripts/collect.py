@@ -341,6 +341,36 @@ def collapse(cards):
     return list(reversed(kept))
 
 
+KEEP_DAYS = 90
+ARCHIVE_DIR = ROOT / "archive"
+
+
+def archive_old(incidents, now):
+    """Keep the last KEEP_DAYS days in data.json; move older cards to archive/YYYY-MM.json by month."""
+    cutoff = now - dt.timedelta(days=KEEP_DAYS)
+    keep, by_month = [], {}
+    for x in incidents:
+        try:
+            ts = dt.datetime.fromisoformat(x.get("found_iso", ""))
+        except ValueError:
+            ts = None
+        if ts is None or ts >= cutoff:
+            keep.append(x)
+        else:
+            by_month.setdefault(x["found_iso"][:7], []).append(x)
+    ARCHIVE_DIR.mkdir(exist_ok=True)
+    for month, items in by_month.items():
+        path = ARCHIVE_DIR / f"{month}.json"
+        existing = load_json(path, {"incidents": []})
+        titles = {x.get("title", "").lower() for x in existing["incidents"]}
+        links = {x.get("source", "") for x in existing["incidents"]}
+        for x in items:
+            if x.get("title", "").lower() not in titles and x.get("source", "") not in links:
+                existing["incidents"].append(x)
+        path.write_text(json.dumps(existing, ensure_ascii=False, indent=2), encoding="utf-8")
+    return keep, sum(len(v) for v in by_month.values())
+
+
 def main():
     store = load_json(DATA, {"incidents": [], "seen": []})
     seen = set(store.get("seen", []))
@@ -393,6 +423,9 @@ def main():
 
     # Merge duplicates already stored (one card per incident, up to 3 links each).
     store["incidents"] = collapse(store["incidents"])
+    store["incidents"], archived = archive_old(store["incidents"], now)
+    if archived:
+        print(f"archived {archived} older incidents")
 
     fresh = []
     for item in new:
