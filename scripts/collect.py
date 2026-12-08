@@ -142,7 +142,11 @@ TARGET_PATTERNS = [
     r"(?:[A-Z][\w]+ (?:Army|Navy|Air Force|Police|Parliament|Senate))",
     r"(?:Defen[cs]e [A-Z][\w ]{2,30})",
     r"(?:National [A-Z][\w ]{2,40}(?:Agency|Authority|Service|Bank))",
+    # Companies and organisations named right before a verb such as "probes", "hit by", "hacked".
+    r"(?:[A-Z][\w&.-]+(?: [A-Z][\w&.-]+){0,2}) (?:probes|probing|investigates|investigating|hit by|hacked|breached|suffers|suffered)",
+    r"(?:[A-Z][\w&.-]+(?: [A-Z][\w&.-]+){0,2}) (?:Hospital|Bank|University|Airlines|Airways|Railways|Telecom|Insurance|Electricity)",
 ]
+TARGET_EXCLUDE = {"The", "Hackers", "Hacker", "Ransomware", "Cyber", "Cyberattack", "US", "Police", "Army"}
 
 GROUP_PATTERNS = [
     r"\b((?!The\b)[A-Z][\w-]+(?: [A-Z][\w-]+)? (?:group|Group|gang|Gang|team|Team))\b",
@@ -232,7 +236,8 @@ def translate(text, lang):
 
 
 def extract_fields(item):
-    text = item["title"] + ". " + item["summary"]
+    # Money amounts such as "US$80 million" must not be read as the country "US".
+    text = re.sub(r"[A-Z]{0,3}\$\s?\d[\d,.]*", " ", item["title"] + ". " + item["summary"])
     country = next((c for c in COUNTRIES if re.search(r"\b" + re.escape(c) + r"\b", text)), "")
     if not country:
         country = next((DEMONYMS[d] for d in DEMONYMS if re.search(r"\b" + re.escape(d) + r"\b", text)), "")
@@ -241,8 +246,13 @@ def extract_fields(item):
     for pat in TARGET_PATTERNS:
         m = re.search(pat, text)
         if m:
-            target = re.split(r"\s+(?:in|on|of the|from|by)\s", m.group(0).strip())[0]
-            break
+            cand = re.split(r"\s+(?:in|on|of the|from|by)\s", m.group(0).strip())[0]
+            cand = re.sub(r"\s+(?:probes|probing|investigates|investigating|hit by|hit|hacked|breached|suffers|suffered)$", "", cand).strip()
+            if cand and cand.split()[0] in TARGET_EXCLUDE:
+                cand = " ".join(cand.split()[1:]).strip()
+            if cand and cand not in TARGET_EXCLUDE:
+                target = cand
+                break
 
     group = ""
     for pat in GROUP_PATTERNS:
