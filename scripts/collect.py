@@ -309,9 +309,11 @@ def main():
         if item.get("lang", "en") == "en" or attempted >= MAX_TRANSLATIONS:
             continue
         attempted += 1
-        item["orig_title"] = item["title"]
-        item["title"], ok1 = translate(item["title"], item["lang"])
+        orig = item["title"]
+        item["title"], ok1 = translate(orig, item["lang"])
         item["summary"], ok2 = translate(item["summary"][:300], item["lang"])
+        if ok1:
+            item["orig_title"] = orig  # only when the headline really was translated
         translated += 1 if (ok1 or ok2) else 0
 
     fresh = []
