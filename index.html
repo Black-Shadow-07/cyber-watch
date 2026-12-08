@@ -108,6 +108,7 @@ a{color:#cfe0ff;word-break:break-all}
 <div id="reports"></div>
 
 <div class="foot noshot" id="foot">
+<button id="copyPage" class="hidden">Copy this page news</button>
 <button id="copyText">Copy text</button>
 <button id="copyImg">Copy as image</button>
 </div>
@@ -372,6 +373,7 @@ function renderAll(){
   const page = pageSlice(items, size);
   const pager = pagerHtml(items.length, size);
   document.getElementById('reports').innerHTML = (page.length ? page.map(card).join('') : nothing()) + pager;
+  pageCopyText = page.length ? page.map(textOf).join('\n\n') : 'Nothing found';
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
 
@@ -386,6 +388,7 @@ function setActive(){
 }
 
 let copyText = '';
+let pageCopyText = '';
 
 // ---------- Report (Weekly Summary / Monthly Summary) ----------
 let reportMode = 'weekly';   // weekly | monthly
@@ -483,6 +486,10 @@ function render(){
   else if (view === 'monthly') copyText = renderGroups(false);
   else if (view === 'report') { renderReport(); copyText = ''; }
   else copyText = renderAll();
+  // Weekly, Monthly and Show all: two copy buttons (this page / all news). Daily keeps one.
+  const paged = view === 'weekly' || view === 'monthly' || view === 'all';
+  document.getElementById('copyPage').classList.toggle('hidden', !paged);
+  document.getElementById('copyText').textContent = paged ? 'Copy all news' : 'Copy text';
 }
 
 function replay(id){ const el = document.getElementById(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
@@ -531,6 +538,12 @@ document.getElementById('btnLive').addEventListener('click', async () => {
   btn.textContent = 'Live (Refresh)';
   dailyMode = 'live';
   render();
+});
+
+document.getElementById('copyPage').addEventListener('click', async () => {
+  const btn = document.getElementById('copyPage');
+  try { await navigator.clipboard.writeText(pageCopyText); btn.textContent = 'Copied ✓'; }
+  catch (e) { btn.textContent = 'Copy failed — select the text manually'; }
 });
 
 document.getElementById('copyText').addEventListener('click', async () => {
