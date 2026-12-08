@@ -117,6 +117,8 @@ a{color:#cfe0ff;word-break:break-all}
 .bell-panel .bn-item{font-size:13px;padding:5px 0;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.5}
 .bell-panel .bn-item b{font-weight:700}
 .bell-panel .bn-empty{font-size:13px;color:var(--muted)}
+.bell-panel .bn-link{display:block;text-decoration:none;cursor:pointer}
+.bell-panel .bn-link:hover{background:var(--hover);border-radius:6px}
 </style>
 </head>
 <body>
@@ -866,25 +868,41 @@ function bellNums(text){
   const m = String(text || '').match(/\d[\d.,]*\s*(?:million|billion|thousand|lakh|crore|k|m|bn)?/gi) || [];
   return m.slice(0, 2).map(x => x.trim());
 }
+function bellIsBD(i){
+  return /bangladesh|bangladeshi|dhaka|chittagong|bd\b/i.test([i.country, i.target, i.title, i.impact].join(' '));
+}
+function bellLink(i){
+  const list = Array.isArray(i.sources) && i.sources.length ? i.sources : (i.source ? [i.source] : []);
+  return list[0] || '';
+}
+function bellKeyword(i){
+  if (i.target) return i.target;
+  if (i.group) return i.group;
+  return String(i.impact || '').split(/\s+/).slice(0, 6).join(' ');
+}
 function bellLine(i){
-  const parts = [];
-  parts.push(`<span class="rc0">${esc(fmtDhakaTime(foundMs(i)))}</span>`);
+  const parts = [`<span class="rc0">${esc(fmtDhakaTime(foundMs(i)))}</span>`];
   if (i.country) parts.push(`<span class="rc1">${esc(i.country)}</span>`);
-  if (i.target) parts.push(`<span class="rc2">${esc(i.target)}</span>`);
-  if (i.group) parts.push(`<span class="rc3">${esc(i.group)}</span>`);
+  const kw = bellKeyword(i);
+  if (kw) parts.push(`<span class="rc2">${esc(kw)}</span>`);
   bellNums(i.impact).forEach(n => parts.push(`<span class="rc4"><b>${esc(n)}</b></span>`));
-  return `<div class="bn-item">${parts.join(' · ')}</div>`;
+  const href = bellLink(i);
+  const inner = parts.join(' · ');
+  return href
+    ? `<a class="bn-item bn-link" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`
+    : `<div class="bn-item">${inner}</div>`;
 }
 function renderBellPanel(){
-  const items = bellNew();
-  const today = dhakaYMD(Date.now());
-  const todayCount = items.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today).length;
-  const bd = items.filter(i => /bangladesh/i.test(i.country || ''));
-  const rest = items.filter(i => !/bangladesh/i.test(i.country || ''));
+  const items = bellNew().sort((x, y) => foundMs(y) - foundMs(x));
   if (!items.length) return `<div class="bn-empty">Nothing new since your last visit.</div>`;
-  let h = `<h4>Daily summary</h4><div class="bn-item"><span class="rc0">New since last look: <b>${items.length}</b></span> · <span class="rc3">Dated today: <b>${todayCount}</b></span></div>`;
-  h += `<h4>Bangladesh</h4>` + (bd.length ? bd.slice(0, 10).map(bellLine).join('') : `<div class="bn-empty">No new Bangladesh items.</div>`);
-  h += `<h4>Other new items</h4>` + (rest.length ? rest.slice(0, 15).map(bellLine).join('') : `<div class="bn-empty">No other new items.</div>`);
+  const bd = items.filter(bellIsBD);
+  const latest = items.slice(0, 10);
+  let h = `<h4>Latest 10 new items</h4>` + latest.map(bellLine).join('');
+  h += `<h4>Bangladesh</h4>`;
+  h += bd.length
+    ? bd.slice(0, 5).map(bellLine).join('')
+    : `<div class="bn-empty">Nothing new about Bangladesh.</div>`;
+  h += `<div class="bn-empty" style="margin-top:8px">New since last look: <span class="rc3"><b>${items.length}</b></span></div>`;
   return h;
 }
 // Keep the bell live: reload data every 5 minutes and refresh the badge (and the open panel).
