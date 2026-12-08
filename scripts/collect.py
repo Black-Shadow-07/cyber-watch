@@ -183,10 +183,13 @@ def parse_items(xml_bytes):
         }
 
 
-ATTACK_WORDS = [
-    "hack", "breach", "attack", "ransomware", "cyberattack", "cyber attack", "leak",
-    "ddos", "defac", "intrusion", "compromis", "malware", "espionage",
+# An English headline must contain one of these phrases to be kept (matched on the headline only).
+STRONG_PHRASES = [
+    "cyberattack", "cyber attack", "hacked", "breached", "data breach", "data breaches",
+    "ransomware attack", "DDoS attack",
 ]
+# If the headline contains one of these words, the item is dropped (policy and law stories).
+EXCLUDE_WORDS = ["sanctions", "lawmakers", "bill", "guidance", "warns"]
 
 
 def normal_date(pub, fallback):
@@ -198,10 +201,12 @@ def normal_date(pub, fallback):
         return fallback
 
 
-def is_attack(text):
-    """True if the English text mentions an attack word."""
-    text = text.lower()
-    return any(w in text for w in ATTACK_WORDS)
+def is_attack(title):
+    """True if an English headline names an attack and has no excluded word."""
+    t = title.lower()
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in EXCLUDE_WORDS):
+        return False
+    return any(re.search(r"\b" + re.escape(p.lower()) + r"\b", t) for p in STRONG_PHRASES)
 
 
 def translate(text, lang):
@@ -279,7 +284,7 @@ def main():
                     continue
                 seen.add(k)
                 known_titles.add(item["title"].lower())
-                if lang == "en" and not is_attack(item["title"] + " " + item["summary"]):
+                if lang == "en" and not is_attack(item["title"]):
                     continue
                 # Non-English items come from a search in their own language, so they are kept here
                 # and checked after translation.
@@ -294,7 +299,7 @@ def main():
     # Older items left in "pending" by earlier runs are moved to the page as well.
     store["incidents"] = [x for x in store["incidents"] if x.get("title")]
     for old in store.pop("pending", []):
-        if is_attack(old.get("title", "") + " " + old.get("impact", "")):
+        if is_attack(old.get("title", "")):
             new.insert(0, {"title": old["title"], "link": old.get("source", ""), "summary": old.get("impact", ""), "pub": "", "_date": old.get("date", ""), "lang": "en"})
 
     # Translate the short fields of non-English items (headline and first 300 characters of the summary).
