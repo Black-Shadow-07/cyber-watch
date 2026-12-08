@@ -32,6 +32,7 @@ header p{margin:4px 0 0;color:#dce8f8}
 .rpt{margin-bottom:0}
 .rpt h3{margin:0 0 10px;font-size:1.1rem;color:var(--ink)}
 .rpt ol{margin:0;padding:6px 18px 6px 34px;line-height:1.75;color:var(--ink)}
+.rpt .num{color:#7fd1ff;font-weight:700}
 .rpt-bar{margin-bottom:14px}
 .pager button.on{background:var(--active);border-color:#7fa2d6;color:var(--ink);font-weight:700;box-shadow:none}
 .pager button:disabled{opacity:.3;cursor:default}
@@ -458,7 +459,8 @@ function renderReport(){
   statsFor(items, period);
   const lines = reportLines(items, reportMode);
   rptText = [`*${title}* (${period})`, ...lines.map((l, n) => `${n + 1}. ${l}`)].join('\n');
-  const bodyLines = items.length ? lines.map(l => `<li>${esc(l)}</li>`).join('') : '<li>No incidents in this period yet.</li>';
+  // Numbers are coloured on screen only; the Text/Share copy keeps plain text (rptText above).
+  const bodyLines = items.length ? lines.map(l => `<li>${esc(l).replace(/\d+/g, '<span class="num">$&</span>')}</li>`).join('') : '<li>No incidents in this period yet.</li>';
   document.querySelectorAll('#reportBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === reportMode));
   document.getElementById('reports').innerHTML = `
 <section class="report rpt" id="rptBox">
