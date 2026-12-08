@@ -32,7 +32,11 @@ header p{margin:4px 0 0;color:#dce8f8}
 .rpt{margin-bottom:0}
 .rpt h3{margin:0 0 10px;font-size:1.1rem;color:var(--ink)}
 .rpt ol{margin:0;padding:6px 18px 6px 34px;line-height:1.75;color:var(--ink)}
-.rpt .num{color:#7fd1ff;font-weight:700}
+.rpt .num{color:var(--ink);font-weight:700}
+.rpt .cat-kind{color:#7fd1ff;font-weight:700}
+.rpt .cat-country{color:#9be39b;font-weight:700}
+.rpt .cat-org{color:#ffd166;font-weight:700}
+.rpt .cat-group{color:#ff9ec7;font-weight:700}
 .rpt-bar{margin-bottom:14px}
 .pager button.on{background:var(--active);border-color:#7fa2d6;color:var(--ink);font-weight:700;box-shadow:none}
 .pager button:disabled{opacity:.3;cursor:default}
@@ -173,7 +177,8 @@ function dhakaYMD(ms){
 function weekKey(ms){
   const [y, mo, d] = dhakaYMD(ms).split('-').map(Number);
   const dt = new Date(Date.UTC(y, mo - 1, d));
-  dt.setUTCDate(dt.getUTCDate() - ((dt.getUTCDay() + 6) % 7));
+  // Week starts on Sunday (Bangladesh calendar): Sunday = day 0.
+  dt.setUTCDate(dt.getUTCDate() - dt.getUTCDay());
   return dt.toISOString().slice(0, 10);
 }
 function monthKey(ms){ return dhakaYMD(ms).slice(0, 7); }
@@ -459,7 +464,17 @@ function renderReport(){
   const lines = reportLines(items, reportMode);
   rptText = [`*${title}* (${period})`, ...lines.map((l, n) => `${n + 1}. ${l}`)].join('\n');
   // Numbers are coloured on screen only; the Text/Share copy keeps plain text (rptText above).
-  const bodyLines = items.length ? lines.map(l => `<li>${esc(l).replace(/\d+/g, '<span class="num">$&</span>')}</li>`).join('') : '<li>No incidents in this period yet.</li>';
+  // Each list is coloured by what it holds: attack types, countries, institutions, groups.
+  const catOf = l => /^(Types of attack|Most common types):/.test(l) ? 'kind'
+    : /^Most affected countries:/.test(l) ? 'country'
+    : /^Most targeted institutions:/.test(l) ? 'org'
+    : /^Groups/.test(l) ? 'group' : null;
+  const fmtLine = l => {
+    const c = catOf(l), i = l.indexOf(': ');
+    if (c && i > 0) return esc(l.slice(0, i + 2)) + `<span class="cat-${c}">${esc(l.slice(i + 2))}</span>`;
+    return esc(l).replace(/\d+/g, '<span class="num">$&</span>');
+  };
+  const bodyLines = items.length ? lines.map(l => `<li>${fmtLine(l)}</li>`).join('') : '<li>No incidents in this period yet.</li>';
   document.querySelectorAll('#reportBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === reportMode));
   document.getElementById('reports').innerHTML = `
 <section class="report rpt" id="rptBox">
