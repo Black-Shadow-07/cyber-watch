@@ -205,8 +205,13 @@ STRONG_PHRASES = [
     "cyberattack", "cyber attack", "hacked", "breached", "data breach", "data breaches",
     "ransomware attack", "DDoS attack",
 ]
-# If the headline contains one of these words, the item is dropped (policy and law stories).
-EXCLUDE_WORDS = ["sanctions", "lawmakers", "bill", "guidance", "warns"]
+# If the headline contains one of these words, the item is dropped (non-cyber stories).
+EXCLUDE_WORDS = [
+    "sanctions", "lawmakers", "bill", "guidance", "warns",
+    "drone", "airspace", "missile", "border", "troops",
+    "airstrike", "warship", "submarine", "fighter jet",
+    "military exercise",
+]
 
 
 def normal_date(pub, fallback):
