@@ -88,7 +88,7 @@ a{color:#cfe0ff;word-break:break-all}
 <div class="wrap">
 <header>
 <div class="brand"><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2f5597" stroke="#ffffff" stroke-width="2.5"/><path d="M32 12 L48 18 V32 C48 42 41 49 32 53 C23 49 16 42 16 32 V18 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#ffffff">ACG</text></svg><h1>Cyber Watch</h1></div>
-<p>New Cyber Incidents Affecting Government &amp; Military Targets</p>
+<p>New Cyber Attacks Around the World</p>
 </header>
 
 <div class="bar noshot">
@@ -234,6 +234,7 @@ function cardInner(i){
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
 <tr><th>Date</th><td>${esc(i.date || i.found_at)}${i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : ''}</td></tr>
+${i.orig_title ? `<tr><th>Headline</th><td>${esc(i.title)}</td></tr><tr><th>Original headline</th><td>${esc(i.orig_title)}<span class="collected">${esc((i.lang || '').toUpperCase())}</span></td></tr>` : ''}
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>

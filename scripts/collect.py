@@ -1,9 +1,14 @@
 """Cyber Watch collector.
 
-Reads free cyber-news RSS feeds, keeps items that match government / military
-keywords, skips items already stored in data.json, pulls out the key fields
+Reads free cyber-news RSS feeds and Google News search feeds (English and
+other languages), keeps items about cyber attacks anywhere in the world,
+skips items already stored in data.json, translates the short fields of
+non-English items into English with LibreTranslate, pulls out the key fields
 (country, target, hacker group, impact) with simple rules, and appends new
-incidents. No API key needed. Runs on GitHub Actions three times a day.
+incidents. Runs on GitHub Actions three times a day.
+
+Optional: LIBRETRANSLATE_KEY (GitHub secret). Without it, non-English items
+are kept in their original language and are not translated.
 """
 
 import datetime as dt
@@ -20,7 +25,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data.json"
-KEYWORDS_FILE = ROOT / "scripts" / "keywords.json"
+
+LT_URL = os.environ.get("LIBRETRANSLATE_URL", "https://libretranslate.com/translate")
+LT_KEY = os.environ.get("LIBRETRANSLATE_KEY", "")
+MAX_TRANSLATIONS = 80  # per run, so a burst of foreign news cannot run up many calls
 
 FEEDS = [
     "https://www.bleepingcomputer.com/feed/",
@@ -36,7 +44,8 @@ FEEDS = [
     "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/spotlight/cybersecurity/rss.xml",
 ]
 
-# Google News search feeds catch stories from many publishers in one place.
+# Google News search feeds (English). The first 14 are the original government/military searches (kept as a backup);
+# the last 4 are general searches for all cyber attacks.
 # The time window comes from the BACKFILL_WINDOW env var (set by the workflow); default is the last 2 days.
 GN_QUERIES = [
     "government cyberattack",
@@ -53,12 +62,37 @@ GN_QUERIES = [
     "Pakistan government hackers",
     "Ukraine government cyberattack",
     "Ukraine military hackers",
+    "cyberattack",
+    "data breach",
+    "ransomware attack",
+    "hackers breach",
 ]
 
-def gn_url(query, window):
+# Google News searches in other languages: (search words, Google hl, gl, ceid, language code).
+# Each search uses words in its own language; results are translated to English before they are shown.
+ML_QUERIES = [
+    ("সাইবার হামলা", "bn", "BD", "BD:bn", "bn"),
+    ("হ্যাক তথ্য ফাঁস", "bn", "BD", "BD:bn", "bn"),
+    ("साइबर हमला", "hi", "IN", "IN:hi", "hi"),
+    ("हैकिंग डेटा लीक", "hi", "IN", "IN:hi", "hi"),
+    ("网络攻击", "zh-CN", "CN", "CN:zh-Hans", "zh"),
+    ("黑客攻击 数据泄露", "zh-CN", "CN", "CN:zh-Hans", "zh"),
+    ("サイバー攻撃", "ja", "JP", "JP:ja", "ja"),
+    ("ハッキング 情報漏えい", "ja", "JP", "JP:ja", "ja"),
+    ("هجوم سيبراني", "ar", "SA", "SA:ar", "ar"),
+    ("اختراق تسريب بيانات", "ar", "SA", "SA:ar", "ar"),
+    ("ciberataque", "es", "ES", "ES:es", "es"),
+    ("hackeo filtración de datos", "es", "ES", "ES:es", "es"),
+    ("cyberaanval", "nl", "NL", "NL:nl", "nl"),
+    ("hack datalek", "nl", "NL", "NL:nl", "nl"),
+]
+
+
+def gn_url(query, window, hl="en-US", gl="US", ceid="US:en"):
     q = f"{query} when:{window}"
     return "https://news.google.com/rss/search?" + urllib.parse.urlencode(
-        {"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+        {"q": q, "hl": hl, "gl": gl, "ceid": ceid})
+
 
 UA = {"User-Agent": "Mozilla/5.0 (cyber-watch collector)"}
 
@@ -140,12 +174,32 @@ def normal_date(pub, fallback):
         return fallback
 
 
-def matches(item, keywords):
-    """Keep an item only if it has both an attack word and a government/military target word."""
-    text = (item["title"] + " " + item["summary"]).lower()
-    has_attack = any(w in text for w in ATTACK_WORDS)
-    has_target = any(k.lower() in text for k in keywords)
-    return has_attack and has_target
+def is_attack(text):
+    """True if the English text mentions an attack word."""
+    text = text.lower()
+    return any(w in text for w in ATTACK_WORDS)
+
+
+def translate(text, lang):
+    """Translate one short text to English with LibreTranslate.
+
+    Returns (text, translated). On any failure the original text comes back unchanged.
+    """
+    if not text or lang == "en":
+        return text, False
+    if not LT_KEY:
+        return text, False
+    body = {"q": text, "source": lang, "target": "en", "format": "text", "api_key": LT_KEY}
+    try:
+        req = urllib.request.Request(
+            LT_URL, data=json.dumps(body).encode("utf-8"),
+            headers={**UA, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            out = json.loads(r.read().decode("utf-8")).get("translatedText", "")
+        return (out or text), bool(out)
+    except Exception as e:
+        print(f"translate failed ({lang}): {e}", file=sys.stderr)
+        return text, False
 
 
 def extract_fields(item):
@@ -166,11 +220,6 @@ def extract_fields(item):
             group = m.group(1).strip()
             break
 
-    impact_key = ""
-    sentence = next((s for s in re.split(r"(?<=[.!?])\s+", text) if any(w.lower() in s.lower() for w in IMPACT_WORDS)), "")
-    if sentence:
-        impact_key = sentence.strip()[:80]
-
     return {
         "country": country,
         "target": target,
@@ -183,16 +232,18 @@ def extract_fields(item):
 
 
 def main():
-    keywords = load_json(KEYWORDS_FILE, {}).get("keywords", [])
     store = load_json(DATA, {"incidents": [], "seen": []})
     seen = set(store.get("seen", []))
 
     window = os.environ.get("BACKFILL_WINDOW", "2d")
-    feeds = FEEDS + [gn_url(q, window) for q in GN_QUERIES]
-    known_titles = {x.get("title", "").lower() for x in store["incidents"]}
+    feeds = [(u, "en") for u in FEEDS]
+    feeds += [(gn_url(q, window), "en") for q in GN_QUERIES]
+    feeds += [(gn_url(q, window, hl, gl, ceid), lang) for q, hl, gl, ceid, lang in ML_QUERIES]
+    store_titles = {x.get("title", "").lower() for x in store["incidents"]}
+    known_titles = set(store_titles)
 
     new = []
-    for feed in feeds:
+    for feed, lang in feeds:
         try:
             for item in parse_items(fetch(feed)):
                 # Google News titles end with " - Publisher"; drop that part for matching and storage.
@@ -202,39 +253,65 @@ def main():
                     continue
                 seen.add(k)
                 known_titles.add(item["title"].lower())
-                if matches(item, keywords):
-                    new.append(item)
+                if lang == "en" and not is_attack(item["title"] + " " + item["summary"]):
+                    continue
+                # Non-English items come from a search in their own language, so they are kept here
+                # and checked after translation.
+                item["lang"] = lang
+                new.append(item)
         except Exception as e:  # keep going if one feed fails
             print(f"feed failed: {feed[:80]}: {e}", file=sys.stderr)
 
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
     run_time = now.strftime("%d %b %Y, %H:%M (Dhaka)")
 
-    # New matched items go straight onto the page (top of the list).
-    # Older items left in "pending" by earlier runs are checked against the same filter and moved too.
+    # Older items left in "pending" by earlier runs are moved to the page as well.
     store["incidents"] = [x for x in store["incidents"] if x.get("title")]
     for old in store.pop("pending", []):
-        if matches({"title": old.get("title", ""), "summary": old.get("impact", "")}, keywords):
-            new.insert(0, {"title": old["title"], "link": old.get("source", ""), "summary": old.get("impact", ""), "pub": "", "_date": old.get("date", "")})
-    fresh = []
+        if is_attack(old.get("title", "") + " " + old.get("impact", "")):
+            new.insert(0, {"title": old["title"], "link": old.get("source", ""), "summary": old.get("impact", ""), "pub": "", "_date": old.get("date", ""), "lang": "en"})
+
+    # Translate the short fields of non-English items (headline and first 300 characters of the summary).
+    translated = 0
+    attempted = 0
     for item in new:
+        if item.get("lang", "en") == "en" or attempted >= MAX_TRANSLATIONS:
+            continue
+        attempted += 1
+        item["orig_title"] = item["title"]
+        item["title"], ok1 = translate(item["title"], item["lang"])
+        item["summary"], ok2 = translate(item["summary"][:300], item["lang"])
+        translated += 1 if (ok1 or ok2) else 0
+
+    fresh = []
+    fresh_titles = set()
+    for item in new:
+        # After translation, the same story in another language may now match an existing or new title.
+        t = item["title"].lower()
+        if t in store_titles or t in fresh_titles:
+            continue
+        fresh_titles.add(t)
         fields = extract_fields(item)
-        fresh.append({
+        rec = {
             "found_at": run_time,
             "found_iso": now.astimezone(dt.timezone.utc).isoformat(),
             "date": item.get("_date") or normal_date(item["pub"], run_time),
             "title": item["title"],
             "source": item["link"],
+            "lang": item.get("lang", "en"),
             **fields,
-        })
-    store["incidents"] = fresh + store["incidents"]
+        }
+        if item.get("orig_title"):
+            rec["orig_title"] = item["orig_title"]
+        fresh.append(rec)
 
+    store["incidents"] = fresh + store["incidents"]
     store["seen"] = sorted(seen)[-2000:]
     store["last_run"] = run_time
     store["runs"] = (store.get("runs", []) + [now.astimezone(dt.timezone.utc).isoformat()])[-200:]
     store["last_new_count"] = len(fresh)
     DATA.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"new incidents added: {len(fresh)}")
+    print(f"new incidents added: {len(fresh)} (translated: {translated})")
 
 
 if __name__ == "__main__":
