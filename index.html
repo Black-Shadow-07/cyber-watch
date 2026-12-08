@@ -428,12 +428,13 @@ function renderDaily(){
   const today = dhakaYMD(Date.now());
   if (dailyMode === 'live'){
     // Live: incidents found after the last automatic run, up to the moment Live was clicked.
-    const liveItems = all.filter(i => { const t = foundMs(i); return t >= liveStart && t <= liveEnd; })
+    // No automatic run before the click means no window: never show the whole archive as "new".
+    const liveItems = !liveStart ? [] : all.filter(i => { const t = foundMs(i); return t >= liveStart && t <= liveEnd; })
                          .sort((a, b) => foundMs(b) - foundMs(a));
     dailyItems = liveItems.slice(0, 1);
     const period = liveStart ? `${fmtDhakaTime(liveStart)} – ${fmtDhakaTime(liveEnd)}` : fmtDhakaTime(liveEnd);
     statsFor(liveItems, period);
-    const emptyLive = liveStart ? 'No new news since ' + fmtDhakaTime(liveStart) : 'Not found';
+    const emptyLive = liveStart ? 'No new news since ' + fmtDhakaTime(liveStart) : 'No automatic run before ' + fmtDhakaTime(liveEnd);
     document.getElementById('reports').innerHTML = dailyItems.length ? dailyItems.map(cardWithCopy).join('') : `<div class="nothing">${emptyLive}</div>`;
     return dailyItems.length ? dailyItems.map(textOf).join('\n\n') : emptyLive;
   }
