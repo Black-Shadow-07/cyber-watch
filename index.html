@@ -58,6 +58,9 @@ button.on{background:var(--active);border-color:#7fa2d6}
 .plabel{text-align:center;color:#9ee6a0;font-size:1.15rem;font-weight:800;margin:6px 0 10px;letter-spacing:.3px}
 .plabel .pm{color:#7fd1ff}
 .plabel .pd{color:#7fd1ff}
+.status-line{text-align:center;color:var(--muted);font-size:.9rem;margin:6px 0 2px}
+.status-line .sd{color:#9ee6a0;font-weight:700}
+.status-line .sm{color:#7fd1ff;font-weight:700}
 .sub{margin:22px 0 4px;font-weight:700;color:#ffc857}
 .report{margin:14px 0 0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .report-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
@@ -210,12 +213,23 @@ const IMPACT_HINTS = ['FBI','warning','warns','hackers','hacker','artificial int
 // Country names and their adjective forms (Canada / Canadian), coloured like the Country row.
 const COUNTRY_PAIRS = [['Afghanistan','Afghan'],['Albania','Albanian'],['Algeria','Algerian'],['Argentina','Argentine'],['Armenia','Armenian'],['Australia','Australian'],['Austria','Austrian'],['Azerbaijan','Azerbaijani'],['Bangladesh','Bangladeshi'],['Belarus','Belarusian'],['Belgium','Belgian'],['Brazil','Brazilian'],['Bulgaria','Bulgarian'],['Canada','Canadian'],['Chile','Chilean'],['China','Chinese'],['Colombia','Colombian'],['Croatia','Croatian'],['Cyprus','Cypriot'],['Czech Republic','Czech'],['Denmark','Danish'],['Egypt','Egyptian'],['Estonia','Estonian'],['Finland','Finnish'],['France','French'],['Germany','German'],['Ghana','Ghanaian'],['Greece','Greek'],['Hungary','Hungarian'],['India','Indian'],['Indonesia','Indonesian'],['Iran','Iranian'],['Iraq','Iraqi'],['Ireland','Irish'],['Israel','Israeli'],['Italy','Italian'],['Japan','Japanese'],['Jordan','Jordanian'],['Kazakhstan','Kazakh'],['Kenya','Kenyan'],['Latvia','Latvian'],['Lebanon','Lebanese'],['Lithuania','Lithuanian'],['Malaysia','Malaysian'],['Mexico','Mexican'],['Morocco','Moroccan'],['Nepal','Nepali'],['Netherlands','Dutch'],['New Zealand','New Zealander'],['Nigeria','Nigerian'],['North Korea','North Korean'],['Norway','Norwegian'],['Pakistan','Pakistani'],['Philippines','Filipino'],['Poland','Polish'],['Portugal','Portuguese'],['Qatar','Qatari'],['Romania','Romanian'],['Russia','Russian'],['Saudi Arabia','Saudi'],['Serbia','Serbian'],['Singapore','Singaporean'],['Slovakia','Slovak'],['Slovenia','Slovenian'],['South Africa','South African'],['South Korea','South Korean'],['Spain','Spanish'],['Sri Lanka','Sri Lankan'],['Sweden','Swedish'],['Switzerland','Swiss'],['Syria','Syrian'],['Taiwan','Taiwanese'],['Thailand','Thai'],['Tunisia','Tunisian'],['Turkey','Turkish'],['Ukraine','Ukrainian'],['United Arab Emirates','Emirati'],['United Kingdom','British'],['United States','American'],['Vietnam','Vietnamese'],['Yemen','Yemeni']];
 const COUNTRY_WORDS = COUNTRY_PAIRS.flat();
-// "08 Dec 2026, 08:51 (Dhaka)" -> "08 Dec 2026, 8:51 AM (Dhaka)"
-function to12Hour(s){
-  return String(s).replace(/(\d{1,2}):(\d{2})\s*(\([^)]*\))?\s*$/, (m, h, mi, zone) => {
-    const hh = Number(h), ap = hh >= 12 ? 'PM' : 'AM';
-    return `${((hh + 11) % 12) + 1}:${mi} ${ap}${zone ? ' ' + zone : ''}`;
-  });
+// "Last update" line: the later of the last scheduled run and the last Live click.
+let lastScheduledMs = 0, lastLiveMs = 0;
+function parseLastRun(s){
+  const m = String(s || '').match(/(\d{1,2}) (\w{3}) (\d{4}), (\d{2}):(\d{2})/);
+  return m ? Date.parse(`${m[1]} ${m[2]} ${m[3]} ${m[4]}:${m[5]}:00 GMT+0600`) : NaN;
+}
+function stampHtml(ms){
+  const dp = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', year:'numeric'}).formatToParts(ms);
+  const tp = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true}).formatToParts(ms);
+  const wrap = parts => parts.map(p => p.type === 'literal' ? esc(p.value)
+    : (p.type === 'month' || p.type === 'dayPeriod') ? `<span class="sm">${esc(p.value)}</span>`
+    : `<span class="sd">${esc(p.value)}</span>`).join('');
+  return wrap(dp) + ', ' + wrap(tp) + ' <span class="sm">(Dhaka)</span>';
+}
+function updateLine(){
+  const ms = Math.max(lastScheduledMs || 0, lastLiveMs || 0);
+  document.getElementById('status').innerHTML = ms ? 'Last update: ' + stampHtml(ms) : '';
 }
 // Several coloured groups in one text: [[keys, cls], ...]. The first group that lists a word wins.
 function markMulti(text, groups){
@@ -632,7 +646,9 @@ document.getElementById('btnLatest').addEventListener('click', () => { dailyMode
 document.getElementById('btnLive').addEventListener('click', async () => {
   const btn = document.getElementById('btnLive');
   btn.textContent = 'Refreshing…';
+  lastLiveMs = Date.now();
   try { await load(); } catch (e) { /* keep current data if refresh fails */ }
+  updateLine();
   btn.textContent = 'Live (Refresh)';
   liveEnd = Date.now();
   liveStart = runs.filter(r => r <= liveEnd).pop() || 0;
@@ -659,7 +675,9 @@ async function load(){
   // Run times come from the collector's list; until that exists, use the times items were found.
   const runList = (data.runs && data.runs.length) ? data.runs : [...new Set((data.incidents || []).map(i => i.found_iso).filter(Boolean))];
   runs = runList.map(r => Date.parse(r)).filter(Number.isFinite).sort((a, b) => a - b);
-  document.getElementById('status').textContent = data.last_run ? `Last checked: ${to12Hour(data.last_run)}` : '';
+  const lastRunIso = (data.runs && data.runs.length) ? data.runs[data.runs.length - 1] : '';
+  lastScheduledMs = Date.parse(lastRunIso) || parseLastRun(data.last_run) || 0;
+  updateLine();
 }
 load()
   .then(() => render())
