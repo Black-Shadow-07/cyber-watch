@@ -903,16 +903,16 @@ function bellLine(i){
     : `<div class="bn-item">${inner}</div>`;
 }
 function renderBellPanel(){
-  const items = bellNew().sort((x, y) => foundMs(y) - foundMs(x));
-  if (!items.length) return `<div class="bn-empty">Nothing new since your last visit.</div>`;
-  const bd = items.filter(bellIsBD);
-  const latest = items.slice(0, 10);
-  let h = `<h4>Latest 10 new items</h4>` + latest.map(bellLine).join('');
+  const newCount = bellNew().length;            // arrived since the panel was last read
+  const sorted = [...all].sort((x, y) => foundMs(y) - foundMs(x));
+  if (!sorted.length) return `<div class="bn-empty">No news yet.</div>`;
+  const bd = sorted.slice(0, 50).filter(bellIsBD);
+  let h = `<h4>Latest 10 items</h4>` + sorted.slice(0, 10).map(bellLine).join('');
   h += `<h4>Bangladesh</h4>`;
   h += bd.length
     ? bd.slice(0, 5).map(bellLine).join('')
-    : `<div class="bn-empty">Nothing new about Bangladesh.</div>`;
-  h += `<div class="bn-empty" style="margin-top:8px">New since last look: <span class="rc3"><b>${items.length}</b></span></div>`;
+    : `<div class="bn-empty">Nothing recent about Bangladesh.</div>`;
+  h += `<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${newCount}</b></span></div>`;
   if (bellSaveFailed) h += `<div class="bn-empty" style="margin-top:6px;color:#ffb36b">Browser storage is blocked, so the count may return after a refresh.</div>`;
   return h;
 }
@@ -921,7 +921,11 @@ setInterval(async () => {
   try { await load(); } catch (e) { return; }
   updateBell();
   const panel = document.getElementById('bellPanel');
-  if (!panel.classList.contains('hidden')) panel.innerHTML = renderBellPanel();
+  if (!panel.classList.contains('hidden')) {
+    panel.innerHTML = renderBellPanel();   // shows the new items
+    bellSetSeen(Date.now());                // and counts them as read
+    updateBell();
+  }
 }, 5 * 60 * 1000);
 document.getElementById('bellBtn').addEventListener('click', (e) => {
   e.stopPropagation();
