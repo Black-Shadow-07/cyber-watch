@@ -262,6 +262,85 @@ def extract_fields(item):
     }
 
 
+# Words that appear in almost every attack headline; they do not tell two stories apart.
+GENERIC_WORDS = set("""
+cyber cyberattack cyberattacks attack attacks attacked attackers hack hacks hacked hacker hackers
+hacking breach breaches breached data security cybersecurity ransomware group groups claims claim
+says said new after over into from with that this have has been amid former its the and for
+""".split())
+
+
+def distinct_tokens(title):
+    """Words of a headline that can tell one story from another."""
+    return {w for w in re.findall(r"\w+", title.lower()) if len(w) > 2 and w not in GENERIC_WORDS}
+
+
+def same_story(a, b):
+    """Two headlines are one story when they share at least two distinctive words and most of them."""
+    if not a or not b:
+        return False
+    common = len(a & b)
+    return common >= 2 and common / len(a | b) >= 0.35
+
+
+def card_links(card):
+    links = list(card.get("sources") or [])
+    if not links and card.get("source"):
+        links = [card["source"]]
+    return links
+
+
+def source_total(card):
+    return card.get("source_count") or max(1, len(card_links(card)))
+
+
+def set_sources(card, links, total):
+    card["sources"] = links[:3]
+    card["source_count"] = total
+    card["status"] = f"Confirmed by {total} sources" if total >= 2 else "Reported"
+
+
+def add_link(card, link):
+    """Attach one more source report to an existing card (one incident, up to 3 links shown)."""
+    links = card_links(card)
+    if link and link in links:
+        return
+    if link:
+        links.append(link)
+    set_sources(card, links, source_total(card) + (1 if link else 0))
+
+
+def merge_card(keep, other):
+    links = card_links(keep)
+    for l in card_links(other):
+        if l and l not in links:
+            links.append(l)
+    set_sources(keep, links, source_total(keep) + source_total(other))
+
+
+def collapse(cards):
+    """Merge cards that describe the same story. Oldest card stays; input and output are newest first."""
+    kept = []
+    kept_tokens = []
+    by_title = {}
+    for card in reversed(cards):  # oldest first
+        t = card.get("title", "").lower()
+        toks = distinct_tokens(card.get("title", ""))
+        target = by_title.get(t)
+        if target is None:
+            for i, kt in enumerate(kept_tokens):
+                if same_story(toks, kt):
+                    target = kept[i]
+                    break
+        if target is None:
+            kept.append(card)
+            kept_tokens.append(toks)
+            by_title[t] = card
+        else:
+            merge_card(target, card)
+    return list(reversed(kept))
+
+
 def main():
     store = load_json(DATA, {"incidents": [], "seen": []})
     seen = set(store.get("seen", []))
@@ -270,9 +349,6 @@ def main():
     feeds = [(u, "en") for u in FEEDS]
     feeds += [(gn_url(q, window), "en") for q in GN_QUERIES]
     feeds += [(gn_url(q, window, hl, gl, ceid), lang) for q, hl, gl, ceid, lang in ML_QUERIES]
-    store_titles = {x.get("title", "").lower() for x in store["incidents"]}
-    known_titles = set(store_titles)
-
     new = []
     for feed, lang in feeds:
         try:
@@ -280,10 +356,9 @@ def main():
                 # Google News titles end with " - Publisher"; drop that part for matching and storage.
                 item["title"] = re.sub(r"\s+-\s+[^-]{2,60}$", "", item["title"]) if "news.google.com" in feed else item["title"]
                 k = item["link"] or item["title"]
-                if not k or k in seen or item["title"].lower() in known_titles:
+                if not k or k in seen:
                     continue
                 seen.add(k)
-                known_titles.add(item["title"].lower())
                 if lang == "en" and not is_attack(item["title"]):
                     continue
                 # Non-English items come from a search in their own language, so they are kept here
@@ -316,14 +391,23 @@ def main():
             item["orig_title"] = orig  # only when the headline really was translated
         translated += 1 if (ok1 or ok2) else 0
 
+    # Merge duplicates already stored (one card per incident, up to 3 links each).
+    store["incidents"] = collapse(store["incidents"])
+
     fresh = []
-    fresh_titles = set()
     for item in new:
-        # After translation, the same story in another language may now match an existing or new title.
+        # After translation, the same story in another language may now match a card.
+        # Look in this run's new cards first, then in the newest stored cards.
         t = item["title"].lower()
-        if t in store_titles or t in fresh_titles:
+        toks = distinct_tokens(item["title"])
+        card = None
+        for c in fresh + store["incidents"][:400]:
+            if c.get("title", "").lower() == t or same_story(toks, distinct_tokens(c.get("title", ""))):
+                card = c
+                break
+        if card is not None:
+            add_link(card, item["link"])
             continue
-        fresh_titles.add(t)
         fields = extract_fields(item)
         rec = {
             "found_at": run_time,
@@ -331,6 +415,9 @@ def main():
             "date": item.get("_date") or normal_date(item["pub"], run_time),
             "title": item["title"],
             "source": item["link"],
+            "sources": [item["link"]] if item["link"] else [],
+            "source_count": 1,
+            "status": "Reported",
             "lang": item.get("lang", "en"),
             **fields,
         }
