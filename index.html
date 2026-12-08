@@ -40,6 +40,8 @@ header p{margin:4px 0 0;color:#dce8f8}
 .rpt .tot-inc{color:#7fd1ff;font-weight:700}
 .rpt .tot-att{color:#ffd166;font-weight:700}
 .collected{color:var(--muted);font-size:.85rem;margin-left:12px}
+.grp-head{margin:20px 0 10px;padding:6px 0;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}
+.grp-head span{color:var(--muted);font-weight:400}
 .rpt-bar{margin-bottom:14px}
 .pager button.on{background:var(--active);border-color:#7fa2d6;color:var(--ink);font-weight:700;box-shadow:none}
 .pager button:disabled{opacity:.3;cursor:default}
@@ -381,7 +383,8 @@ function renderGroups(isWeek){
 
 function renderAll(){
   const items = all;
-  // Totals and the date line follow the view: this week (Sun to today), this month, or everything.
+  // Totals and the date line show the current week or month.
+  // Weekly and Monthly lists are split into groups: each week (Sunday start) or month has its own heading.
   const now = Date.now(), today = dhakaYMD(now);
   let shown, period;
   if (view === 'weekly'){
@@ -397,10 +400,33 @@ function renderAll(){
     period = periodOfItems(items);
   }
   statsFor(shown, period);
+
+  const grouped = view === 'weekly' || view === 'monthly';
+  const keyOf = i => !whenOf(i) ? 'none' : (view === 'weekly' ? weekKey(whenOf(i)) : monthKey(whenOf(i)));
+  const labelOf = k => {
+    if (k === 'none') return 'No date';
+    if (view === 'weekly') return `${fmtYMD(k)} – ${fmtYMD(ymdAdd(k, 6))}`;
+    const [y, m] = k.split('-').map(Number);
+    const last = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+    return `${fmtYMD(k + '-01')} – ${fmtYMD(last)}`;
+  };
+  const counts = {};
+  if (grouped) items.forEach(i => { const k = keyOf(i); counts[k] = (counts[k] || 0) + 1; });
+
   const size = pageSize();
   const page = pageSlice(items, size);
-  const pager = pagerHtml(items.length, size);
-  document.getElementById('reports').innerHTML = (page.length ? page.map(card).join('') : nothing()) + pager;
+  let html = '', prev = null;
+  page.forEach(i => {
+    if (grouped){
+      const k = keyOf(i);
+      if (k !== prev){
+        html += `<div class="grp-head">${esc(labelOf(k))} <span>· ${counts[k]} incidents</span></div>`;
+        prev = k;
+      }
+    }
+    html += card(i);
+  });
+  document.getElementById('reports').innerHTML = (page.length ? html : nothing()) + pagerHtml(items.length, size);
   pageCopyText = page.length ? page.map(textOf).join('\n\n') : 'Nothing found';
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
