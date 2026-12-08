@@ -220,12 +220,10 @@ function parseLastRun(s){
   return m ? Date.parse(`${m[1]} ${m[2]} ${m[3]} ${m[4]}:${m[5]}:00 GMT+0600`) : NaN;
 }
 function stampHtml(ms){
-  const dp = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', year:'numeric'}).formatToParts(ms);
-  const tp = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true}).formatToParts(ms);
-  // Date in green, time (with AM/PM and the zone) in blue.
-  const date = dp.map(p => p.type === 'literal' ? esc(p.value) : `<span class="sd">${esc(p.value)}</span>`).join('');
-  const time = tp.map(p => p.type === 'literal' ? esc(p.value) : `<span class="st">${esc(p.value)}</span>`).join('');
-  return date + ', ' + time + ' <span class="st">(Dhaka)</span>';
+  const date = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', year:'numeric'}).format(ms);
+  const time = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true}).format(ms);
+  // Whole date in green, whole time in blue; "(Dhaka)" stays plain.
+  return `<span class="sd">${esc(date)}</span>, <span class="st">${esc(time)}</span> (Dhaka)`;
 }
 function updateLine(){
   const ms = Math.max(lastScheduledMs || 0, lastLiveMs || 0);
