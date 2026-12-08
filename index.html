@@ -60,7 +60,7 @@ button.on{background:var(--active);border-color:#7fa2d6}
 .plabel .pd{color:#7fd1ff}
 .status-line{text-align:center;color:var(--muted);font-size:.9rem;margin:6px 0 2px}
 .status-line .sd{color:#9ee6a0;font-weight:700}
-.status-line .sm{color:#7fd1ff;font-weight:700}
+.status-line .st{color:#7fd1ff;font-weight:700}
 .sub{margin:22px 0 4px;font-weight:700;color:#ffc857}
 .report{margin:14px 0 0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .report-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
@@ -222,10 +222,10 @@ function parseLastRun(s){
 function stampHtml(ms){
   const dp = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', year:'numeric'}).formatToParts(ms);
   const tp = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true}).formatToParts(ms);
-  const wrap = parts => parts.map(p => p.type === 'literal' ? esc(p.value)
-    : (p.type === 'month' || p.type === 'dayPeriod') ? `<span class="sm">${esc(p.value)}</span>`
-    : `<span class="sd">${esc(p.value)}</span>`).join('');
-  return wrap(dp) + ', ' + wrap(tp) + ' <span class="sm">(Dhaka)</span>';
+  // Date in green, time (with AM/PM and the zone) in blue.
+  const date = dp.map(p => p.type === 'literal' ? esc(p.value) : `<span class="sd">${esc(p.value)}</span>`).join('');
+  const time = tp.map(p => p.type === 'literal' ? esc(p.value) : `<span class="st">${esc(p.value)}</span>`).join('');
+  return date + ', ' + time + ' <span class="st">(Dhaka)</span>';
 }
 function updateLine(){
   const ms = Math.max(lastScheduledMs || 0, lastLiveMs || 0);
