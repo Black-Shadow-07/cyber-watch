@@ -617,6 +617,38 @@ function cwPlace(name, i){
   const text = (i.title || '') + ' ' + (i.impact || '');
   return (CW_CITIES[name] || []).find(c => new RegExp('\\b' + c + '\\b', 'i').test(text)) || '';
 }
+// Plain text of one country's report, used by Copy text and Share.
+function cwText(key){
+  const name = CW_COUNTRIES[key];
+  const list = all.filter(i => i.country === name);
+  const week = list.filter(i => cwAgeDays(i) <= 7).length;
+  const month = list.filter(i => cwAgeDays(i) <= 30).length;
+  const groups = cwTally(list.map(i => i.group)).slice(0, 3).map(g => `${g[0]} (${g[1]})`).join(', ') || 'Not confirmed';
+  const types = cwTally(list.filter(i => i.target).map(i => cwTargetType(i.target))).map(t => `${t[0]} (${t[1]}) - ${CW_MOTIVE[t[0]]}`).join('; ') || 'Not confirmed';
+  const rows = list.slice().sort((a, b) => cwAgeDays(a) - cwAgeDays(b)).slice(0, 20).map(i => {
+    const parts = [i.date || (i.found_iso || '').slice(0, 10), i.target ? `${i.target} (${cwTargetType(i.target)})` : 'Target: Not confirmed'];
+    const place = cwPlace(name, i);
+    if (place) parts.push(`Place: ${place}`);
+    if (i.group) parts.push(i.group);
+    parts.push((i.impact || '').slice(0, 140));
+    return '- ' + parts.join(' | ');
+  });
+  return ['Cyber Watch - ' + name, 'Attacks this week: ' + week, 'Attacks this month: ' + month, 'Attacker groups: ' + groups, 'Target types: ' + types, '', 'Recent attacks (latest 20):', ...(rows.length ? rows : ['No attacks yet.']), '', 'Note: this is based only on past trends, not a certain forecast.'].join('\n');
+}
+document.getElementById('reports').addEventListener('click', async e => {
+  const t = e.target.closest('.cw-cpt, .cw-shr');
+  if (!t) return;
+  const text = cwText(t.dataset.cw);
+  if (t.classList.contains('cw-cpt')) {
+    try { await navigator.clipboard.writeText(text); t.textContent = 'Copied ✓'; }
+    catch (err) { t.textContent = 'Copy failed'; }
+    return;
+  }
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Cyber Watch', text }); t.textContent = 'Shared ✓'; return; }
+    await navigator.clipboard.writeText(text); t.textContent = 'Copied ✓';
+  } catch (err) { if (err && err.name === 'AbortError') { t.textContent = 'Share'; return; } t.textContent = 'Share failed'; }
+});
 function countryWatchHtml(key){
   const name = CW_COUNTRIES[key];
   const list = all.filter(i => i.country === name);
@@ -658,6 +690,7 @@ function countryWatchHtml(key){
     <h3><span class="k-country">${esc(name)}</span></h3>
     <div class="cw-part"><h4>Analysis</h4>${analysis}</div>
     <div class="cw-part"><h4>Prediction</h4>${prediction}<p class="cw-note">This is based only on past trends. It is not a certain forecast.</p></div>
+    <div class="foot card-foot"><button class="cpt cw-cpt" data-cw="${key}">Copy text</button><button class="shr cw-shr" data-cw="${key}">Share</button></div>
   </div>`;
 }
 
