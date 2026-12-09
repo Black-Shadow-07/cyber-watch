@@ -50,12 +50,14 @@ SECTORS = [
     ('Education', r'universit|school|college|student|edtech'),
 ]
 DATA_TYPES = [
-    ('Personal information', r'personal (?:data|information|details)|identity|addresses|family|customer data|records'),
-    ('Email addresses', r'email address|e-mail|emails'),
-    ('Payment / card / financial data', r'card|payment|bank account|financial|crypto'),
-    ('Phone numbers', r'phone number|mobile number|\bsms\b'),
-    ('Medical records', r'medical|health record|patient'),
-    ('Login credentials', r'password|credential|login|account access'),
+    ('Personal information', r'personal (?:data|information|details)|identity|addresses|family|customer (?:data|information|details|records)|user (?:data|information|details)|citizen|national id|\bnid\b|aadhaar|social security|\bpii\b|names? and|personal records|records'),
+    ('Email addresses', r'email address|e-mail|emails|email accounts|mailbox'),
+    ('Payment / card / financial data', r'card|payment|bank (?:account|details|data|records)|financial|crypto|transaction|account numbers|wallet|billing'),
+    ('Phone numbers', r'phone number|mobile number|contact numbers?|\bsms\b|whatsapp numbers?'),
+    ('Medical records', r'medical|health (?:record|data|information)|patient|test results|hospital records|prescription'),
+    ('Login credentials', r'password|credential|login|account access|usernames?|session tokens?|api keys?|two-factor|otp'),
+    ('Documents & internal files', r'documents?|internal (?:files|data|records|emails)|classified|confidential|files|secret'),
+    ('Source code & system data', r'source code|database|server data|system data|backup files|configuration'),
 ]
 
 PRECAUTIONS = {
