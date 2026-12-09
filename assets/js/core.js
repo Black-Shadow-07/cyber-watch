@@ -1,0 +1,186 @@
+// Shared helpers: escaping, pager, dates, card layout and card text. Loaded first.
+// Part of the Cyber Watch site; files are plain scripts loaded in order by index.html.
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAGE = 8;
+// Desktop shows 8 cards per page, phones 5. Arrows and numbered pages sit below the list.
+function pageSize(){ return window.matchMedia('(max-width:620px)').matches ? 5 : PAGE; }
+let curPage = 1;
+let numBlock = 0; // which block of 5 page numbers is showing; moves with the arrows only
+function pagerHtml(total, size){
+  const pages = Math.ceil(total / size);
+  if (pages <= 1) return '';
+  curPage = Math.min(Math.max(1, curPage), pages);
+  // ‹ and › go to the previous and next page; the numbers follow in blocks of 5.
+  numBlock = Math.floor((curPage - 1) / 5);
+  const from = numBlock * 5 + 1;
+  const to = Math.min(pages, from + 4);
+  let b = `<button class="pg-nav" data-dir="-1" aria-label="Previous page"${curPage <= 1 ? ' disabled' : ''}>&#8249;</button>`;
+  for (let i = from; i <= to; i++) b += `<button class="pg${i === curPage ? ' on' : ''}" data-p="${i}">${i}</button>`;
+  b += `<button class="pg-nav" data-dir="1" aria-label="Next page"${curPage >= pages ? ' disabled' : ''}>&#8250;</button>`;
+  return `<div class="pager">${b}</div>`;
+}
+function pageSlice(items, size){
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  if (curPage > pages) curPage = pages;
+  const from = (curPage - 1) * size;
+  return items.slice(from, from + size);
+}
+
+function hl(text, key, cls){
+  const t = String(text ?? '');
+  if (!key) return esc(t);
+  const i = t.indexOf(key);
+  if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + `<span class="k ${cls}">${esc(key)}</span>` + esc(t.slice(i + key.length));
+}
+function statusClass(st){
+  // Confirmed and Verified mean the same thing (checked by 2+ sources): both green.
+  // Claimed (a group's claim, not checked) is amber. Reported (one source) and anything else is blue.
+  const s = (st || '').split(' by ')[0];
+  return {Confirmed:'verified', Verified:'verified', Claimed:'claimed', Reported:'reported'}[s] || 'reported';
+}
+// Plain dates like "03 Dec 2026" are Dhaka dates; parse as UTC midnight so the day does not shift.
+function whenOf(i){
+  // Backfilled news without a publish date is not placed in any week or month.
+  if (i.backfill && !i.date) return 0;
+  const d = String(i.date || '');
+  const ms = /^\d{1,2} \w{3} \d{4}$/.test(d) ? Date.parse(d + ' UTC') : Date.parse(d);
+  return ms || Date.parse(i.found_at) || 0;
+}
+function dhakaYMD(ms){
+  return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Dhaka', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(ms));
+}
+function weekKey(ms){
+  const [y, mo, d] = dhakaYMD(ms).split('-').map(Number);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  // Week starts on Sunday (Bangladesh calendar): Sunday = day 0.
+  dt.setUTCDate(dt.getUTCDate() - dt.getUTCDay());
+  return dt.toISOString().slice(0, 10);
+}
+function monthKey(ms){ return dhakaYMD(ms).slice(0, 7); }
+
+// "Last update" line: the last scheduled run saved in data/status.json, the same for every visitor.
+let lastScheduledMs = 0;
+function parseLastRun(s){
+  const m = String(s || '').match(/(\d{1,2}) (\w{3}) (\d{4}), (\d{2}):(\d{2})/);
+  return m ? Date.parse(`${m[1]} ${m[2]} ${m[3]} ${m[4]}:${m[5]}:00 GMT+0600`) : NaN;
+}
+function stampHtml(ms){
+  const date = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', year:'numeric'}).format(ms);
+  const time = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true}).format(ms);
+  // Whole date in green, whole time in blue; "(Dhaka)" stays plain.
+  return `<span class="sd">${esc(date)}</span>, <span class="st">${esc(time)}</span> <b>(Dhaka)</b>`;
+}
+function updateLine(){
+  const ms = lastScheduledMs || 0;
+  document.getElementById('status').innerHTML = ms ? '<b>Last update:</b> ' + stampHtml(ms) : '';
+}
+// Several coloured groups in one text: [[keys, cls], ...]. The first group that lists a word wins.
+function markMulti(text, groups){
+  const t = String(text ?? '');
+  const map = new Map();
+  groups.forEach(([keys, cls]) => keys.filter(Boolean).forEach(k => { const lk = k.toLowerCase(); if (!map.has(lk)) map.set(lk, cls); }));
+  const list = [...map.keys()].sort((a, b) => b.length - a.length);
+  if (!list.length) return esc(t);
+  const re = new RegExp('\\b(?:' + list.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi');
+  let out = '', last = 0, m;
+  while ((m = re.exec(t))) {
+    out += esc(t.slice(last, m.index)) + `<span class="k ${map.get(m[0].toLowerCase())}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(t.slice(last));
+}
+const NC = '<span class="nc">Not confirmed</span>';
+// Up to 3 source links per incident, one per line. Older items have a single "source".
+function srcList(i){
+  const list = Array.isArray(i.sources) && i.sources.length ? i.sources : (i.source ? [i.source] : []);
+  return list.filter(u => /^https?:\/\//.test(u || '')).slice(0, 3);  // only web links are shown
+}
+// Stable key of a card: its first link (or title). Positions in the list change when new data arrives.
+const keyOfCard = i => (i.source || '') + '|' + (i.title || '');
+function card(i, selectable){
+  if (selectable) {
+    const key = esc(keyOfCard(i));
+    return `<div class="cell" data-sel="${key}">` + cardInner(i) + `<label class="sel-row"><input type="checkbox" class="sel-cb" data-sel="${key}"><span class="sel-box"></span><span class="sel-label">Select</span></label></div>`;
+  }
+  return `<div class="cell">` + cardInner(i) + `</div>`;
+}
+function cardInner(i){
+  return `
+<section class="report">
+<div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
+<table>
+<tr><th>Date</th><td>${i.date ? esc(i.date) : '<span class="nc">Date not confirmed</span>'}${i.backfill ? `<span class="collected">Added by backfill${i.found_iso ? ' on ' + esc(fmtYMD(dhakaYMD(Date.parse(i.found_iso)))) : ''}</span>` : (i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '')}</td></tr>
+<tr><th>Headline</th><td>${markMulti(i.title, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact']])}</td></tr>
+<tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
+<tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
+<tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
+${i.attacker ? `<tr><th>Attacker (claimed)</th><td><span class="k k-actor">${esc(i.attacker)}</span></td></tr>` : ''}
+<tr><th>Loss / impact</th><td>${markMulti(i.impact, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact']]) || NC}</td></tr>
+<tr><th>Source</th><td>${srcList(i).length ? srcList(i).map((u, k) => `<div style="margin:0 0 10px">${k + 1}. <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(srcLabel(u))}</a></div>`).join('') : '—'}</td></tr>
+</table>
+</section>`;
+}
+// Short label for a source link; the full address stays in the href.
+function srcLabel(u){
+  try {
+    const h = new URL(u).hostname.replace(/^www\./, '');
+    return h === 'news.google.com' ? 'Google News' : h;
+  } catch (e) { return u; }
+}
+function textOf(i){
+  return [
+    `*Cyber Watch*`,
+    `*Date:* ${i.date || i.found_at}`,
+    `*Headline:* ${i.title || '—'}`,
+    `*Country:* ${i.country || '—'}`,
+    `*Target:* ${i.target || '—'}`,
+    `*Hacked by:* ${i.group || '—'}`,
+    ...(i.attacker ? [`*Attacker (claimed):* ${i.attacker}`] : []),
+    `*Loss / impact:* ${i.impact || '—'}`,
+    `*Status:* ${i.status || 'Reported'}`,
+    `*Source:*\n${srcList(i).join('\n') || '—'}`
+  ].join('\n');
+}
+
+let all = [];
+let advisories = []; // warnings from authorities (FBI, CISA, NCSC, CERT-In, BGD e-GOV CIRT, ...); never counted as incidents
+let view = 'daily';      // daily | weekly | monthly | all | report | country | predict
+let dailyMode = 'latest'; // latest | live  (Daily only)
+
+// Period text for the stats box: "01 Dec 2026 – 07 Dec 2026"
+function fmtYMD(ymd){
+  return new Date(Date.parse(ymd + 'T00:00:00Z')).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric', timeZone:'UTC'});
+}
+function ymdAdd(ymd, n){
+  const d = new Date(Date.parse(ymd + 'T00:00:00Z'));
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function monthEnd(firstYmd){
+  const d = new Date(Date.parse(firstYmd + 'T00:00:00Z'));
+  d.setUTCMonth(d.getUTCMonth() + 1);
+  d.setUTCDate(0);
+  return d.toISOString().slice(0, 10);
+}
+function periodOfItems(items){
+  const days = items.map(i => whenOf(i)).filter(Boolean).map(dhakaYMD).sort();
+  if (!days.length) return '—';
+  return `${fmtYMD(days[0])} – ${fmtYMD(days[days.length - 1])}`;
+}
+function statsFor(items, period){
+  document.getElementById('sTotal').textContent = items.length;
+  document.getElementById('sAttacks').textContent = items.filter(i => statusClass(i.status) === 'verified').length;
+  // The time range shows on the line above the boxes.
+  // Month names and the dash get their own colours.
+  const styled = esc(period || '').replace(/([A-Za-z]{3})/g, '<span class="pm">$1</span>').replace('–', '<span class="pd">–</span>');
+  document.getElementById('statsLabel').innerHTML = items.length ? styled : '';
+}
+function nothing(){ return `<div class="nothing">Nothing found</div>`; }
+
+// Each Daily card gets its own Copy text / Copy as image buttons.
+let dailyItems = [];
+function cardWithCopy(i, idx){
+  return `<div class="cell">` + cardInner(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
+}

@@ -1,0 +1,207 @@
+"""Headline classifier: "incident", "advisory" or not wanted. Tested by tests/test_filter.py."""
+
+import re
+
+
+# An English headline must contain one of these phrases to be kept (matched on the headline only).
+STRONG_PHRASES = [
+    "cyberattack", "cyber attack", "hacked", "breached", "data breach", "data breaches",
+    "ransomware attack", "DDoS attack",
+]
+
+
+# If the headline contains one of these words, the item is dropped (non-cyber stories).
+EXCLUDE_WORDS = [
+    "sanctions", "lawmakers", "bill", "guidance", "warns",
+    "drone", "airspace", "missile", "border", "troops",
+    "airstrike", "warship", "submarine", "fighter jet",
+    "military exercise",
+]
+
+
+# "hacked" and "breached" alone are used in non-cyber stories ("hacked to death"), so they need a cyber word too.
+WEAK_PHRASES = {"hacked", "breached"}
+
+
+CYBER_CONTEXT_RE = re.compile(
+    r"\b(hackers?|hacking|cyber\w*|ransomware|breach\w*|websites?|sites?|servers?|systems?|databases?|data|"
+    r"accounts?|networks?|portals?|platforms?|pages?|channels?|telegram|facebook|emails?|phishing|malware|leaks?|leaked|"
+    r"banks?|apps?|groups?|claims?|government|police|military|army|ministry|agencies?|cameras?|devices?|computers?|phones?|"
+    r"securities|depository|telecom|hospitals?|universities|airline|airports?|post office|"
+    r"television|tv|broadcasts?|department|corporation|company|firm|cloud|vendor)\b", re.I)
+
+
+# Hacked used as a violent act or a non-cyber idiom
+NON_CYBER_RE = re.compile(
+    r"\bhacked (?:to death|to pieces|down|off|apart|up)\b|"
+    r"\bhacked (?:with|using) (?:a |an |the )?(?:machete|axe|knife|sword|dao|stick|rod)\b|"
+    r"\bbreached the (?:border|fence|wall|barrier)\b|"
+    r"\b(?:killed|shot|stabbed|murdered|slain|machete)\b", re.I)
+
+
+# Enough on its own to show the story is about cyber security (plurals and spellings included).
+CYBER_STRONG_RE = re.compile(
+    r"\bcyber[- ]?(?:attack|assault|breach|incident|intrusion|espionage|crime|criminal|threat|raid|offensive|hack)\w*|"
+    r"\bransom\s?ware\b|\bmalware\b|\bspyware\b|\bwiper\b|\binfostealer\w*|\bbotnets?\b|\bbackdoors?\b|\btrojans?\b|"
+    r"\bddos\b|\bdenial[- ]of[- ]service\b|\bphishing\b|\bsmishing\b|\bdata (?:breach|leak|theft|hack)\w*|"
+    r"\bhackers?\b|\bhacking\b|\bhacktivis\w*|\bhack(?:s)? (?:of|on|at|into)\b|\bdefac(?:ed|es|ing|ement)\b|"
+    r"\bthreat actors?\b|\bzero[- ]day\b|\bcredential (?:theft|stuffing)\b|\bunauthori[sz]ed access\b|"
+    r"\bsim[- ]swap\w*|\bcybercrim\w*|\bapt ?\d+\b|\bstate[- ](?:backed|sponsored) (?:hack|group|actor)\w*|"
+    r"\bhack(?:ed|s)?\b|\bdark ?web\b|\bleak sites?\b|\bsextortion\b|\b(?:online|cyber|digital|ai[- ]\w+) (?:fraud|scams?)\b|\bai[- ](?:powered |enabled |assisted |driven |run |linked )?(?:cyber)?attacks?\b|"
+    r"\bcyber[- ]?(?:alert|warning|advisory|safety|security|defen[cs]e)\w*|"
+    r"\b(?:cert-?in|cisa|ncsc|bgd e-?gov cirt|cirt|csirt|enisa)\b", re.I)
+
+
+# Only cyber when another cyber word is near: "hacked", "breach", "compromised", "leaked", "stolen", "exploited".
+CYBER_WEAK_RE = re.compile(
+    r"\bhacked\b|\bhacks\b|\bbreach(?:ed|es)?\b|\bcompromised?\b|\bleak(?:ed|s)?\b|\bstolen\b|\bstole\b|\bexploit(?:ed|s|ation)?\b|"
+    r"\bintrusion\b|\bencrypted\b|\bextortion\b|\bransom\b", re.I)
+
+
+CYBER_CONTEXT2_RE = re.compile(
+    r"\b(?:data|database|records|files|documents|emails?|e-mail|accounts?|passwords?|credentials|logins?|servers?|systems?|"
+    r"networks?|websites?|web ?sites?|portals?|sites?|apps?|platforms?|cloud|it|computers?|devices?|phones?|software|"
+    r"customers?|users?|patients?|personal|information|details|vulnerabilit\w*|flaws?|bugs?|patch\w*|online|digital|"
+    r"telegram|facebook|x account|social media|cameras?|leak site|dark web)\b", re.I)
+
+
+# Non-cyber uses: violence, idioms, physical attacks, everyday "hacks".
+NON_CYBER_V2_RE = re.compile(
+    r"\bhacked (?:to death|to pieces|down|off|apart|up)\b|\b(?:machete|axe|knife|sword|dao)\b|"
+    r"\b(?:life|growth|kitchen|travel|money|cleaning|beauty|productivity) hacks?\b|\bhacking cough\b|"
+    r"\bgrowth hack\w*|\bhack together\b|\bhackathons?\b|\bheart attack\b|\bpanic attack\b|\bshark attack\b|\bdog attack\b|\b(?:killed|shot|stabbed|murdered|slain)\b|"
+    r"\bbreached the (?:border|fence|wall|barrier|dam)\b", re.I)
+
+
+# Physical warfare words drop a story only when no strong cyber word is present.
+PHYSICAL_RE = re.compile(r"\b(?:missile|drones?|airstrikes?|air strikes?|bomb\w*|shelling|troops|artillery|terror attack|gunmen)\b", re.I)
+
+
+# Not an incident report, whatever else the headline says.
+NOT_NEWS_RE = re.compile(
+    r"\btips?\b|\bways to\b|\bchecklist\b|\bhow to (?:protect|check|stay|spot|avoid|prevent|keep|secure)\b|"
+    r"\bdocumentar\w*|\bfilm\b|\bmovie\b|\bthriller\b|\bepisode\b|\bpodcast\b|\bwebinar\b|\bbook\b|\breview:|\bquiz\b|"
+    r"\btop \d+\b|\bbest \w+ (?:software|tools?|apps?|managers?)\b|\bthe best\b|\bcourse\b|\btraining\b|\bdrills?\b|"
+    r"\bexercises?\b|\bsimulat\w*|\bwar ?games?\b|\bscenarios?\b|\btabletop\b|"
+    r"\bstocks? to (?:watch|buy)\b|\bmarket\b.{0,40}\b(?:grow\w*|reach\w*|cagr|forecast)\b|\bmarket (?:size|report)\b|\bto reach \$|"
+    r"\b(?:report|study|research|survey) (?:finds|shows)\b|\bcost of (?:a )?data breach\b|\bdata breach costs?\b|"
+    r"\battorneys? investigat\w*|\blawyers? investigat\w*|\blawsuit investigation\b|\bclass action investigation\b|"
+    r"\bdata breach\? (?:attorneys|lawyers)\b|\bopinion\b|\bop-ed\b|\bscholarship\b|\bawards?\b|"
+    r"\bguidelines?\b|\breforms?\b|\bbill (?:passed|to|would|aims)\b|\bpass\w* .{0,25}\bbill\b|\bnew law\b|\bordinance\b|"
+    r"\bregulators?\b|\bregulation\b|\bstrategy\b|\bbudget\b|\bfunding\b|\bfrom paying\b|\bban\w* .{0,60}\bpaying\b|"
+    r"\bset up a new\b|\bbolster\w*|\bprepare\w*|\bin case of\b|\bcan you trust\b|\bmachine-speed\b|"
+    r"\bpenetration test\w*|\bmicrofilm\b|\bfoil\w* (?:over )?[\d,]+\b|\battempts since\b|\blimit what they share\b|"
+    r"\bdata breaches (?:are|become|mount|grow)\b|\bdata breaches as\b|\bbeyond data breaches\b|\bgrow costlier\b|"
+    r"\bcreates? new risks?\b|\bgaps in\b|\bprotocols\b|\b(?:breach|data breach) wave\b|\bwave of data breaches\b|"
+    r"\bsurges? (?:fourfold|\d)|\brise \d+%|\brise in\b|\bfell in\b|\bnew ['‘]?norm['’]?\b|"
+    # policy, products, business news, research about attackers' tools, round-ups and market moves
+    r"\blaunch(?:es|ed)? (?:a |its |new |national |\w+ \d)|\bunveils?\b|\b(?:cyber|action|security|\d+-point) plan\b|"
+    r"\bnew powers\b|\bsanctions?\b|\bempanel\w*|\bceos? say|\brumou?rs?\b|\bmarket panic\b|\btask ?force\b|"
+    r"\bweighs?\b|\bnew agency\b|\bwho runs\b|\bthe year of\b|\btracking cyber\w*|\bhits? record\b|"
+    r"\bidentif(?:ies|ied) growing\b|\bright to\b|\bfreedom of expression\b|\black basic\b|\bare being targeted\b|"
+    r"\boutpace\b|\bcan (?:steal|encrypt|disable|read)\b|\bdismantles? (?:a |the )?botnet|\btakedown\b|\bsuspects? .{0,30}\bran\b|"
+    r"\bcaught in hacks\b|\bmore .{0,25}\b(?:firms|companies) targeted\b|\bgitex\b|\bcustom tool\b|\bfor as little as\b|"
+    r"\bsecurity concerns\b|\bbitcoin drops?\b|\bcrypto market\b|\bweakening\b", re.I)
+
+
+# Software flaws and patches: a warning, unless the headline also reports a breach of a named victim.
+VULN_RE = re.compile(r"\b(?:flaws?|vulnerabilit\w*|zero-?days?|cve-\d|patch\w*|kev\b|exploited (?:list|vulnerabilities))\b", re.I)
+
+
+# Softer signs of a general piece. They drop a headline only when it names no specific attack.
+SOFT_NOT_NEWS_RE = re.compile(
+    r"\bhow to\b|\bwhat (?:is|are|we found|can|to do)\b|\bwhat you (?:need|should)\b|\bexplain(?:ed|er|s)?\b|"
+    r"\bguide\b|\blessons?\b|\btakeaways?\b|\bsurges?\b|\bon the rise\b|\btrends?\b|\bpredictions?\b|\bconference\b|"
+    r"\bsummit\b|\bhere'?s what\b|\bcould a\b|\bhacking tools?\b|\bpostpones\b|\bseries\b|\bcolumn\b|\bresilien\w*", re.I)
+
+
+# Words that show a specific attack happened (used to tell an incident from a general warning).
+HAPPENED_RE = re.compile(
+    r"\b(?:hit|hits|struck|breached|stole|stolen|steal|steals|stealing|leaked|leaks|exposed|exposes|defaced|disrupt\w*|"
+    r"offline|outage|down|shut\w*|halt\w*|confirm\w*|disclos\w*|investigat\w*|probe\w*|claims?|claimed|compromis\w*|"
+    r"accessed|encrypted|took|taken|lost|loses|suffer\w*|affect\w*|impact\w*|victims?|knocked|crippled|paralys\w*|"
+    r"hijack\w*|wiped|deleted|publish\w*|dump\w*|sold|for sale|lists?|threaten\w*|detect\w*|says hackers|after (?:a |the )?(?:cyber|ransomware|hack|data))\b|"
+    r"\bhacked\b", re.I)
+
+
+# Authorities whose warnings go to the advisory list.
+AUTHORITY_RE = re.compile(
+    r"\b(?:fbi|cisa|nsa|ncsc|cert-?in|cert|csirt|cirt|bgd e-?gov|enisa|europol|interpol|acsc|asd|cccs|"
+    r"cyber (?:agency|centre|center|authority|security agency)|national cyber|police|govt|government|governments|"
+    r"ministry|regulator|central bank|bangladesh bank|btrc|ncsa|dhs|secret service|white house|microsoft|google)\b", re.I)
+
+
+WARN_RE = re.compile(
+    r"\b(?:warns?|warning|warned|alerts?|advisory|advisories|urges?|urged|cautions?|flags?|issues?|"
+    r"adds? .{0,70}catalog|patch(?:ing)? (?:now|immediately)|publishes|fingerprints|spots|threats?|asks?|tighten\w*|"
+    r"sounds? (?:another |an? )?alarm|logs|orders?)\b", re.I)
+
+
+# A named attack that already happened (keeps "X warns after its networks were hacked" as an incident).
+SPECIFIC_RE = re.compile(
+    r"\b(?:confirm\w*|detect\w*|investigat\w*|probe\w*|breached|stole|stolen|leaked|defaced|took|taken|set up|"
+    r"hacked|hacking of|hack of|after (?:a |the )?(?:cyber|data|hack|ransomware))\b|"
+    r"\b(?:cyber[- ]?attack|hack|breach|ransomware attack|attack) (?:on|at|against|hits?|targets?)\b|"
+    r"\b(?:data breach|cyber ?attack|hack)\s*:", re.I)
+
+
+ISSUERS = [("BGD e-GOV CIRT", r"bgd e-?gov|\bcirt\b"), ("Bangladesh Bank", r"bangladesh bank"), ("BTRC", r"\bbtrc\b"),
+           ("FBI", r"\bfbi\b"), ("CISA", r"\bcisa\b"), ("NSA", r"\bnsa\b"), ("NCSC", r"\bncsc\b"),
+           ("CERT-In", r"cert-?in\b"), ("Europol", r"europol"), ("Interpol", r"interpol"), ("ENISA", r"enisa"),
+           ("Microsoft", r"microsoft"), ("Google", r"google"), ("Police", r"\bpolice\b"),
+           ("Government", r"\bgov(?:ernmen)?t\b|\bministry\b|\bgovernments\b")]
+
+
+def advisory_issuer(title):
+    return next((name for name, pat in ISSUERS if re.search(pat, title, re.I)), "Other")
+
+
+def classify_headline(title):
+    """Return "incident", "advisory" or "" for one English headline."""
+    t = title.strip()
+    if NON_CYBER_V2_RE.search(t) and not re.search(r"\bhackers?\b|\bcyber", t, re.I):
+        return ""
+    strong = bool(CYBER_STRONG_RE.search(t))
+    weak = bool(CYBER_WEAK_RE.search(t)) and bool(CYBER_CONTEXT2_RE.search(t))
+    if not (strong or weak):
+        return ""
+    if re.search(r"\bhacked (?:to death|to pieces|off)\b|\bgrowth hack|\bhack together\b|\bhackathon", t, re.I):
+        return ""
+    if PHYSICAL_RE.search(t) and not re.search(r"\bcyber|\bhackers?\b|ransomware|malware|ddos|data breach", t, re.I):
+        return ""
+    if NOT_NEWS_RE.search(t):
+        return ""
+    named = any(m.group(1).lower() not in {"ai", "major", "massive", "large-scale", "global", "federal", "government", "suspected",
+                                             "new", "big", "next", "the", "a", "an", "any", "future", "possible", "cyber"}
+                for m in re.finditer(r"\b([A-Z][\w&.-]+) (?:cyber ?attack|cyber-attack|hack|data breach|ransomware attack)\b", t))
+    if SOFT_NOT_NEWS_RE.search(t) and not (named or SPECIFIC_RE.search(t) or re.search(
+            r"\b(?:hacked|breached|confirms?|ransomware attack on|cyber ?attack on)\b|"
+            r"\b(?:after|following) (?:a |the )?(?:[\w-]+ ){0,3}(?:cyber\w*|ransomware|hack\w*|data breach)", t, re.I)):
+        return ""
+    if VULN_RE.search(t) and not re.search(r"\bbreach\w*|\bstole|\bstolen|\bleak\w*|\bdata of\b|\bcustomers?\b|\bhacked\b", t, re.I):
+        return "advisory"
+    warns = bool(WARN_RE.search(t))
+    if warns:
+        m = SPECIFIC_RE.search(t)
+        # An authority warning "of a ransomware attack on schools" is still a warning; it becomes an incident only
+        # when the headline says something already happened (confirmed, stolen, hacked, ...).
+        specific = bool(m) and not re.search(r"(?i)\bof (?:an? )?(?:\w+[- ]){0,3}attacks? (?:on|at|against)\b", t)
+        if not specific and (AUTHORITY_RE.search(t) or not HAPPENED_RE.search(t)):
+            return "advisory"
+    return "incident"
+
+
+def is_attack(title):
+    """True if an English headline names an attack and has no excluded word."""
+    t = title.lower()
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in EXCLUDE_WORDS):
+        return False
+    if any(re.search(r"\b" + re.escape(p.lower()) + r"\b", t) for p in STRONG_PHRASES if p not in WEAK_PHRASES):
+        return True
+    weak = any(re.search(r"\b" + re.escape(p) + r"\b", t) for p in WEAK_PHRASES)
+    if not weak or NON_CYBER_RE.search(title):
+        return False
+    # "got hacked", "been hacked" and "hacked by ..." describe a hack of a company or service
+    if re.search(r"\b(?:been|got|was|were|has been|have been|hacked by)\b.{0,12}\b(?:hacked|breached)\b|\bhacked by\b", t):
+        return True
+    return bool(CYBER_CONTEXT_RE.search(title))

@@ -1,0 +1,164 @@
+"""Reading and writing the data files.
+
+All data lives in data/ at the top of the repository:
+
+    data/incidents.json      cards shown on the site (last KEEP_DAYS days by publish date)
+    data/advisories.json     warnings from authorities (kept one year)
+    data/status.json         last run time, recent run times, new-card count, per-feed counts
+    data/state.json          collector memory only, never loaded by the site: seen links, filter log
+    data/predictions.json    written by scripts/predict.py
+    data/archive/YYYY-MM.json   older cards, by publish month
+    data/archive/index.json     which archive months exist and how many cards each holds
+
+The site loads only incidents, advisories, status and predictions at start, and an archive month only
+when the dashboard needs it (index.json tells it which months exist, so it never asks for a missing file).
+A folder that still has the old single data.json is converted on the first run.
+"""
+
+import datetime as dt
+import json
+import re
+from pathlib import Path
+
+from .dates import publish_date
+from .merge import card_ids, link_id
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = ROOT / "data"
+ARCHIVE_DIR = DATA_DIR / "archive"
+INCIDENTS = DATA_DIR / "incidents.json"
+ADVISORIES = DATA_DIR / "advisories.json"
+STATUS = DATA_DIR / "status.json"
+STATE = DATA_DIR / "state.json"
+PREDICTIONS = DATA_DIR / "predictions.json"
+ARCHIVE_INDEX = ARCHIVE_DIR / "index.json"
+LEGACY_DATA = ROOT / "data.json"          # layout before 10 Dec 2026
+LEGACY_ARCHIVE = ROOT / "archive"
+
+KEEP_DAYS = 90
+KEEP_SEEN_DAYS = 400
+
+STATUS_KEYS = ("last_run", "last_new_count", "runs", "feed_stats")
+STATE_KEYS = ("seen", "filter_shadow")
+
+
+def load_json(path, default):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return default
+
+
+def write_json(path, obj):
+    """Write through a temporary file so a stopped run can never leave a half-written JSON file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+
+
+def load_store():
+    """Everything the collector works on, as one dict (incidents, advisories, status keys, state keys)."""
+    if not INCIDENTS.exists() and LEGACY_DATA.exists():
+        return _load_legacy()
+    store = {"incidents": load_json(INCIDENTS, {"incidents": []}).get("incidents", []),
+             "advisories": load_json(ADVISORIES, {"advisories": []}).get("advisories", [])}
+    store.update(load_json(STATUS, {}))
+    store.update(load_json(STATE, {"seen": {}}))
+    return store
+
+
+def save_store(store):
+    """Write the store back into its separate files and refresh the archive index."""
+    write_json(INCIDENTS, {"incidents": store.get("incidents", [])})
+    write_json(ADVISORIES, {"advisories": store.get("advisories", [])})
+    write_json(STATUS, {k: store[k] for k in STATUS_KEYS if k in store})
+    write_json(STATE, {k: store[k] for k in STATE_KEYS if k in store})
+    write_archive_index()
+
+
+def _load_legacy():
+    """Read the old layout (data.json, archive/ and predictions.json at the top) and move it into data/."""
+    store = load_json(LEGACY_DATA, {"incidents": [], "seen": {}})
+    if LEGACY_ARCHIVE.exists():
+        for f in LEGACY_ARCHIVE.glob("*.json"):
+            cards = load_json(f, {"incidents": []}).get("incidents", [])
+            if cards:
+                write_json(ARCHIVE_DIR / f.name, {"incidents": cards})
+            f.unlink()
+        LEGACY_ARCHIVE.rmdir()
+    old_pred = ROOT / "predictions.json"
+    if old_pred.exists():
+        old_pred.replace(PREDICTIONS)
+    save_store(store)
+    LEGACY_DATA.unlink()
+    return store
+
+
+def archive_files():
+    return sorted(f for f in ARCHIVE_DIR.glob("*.json") if re.fullmatch(r"\d{4}-\d{2}\.json", f.name))
+
+
+def load_archive():
+    """All archived cards, oldest month first."""
+    return [c for f in archive_files() for c in load_json(f, {"incidents": []}).get("incidents", [])]
+
+
+def write_archive_index():
+    """List the archive months that hold cards, so the site loads only files that exist."""
+    months = {}
+    for f in archive_files():
+        n = len(load_json(f, {"incidents": []}).get("incidents", []))
+        if n:
+            months[f.stem] = n
+        else:
+            f.unlink()  # an empty month file is never needed
+    write_json(ARCHIVE_INDEX, {"months": months})
+
+
+def archive_old(incidents, now):
+    """Keep news published in the last KEEP_DAYS days in incidents.json.
+
+    Older news goes to data/archive/YYYY-MM.json by PUBLISH month, not by the time it was collected.
+    Items without a readable publish date always stay live (never archived by guess).
+    """
+    cutoff = now.astimezone(dt.timezone.utc) - dt.timedelta(days=KEEP_DAYS)
+    keep, by_month = [], {}
+    for x in incidents:
+        pub = publish_date(x)
+        if pub is None or pub >= cutoff:
+            keep.append(x)
+        else:
+            by_month.setdefault(pub.strftime("%Y-%m"), []).append(x)
+    for month, items in by_month.items():
+        path = ARCHIVE_DIR / f"{month}.json"
+        existing = load_json(path, {"incidents": []})
+        titles = {x.get("title", "").lower() for x in existing["incidents"]}
+        links = {x.get("source", "") for x in existing["incidents"]}
+        for x in items:
+            if x.get("title", "").lower() not in titles and x.get("source", "") not in links:
+                existing["incidents"].append(x)
+                titles.add(x.get("title", "").lower())  # also guards against repeats inside this batch
+                links.add(x.get("source", ""))
+        write_json(path, existing)
+    return keep, sum(len(v) for v in by_month.values())
+
+
+def load_seen(store, today):
+    """Links already counted: {link id: first-seen date}. Older files stored full links in a list."""
+    raw = store.get("seen", {})
+    if isinstance(raw, list):
+        return {link_id(u): today for u in raw}
+    return dict(raw)
+
+
+def known_ids(store):
+    """Ids of every report on a stored card, live and archived, so none is counted twice."""
+    ids = set()
+    for card in store["incidents"] + load_archive():
+        ids |= card_ids(card)
+    return ids
+
+
+def window_days(window):
+    m = re.match(r"(\d+)d$", window.strip())
+    return int(m.group(1)) if m else 2

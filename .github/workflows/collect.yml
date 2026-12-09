@@ -29,6 +29,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check the rules
+        # Filter, extraction and merge tests; a failing rule change stops the run before any data is written.
+        run: python tests/run_all.py
+
       - name: Collect new incidents
         env:
           BACKFILL_WINDOW: ${{ github.event.inputs.window || '2d' }}
@@ -46,7 +50,7 @@ jobs:
           git config user.name "cyber-watch-bot"
           git config user.email "actions@users.noreply.github.com"
           save() {
-            git add data.json predictions.json archive/ 2>/dev/null || git add data.json predictions.json
+            git add -A data/
             git diff --cached --quiet && return 1
             git commit -q -m "Cyber Watch update $(date -u +%Y-%m-%dT%H:%MZ)"
           }

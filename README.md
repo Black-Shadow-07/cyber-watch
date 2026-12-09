@@ -1,12 +1,53 @@
 # Cyber Watch
 
-Automated report on new cyber attacks around the world, with a dashboard and a predictive-analysis page.
+Cyber attacks around the world, collected from news feeds about every 1 to 3 hours.
+Site: https://black-shadow-07.github.io/cyber-watch/
 
-- `scripts/collect.py` reads free cyber-news RSS feeds and Google News searches (English), keeps headlines that name an attack, merges reports of the same story into one card, and writes `data.json` (last 90 days) and `archive/YYYY-MM.json` (older news, by publish month).
-- `scripts/predict.py` reads `data.json` and `archive/` and writes `predictions.json` (trend and shares; no exact future counts).
-- `.github/workflows/collect.yml` runs both about every hour (GitHub may start a run a few minutes late). Run it by hand with a longer window (for example `20d`) to fill in older news.
-- `index.html` is the whole site; it reads `data.json`, `archive/` and `predictions.json`.
+## Run it on your own computer
+Python 3.10 or newer, nothing to install:
 
-To add a news source, add its RSS URL to `FEEDS` in `scripts/collect.py`. `data.json` also keeps `feed_stats` (items read, kept and any error per feed) from the last run.
+    python run.py              collect news, update predictions, open the site
+    python run.py --serve      only open the site
+    python run.py --collect    only collect and update predictions
+    python run.py --test       run the rule tests
 
-To run the site on your own PC, see `LOCAL-RUN.txt`.
+On Windows you can double-click `run-cyber-watch.bat`. Step-by-step guide (Bangla): `LOCAL-RUN.txt`.
+
+## Folders
+
+    index.html                 page markup only
+    assets/css/site.css        styles (palette as CSS variables)
+    assets/js/                 site scripts, loaded in this order:
+        rules.js               word lists, sectors and colours used by the site
+        core.js                helpers, pager, dates, card layout
+        views.js               Daily, Weekly, Monthly, Show all
+        report.js              Weekly/Monthly summaries, Warnings
+        dashboard.js           Dashboard, Bangladesh alert
+        country-watch.js       Country Watch
+        app.js                 page render and navigation
+        predict.js             Predictive Analysis cards
+        data.js                loading the data files
+        bell.js                notification bell
+        copy.js                select and copy menu
+        main.js                start
+    data/                      all data (written by the collector, read by the site)
+        incidents.json         cards on the site (last 90 days)
+        advisories.json        warnings from authorities (one year)
+        status.json            last run, run times, feed counts
+        state.json             collector memory (seen links, filter log); not loaded by the site
+        predictions.json       written by scripts/predict.py
+        archive/YYYY-MM.json   older cards by publish month; archive/index.json lists the months
+    scripts/
+        collect.py             entry point for one collection run
+        predict.py             predictions
+        cyberwatch/            collector modules: sources, classify, extract, merge, store, places, dates, collect
+    tests/                     filter (402 labelled headlines), extraction and merge tests: python tests/run_all.py
+    .github/workflows/collect.yml   scheduled run: tests, collect, predict, commit data/
+
+## How a headline is handled
+1. `classify.py` sorts it into incident, advisory (a warning from an authority) or not wanted.
+2. `extract.py` reads victim country, attacker country, target, group and impact from the headline.
+3. `merge.py` joins reports of the same story into one card and counts each link once.
+4. `store.py` saves the data files and moves cards older than 90 days into the archive.
+
+Change a rule, add the headline that showed the problem to `tests/filter_cases.json`, and run the tests.

@@ -1,0 +1,71 @@
+"""Run Cyber Watch on your own computer.
+
+    python run.py              collect news, update predictions, then open the site
+    python run.py --collect    only collect news and update predictions
+    python run.py --serve      only open the site (no collection)
+    python run.py --test       run the rule tests
+    python run.py --port 8080  use another port (default 8000)
+
+Needs only Python 3.10 or newer; no packages to install. Works the same on Windows, macOS and Linux.
+The site is served on http://127.0.0.1:<port>, so only this computer can open it.
+"""
+
+import argparse
+import functools
+import http.server
+import subprocess
+import sys
+import threading
+import webbrowser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def step(name, script):
+    print(f"\n== {name}")
+    code = subprocess.call([sys.executable, str(ROOT / script)], cwd=ROOT)
+    if code:
+        print(f"{name} stopped with code {code}")
+    return code == 0
+
+
+def collect():
+    ok = step("Collecting news", "scripts/collect.py")
+    step("Updating predictions", "scripts/predict.py")
+    return ok
+
+
+def serve(port):
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    url = f"http://127.0.0.1:{port}/"
+    print(f"\n== Site: {url}  (press Ctrl+C to stop)")
+    threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopped.")
+    finally:
+        server.server_close()
+
+
+def main():
+    p = argparse.ArgumentParser(description="Run Cyber Watch locally.")
+    p.add_argument("--collect", action="store_true", help="only collect news and update predictions")
+    p.add_argument("--serve", action="store_true", help="only open the site")
+    p.add_argument("--test", action="store_true", help="run the rule tests")
+    p.add_argument("--port", type=int, default=8000)
+    a = p.parse_args()
+    if sys.version_info < (3, 10):
+        sys.exit("Python 3.10 or newer is needed.")
+    if a.test:
+        sys.exit(subprocess.call([sys.executable, str(ROOT / "tests" / "run_all.py")], cwd=ROOT))
+    if not a.serve:
+        collect()
+    if not a.collect:
+        serve(a.port)
+
+
+if __name__ == "__main__":
+    main()

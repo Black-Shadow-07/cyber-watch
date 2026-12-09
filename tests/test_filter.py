@@ -1,6 +1,6 @@
 """Measure the headline classifier against labelled real headlines.
 
-Run: python scripts/test_filter.py [-v]
+Run: python tests/test_filter.py [-v]   (or all tests: python tests/run_all.py)
 Each case in filter_cases.json is [headline, expected kind, where it came from].
 """
 import json
@@ -8,8 +8,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-import collect as C  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from cyberwatch import classify as C  # noqa: E402
 
 cases = json.loads((Path(__file__).parent / "filter_cases.json").read_text(encoding="utf-8"))
 verbose = "-v" in sys.argv

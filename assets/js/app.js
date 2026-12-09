@@ -1,0 +1,97 @@
+// Page render and navigation: which view is shown, button handlers.
+// Part of the Cyber Watch site; files are plain scripts loaded in order by index.html.
+
+function render(){
+  setActive();
+  document.getElementById('searchBar').classList.toggle('hidden', !['weekly', 'monthly', 'all'].includes(view));
+  const isPredict = view === 'predict';
+  const isCountry = view === 'country';
+  document.getElementById('stats').classList.toggle('hidden', isPredict || isCountry);
+  document.getElementById('statsLabel').classList.toggle('hidden', isPredict || isCountry);
+  document.getElementById('foot').classList.toggle('hidden', isPredict || isCountry || view === 'daily' || view === 'report');
+  document.getElementById('predictNote').textContent = '';
+  // On Predictive analysis the disclaimer and "Last checked" line are hidden.
+  document.getElementById('disclaimer').classList.toggle('hidden', isPredict);
+  document.getElementById('status').classList.toggle('hidden', isPredict);
+  if (isPredict){
+    document.getElementById('reports').innerHTML = '';
+    const ps = predictions && predictions.sections || {};
+    const names = [['overall', 'Overall'], ['bangladesh', 'Bangladesh'], ['india', 'India'], ['myanmar', 'Myanmar']];
+    document.getElementById('predictNote').innerHTML = '<div class="cw-box">' + (predictions ? names.map(([k, l]) =>
+      `<h3 style="margin:14px 0 6px">${l}</h3>` + predictBlockHtml(ps[k])).join('')
+      : '<p style="margin:0">Predictions are not available yet.</p>') + '</div>';
+    return;
+  }
+  if (isCountry){
+    document.getElementById('reports').innerHTML = countryWatchHtml(cwSub);
+    return;
+  }
+  if (view === 'daily') renderDaily();
+  else if (view === 'report') renderReport();
+  else renderAll();
+  // Weekly, Monthly and Show all: two copy buttons (this page / all news). Daily keeps one.
+  const paged = view === 'weekly' || view === 'monthly' || view === 'all';
+  document.getElementById('copyPage').classList.toggle('hidden', !paged);
+  document.getElementById('searchBar').classList.toggle('hidden', !paged);
+  document.getElementById('copyText').textContent = paged ? 'Copy all news' : 'Copy text';
+}
+
+function replay(id){ const el = document.getElementById(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
+document.getElementById('q').addEventListener('input', () => { curPage = 1; render(); });
+function go(v){ view = v; curPage = 1; numBlock = 0; if (v === 'daily') dailyMode = 'latest'; document.querySelectorAll('.sel-cb:checked').forEach(cb => { cb.checked = false; const c = cb.closest('.cell'); if (c) c.classList.remove('selected'); }); updateSelFloat(); render(); replay('reports'); replay('stats'); }
+document.getElementById('btnDaily').addEventListener('click', () => go('daily'));
+document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
+document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));
+document.getElementById('btnAll').addEventListener('click', () => go('all'));
+document.getElementById('btnCountry').addEventListener('click', () => go('country'));
+document.getElementById('countryBar').addEventListener('click', e => {
+  const b = e.target.closest('.sub-btn'); if (!b) return;
+  cwSub = b.dataset.sub; render();
+});
+document.getElementById('btnReport').addEventListener('click', () => go('report'));
+document.getElementById('reportBar').addEventListener('click', e => {
+  const sub = e.target.closest('.rpt-sub');
+  if (sub) { reportMode = sub.dataset.m; render(); }
+});
+document.getElementById('reports').addEventListener('click', async e => {
+  const txt = e.target.closest('.rpt-text');
+  if (txt) {
+    try { await navigator.clipboard.writeText(rptText); txt.textContent = 'Copied ✓'; }
+    catch (err) { txt.textContent = 'Copy failed'; }
+    return;
+  }
+  const shr = e.target.closest('.rpt-share');
+  if (!shr) return;
+  try {
+    const canvas = await html2canvas(document.getElementById('rptBox'), {backgroundColor:'#1f3354', scale:2});
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    const file = new File([blob], 'cyber-watch-' + reportMode + '-summary.png', {type:'image/png'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      try { await navigator.share({files:[file], title:'Cyber Watch'}); shr.textContent = 'Shared ✓'; }
+      catch (err) { if (err && err.name === 'AbortError') { shr.textContent = 'Share'; return; } throw err; }
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    shr.textContent = 'Image saved ✓';
+  } catch (err) { shr.textContent = 'Share failed'; }
+});
+
+document.getElementById('btnPredict').addEventListener('click', () => go('predict'));
+document.getElementById('btnLatest').addEventListener('click', () => { dailyMode = 'latest'; render(); });
+document.getElementById('btnLive').addEventListener('click', async () => {
+  const btn = document.getElementById('btnLive');
+  btn.textContent = 'Refreshing…';
+  try { await load(); } catch (e) { /* keep current data if refresh fails */ }
+  updateLine();
+  btn.textContent = 'Live (Refresh)';
+  liveEnd = Date.now();
+  liveStart = liveEnd - 60 * 60 * 1000; // 1 hour before the click
+  dailyMode = 'live';
+  render();
+});
+
+document.getElementById('copyPage').addEventListener('click', () => openFmtMenu(pageItems, 'This page'));
+document.getElementById('copyText').addEventListener('click', () => openFmtMenu(viewItems, 'All news'));

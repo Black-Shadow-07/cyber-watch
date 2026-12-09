@@ -1,7 +1,8 @@
 """Predictive analysis for Cyber Watch.
 
-Reads data.json, groups duplicate reports of the same event, measures recent
-trends, and writes predictions.json. The site only reads that file.
+Reads data/incidents.json and data/archive/, counts one card as one event (the collector already
+merges reports of the same story), measures recent trends, and writes data/predictions.json.
+The site only reads that file.
 
 Rules (see the project plan):
 - No exact counts for future days. Only direction and a range.
@@ -13,9 +14,8 @@ import json, re, sys, datetime as dt
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / 'data.json'
-OUT = ROOT / 'predictions.json'
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cyberwatch.store import INCIDENTS, PREDICTIONS as OUT, load_archive, load_json, load_store, write_json  # noqa: E402
 
 MIN_MONTHS_FOR_TREND = 3       # below this, no trend is shown
 MIN_EVENTS_FOR_TREND = 20     # fewer separate events than this: too few to show a trend
@@ -179,10 +179,9 @@ def section(items, label):
     return out
 
 def main():
-    data = json.loads(DATA.read_text(encoding='utf-8'))
-    items = list(data.get('incidents', []))
-    for f in sorted((ROOT / 'archive').glob('*.json')):
-        items += json.loads(f.read_text(encoding='utf-8')).get('incidents', [])
+    if not INCIDENTS.exists():
+        load_store()  # converts an old single data.json into data/ first
+    items = list(load_json(INCIDENTS, {'incidents': []}).get('incidents', [])) + load_archive()
     # The same card can sit in two files (live and archive); count it once.
     seen_cards, unique = set(), []
     for i in items:
@@ -204,7 +203,7 @@ def main():
     for key, country in COUNTRIES.items():
         sub = items if country is None else [i for i in items if (i.get('country') or '') == country]
         result['sections'][key] = section(sub, country or 'Overall')
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
+    write_json(OUT, result)
     print('wrote', OUT.name, {k: (v['status'], v['events']) for k, v in result['sections'].items()})
 
 if __name__ == '__main__':
