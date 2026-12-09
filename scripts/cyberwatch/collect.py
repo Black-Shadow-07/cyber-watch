@@ -164,6 +164,6 @@ def main():
         shadow[k] = shadow[k][-300:]
     store["filter_shadow"] = shadow
     adv_cut = now.astimezone(dt.timezone.utc) - dt.timedelta(days=365)  # warnings are kept for a year
-    store["advisories"] = [a for a in advisories if (publish_date(a) or adv_cut) >= adv_cut][:300]
+    store["advisories"] = [a for a in advisories if (publish_date(a) or adv_cut) >= adv_cut][:1500]
     save_store(store)
     print(f"new incidents added: {len(fresh)}, advisories stored: {len(store['advisories'])}")

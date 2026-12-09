@@ -48,11 +48,17 @@ def load_json(path, default):
     return default
 
 
+# Big data files are written without indentation (about 15% smaller for visitors); small ones stay readable.
+READABLE = {"status.json", "predictions.json", "index.json"}
+
+
 def write_json(path, obj):
     """Write through a temporary file so a stopped run can never leave a half-written JSON file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    text = (json.dumps(obj, ensure_ascii=False, indent=2) if path.name in READABLE
+            else json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
+    tmp.write_text(text, encoding="utf-8")
     tmp.replace(path)
 
 
@@ -103,13 +109,37 @@ def load_archive():
     return [c for f in archive_files() for c in load_json(f, {"incidents": []}).get("incidents", [])]
 
 
+def status_kind(card):
+    """Confirmed (2+ sources or checked), Claimed, or Reported: the same three kinds the site shows."""
+    s = card.get("status") or ""
+    if s == "Claimed":
+        return "Claimed"
+    return "Confirmed" if s.startswith("Confirmed") or s == "Verified" else "Reported"
+
+
+def month_summary(cards):
+    """Counts the dashboard needs for a whole month without downloading the month file.
+    n/kinds: every card; nb/kinds_nb: without backfilled cards (the dashboard's backfill switch);
+    countries: cards per country."""
+    out = {"n": len(cards), "nb": 0, "kinds": {}, "kinds_nb": {}, "countries": {}}
+    for c in cards:
+        k = status_kind(c)
+        out["kinds"][k] = out["kinds"].get(k, 0) + 1
+        if not c.get("backfill"):
+            out["nb"] += 1
+            out["kinds_nb"][k] = out["kinds_nb"].get(k, 0) + 1
+        if c.get("country"):
+            out["countries"][c["country"]] = out["countries"].get(c["country"], 0) + 1
+    return out
+
+
 def write_archive_index():
-    """List the archive months that hold cards, so the site loads only files that exist."""
+    """List the archive months that hold cards, with their counts, so the site loads only what it needs."""
     months = {}
     for f in archive_files():
-        n = len(load_json(f, {"incidents": []}).get("incidents", []))
-        if n:
-            months[f.stem] = n
+        cards = load_json(f, {"incidents": []}).get("incidents", [])
+        if cards:
+            months[f.stem] = month_summary(cards)
         else:
             f.unlink()  # an empty month file is never needed
     write_json(ARCHIVE_INDEX, {"months": months})

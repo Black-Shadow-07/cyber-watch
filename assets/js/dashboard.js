@@ -61,20 +61,26 @@ function dshWithin(i, mode){
 // Loads one archive month on demand.
 // data/archive/index.json lists the months that have cards, so a month without news is never requested.
 let archiveIndex = null;
+// The index also holds each month's counts, so yearly numbers never need the big month files.
+async function dshLoadIndex(){
+  if (!archiveIndex) archiveIndex = (await getJson('data/archive/index.json', {months: {}})).months || {};
+  return archiveIndex;
+}
 async function dshLoadMonth(ym){
   if (dshArchive[ym]) return;
-  if (!archiveIndex) archiveIndex = (await getJson('data/archive/index.json', {months: {}})).months || {};
+  await dshLoadIndex();
   if (!archiveIndex[ym]) { dshArchive[ym] = []; return; }
   const d = await getJson(`data/archive/${ym}.json`, {incidents: []});
   dshArchive[ym] = d.incidents || [];
 }
-async function dshLoadYear(ym){
-  const y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
-  // The whole year, plus the months before it that the "last 12 months" timeline reaches.
-  const months = Array.from({ length: 12 }, (_, k) => `${y}-${String(k + 1).padStart(2, '0')}`);
-  for (let k = m; k < 12; k++) months.push(`${y - 1}-${String(k + 1).padStart(2, '0')}`);
-  await Promise.all(months.map(dshLoadMonth));
+// Cards of one calendar month: live cards (90 days) plus the archived part from the index summary.
+function dshLiveInMonth(ym){ return all.filter(i => (dshBackfillOn || !i.backfill) && whenOf(i) && monthKey(whenOf(i)) === ym); }
+function dshArchivedSummary(ym){
+  const m = archiveIndex && archiveIndex[ym];
+  if (!m) return { n: 0, kinds: {} };
+  return dshBackfillOn ? { n: m.n, kinds: m.kinds || {} } : { n: m.nb, kinds: m.kinds_nb || {} };
 }
+function dshMonthCount(ym){ return dshLiveInMonth(ym).length + dshArchivedSummary(ym).n; }
 function dshPeriodLabel(mode){
   if (dshPeriod !== 'live'){
     const [a, b] = dshMonthRange(dshPeriod);
@@ -92,7 +98,7 @@ function dshBuckets(mode){
       for (let k = 1; k <= 12; k++){
         const key = `${y}-${String(k).padStart(2, '0')}`;
         const first = new Date(Date.UTC(y, k - 1, 1));
-        out.push({ label: first.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), test: i => monthKey(whenOf(i)) === key });
+        out.push({ key, label: first.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), test: i => monthKey(whenOf(i)) === key });
       }
       return out;
     }
@@ -109,7 +115,7 @@ function dshBuckets(mode){
     for (let k = 11; k >= 0; k--){
       const first = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - k, 1));
       const key = first.toISOString().slice(0, 7);
-      out.push({ label: first.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), test: i => monthKey(whenOf(i)) === key });
+      out.push({ key, label: first.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), test: i => monthKey(whenOf(i)) === key });
     }
   } else {
     for (let k = 7; k >= 0; k--){
@@ -208,7 +214,7 @@ function dshThreatHtml(threeCountry){
 }
 
 
-// All news for the year: live data plus every loaded archive month, with the backfill switch applied.
+// Live cards plus any archive month that was loaded (the month picked in the period list), backfill switch applied.
 function dshYearPool(){
   const seen = new Set(), out = [];
   [...all, ...Object.values(dshArchive).flat()].forEach(i => {
@@ -256,8 +262,7 @@ function dshSection(key){
   if (key === 'timeline'){
     const b = dshBuckets(dsh.timeline);
     // All countries. Months older than the live 90 days come from the archive, so the 12-month view uses the year pool.
-    const pool = dsh.timeline === 'monthly' ? dshYearPool() : base;
-    const counts = b.map(x => pool.filter(x.test).length);
+    const counts = dsh.timeline === 'monthly' ? b.map(x => dshMonthCount(x.key)) : b.map(x => base.filter(x.test).length);
     const tl = dsh.timeline === 'monthly' ? (dshPeriod === 'live' ? 'last 12 months' : dshPeriod.slice(0, 4) + ' by month') : (dshPeriod === 'live' ? 'last 8 weeks' : dshMonthName(dshPeriod) + ' by week');
     const title = 'Attack timeline · all countries · <span class="dc-month">' + tl + '</span>';
     if (!counts.some(Boolean)) return { title, body: '<div class="dsh-empty">No attacks in this range.</div>', canvas: null };
@@ -279,11 +284,23 @@ function dshSection(key){
   }
   if (key === 'status'){
     const mode = (dshPeriod !== 'live' && dsh.status === 'weekly') ? 'monthly' : dsh.status;
-    const items = dshYearPool().filter(i => dshStatusInPeriod(i, mode));
-    const c = { Confirmed: 0, Claimed: 0, Reported: 0 };
-    items.forEach(i => { c[dshStatusKind(i)]++; });
-    const total = items.length;
     const yr = dshPeriod !== 'live' ? dshPeriod.slice(0, 4) : dhakaYMD(Date.now()).slice(0, 4);
+    const c = { Confirmed: 0, Claimed: 0, Reported: 0 };
+    let total = 0;
+    if (mode === 'yearly'){
+      // Live cards of the year one by one, archived months from their summary counts.
+      for (let m = 1; m <= 12; m++){
+        const ym = `${yr}-${String(m).padStart(2, '0')}`;
+        dshLiveInMonth(ym).forEach(i => { c[dshStatusKind(i)]++; total++; });
+        const a = dshArchivedSummary(ym);
+        Object.entries(a.kinds).forEach(([k, n]) => { c[k] = (c[k] || 0) + n; });
+        total += a.n;
+      }
+    } else {
+      const items = dshYearPool().filter(i => dshStatusInPeriod(i, mode));
+      items.forEach(i => { c[dshStatusKind(i)]++; });
+      total = items.length;
+    }
     const label = mode === 'weekly' ? dshPeriodLabel('weekly') : mode === 'monthly' ? dshPeriodLabel('monthly') : `<span class="dc-month">${yr}</span>`;
     const title = 'Verification status · ' + label;
     if (!total) return { title, body: '<div class="dsh-empty">No news in this period.</div>', canvas: null };
@@ -374,8 +391,8 @@ ${dshPickerHtml()}
 </div>
 </section>`;
   ['pie', 'timeline', 'country', 'ind', 'status'].forEach(dshDraw);
-  // The yearly status count needs the whole current year, so load it once and redraw that section
-  dshLoadYear(dhakaYMD(Date.now()).slice(0, 7)).then(() => { dshDraw('status'); dshDraw('timeline'); });
+  // Yearly status and the 12-month timeline use the small archive index; redraw them once it has arrived.
+  dshLoadIndex().then(() => { dshDraw('status'); dshDraw('timeline'); });
   window.scrollTo(0, scrollY);
 }
 
@@ -402,7 +419,7 @@ document.getElementById('reports').addEventListener('click', e => {
   dsh[sec] = b.dataset.m;
   dshDraw(sec);
 });
-// Month picker and backfill switch redraw all four sections; an archived month loads its year first
+// Month picker and backfill switch redraw every section; a past month loads only that month's file
 document.getElementById('reports').addEventListener('change', async e => {
   if (e.target.id === 'dshBackfill'){ dshBackfillOn = e.target.checked; dshDrawAll(); return; }
   if (e.target.id !== 'dshPeriod') return;
@@ -411,7 +428,7 @@ document.getElementById('reports').addEventListener('change', async e => {
   if (ym === 'live'){ dshLoading = false; dshDrawAll(); return; }
   dshLoading = true;
   dshDrawAll();
-  await dshLoadYear(ym);
+  await Promise.all([dshLoadIndex(), dshLoadMonth(ym)]);
   dshLoading = false;
   if (dshPeriod === ym) dshDrawAll();
 });
