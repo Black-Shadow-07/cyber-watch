@@ -51,102 +51,6 @@
     {
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "China-Linked Cybercrime Service Sells 1,000 Bot-Check Bypasses for as Little as $1",
-      "source": "https://hackread.com/china-cybercrime-service-1000-bot-check-bypasses/",
-      "sources": [
-        "https://hackread.com/china-cybercrime-service-1000-bot-check-bypasses/"
-      ],
-      "link_ids": [
-        "aad7b52fecd4"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "CloudSEK found a China-linked cybercrime service selling 1,000 bot-check bypasses for as little as $1. It lists 94 firms and targets 17 leading security systems.",
-      "impact_key": "",
-      "attacker": "China"
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Emerging ransomware gang uses custom tool to take out security software",
-      "source": "https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/",
-      "sources": [
-        "https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/"
-      ],
-      "link_ids": [
-        "5a0a59c355a3"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "Emperador",
-      "group_key": "Emperador",
-      "impact": "Emperador employs SystemKiller, which relies on fewer steps than usual to do its job, according to Symantec. The post Emerging ransomware gang uses custom tool to take out security software appeared first on CyberScoop .",
-      "impact_key": "ransomware",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Microsoft December Patch Tuesday covers 1,329 vulnerabilities, including two under active exploitation",
-      "source": "https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/",
-      "sources": [
-        "https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/"
-      ],
-      "link_ids": [
-        "089b2bbca6e3"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "Microsoft’s December Patch Tuesday addresses 1,329 vulnerabilities across its product lines, including two that the company says show signs of active exploitation, according to its Security Response Center. The release also fixes two vulnerabilities that were publicly known before the patch cycle. W",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "EU votes Wednesday on sanctions against Iran over French fridge hacks",
-      "source": "https://cyberscoop.com/eu-cyber-sanctions-iran-irgc-french-supermarket-refrigeration-hacks/",
-      "sources": [
-        "https://cyberscoop.com/eu-cyber-sanctions-iran-irgc-french-supermarket-refrigeration-hacks/"
-      ],
-      "link_ids": [
-        "5cd22c242d62"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "Iran",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "The sanctions are likely to include travel restrictions and asset freezes on three Iranian members of the Islamic Revolutionary Guard Corps identified in a French government report. The post EU votes Wednesday on sanctions against Iran over French fridge hacks appeared first on CyberScoop .",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "07 Dec 2026",
       "title": "Apereo hacks show how hard an experienced hacker can go with open-source AI tools",
       "source": "https://cyberscoop.com/crowdstrike-apereo-hacks-open-source-ai-tools/",
@@ -189,128 +93,6 @@
       "group": "",
       "group_key": "",
       "impact": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and test out new features. Experts say the incident, which saw",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "12 Nov 2026",
-      "title": "Who Runs the Ransomware Group Qilin?",
-      "source": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
-      "sources": [
-        "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/"
-      ],
-      "link_ids": [
-        "8cdc4a0f74c8"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "Qilin",
-      "group_key": "Qilin",
-      "impact": "The cybercrime group Qilin has emerged as the world's most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and the administrator of Qilin has made a few key missteps over",
-      "impact_key": "ransomware",
-      "attacker": "Russia"
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "03 Nov 2026",
-      "title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies",
-      "source": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/",
-      "sources": [
-        "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/"
-      ],
-      "link_ids": [
-        "3b6a51103bfa"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and conducts advertising fraud. Experts involved in the takedown s",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "19 Oct 2026",
-      "title": "Feds Suspect Ransom Negotiator Ran ShinyHunters Extortion Site",
-      "source": "https://krebsonsecurity.com/2026/10/feds-suspect-ransom-negotiator-ran-shinyhunters-extortion-site/",
-      "sources": [
-        "https://krebsonsecurity.com/2026/10/feds-suspect-ransom-negotiator-ran-shinyhunters-extortion-site/"
-      ],
-      "link_ids": [
-        "5f2037864b2f"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "US",
-      "target": "",
-      "target_key": "",
-      "group": "ShinyHunters",
-      "group_key": "ShinyHunters",
-      "impact": "U.S. federal investigators pursuing the ShinyHunters hacking group that recently stole highly sensitive data from the FBI have identified executives at two different ransomware negotiation firms who maintained unusually close relations with the extortion group, KrebsOnSecurity has learned. Sources c",
-      "impact_key": "ransomware",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "UK Government Unveils National Cyber Action Plan to Combat AI-Enabled Cyberattacks",
-      "source": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1NSVVqUFRPVDZYWmxjU1VCb0hMZzk1czRaZWdtbE5VNjUza1dZdl9fcUVBOUI4eHJLR2dyaFE5SlNrS09CMm1pbHZVZTFXbHJsd1hOU3hyRUprRms1SVdFZmxhaVRPUEl1NUhYLXI0Z050bUQyN2J1TDVQa9IBgAFBVV95cUxObFhQSG9pVHhEQnE5X2VSR2daaTdTeC1DVFFqVnZndHEzUF9TSUZDUHJxMW9TUkF4RFpFcDVFR2dFUnZUSzNPMFJZYVdhMUtrRndMbzJ6R2FRc0IyRXZrcmtBVlBoSGdCcjAwZlBsaUUtNTQwalI4TzljbWQtbVpGMA?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMie0FVX3lxTE1NSVVqUFRPVDZYWmxjU1VCb0hMZzk1czRaZWdtbE5VNjUza1dZdl9fcUVBOUI4eHJLR2dyaFE5SlNrS09CMm1pbHZVZTFXbHJsd1hOU3hyRUprRms1SVdFZmxhaVRPUEl1NUhYLXI0Z050bUQyN2J1TDVQa9IBgAFBVV95cUxObFhQSG9pVHhEQnE5X2VSR2daaTdTeC1DVFFqVnZndHEzUF9TSUZDUHJxMW9TUkF4RFpFcDVFR2dFUnZUSzNPMFJZYVdhMUtrRndMbzJ6R2FRc0IyRXZrcmtBVlBoSGdCcjAwZlBsaUUtNTQwalI4TzljbWQtbVpGMA?oc=5",
-        "https://news.google.com/rss/articles/CBMibEFVX3lxTE03R1ozUVhxbFYzczY0LWIyNHY1SGVBNlVsNVlIVzRXa0dJcmMxa0x5NmpSaEZGYVE5ZjJ4WXBab25FSDBuWFhOX2o0d1NfalpTVWxvTDVnUDRWOUdHSEZNSzFTRDRNVDlGM1JtZdIBckFVX3lxTFBYa2ZnMTVYQ3hiZ2VoZTZHeGUxMmRjNWZsTk9DZG5kelZxSDVwYTlYdTBfMl95Q0Q5R21HWURPY2xPQVJWQ2ZQT3ZfVktQZ0tlU3dDd0Z2WjBLaDl5OGZBdnlPTFJTY2tJYVY2VW5BZzJjQQ?oc=5"
-      ],
-      "link_ids": [
-        "4710e80eeef1",
-        "49c38eb4f589"
-      ],
-      "source_count": 2,
-      "status": "Confirmed by 2 sources",
-      "lang": "en",
-      "country": "UK",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "South Korea Weighs Security Office Upgrade, New Agency Amid Hacking Response Confusion",
-      "source": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1MeWpVZlR1a2hwdW1laDRvUlhXcDRWZHp4RHJQV2wySlF6M0NnM3hFRkZiODB3WWpDbERsbG93NHcxemlFaHhIWjZCMA?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1MeWpVZlR1a2hwdW1laDRvUlhXcDRWZHp4RHJQV2wySlF6M0NnM3hFRkZiODB3WWpDbERsbG93NHcxemlFaHhIWjZCMA?oc=5"
-      ],
-      "link_ids": [
-        "2432dfd75fa9"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "South Korea",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
       "impact_key": "",
       "attacker": ""
     },
@@ -390,54 +172,6 @@
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
-      "title": "Cyberattacks, spying and an AI shield: Why Iran is at the centre of Britain’s security concerns",
-      "source": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNHpGXzlpNi12WDhEUUZBZzFhdFBzdEpZN184dnRmaHdKbnBXS2tWQXpsMUlGZHUzSk5FUXV6U2xRMTRxQUZKQ3c0eUdwM1VMWnQwaGt6bzlJczdIeEhPd0JLbTFHSTVMeG9zMUgzWldDNXVNeVNZTmQ0X0tkZEFnajRRWnlvWlRqZzlDUy1CbGItV0hoN05YaFNkeE5kdlpwSWZnR09JT2Ffa19xRk42ZjN0LU1oV3ZDOC1CWlBVOUQ4QXY3Mnh6Mk95Nk5qbnNNYzVv0gHmAUFVX3lxTE9SRkppaGVvZzBVYkxSelQxNmF6RG9qVFNVSzF6bUtSb2s1S0lrXzVpWU5VaFFhbUsteHkxWW8xM0ZibFJxNUxtMklyUDV1WUpaazJfN3NMM19uM1BaYWZoaWVpckZtXzdmNzhGYXQ0dXBGM3FOZXVpWjNFcG5kX2J6aUVHMW1JR3hRdjNkZXBydEpUeGFhUVpmdTZuRzdYX2JWQ2FESEU4SUVpYXpfUDRMT2hYWjVLazJjc1VDZC1yRkFCQ3NzYUItb0JPeVR3Zkg1enk5czM2SjZyV0d5cGJzZUhfcG1n?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNHpGXzlpNi12WDhEUUZBZzFhdFBzdEpZN184dnRmaHdKbnBXS2tWQXpsMUlGZHUzSk5FUXV6U2xRMTRxQUZKQ3c0eUdwM1VMWnQwaGt6bzlJczdIeEhPd0JLbTFHSTVMeG9zMUgzWldDNXVNeVNZTmQ0X0tkZEFnajRRWnlvWlRqZzlDUy1CbGItV0hoN05YaFNkeE5kdlpwSWZnR09JT2Ffa19xRk42ZjN0LU1oV3ZDOC1CWlBVOUQ4QXY3Mnh6Mk95Nk5qbnNNYzVv0gHmAUFVX3lxTE9SRkppaGVvZzBVYkxSelQxNmF6RG9qVFNVSzF6bUtSb2s1S0lrXzVpWU5VaFFhbUsteHkxWW8xM0ZibFJxNUxtMklyUDV1WUpaazJfN3NMM19uM1BaYWZoaWVpckZtXzdmNzhGYXQ0dXBGM3FOZXVpWjNFcG5kX2J6aUVHMW1JR3hRdjNkZXBydEpUeGFhUVpmdTZuRzdYX2JWQ2FESEU4SUVpYXpfUDRMT2hYWjVLazJjc1VDZC1yRkFCQ3NzYUItb0JPeVR3Zkg1enk5czM2SjZyV0d5cGJzZUhfcG1n?oc=5"
-      ],
-      "link_ids": [
-        "7e9951306758"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "UK",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "From JPMorgan to Nestle: Tracking Cyberattacks and Outages",
-      "source": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA3VTdqTEhpRklXQXJPZFdKaS1lMUYyU19Zck1meVZqZUxQSW8xZW54cXhMWWh3ZHZ0MWhQT1RiWTVNd2owRjJ5eGJUY25kNXdRS1ZMMDlFOHZWSEJJUk9qSlN4RWZpWThuc3V2OUFCaEUzOGdyclRJZmxFcDhwdw?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMifkFVX3lxTFA3VTdqTEhpRklXQXJPZFdKaS1lMUYyU19Zck1meVZqZUxQSW8xZW54cXhMWWh3ZHZ0MWhQT1RiWTVNd2owRjJ5eGJUY25kNXdRS1ZMMDlFOHZWSEJJUk9qSlN4RWZpWThuc3V2OUFCaEUzOGdyclRJZmxFcDhwdw?oc=5"
-      ],
-      "link_ids": [
-        "e140e366777f"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "outage",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
       "title": "Hargreaves Lansdown cyber attack sees 'some client data obtained'",
       "source": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdFgxSF9qeTAteWhwcTd0akJ6TjN5WHlnMGk5bmVSUmJkTk4xTDRPTzVzY1NybFgzNFp5YnJkdUNnQkRnOHlyWGRuZ2JhSXdhcUVSanktbWdFQ1g0OWFjQ3E0aVZidld3OWNjWDd3cWtsZXNzc3dIUGRWNHZCZVhra0lRRTJ3WDNEcFBrQjBJX1gzaEVMX2FVWHp5RTBpVWJiRGEw?oc=5",
       "sources": [
@@ -450,78 +184,6 @@
       ],
       "source_count": 2,
       "status": "Confirmed by 2 sources",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "JPMorgan, Binance and more: Tracking cyberattacks and outages across the world | World News",
-      "source": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPeTF0V1RTQVVldEFkYk84QnFZb2VienNIZUo0NFRmdUdEZzFxdEFlVE42SFhFVGN2STQwQWFUa0lvSV95bU9ER1RNS2pEbzhZb2VlRVlHT2VtTDNaVnJuTmhtaWszeElSaXV0Z3BlZklQTk1hOXMyRWdMOWFRNTZlUENkRGFOcGNOc2hLWUQwQk90eTVTNWVEN2Y3MWFxMHU3RDlrN3dsVVdNMHRNNklSRnVkM1czSWNBbmFCRWlNTHNQRlMzYkMzYWFhcXB2NXlVcDJIbmtn0gHbAUFVX3lxTFBobkVLVXQyVTVPeUF4N2dhbUhIaEhLUW9uVDdxdUFaTXFaZi1nY1puVlpidWlVYnB6VEZPV0tlX2IyVVJpaFBBNVNJdXpUTW9JbGlVQUFSNWpkZ1hJSUhRdEhIX3p2WEJnYVhkZG1rZzJDYktrZjBVVUdmdWtySzluUklhVzY4U0V2SmpyNWhub09PckZLVU5NV0g2QW5Scm16dm1kWS04eTNiRW1aemJvUGVxOHl4aDZIMmlpZGJfNXV6aEpvVFFvaTlCbkMzNjdXbno4ZVBhNThmOA?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPeTF0V1RTQVVldEFkYk84QnFZb2VienNIZUo0NFRmdUdEZzFxdEFlVE42SFhFVGN2STQwQWFUa0lvSV95bU9ER1RNS2pEbzhZb2VlRVlHT2VtTDNaVnJuTmhtaWszeElSaXV0Z3BlZklQTk1hOXMyRWdMOWFRNTZlUENkRGFOcGNOc2hLWUQwQk90eTVTNWVEN2Y3MWFxMHU3RDlrN3dsVVdNMHRNNklSRnVkM1czSWNBbmFCRWlNTHNQRlMzYkMzYWFhcXB2NXlVcDJIbmtn0gHbAUFVX3lxTFBobkVLVXQyVTVPeUF4N2dhbUhIaEhLUW9uVDdxdUFaTXFaZi1nY1puVlpidWlVYnB6VEZPV0tlX2IyVVJpaFBBNVNJdXpUTW9JbGlVQUFSNWpkZ1hJSUhRdEhIX3p2WEJnYVhkZG1rZzJDYktrZjBVVUdmdWtySzluUklhVzY4U0V2SmpyNWhub09PckZLVU5NV0g2QW5Scm16dm1kWS04eTNiRW1aemJvUGVxOHl4aDZIMmlpZGJfNXV6aEpvVFFvaTlCbkMzNjdXbno4ZVBhNThmOA?oc=5"
-      ],
-      "link_ids": [
-        "39c612d27805"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "outage",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "UK cyber shield and ransom ban: The 40-point plan to stop more hacking attacks",
-      "source": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQMVF3elh5Wk1iMlhkd0lZZW1nZzd6Zzg1M1NyUTI3alpxOXZ1YjZtX1BneG5VQWV1eUpwZjNZdnVUQmRrMDlaZmxjR0FqS3FfOXFoNGtkSjFvM194VkJhaEJodUFvZXEzOXhhdXVpSjB1R0xvR0xPWDBpdlFXT2lETXJVaw?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMigwFBVV95cUxQMVF3elh5Wk1iMlhkd0lZZW1nZzd6Zzg1M1NyUTI3alpxOXZ1YjZtX1BneG5VQWV1eUpwZjNZdnVUQmRrMDlaZmxjR0FqS3FfOXFoNGtkSjFvM194VkJhaEJodUFvZXEzOXhhdXVpSjB1R0xvR0xPWDBpdlFXT2lETXJVaw?oc=5"
-      ],
-      "link_ids": [
-        "b094aa8d488c"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "UK",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
-      "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQl9XRnA0MVFGZnJOSVZGbzVNQVllUUNIS0VlNUZMOXhBUkhvNXd2ZEFLVElMZW00Z0tkdE9MSm9JSWZrUy14UjlLendxcVlnT2FPREpLZmV6ZHYwNUc0bDU3eENOSGozZDZFcmtKdGxkSmZwckdiRFYwOV9iRTMwb1FoekhYWFdpc1RVZ0hvTnc3WUlpNENISEFZVy0tMjRNdFVkcTVaUVhsZw?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQl9XRnA0MVFGZnJOSVZGbzVNQVllUUNIS0VlNUZMOXhBUkhvNXd2ZEFLVElMZW00Z0tkdE9MSm9JSWZrUy14UjlLendxcVlnT2FPREpLZmV6ZHYwNUc0bDU3eENOSGozZDZFcmtKdGxkSmZwckdiRFYwOV9iRTMwb1FoekhYWFdpc1RVZ0hvTnc3WUlpNENISEFZVy0tMjRNdFVkcTVaUVhsZw?oc=5"
-      ],
-      "link_ids": [
-        "288d32a71026"
-      ],
-      "source_count": 1,
-      "status": "Reported",
       "lang": "en",
       "country": "",
       "target": "",
@@ -578,80 +240,6 @@
       "group_key": "",
       "impact": "",
       "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Government launches new cyber plan to make UK ‘harder target’ for hackers after spate of attacks",
-      "source": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOYVJvWDZWTlJHeUxSb0dablJUMlExUktJTEtPVW4wak9WdmtiOGhMQVpXSHJoU2NDb3U4bnc0bHNXdmVTSnFwTnRZbzBjczhPXzQyeDBBNWtVbTNJOFVlTlBvS3hfTTAyUkJTZlZVRE9udmZhOFJZQ0NmWWlGejFpVQ?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMigAFBVV95cUxOYVJvWDZWTlJHeUxSb0dablJUMlExUktJTEtPVW4wak9WdmtiOGhMQVpXSHJoU2NDb3U4bnc0bHNXdmVTSnFwTnRZbzBjczhPXzQyeDBBNWtVbTNJOFVlTlBvS3hfTTAyUkJTZlZVRE9udmZhOFJZQ0NmWWlGejFpVQ?oc=5",
-        "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZkhTXzM2dXpKa1N3bGM3d29nWWNtVGlGTEtnTm1DMkxiMm1UTk1ZVmJDeEY1LW1WUFpTdW1BQmkweFVteGJCd3IxLWZFc1lYVkFndlIwWlA5ZlpzRnRJTUtESXl2cjI2VVF0ekR4dllYTlhjell2RFhhYWRjVm1xbFNCQ0xZWGwwdG5EZzVqNHZqRGotWjlCY1k2Njd4dXFfNWthdEhHWjloZVhIYjdhSU9hNEJiTE9fc1E?oc=5"
-      ],
-      "link_ids": [
-        "11e3960e6abc",
-        "8f4d4ab1e9f9"
-      ],
-      "source_count": 2,
-      "status": "Confirmed by 2 sources",
-      "lang": "en",
-      "country": "UK",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "UK govt launches cyber plan to defend against hackers",
-      "source": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBNZkwzY0hwYnN4MTczZmhOaFlnX3k1elNaX09WbE5SSmVxSnRXdl9JaTRHUFl6ck9IRlJTR0R2UXQ4SFh5SHBYakpOYjhrWXN4aFlOYU1MVnktLWJtLXpPWUFibGNFTDVBbHQ5TzVPYkQzZjlwd2tmUg?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMieEFVX3lxTFBNZkwzY0hwYnN4MTczZmhOaFlnX3k1elNaX09WbE5SSmVxSnRXdl9JaTRHUFl6ck9IRlJTR0R2UXQ4SFh5SHBYakpOYjhrWXN4aFlOYU1MVnktLWJtLXpPWUFibGNFTDVBbHQ5TzVPYkQzZjlwd2tmUg?oc=5"
-      ],
-      "link_ids": [
-        "6f63c3c1d64e"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "UK",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "UK Gives Courts New Powers to Restrict Suspected Hackers",
-      "source": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9HUTh6cjltSjhYTGlDZElWQnZtRm0xamVRZXM0aW54d0tmOUNELVRISzgzbjdFVFAwMFJJck1RTlRMTVg4a0RaNHFnMFNnbGgyWk5oUWpXUXY2c1d1S280RXFUWG5Oa05tWXkwWklR?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMibkFVX3lxTE9HUTh6cjltSjhYTGlDZElWQnZtRm0xamVRZXM0aW54d0tmOUNELVRISzgzbjdFVFAwMFJJck1RTlRMTVg4a0RaNHFnMFNnbGgyWk5oUWpXUXY2c1d1S280RXFUWG5Oa05tWXkwWklR?oc=5"
-      ],
-      "link_ids": [
-        "1836cfae4e9f"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "UK",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
       "attacker": ""
     },
     {
@@ -737,30 +325,6 @@
     {
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Planes, banks, post offices, spies caught in hacks, cyber attacks, breaches and shutdowns",
-      "source": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSTl0Y3h2YU8xZ2lGQWppTHdQc0pZNm5wbVI5Ty1RMFM1UWN4TDFHUTJjeUtrS09FVjcxZXJKbmM0WmNYOGtOQ2ZFeEhvRE14bFFtSDdsc21vVUxNcGZUWGFXdkU2UHhUVmgwNG1oOUd1VXJRX1B2VkhmUE1BbDVTcS1IVzZvXzBpc20zV0hKS1ZMaW9nT2lpd2k5cC1CVXhIV2RLYW11Z0JvaFY2dGRGNDJkYmVhM1lERFM0SF9Qcng4cm5kMTNpQjVDck9qMW1nUWNadVl5ZjdTZw?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSTl0Y3h2YU8xZ2lGQWppTHdQc0pZNm5wbVI5Ty1RMFM1UWN4TDFHUTJjeUtrS09FVjcxZXJKbmM0WmNYOGtOQ2ZFeEhvRE14bFFtSDdsc21vVUxNcGZUWGFXdkU2UHhUVmgwNG1oOUd1VXJRX1B2VkhmUE1BbDVTcS1IVzZvXzBpc20zV0hKS1ZMaW9nT2lpd2k5cC1CVXhIV2RLYW11Z0JvaFY2dGRGNDJkYmVhM1lERFM0SF9Qcng4cm5kMTNpQjVDck9qMW1nUWNadVl5ZjdTZw?oc=5"
-      ],
-      "link_ids": [
-        "f209c1d8863f"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "08 Dec 2026",
       "title": "China Hacks US' Secret Network? American Diplomatic Payment System Hit By Hackers In Fresh Breach",
       "source": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPZWxqbUg2STN6UzY3RlRDR3JGRlhXbzBSb2VrbERrTjhFbmwxcG1VYml0RlBFYldWS1lzS2lLUEZHVHM0ZGZTaFQwV1QwMXVBcVMtcVZmT0VrRU9ocm9PcUVmZklKX1B4aWdLWHZ0QkRWUUR0YVVldXRCV2JNT0xZaWFQLUxVT21lS09yVlgwdHB6SEJhcTd1WDhjSTM5UklwZzlqX0tUeXM1R2ctOUZTTlNEay04NTFCaWh3ekkwZzF6bm5DaDVpR2YxXzlxY2dLZmp1NFpOWWlnR1dsT242SGg1ZWJ5aW1laXEyMVJNUUpnQ0RDT1FtbGFHZ9IBgAJBVV95cUxOVjEzSURxWTlGcGtrcXNjLUJ4M1VUY0p2b3AyM2RHZHZubVJYalBPbGRMR2Q0bFB2XzBuR2xET0VxM2NoWFJJTXlDMldUUGlNQ2ZjSUw2bHlGaGhyTHRpWlM1WHJaOGplQmh5UVkzNEo5MHplNkJXM2d5bEVlZU1iLWJ2WkdsV3FOM1dDbF82RUpRc2VkVC10SDk2TTg5clRtX2luS0VrNzkzQWxZeU5SM0xKalhyaGU5N2lYTUhaaDJIWEhlQUlkTE4xdWp6OVdkcU01MTBkWWlqc0F6NHpJMmRfVmVINGJFMkxDbWhMZlJXSWVIWTlaWFpYWGo1XzJW?oc=5",
@@ -781,30 +345,6 @@
       "impact": "",
       "impact_key": "breach",
       "attacker": "China"
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Wealthy households are being targeted by AI-driven cyberattacks. Many lack basic protections",
-      "source": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9kZXpwLWZZMEdHa0s1eXpKWVpoOTE5eVJLOEpFM1JYYmdrVzA1NG5MZEhrZXUzZFZZdllya014d0xNaGNSQjRIZFd1SFhHNFZxeXFQNzlpSzlrY2twT3NpM3RlWV9hQUdrNk5IQWIwRHc2QnZYNnBfdzFNMNIBgAFBVV95cUxOT2dfWWlFSUJWZkVXb0R0MkpEdXg0U192WUdNZmFTZmZma283UmV5VWpLTXE0Yml2RjhCSkRXV0JVOGNzeFYwSmw4THJwbmVyYU5ia0JaZFNTblJlbHR6VDdKMU5zSHBSR1B6eWY4dGx1aVZ3aUtKdVZiRzFGUTViLQ?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMie0FVX3lxTE9kZXpwLWZZMEdHa0s1eXpKWVpoOTE5eVJLOEpFM1JYYmdrVzA1NG5MZEhrZXUzZFZZdllya014d0xNaGNSQjRIZFd1SFhHNFZxeXFQNzlpSzlrY2twT3NpM3RlWV9hQUdrNk5IQWIwRHc2QnZYNnBfdzFNMNIBgAFBVV95cUxOT2dfWWlFSUJWZkVXb0R0MkpEdXg0U192WUdNZmFTZmZma283UmV5VWpLTXE0Yml2RjhCSkRXV0JVOGNzeFYwSmw4THJwbmVyYU5ia0JaZFNTblJlbHR6VDdKMU5zSHBSR1B6eWY4dGx1aVZ3aUtKdVZiRzFGUTViLQ?oc=5"
-      ],
-      "link_ids": [
-        "e8349c04f3ba"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
     },
     {
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
@@ -954,30 +494,6 @@
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
-      "title": "CYTUR identifies growing ransomware risks, exposed satellite systems, network segmentation gaps across maritime",
-      "source": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQYnBJUElBcXJHOHhOTkpSVVBQVmhRaFJHUmFWX21fcDdEOTRzdWFXZ3JtamhvZTJHMkVybEh2LWZPTGw2YkNfMkJRbURkNEdIMzRxUXg5STh0RkdvZE5WdW43cGp6SFJNRlhyR2gzaHFkM3pnUUZBdldBVGljQkd5NEhjMERqRk1ORW1WSmRuSEtuMnVOMUNZOWlORkwzUXV0R0xGcm9rNXNVZTdqR25MZlR4UHU5YmtzcjdvVDZnWDVLMXZ2YmN0UU1EZU5xckc2Yy16d1owTER6eVc0d2c?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQYnBJUElBcXJHOHhOTkpSVVBQVmhRaFJHUmFWX21fcDdEOTRzdWFXZ3JtamhvZTJHMkVybEh2LWZPTGw2YkNfMkJRbURkNEdIMzRxUXg5STh0RkdvZE5WdW43cGp6SFJNRlhyR2gzaHFkM3pnUUZBdldBVGljQkd5NEhjMERqRk1ORW1WSmRuSEtuMnVOMUNZOWlORkwzUXV0R0xGcm9rNXNVZTdqR25MZlR4UHU5YmtzcjdvVDZnWDVLMXZ2YmN0UU1EZU5xckc2Yy16d1owTER6eVc0d2c?oc=5"
-      ],
-      "link_ids": [
-        "73182f4ab31e"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "ransomware",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
       "title": "Dynamatic Technologies Isolates IT Assets After Ransomware Attack",
       "source": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMkM5a1RYamRwSTRmWWlmTGZBRWFYTUVmYjN0TkoyRDRVeENoQVFLN2pfajJ5QU1jZDB0dHRickpCaHN0VkZPaGJrS21sSDJYdDFfcmJBTWprZnc5bFJIbUpQWHd6OE1xVFVHeVNCTTdoQU94NHU2anZKamxGUTFSUGNSZlJKWVhKWDllakdKOE01RTZxeEg1X2tfTUJZYjhVb19nNUl2UmR3cm1IMGc?oc=5",
       "sources": [
@@ -992,30 +508,6 @@
       "country": "",
       "target": "Dynamatic Technologies",
       "target_key": "Dynamatic Technologies",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "ransomware",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "November 2026 Cyber Attacks: Ransomware Hits Record 1,123",
-      "source": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPdUxQelA3RHNZSjZ4Rndpa3Fhcmw1c2FEUGJENU9oak5sbWEwRkotZTRrNDFBaVYxd0RLVGlzVnZjeTFmczY4bXpCRjI1aXBZcnBia2xGeklnbGpOMVFGejBmRTJwb1dWWk9ZeTVfd1RzY0haS1ZaeEZkcWxtaTJza3Vrc0l5QVBIUnNVVTlUd3JxMVZDYmQ2aXJDVENPQmZnLXVlWFJhLUcyc3pDb2JZQll4M0JfaFdDVmR5N0piQ3JkcDhPLWljbHAzTVhOaDB1TTRtM3l1WlNEdw?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPdUxQelA3RHNZSjZ4Rndpa3Fhcmw1c2FEUGJENU9oak5sbWEwRkotZTRrNDFBaVYxd0RLVGlzVnZjeTFmczY4bXpCRjI1aXBZcnBia2xGeklnbGpOMVFGejBmRTJwb1dWWk9ZeTVfd1RzY0haS1ZaeEZkcWxtaTJza3Vrc0l5QVBIUnNVVTlUd3JxMVZDYmQ2aXJDVENPQmZnLXVlWFJhLUcyc3pDb2JZQll4M0JfaFdDVmR5N0piQ3JkcDhPLWljbHAzTVhOaDB1TTRtM3l1WlNEdw?oc=5"
-      ],
-      "link_ids": [
-        "16ab63fc07d5"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
       "group": "",
       "group_key": "",
       "impact": "",
@@ -1044,30 +536,6 @@
       "group_key": "",
       "impact": "",
       "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "More South Korean firms targeted by ransomware attacks",
-      "source": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBjY0lxRDQtb2pNRGdIc0N4OTBWMTBCVl9vYjBsWmc2NzlXMU50T3k5MVNjcmJwSDZsWGpLSzRLSWR4YURER1I5WmNEc1RhT2FxbHpUdGM2VGZNa0U?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBjY0lxRDQtb2pNRGdIc0N4OTBWMTBCVl9vYjBsWmc2NzlXMU50T3k5MVNjcmJwSDZsWGpLSzRLSWR4YURER1I5WmNEc1RhT2FxbHpUdGM2VGZNa0U?oc=5"
-      ],
-      "link_ids": [
-        "90dd9d1cadd6"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "South Korea",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "ransomware",
       "attacker": ""
     },
     {
@@ -1220,30 +688,6 @@
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
-      "title": "Cloudflare AI hack rumors fuel crypto market panic",
-      "source": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1NM2dNbzNlYlQxMlNlc2lEcnZlRHFaTFY5S2VTcTFscmp1S21EMGFRalJjQWsyY3RzYU1XQnRBX3YxOGFkME5BY0dsYzRkTHk0MFBwUEVGQS13VmxoTVZ6SlNCQWQ4M2c0eXN5dHdpaFk?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMicEFVX3lxTE1NM2dNbzNlYlQxMlNlc2lEcnZlRHFaTFY5S2VTcTFscmp1S21EMGFRalJjQWsyY3RzYU1XQnRBX3YxOGFkME5BY0dsYzRkTHk0MFBwUEVGQS13VmxoTVZ6SlNCQWQ4M2c0eXN5dHdpaFk?oc=5"
-      ],
-      "link_ids": [
-        "a05912eacdff"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
       "title": "US State Dept reports cybersecurity breach",
       "source": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE50SU5qRmJuS2lMZnhfaDQ5S2FIaXc4ZDZuWnNMWGEySDZhdktONUsxSTZaTGREelJUaDIxUHlfcEdpX0dYelNSUg?oc=5",
       "sources": [
@@ -1334,30 +778,6 @@
       "group_key": "",
       "impact": "",
       "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Insane speed hackers can steal Aussies’ data",
-      "source": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOT05vMnJPZlZXb3lUR1lfTkZJTW1hbGQxMEd4eTMwUXFTcDY0ZHhXa2RwU3Z0emp3d1YwOVVFZS1aczJncmdxMmltMGtLLUxtbmE2MGUzZm5fMXpxdmZBMWFRQ1JPQVVpZHlLdDhOdVIwSWROT19MWmo1bEhoN1BEMGo5aEo1ZUNkeDQ3V3VHbER0ZG0wZ2YtanIzbWFIbTZ2YzlfdFZ2aHBMMFFDdVVFWWQyczN3YVMzWXhmZjlubV9wUFdUaUw5RDFXbmF2LVJId2NJWHhuRUsxTWZRZ2dkdlZnSEVxdGZFSTdYWllGMi3SAfYBQVVfeXFMT3FiZzBlNDlfSU1QR0FCMGRUcHktV2h4LWxBYi11Q09uc29sVzRGbkNDSnBCc1luOVdXLVhyZDFqQVJ0ZUlDR2EtQWsxcmV0dVpqejRyOTZPbGV3TnZxbzZiUVk4bXh2SmZrendVYjZpXzVBOW00dlpXVWZHQ2k5YWtUTHl0WVNZaHBaakdsTHRRSXJHUnUwRWRTbUNrM2h4azlyVVVMTFdpQWx2WE9MTk5rTS15MGQ4R3RCWkppOGFkSFV4QmVvcGtMdEhLb0ZVY2FjdTBFNU5HZXFOeXNrcHd4WWpMdVZuc1VnX1dEYzZjZWc0WU9n?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOT05vMnJPZlZXb3lUR1lfTkZJTW1hbGQxMEd4eTMwUXFTcDY0ZHhXa2RwU3Z0emp3d1YwOVVFZS1aczJncmdxMmltMGtLLUxtbmE2MGUzZm5fMXpxdmZBMWFRQ1JPQVVpZHlLdDhOdVIwSWROT19MWmo1bEhoN1BEMGo5aEo1ZUNkeDQ3V3VHbER0ZG0wZ2YtanIzbWFIbTZ2YzlfdFZ2aHBMMFFDdVVFWWQyczN3YVMzWXhmZjlubV9wUFdUaUw5RDFXbmF2LVJId2NJWHhuRUsxTWZRZ2dkdlZnSEVxdGZFSTdYWllGMi3SAfYBQVVfeXFMT3FiZzBlNDlfSU1QR0FCMGRUcHktV2h4LWxBYi11Q09uc29sVzRGbkNDSnBCc1luOVdXLVhyZDFqQVJ0ZUlDR2EtQWsxcmV0dVpqejRyOTZPbGV3TnZxbzZiUVk4bXh2SmZrendVYjZpXzVBOW00dlpXVWZHQ2k5YWtUTHl0WVNZaHBaakdsTHRRSXJHUnUwRWRTbUNrM2h4azlyVVVMTFdpQWx2WE9MTk5rTS15MGQ4R3RCWkppOGFkSFV4QmVvcGtMdEhLb0ZVY2FjdTBFNU5HZXFOeXNrcHd4WWpMdVZuc1VnX1dEYzZjZWc0WU9n?oc=5"
-      ],
-      "link_ids": [
-        "a99c7cab2ec1"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
       "attacker": ""
     },
     {
@@ -1484,30 +904,6 @@
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
-      "title": "From supermarket freezers to the FBI: 2026, the year of cyber attacks",
-      "source": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNN0p6UHhwdFZKZWlXTHlSS1U4QjFOVEVaYXJEUHQ4eGo2LTd1cGUxQ212TTlrc1ZnMGxESFBoZTVvQ1lKUzJKZHhUYTZQS1pSRDBPenFBbXBOem9IeDVkLWloaGwtNzJDUlI5dXJ1dTJ2MWdmcTFENEpGOW0zMllSU1E2QmRsTmlMb3ZrU2gzYkI2N3ZIcGZMckRXaWhGZDZUTE9FdXViWEhIRVo5cUlqNnB2cEg4czdPVzVtX0tFSkY1Z0xkWkw1aGdkYjZWQzk0X2x5NEFyYTJxby1UYkdlMXFVanpKeWp5Y3E5Ug?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNN0p6UHhwdFZKZWlXTHlSS1U4QjFOVEVaYXJEUHQ4eGo2LTd1cGUxQ212TTlrc1ZnMGxESFBoZTVvQ1lKUzJKZHhUYTZQS1pSRDBPenFBbXBOem9IeDVkLWloaGwtNzJDUlI5dXJ1dTJ2MWdmcTFENEpGOW0zMllSU1E2QmRsTmlMb3ZrU2gzYkI2N3ZIcGZMckRXaWhGZDZUTE9FdXViWEhIRVo5cUlqNnB2cEg4czdPVzVtX0tFSkY1Z0xkWkw1aGdkYjZWQzk0X2x5NEFyYTJxby1UYkdlMXFVanpKeWp5Y3E5Ug?oc=5"
-      ],
-      "link_ids": [
-        "5e65f95b6545"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
       "title": "JPMorgan Chase investigates alleged dark web leak of client data",
       "source": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5tY2p6MDRrRVg0cjNoMVdBT0tNWXh0c2ZzUHdkbVNoNzFZWkZXMjRHaE1uZHVOUnpFbWo0WWJCaEgtTVRTSkhBTjVOMG5YUU1IaUxRQmlaNnpNMGJXZF9IV0dTQnRIcWZrcHd0NTBzZnptTndHdDVTeWFyOA?oc=5",
       "sources": [
@@ -1532,78 +928,6 @@
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
-      "title": "FBI Sounds Alarm As AI Accelerates Cyberattacks Against Businesses",
-      "source": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTG1xQ3g4WmpfV3NqUEs1SDF1THoyMDEtakxmeUk0ZEdEeTV1QXdaME1zWWlrVHZhMEVGcTBiSU1xTlo0OTlxRUV3THAxX1VpODB3UWdhNU5VcC13dGUwR1o3UUUta3pXcW1KbktFQjZLSUxCeXRTVGtLT2U3aGFaeWFKUzZFVVRLbEhWU2dFWk9tS2t1YjBV?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTG1xQ3g4WmpfV3NqUEs1SDF1THoyMDEtakxmeUk0ZEdEeTV1QXdaME1zWWlrVHZhMEVGcTBiSU1xTlo0OTlxRUV3THAxX1VpODB3UWdhNU5VcC13dGUwR1o3UUUta3pXcW1KbktFQjZLSUxCeXRTVGtLT2U3aGFaeWFKUzZFVVRLbEhWU2dFWk9tS2t1YjBV?oc=5"
-      ],
-      "link_ids": [
-        "b5b46050bb1e"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "AI Cyberattacks Speed Up Hacking as FBI Logs $893 Million Losses",
-      "source": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdE0xem44dDhwQVNIeVpQUmdVNHhNV0RJTWVjaGZET3NJeGZGV3llMG1nQXFoTVczaWRnM0tGamJPcGVaTHg1MW1tVm1Hek9uYU96Q2luU01JTmdpdkRvSDlDczJ0V25fMUdERFptQ2p3MVRwQjdlTmN2anc4OWg2WGpOejRyemp0bzFnZHo4THQ0RVZybTl3?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdE0xem44dDhwQVNIeVpQUmdVNHhNV0RJTWVjaGZET3NJeGZGV3llMG1nQXFoTVczaWRnM0tGamJPcGVaTHg1MW1tVm1Hek9uYU96Q2luU01JTmdpdkRvSDlDczJ0V25fMUdERFptQ2p3MVRwQjdlTmN2anc4OWg2WGpOejRyemp0bzFnZHo4THQ0RVZybTl3?oc=5"
-      ],
-      "link_ids": [
-        "827b0944f957"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "FBI Sounds Another Alarm as AI-Driven Cyberattacks Mount",
-      "source": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONzZFZmFGRzloQkZpMF83TkdZdWY2c2lUa2c2dDhNdEF5VHI5UUZQQTlzTDF4a1h3TnByRVI2LThGdlBOekdWSUJUekM1MlB2dHFaY253TnZaWjV2bGR3MGhjMGMzMFZXWDh3ekdpeUJHUGRiMFVLSjVuRWMzbzRuSDdqREFpeHNVZ3BNMk9EUlJ1OGNSNUdjNmoyOG1QU1Zj0gGgAUFVX3lxTE43NkVmYUZHOWhCRmkwXzdOR1l1ZjZzaVRrZzZ0OE10QXlUcjlRRlBBOXNMMXhrWHdOcHJFUjYtOEZ2UE56R1ZJQlR6QzUyUHZ0cVpjbndOdlpaNXZsZHcwaGMwYzMwVldYOHd6R2l5QkdQZGIwVUtKNW5FYzNvNG5IN2pEQWl4c1VncE0yT0RSUnU4Y1I1R2M2ajI4bVBTVmM?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMioAFBVV95cUxONzZFZmFGRzloQkZpMF83TkdZdWY2c2lUa2c2dDhNdEF5VHI5UUZQQTlzTDF4a1h3TnByRVI2LThGdlBOekdWSUJUekM1MlB2dHFaY253TnZaWjV2bGR3MGhjMGMzMFZXWDh3ekdpeUJHUGRiMFVLSjVuRWMzbzRuSDdqREFpeHNVZ3BNMk9EUlJ1OGNSNUdjNmoyOG1QU1Zj0gGgAUFVX3lxTE43NkVmYUZHOWhCRmkwXzdOR1l1ZjZzaVRrZzZ0OE10QXlUcjlRRlBBOXNMMXhrWHdOcHJFUjYtOEZ2UE56R1ZJQlR6QzUyUHZ0cVpjbndOdlpaNXZsZHcwaGMwYzMwVldYOHd6R2l5QkdQZGIwVUtKNW5FYzNvNG5IN2pEQWl4c1VncE0yT0RSUnU4Y1I1R2M2ajI4bVBTVmM?oc=5"
-      ],
-      "link_ids": [
-        "542be9fc20cd"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
       "title": "NBC News Hit by Suspected Cyberattack as Critical Video Production System Goes Offline",
       "source": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQejN4UXVuUHk4UjVWUk5VZmY1M0tYSFZLMXRnd25TNTFoT0dpbXNvOGhoazBOQ1NBdU9ubUd5cXBKaVhxUXg0dlJ0bnFPWl9RdjQ0V3dqajYwQlVwOWhuYUhMSEEydmpqdVB2RHFsanFDSjdESXRHbG0wQ2pOazZmb3dwRHZBdTVWSFI1UUYyNEJUaEZQcHFFR2EyZXlrRWhBaTlDcnVGSWtkX2NZLW5wWTlR?oc=5",
       "sources": [
@@ -1622,104 +946,6 @@
       "group_key": "",
       "impact": "",
       "impact_key": "offline",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Rubrik and Vanta CEOs Say Collaborating AI Agents Are Weakening Cybersecurity Defenses",
-      "source": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNck80UlRfcklIcDdndHBiRTkzdXFBRHNlRGtsNklkSmpneVVTRHhvdEs2WGpzQ3laUGw4c1gwOVg0ODc2dHg3dUIyTHhnZ2Q4blY4bXZrVGRFcUY3Q3RDYjJsVDdyZ3JZTExId2pMUUJWRlRSVXZLZ2Y4MFhXMDVxREVDbjZqUQ?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMihgFBVV95cUxNck80UlRfcklIcDdndHBiRTkzdXFBRHNlRGtsNklkSmpneVVTRHhvdEs2WGpzQ3laUGw4c1gwOVg0ODc2dHg3dUIyTHhnZ2Q4blY4bXZrVGRFcUY3Q3RDYjJsVDdyZ3JZTExId2pMUUJWRlRSVXZLZ2Y4MFhXMDVxREVDbjZqUQ?oc=5"
-      ],
-      "link_ids": [
-        "4a26489a1313"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "CISA orders feds to mitigate exploited Exchange zero-day by Thursday",
-      "source": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUkNKY2hDWGJkd0VzeUNrellSdnkwcUNzRXhsZTdQX3hfNkgwSlA0WHZOSFpOM3Rjc3hEeGQ4eV9RdmlZRFZ6NU5mLTNMbndzNzkteEMyT2czdXJZUmRxcmR3a3hFZXZ3WW9nUUFSWk44d19YT3ZMYlZreWppNnRVMjEwWmJpVjdaamVkUmRlMXk0MmlZNk5HanRndm9zM1VDWmpRZjFQelF2a2pOd0RXQWFB0gG3AUFVX3lxTE12OHhlZzFobHNBTWpjOXNVSTVmTXFEOUd5cWxPOHRxOWNTWnZEYjdzNExkUmY2QnpQMVh0RmtJU0YzZ3U2TG9sRmlyajJSeXNRMHNlQWU0VDJKaEd2R1kxbU5UX05LX2tqQTk0VDh2MlRrdlRDWXR5MnFOT1pFdTNLR2t1emRKYWRuUXpkbXRyQWZCYklsMkRkUFcteURqVHJkZ1NBbm5Hb1F4SXlhbVJiWU9XMnBKUQ?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUkNKY2hDWGJkd0VzeUNrellSdnkwcUNzRXhsZTdQX3hfNkgwSlA0WHZOSFpOM3Rjc3hEeGQ4eV9RdmlZRFZ6NU5mLTNMbndzNzkteEMyT2czdXJZUmRxcmR3a3hFZXZ3WW9nUUFSWk44d19YT3ZMYlZreWppNnRVMjEwWmJpVjdaamVkUmRlMXk0MmlZNk5HanRndm9zM1VDWmpRZjFQelF2a2pOd0RXQWFB0gG3AUFVX3lxTE12OHhlZzFobHNBTWpjOXNVSTVmTXFEOUd5cWxPOHRxOWNTWnZEYjdzNExkUmY2QnpQMVh0RmtJU0YzZ3U2TG9sRmlyajJSeXNRMHNlQWU0VDJKaEd2R1kxbU5UX05LX2tqQTk0VDh2MlRrdlRDWXR5MnFOT1pFdTNLR2t1emRKYWRuUXpkbXRyQWZCYklsMkRkUFcteURqVHJkZ1NBbm5Hb1F4SXlhbVJiWU9XMnBKUQ?oc=5"
-      ],
-      "link_ids": [
-        "9434573c34f8"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Microsoft Exchange Server flaw added to CISA exploited list",
-      "source": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOalNfM3ROLU0tckRrRU9rWGMzV3JNZzJSdnd1clQxanVBWTBSTUFhcl81ekxVbnhhcWJmRExBcWwzNmZEWDdvWXFkM1QwaEtvTHNWRURCRFBYV1ItMVhPRmpwS3R5eTNnUmgwSTY3M0RZQVRHQnN2UV8xdENlejhGbUxLLVZpcmhxazA0MDdKcHBCZw?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMikgFBVV95cUxOalNfM3ROLU0tckRrRU9rWGMzV3JNZzJSdnd1clQxanVBWTBSTUFhcl81ekxVbnhhcWJmRExBcWwzNmZEWDdvWXFkM1QwaEtvTHNWRURCRFBYV1ItMVhPRmpwS3R5eTNnUmgwSTY3M0RZQVRHQnN2UV8xdENlejhGbUxLLVZpcmhxazA0MDdKcHBCZw?oc=5",
-        "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRFlxX0NBdFIyWHhVLXpsa0JET3g4SGZrRWlRU1otSDBiQU5GcUV3VC1OeWZtcmMxQlhybEdSMDJtdUlCREJzemk2TGRSd2xmVnNDNmhCbkduRjIzOEplaFRMYXlNYkNsUURBM3I2dGZRTzl6Z1BzaEFXT25SNWZlZndMNGtiTlFEeTQ4?oc=5"
-      ],
-      "link_ids": [
-        "72434aa8713a",
-        "e21766298b6c"
-      ],
-      "source_count": 2,
-      "status": "Confirmed by 2 sources",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Microsoft ‘NemesIIS’ Vulnerability Exploited Within Hours of Disclosure",
-      "source": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRmJjM0JKS09HZFo2aDBsbEI4bnVxSkxTNWdqa012SWo4bTFiSHlMNVRlTzJnUzJNUDY4aXNTa21GUmdvNGhlMWpHdk1oQ2ZIcGk2SkZBcWR1WDY1NTYtUWpJbWRIS3hoenVxSTVEVExjcmdJVkZrRERab09UTk5xQm5kbWNWUzRlV1dNeTZJcmxGRUNGQkE2NFFOZFZVeGMz0gGmAUFVX3lxTE54R2FqNmd1TXlvakZZNHNIaXV2NWxFcFdnSllkTVdYTlJfaVRhcFYxTEFDVGU1U3BINmZ6Njd5ZzY0ekh1UjdQQXluWW16T3phYkhNN21yNlpMdFZRQm9rX3E3QnlJQlJOZ0ZubS1rbkFMODh2aXNMbWNJRjZjU2hlZDlkU2R1bmVwamg2UjBsdEJxTnBqQUNxZmlwV0ZWaGxVR240cmc?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRmJjM0JKS09HZFo2aDBsbEI4bnVxSkxTNWdqa012SWo4bTFiSHlMNVRlTzJnUzJNUDY4aXNTa21GUmdvNGhlMWpHdk1oQ2ZIcGk2SkZBcWR1WDY1NTYtUWpJbWRIS3hoenVxSTVEVExjcmdJVkZrRERab09UTk5xQm5kbWNWUzRlV1dNeTZJcmxGRUNGQkE2NFFOZFZVeGMz0gGmAUFVX3lxTE54R2FqNmd1TXlvakZZNHNIaXV2NWxFcFdnSllkTVdYTlJfaVRhcFYxTEFDVGU1U3BINmZ6Njd5ZzY0ekh1UjdQQXluWW16T3phYkhNN21yNlpMdFZRQm9rX3E3QnlJQlJOZ0ZubS1rbkFMODh2aXNMbWNJRjZjU2hlZDlkU2R1bmVwamg2UjBsdEJxTnBqQUNxZmlwV0ZWaGxVR240cmc?oc=5"
-      ],
-      "link_ids": [
-        "9223ca550992"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
       "attacker": ""
     },
     {
@@ -1773,126 +999,6 @@
     {
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Microsoft fixes 1,541 flaws in December Patch Tuesday, including two exploited zero-days · cyber.hendryadrian.com",
-      "source": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE55SlNlVk9ueGxjZ3JHTTVmS0w2Z3Z5azFQR0d0VTdrQWtyZUJYcHRfRXNvTmIwYVpqUFJn?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiO0FVX3lxTE55SlNlVk9ueGxjZ3JHTTVmS0w2Z3Z5azFQR0d0VTdrQWtyZUJYcHRfRXNvTmIwYVpqUFJn?oc=5"
-      ],
-      "link_ids": [
-        "187aab4dd534"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Microsoft’s December Patches Fix 1,329 Vulnerabilities; Exchange Zero-Day Remains Unpatched",
-      "source": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5uU0xzV1pFUW1XQjRJUTljV1R3bWpzZHlRX2ZydXVWRjBERHVhTFpiOUhpOWlHWW5xUjQ4?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5uU0xzV1pFUW1XQjRJUTljV1R3bWpzZHlRX2ZydXVWRjBERHVhTFpiOUhpOWlHWW5xUjQ4?oc=5"
-      ],
-      "link_ids": [
-        "0614af701743"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "Critical Microsoft Exchange Flaw Could Let Hackers Read and Send Emails, With No Patch Yet",
-      "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdkhVWElLYXhKWkRGYzdScU5OVFZ0NDBfMmJBZXZ1bVNXWUk3RzlfM0pJOFBSY1hFZ2h5elozR0lOR0I0SFU5Q2VfaGVLSFN5S1lkdnV6bXd3bnNLb1pQbW1ZTHZmN2s3bHBBa2xCNXQ2bDl1bVZkcTk4NmdjbDRDUWRCcmJQbWlFVGhSRU93OA?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdkhVWElLYXhKWkRGYzdScU5OVFZ0NDBfMmJBZXZ1bVNXWUk3RzlfM0pJOFBSY1hFZ2h5elozR0lOR0I0SFU5Q2VfaGVLSFN5S1lkdnV6bXd3bnNLb1pQbW1ZTHZmN2s3bHBBa2xCNXQ2bDl1bVZkcTk4NmdjbDRDUWRCcmJQbWlFVGhSRU93OA?oc=5"
-      ],
-      "link_ids": [
-        "6874f1c1f532"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Microsoft Products Affected by Newly Exploited Flaws",
-      "source": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOT0gzM2VJanFuajJ5dUwzUDQzU0F5Yi1mU0pIdDJSd2N4QXVMVUFSQjFjOERhc3JvcVdYa1FiSXBBUXFvZ0pfR1RKSS00OHZ1TENQS0NUbTFzWFpxbDloc3VuaC1Zb0NqRU5NRjVHRU9DMzhEWHprWEowV2RXb1dUNU9TQmpHWUJiVjVBLWxXajF5SzdTLVl3?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMilwFBVV95cUxOT0gzM2VJanFuajJ5dUwzUDQzU0F5Yi1mU0pIdDJSd2N4QXVMVUFSQjFjOERhc3JvcVdYa1FiSXBBUXFvZ0pfR1RKSS00OHZ1TENQS0NUbTFzWFpxbDloc3VuaC1Zb0NqRU5NRjVHRU9DMzhEWHprWEowV2RXb1dUNU9TQmpHWUJiVjVBLWxXajF5SzdTLVl3?oc=5"
-      ],
-      "link_ids": [
-        "c758acf20560"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Neural Override AI Malware Can Encrypt Files and Disable Windows Defender Without Human Commands",
-      "source": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5HVkJYdzN0b3lYSDMtekFVeXhRLVFwNlVqYXR1SEpiSVh1eDdBOWRWcHIyWWU0cEQzaVNSSFN6RXJZdU9VYkRPTmVCamlVUFY3NEtHYW9CWVQ1WmJSUlHSAWNBVV95cUxPLTZFVFB4U21Zbk1jRmhKeFVwTEQwNXByd1J2dVdaeHhZRVkyRjNmdWRoUnpMa0wtRTNRbzBRdi1fXzh3OWJxbU9KRG9TVG9jTjU4RnoxUjhudHJhZUdtMUhwbEk?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5HVkJYdzN0b3lYSDMtekFVeXhRLVFwNlVqYXR1SEpiSVh1eDdBOWRWcHIyWWU0cEQzaVNSSFN6RXJZdU9VYkRPTmVCamlVUFY3NEtHYW9CWVQ1WmJSUlHSAWNBVV95cUxPLTZFVFB4U21Zbk1jRmhKeFVwTEQwNXByd1J2dVdaeHhZRVkyRjNmdWRoUnpMa0wtRTNRbzBRdi1fXzh3OWJxbU9KRG9TVG9jTjU4RnoxUjhudHJhZUdtMUhwbEk?oc=5"
-      ],
-      "link_ids": [
-        "2bb3375ce154"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "08 Dec 2026",
       "title": "CVE-2026-145693, zero-day security flaw in Exchange OWA",
       "source": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWVprZm5aV2YxcWFEUEMybi1aTXpwVk81djhRRXo4SnJmaEFpMExJMExSdkh2bmR6QUFDaHdHME5lTVI0djB4ZjRmQUpDa0M2c0JNQXhwcjNDWjVSYUs0VWxyZGpoOEpuNjFpSUs2b0RLdzFlekFlMVU5Sklnb19aUlBwM3p1TkR3Q3JnWDNpc1htUDNO?oc=5",
@@ -1912,78 +1018,6 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "Exchange Zero-Day: CVSS 9.3, KEV Listed, No Patch Yet",
-      "source": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZzdJQTNaVnBrWDl0YTFCUkcxZ29aU2lpemc0Z3NSYzBESWRkQTJNcDZzY3hjNHFiaWxrY3JORmdiLUxhRWNEYkJVbkJvX3B6V25kazNFdm5uYndheVZleGFpMk8zLTc5OXJLbFpzanNleVhYT3prWVlWdVJqWXdpSDhvbWxCVFZrWVN2VUNUNFl1dndr?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZzdJQTNaVnBrWDl0YTFCUkcxZ29aU2lpemc0Z3NSYzBESWRkQTJNcDZzY3hjNHFiaWxrY3JORmdiLUxhRWNEYkJVbkJvX3B6V25kazNFdm5uYndheVZleGFpMk8zLTc5OXJLbFpzanNleVhYT3prWVlWdVJqWXdpSDhvbWxCVFZrWVN2VUNUNFl1dndr?oc=5"
-      ],
-      "link_ids": [
-        "b183b50b75b7"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "AI-driven attacks outpace conventional vulnerability patch cycles for software teams",
-      "source": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWXg4U25GbzNvcGdYazUtcEYxR1Z6MTZJWjlUdEpLd3RWRkFHcElteVRqOFFGN3BBa1NFZlhFUWVkVjE0UTNwSTBzWm1adFdTdDFSODhJOTc1S0NJTGpkVWRIZTB0YVVxU0pJWVl6RGVRc2d2XzdBNFhkQU1yZDdCYmpFaTk0ZGtYazNDT0lNVThDUE5LSjItTkMyYTJLZHhXdnBlYmdkR2UtMnRXbXVOdkRTTGtQZ3U5T18xeE1HdDNXd0JDMnZfUWZqQ1REUdIB0wFBVV95cUxNelBZM1Nmb0RsVWl1TFVJRDhBZGllNkZ2WFg2b0xNNmVqM3JJWW5aVUNEbjRKVThGZUJmLVVYQ2ZtYmUwOGZqMGNtT2dQanVpX1JwY09fOEdMcFBhdUxLTVVXbE5TajdLbFFxNl9ZOTdxSGFzSjF3MHNaTVdrTnhUS0Mya0VqV3oxVzFCeGVvUzFtWnJNV1p3ck1BU1pvZlV5dEpYYzNzOU1UNllYcWJ6dm1xZkFCLW0wVGVUckJpVm5HNU9jbkxveXp0eHBWNXZRR1BB?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWXg4U25GbzNvcGdYazUtcEYxR1Z6MTZJWjlUdEpLd3RWRkFHcElteVRqOFFGN3BBa1NFZlhFUWVkVjE0UTNwSTBzWm1adFdTdDFSODhJOTc1S0NJTGpkVWRIZTB0YVVxU0pJWVl6RGVRc2d2XzdBNFhkQU1yZDdCYmpFaTk0ZGtYazNDT0lNVThDUE5LSjItTkMyYTJLZHhXdnBlYmdkR2UtMnRXbXVOdkRTTGtQZ3U5T18xeE1HdDNXd0JDMnZfUWZqQ1REUdIB0wFBVV95cUxNelBZM1Nmb0RsVWl1TFVJRDhBZGllNkZ2WFg2b0xNNmVqM3JJWW5aVUNEbjRKVThGZUJmLVVYQ2ZtYmUwOGZqMGNtT2dQanVpX1JwY09fOEdMcFBhdUxLTVVXbE5TajdLbFFxNl9ZOTdxSGFzSjF3MHNaTVdrTnhUS0Mya0VqV3oxVzFCeGVvUzFtWnJNV1p3ck1BU1pvZlV5dEpYYzNzOU1UNllYcWJ6dm1xZkFCLW0wVGVUckJpVm5HNU9jbkxveXp0eHBWNXZRR1BB?oc=5"
-      ],
-      "link_ids": [
-        "2b10e29c061b"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "CSM Technologies Secures CERT-In Empanelment for Information Security Audits",
-      "source": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTkJSaTRpRGlCWnlVZElQQWxTOUtLd1hsSmQ5bnhNLXBlcGtTaXZRQ3NQZHBON1RmLUsyaXZiVDFhLUtKVTNYVzBUVUc1VmYzWWMzdXlhQ2ZfQmVZdzR4NmhoRldneWRJOGFoQWh2RkVCdzFZdVpGSVQtOGFDcVhickdyNGtSU3FMUWNDbFhmZVNpRGRQUHBGTzJpZ091TU9YMEFxM3JCdnJLUHFSek1V?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTkJSaTRpRGlCWnlVZElQQWxTOUtLd1hsSmQ5bnhNLXBlcGtTaXZRQ3NQZHBON1RmLUsyaXZiVDFhLUtKVTNYVzBUVUc1VmYzWWMzdXlhQ2ZfQmVZdzR4NmhoRldneWRJOGFoQWh2RkVCdzFZdVpGSVQtOGFDcVhickdyNGtSU3FMUWNDbFhmZVNpRGRQUHBGTzJpZ091TU9YMEFxM3JCdnJLUHFSek1V?oc=5"
-      ],
-      "link_ids": [
-        "83016b56c7d4"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "CSM Technologies",
-      "target_key": "CSM Technologies",
       "group": "",
       "group_key": "",
       "impact": "",
@@ -2036,102 +1070,6 @@
       "group_key": "",
       "impact": "",
       "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "AI moves beyond digital applications as GITEX 2026 highlights robotics, gov't and cybersecurity - Tech - Business",
-      "source": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPT1pDZXg1M2poclJUM1ZnWWtNWl9HczFBaU5SQVcyOWRVUE5JcWttUTZlWi1mUXAtejJBNVdTUU5tUkZOclhKYWx5VG84b0dhbzRfdXhWaHZZMjF0X2ZCRkR5WGhRcHZxV2dUQWwyRi1vejBKSURKYkNrM1ItR2JFcmRieUFSSWZ0SGhKSm8zY1dqckZ6c3ZobWhfVkhkbjl1dVFmYTQzbFhkaXlTM3gxVUtmNXBVLVA5eXduTWVld2tYZw?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPT1pDZXg1M2poclJUM1ZnWWtNWl9HczFBaU5SQVcyOWRVUE5JcWttUTZlWi1mUXAtejJBNVdTUU5tUkZOclhKYWx5VG84b0dhbzRfdXhWaHZZMjF0X2ZCRkR5WGhRcHZxV2dUQWwyRi1vejBKSURKYkNrM1ItR2JFcmRieUFSSWZ0SGhKSm8zY1dqckZ6c3ZobWhfVkhkbjl1dVFmYTQzbFhkaXlTM3gxVUtmNXBVLVA5eXduTWVld2tYZw?oc=5"
-      ],
-      "link_ids": [
-        "00a5e52bf4f5"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "NSW Liberals and Nationals call for urgent cybersecurity taskforce",
-      "source": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNajlRcl82dVlfeDJxZkZfVHl4S1JaMzFJV3ZtUTgxLV8wT25Jb1VBZDFZRlFhTXFFajdmVkFFRlVHai1ud0g1ckNnVE0tX3p4YllLdU9mNkZLSHY3T3BQeGZwZllhUnlRQm8tQmxjM1dxYWtBRm9ZSWdqSmx2dnduY3Z5aFRuUXk2LUNlVmxuSEFpVU95ZFZsYzZrd2s?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMinAFBVV95cUxNajlRcl82dVlfeDJxZkZfVHl4S1JaMzFJV3ZtUTgxLV8wT25Jb1VBZDFZRlFhTXFFajdmVkFFRlVHai1ud0g1ckNnVE0tX3p4YllLdU9mNkZLSHY3T3BQeGZwZllhUnlRQm8tQmxjM1dxYWtBRm9ZSWdqSmx2dnduY3Z5aFRuUXk2LUNlVmxuSEFpVU95ZFZsYzZrd2s?oc=5"
-      ],
-      "link_ids": [
-        "edc5a8ff6a09"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "Sattrix launches NewEvol 2.0 to help enterprises and government bodies strengthen AI-powered cyber defence",
-      "source": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNZFd0SDkxLW91NWpiUTJDekRacjNGbm9TRVpTWVpra0IxMW9UeWFYNTNRMG5qRmR3cU9DYWpXY2R0azZ6R2hSTWxwWjZ5TVcxR2dwakhVZExJTjZPV0l4WWl6NUIzbW9QNU5mNWplR2pvcG4yU1BuNTd2Q1RPOUVCT0t0b2FxRktJSEc1ZG1GcGM4blNnUzZpendOemJscG9UTExJSDVtdE54RzJtVm9HLWVvcW1EdzM1d29vSnd0RVhrenJEeXcyY1dpQ1hKaGhfcmp4T1dDSTVGbE5pSnNZNVdCZVJHdzJqTnfSAe8BQVVfeXFMT2p3YnhuYmVrbFlKY0VGaHlpWXBWbnkwMVJkcVFtekJuUGFPYXNrOTQ2b2k2WUFfaFdRa1ZWbmxkYkF4ZFIxYVc4WVJOcHB3eU1TTVRTbzl5ZlZZcHI3TGxrNzdwTERiaGI3TTRxLU5Da3Q2N3RfVGlOYnJmeGxRM01rZ1JOODlKWmRtdFpUaVhPUEZSYmJRU3pVQ2ZCSWlvSlFJYkFaaXpZellLcDBqcGpxcTJnaUtVUV8wbGQ4Yl8zeEdrYmhzVEhwMzVIS19LZ1hzVE8tSGFqZlB2RTByUnd6U1l1dEkzOUc4YURyaVE?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNZFd0SDkxLW91NWpiUTJDekRacjNGbm9TRVpTWVpra0IxMW9UeWFYNTNRMG5qRmR3cU9DYWpXY2R0azZ6R2hSTWxwWjZ5TVcxR2dwakhVZExJTjZPV0l4WWl6NUIzbW9QNU5mNWplR2pvcG4yU1BuNTd2Q1RPOUVCT0t0b2FxRktJSEc1ZG1GcGM4blNnUzZpendOemJscG9UTExJSDVtdE54RzJtVm9HLWVvcW1EdzM1d29vSnd0RVhrenJEeXcyY1dpQ1hKaGhfcmp4T1dDSTVGbE5pSnNZNVdCZVJHdzJqTnfSAe8BQVVfeXFMT2p3YnhuYmVrbFlKY0VGaHlpWXBWbnkwMVJkcVFtekJuUGFPYXNrOTQ2b2k2WUFfaFdRa1ZWbmxkYkF4ZFIxYVc4WVJOcHB3eU1TTVRTbzl5ZlZZcHI3TGxrNzdwTERiaGI3TTRxLU5Da3Q2N3RfVGlOYnJmeGxRM01rZ1JOODlKWmRtdFpUaVhPUEZSYmJRU3pVQ2ZCSWlvSlFJYkFaaXpZellLcDBqcGpxcTJnaUtVUV8wbGQ4Yl8zeEdrYmhzVEhwMzVIS19LZ1hzVE8tSGFqZlB2RTByUnd6U1l1dEkzOUc4YURyaVE?oc=5"
-      ],
-      "link_ids": [
-        "57b0819caf07"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "Bitcoin Drops 11% to $43,178 After U.S. Quantum Cyber Warnings",
-      "source": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMnpqUU95aXRaeEFXbkU5bzRjOWZkOFF5bjNINTNfaFRkS2tYVTd5SDF1c19kbHNGdXhyaTJWTXR0LTVETmpUUHZmaC1TNEt0ZkRsd013WUdIdnZtQUZnYUlzT3JGZ1JGei1PTXdnZlZyMThNd2NEN3JQSjdqRXJZbTFfZFU2X1ZNaHo4QQ?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMnpqUU95aXRaeEFXbkU5bzRjOWZkOFF5bjNINTNfaFRkS2tYVTd5SDF1c19kbHNGdXhyaTJWTXR0LTVETmpUUHZmaC1TNEt0ZkRsd013WUdIdnZtQUZnYUlzT3JGZ1JGei1PTXdnZlZyMThNd2NEN3JQSjdqRXJZbTFfZFU2X1ZNaHo4QQ?oc=5"
-      ],
-      "link_ids": [
-        "84879f38f471"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "US",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
       "attacker": ""
     },
     {
@@ -2358,30 +1296,6 @@
       "found_at": "09 Dec 2026, 23:22 (Dhaka)",
       "found_iso": "2026-12-09T17:22:43.928958+00:00",
       "date": "09 Dec 2026",
-      "title": "ASX Falls for Third Session as Woolworths Cyberattack and Miner Sell-Off Weigh on Market",
-      "source": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWmRNMWswQWdVVV9vQzM0TFBDbGFMdmhQRXNIdjhjd1F5WnFlQUxzeEU5TTNOY2NWeGN4aHJUOS1sd0c0b0N5RGFINzV3cUJvTW1ab2d4MG04OGNkMkllUE1fR0V4OGZIYkU1YWZjUjF0NWFWbzNHVV9QMDB3RVFQLVg5cUhTWDFQNkpCeDJoQl9PQUVfaE5pR2FHME91N2NpVlhoaFlIcVgyR3J2Xy1PMmh4cTEzdw?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWmRNMWswQWdVVV9vQzM0TFBDbGFMdmhQRXNIdjhjd1F5WnFlQUxzeEU5TTNOY2NWeGN4aHJUOS1sd0c0b0N5RGFINzV3cUJvTW1ab2d4MG04OGNkMkllUE1fR0V4OGZIYkU1YWZjUjF0NWFWbzNHVV9QMDB3RVFQLVg5cUhTWDFQNkpCeDJoQl9PQUVfaE5pR2FHME91N2NpVlhoaFlIcVgyR3J2Xy1PMmh4cTEzdw?oc=5"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "link_ids": [
-        "9a64c2f54261"
-      ],
-      "attacker": ""
-    },
-    {
-      "found_at": "09 Dec 2026, 23:22 (Dhaka)",
-      "found_iso": "2026-12-09T17:22:43.928958+00:00",
-      "date": "09 Dec 2026",
       "title": "NI numbers stolen in Hargreaves Lansdown cyber attack",
       "source": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9hdC0wMFZiLVhLcmE2TndiN2lPSVQwaTlVaGR4ZWFXc2t1eTJ4UFdhREVZWXR3SDJoT2tpbUl6X0VaRXkxcWlZR01NSWh0aDdsMGFsaGtPMmIyNFE?oc=5",
       "sources": [
@@ -2527,30 +1441,6 @@
         "b5a94796222e"
       ],
       "attacker": "Iran"
-    },
-    {
-      "found_at": "09 Dec 2026, 22:28 (Dhaka)",
-      "found_iso": "2026-12-09T16:28:25.718296+00:00",
-      "date": "09 Dec 2026",
-      "title": "AI-Linked Cyberattack Exposes Vulnerabilities in Ghana's Cash-Lite Financial Ecosystem",
-      "source": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaWxmOU9zNnAyNmc5d0tQSU05TUpwUzNfcUlaOFpTbGV0Z293b2V6ZmM5ZWYxcVlQeEpYOEkxbndySURWazBacXJ5b1c4WUk3dDJXOWE3dXBkRm9tTDltUzBkYi01OHpzZ1psNEZpTmU3WjgxVXhPYXAwUDh0LXI5MHpOWHg1Z3U4RGpYMVp3TmJTQURCQ3VjT1ZB0gGYAUFVX3lxTE1jbmVLYmFvNFViN1REU3lZU1czMTZyczhVbWdhVzhiSTZTdEM5MlZvWTNVNHJvN1Y4Z0tJZGl4Q1VKbHV5YlJ2cXNxQUQ4cHp6ZS04cFktT1czbncwdmY2QXcwU3ZrYXBjbkkzMHZEYjYzSWZCcy1mNklTT1JDWEdOdDdJVFgzSU5BcVVac0g3eVJZcWd3TmZt?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaWxmOU9zNnAyNmc5d0tQSU05TUpwUzNfcUlaOFpTbGV0Z293b2V6ZmM5ZWYxcVlQeEpYOEkxbndySURWazBacXJ5b1c4WUk3dDJXOWE3dXBkRm9tTDltUzBkYi01OHpzZ1psNEZpTmU3WjgxVXhPYXAwUDh0LXI5MHpOWHg1Z3U4RGpYMVp3TmJTQURCQ3VjT1ZB0gGYAUFVX3lxTE1jbmVLYmFvNFViN1REU3lZU1czMTZyczhVbWdhVzhiSTZTdEM5MlZvWTNVNHJvN1Y4Z0tJZGl4Q1VKbHV5YlJ2cXNxQUQ4cHp6ZS04cFktT1czbncwdmY2QXcwU3ZrYXBjbkkzMHZEYjYzSWZCcy1mNklTT1JDWEdOdDdJVFgzSU5BcVVac0g3eVJZcWd3TmZt?oc=5"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "Ghana",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "link_ids": [
-        "c43e4a162a89"
-      ],
-      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:28 (Dhaka)",
@@ -8429,21 +7319,6 @@
     {
       "found_at": "07 Dec 2026, 15:57 (Dhaka)",
       "found_iso": "2026-12-07T09:57:53.593507+00:00",
-      "date": "02 Dec 2026",
-      "title": "Waves of Cyberattacks Expose Serious Vulnerabilities in US Military and Intelligence Systems",
-      "source": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVS1WZTFqTmJQMVBzUmVfaTBHbEFUX1lCNWZ4QzEwU3RJUnNUc0MtQW9IRFFPYU9XaG1kQjBlSkJYZGN2dXRZWndPUE40WjVZT2FkNHFYUG9TVjZpWmV5SzIxcUREOXZydUFfVmtVZU5xTkJxRXdZZEpuMUVGQmFSb2pLUVNORkpqM01SSGNPNWNZUnlnRWxmeEdkTFphdDRCT0E1OHFDblJ0LTU2czJjcTR6ejd3UzNRSDFUMA?oc=5",
-      "country": "US",
-      "target": "Intelligence Systems",
-      "target_key": "Intelligence Systems",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "07 Dec 2026, 15:57 (Dhaka)",
-      "found_iso": "2026-12-07T09:57:53.593507+00:00",
       "date": "03 Dec 2026",
       "title": "Arms export hack may have been aimed at mapping Canada's defence industry: experts",
       "source": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRjExelBJWVBxYkd2MlpfY1JSM3ZBQkRvSnlSNEw1NENSLWN1dU1PdjZzWGtZQlowSVV0Qi1NemhUeV85bjVsUllOMlNXMU16NU1nREc0RDBOaTJQcnFobnYxcHd2LXJFMXowTGc0Q3ZhUG5zc0xGSXBCSHMtbE9FVjRfN01VUEIxakE?oc=5",
@@ -12942,30 +11817,12 @@
   },
   "advisories": [
     {
-      "id": "bd1756ad1d91",
-      "date": "08 Dec 2026",
+      "id": "b07896eb07db",
+      "date": "10 Dec 2026",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "Canada Warns of Suspected Chinese Hack of Thomson Reuters",
-      "source": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVV94YV9qekRFREl5cjdFQ2tRWmZWQ281S1lKOWlaWlVYM2stZW1hRVhMWF9Nam4wSEtwWWZfb3ozelk5Z0Z3cjdWOTB3NTBvd0ZfTG11VUhZaUFkbWxVZXE3OUlfeGljLXZpdVZ5MG5OZGtSU3c3OVUzQTlkd2I0NnJWVmJfeXVfUG5DRUU2OWVEdXY0Njd2cQ?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "b213bcfdbf6f",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "Cybersecurity alert: British PM changes phone number",
-      "source": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUkdyMTF1MFBsS2VYSUNLcGt0bGRaUWtoSUtJVXZmamNDS3lFS0JucDdqR0NEa3JiQV9hTHUyc1F0THdzZXIxTnVsNFFqajdHUlEwenRuLS0yVWtMU1pJOVl0LUc2cU5fZHlia190V2NjWE1QOHhDQTJfUWViTXh3V196MlVUUkR2RVJUbDdLVlRKNUt3ZkxjMVlXOXI3eGRYamxXYTJBRDA0RGhCR1EtSHBnZGhLc0Fh?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "cc1cc3c13d15",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "U.S. Quantum Cyber Warning Sparks Bitcoin Drop and Security Push",
-      "source": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOWxSRE5ZLUZVQVdiX1RwUEdqNnQtUUtoV1BIMU1hWWFjZHRGQnBpSWtyekdzWGs3WGFYX3hldDFFLTJlM0lmYkFKQnhiYVpfZkViRi1hM0ZxTWVqbUdxS2c1eTdNcm9YYkpfQWNZd05XWkFraEtQSUFfTk5NN2MtUE1NMWlvRVVIaktqdWFWajMwZjdy?oc=5",
-      "issuer": "Other",
+      "title": "FBI Warns AI Can Carry Out Cyberattacks in Hours That Take Humans Weeks",
+      "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPazR2S2dxSXlFWjVfYjNIWTJTLXdYZFJQLWdTWW1OTTVrajlTdEQ2ZWxVQ1Y1b1F3TDBzME5CaFFESW9FMEIyWXRCcXhYUFM0SnVTd3VSNVdRb1YtT0pteURPdmR0bjdtWW9RYnItWDdZZThGQlAzYnRWeEpxcDk0bVNXYm92bmJTYU1jaDBkeHVvVmlZamN6Szg0ZXNFU21VdW04UEViMWJ2Zw?oc=5",
+      "issuer": "FBI",
       "bangladesh": false
     },
     {
@@ -12983,15 +11840,6 @@
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "title": "AI Cyber Threats Put Australia and Greece on Alert",
       "source": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbk5aSmZJdnJWRURwRkNQNW55Si15S2FUbWJlRC1HUWg1QkpUX3FXM1FUeDRaSVZaLWVobGt1bFBfUUtNTmhzRXIzWmlMTlIzblJXWVdqSUx2NTF5anZQQzV3N296S0NGLUxGelk1VEZhQTQ0SzgxaDVVT3ItLXpKWENSVC02cDg?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "fce284c5d6d8",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "Cybersecurity Center Warns of Very High-Risk Android and Samsung Vulnerabilities, Urges Immediate Updates",
-      "source": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPLVVFRDVCUFFFWUp3Qmh0YmpsQ1ppcmFDdEZWbEpkdEZaNUtVeWdOMGk3bUZHYUZ0c2pWdFQ2dTVQYm1tYl9DalR1eG81YXk0bi1mWW1aS3NHV3c1RzdzV2ZVeHMzdVAzeDZ5V0doS1N5Q0w4NGJ3TE5zUGFZeVhOVTh2WS1YbDFodzZpQ2dUZC0tZDlDaUJKVUNGM0hzY05aM3hiWEEwSkV1ZDRq?oc=5",
       "issuer": "Other",
       "bangladesh": false
     },
@@ -13020,33 +11868,6 @@
       "title": "Warning issued over multi-stage cyberattacks on govt systems",
       "source": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0zT1NBaWNPbllSbjNzaFN4d2FKLXBnZ3RPLWZMRWF6YzZoWlZWQ3F6TXpQdkFSd3ZNSlpEZ0Rxc1lLRkFKeVVmbUN0dW83QmJkQThicUdfTEVhb2Y0ZXVvVE9TNGVsX3RHVzlhbm9n?oc=5",
       "issuer": "Government",
-      "bangladesh": false
-    },
-    {
-      "id": "c063f2aac1af",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "Security Warning: Android 17 users should do this now; CERT-In issued a warning",
-      "source": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNRC1FTHE3NVIxZ2tBVVlFTFBjUzRoVko3TTAxWjR4Vy1SM0NGaTVpUFZ5VTI4MFVLOGdUU3hudlRvSVg2bHR5QWJVYXFZaTY2NXVsNHhxUHd5d0xBRWhJX1BJeE1GMnQwMnpzZGVHU3RtOWNtN3RUc2l5WlhTWVVXT1hDcF8yOFdHMERrMXVLR21jalZvVjlhU2hNaWhxUVhnMG00YXlCSmpheEdwblJMcUxEbHh5RnZUZVBMZ2pqamhfU3FuRUlRTzdMNG9JeXA0TGRRcWRFWDdrbWZrUWtIMWxobGxyYmZtd2JDbkoyT1htNkpu?oc=5",
-      "issuer": "CERT-In",
-      "bangladesh": false
-    },
-    {
-      "id": "2c4a6f34cbba",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "cert-in-sounds-quantum-alarm-asks-organisations-to-identify-encryption-gaps-and-upgrade-systems",
-      "source": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQM1BWVnJVM2FXTlZNbEx4MHQ5aEFhZ0IwWUFSa3RkTFVqazlLQkV0bHBfZVpCOWZ2VENrMkc2ZEFlSS1EWEtfX0E3RGVrRHBmd0szZXFub0RTN2JNV0VPUDdmckJSbEZRNVJfTVBTUGJRMFFGQWktME5mQXVJSU81dExHM3F3bTdacUdKYUY2UUc4Njg0Mi1RbnpxZUctaDBPZFdTVV9ubUlZWHJiM1ZjbDFGbndFN2szU3JON0kwX2w0WTUxejNJbEhTR05fbklfWVBHOUQxbWJ2bExLWFNEODYwMmpJWnM1WS1HbU94aVg4eTd2TnpTRDFhQjlMcjJuWlViRGdaTGtHUW1hVVRaS05uT01HUHZP?oc=5",
-      "issuer": "CERT-In",
-      "bangladesh": false
-    },
-    {
-      "id": "344383805a04",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "CERT-In issues critical warning for Android 17 QPR2 devices over 85 flaws",
-      "source": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVWtoeVFLRVJuZWdQMFZoem0zUWJQajhSUHBfSjdVeHdIMWxoZU5WOFJKOWx2c2hyVk9KZGc2R2VrSW9XR2Y1MG1hSklxS1ZGbWdmcFhmeDlZWkFtdEN5VFFFSkV6VDBDcnBTSU1CNGdtSTlQY2JzYVNFWm9SYmM2NHRyeFdzVDA5UFV3a054amtWRnR4MjNQVDVGbmJQcWRZTFlDQzd0SDNsWG01UGJ2Z0NKRzNfMnd5Z1BWT2N3QdIBxAFBVV95cUxPb0NPU0lqVDc3T3UyQW40bVlGdGh2anV5X3NjWEU4bG1aWTJDdDZ2TnZPakhGTW9NMnBkZFVKZWtkUUV1aWU4WEY0eFhwOVkzdjFVM2cwWHIwVnctU2ozeUxkT0VDMHEzRGtSMm14bjVYb25adGR0ZFpmamhOVXRQZEZ6cG1vaTJwQkd5Zl9WMkNoeXRCNHNscXlGVWJHMzl4ZDAtYTAzX3VqdHoxVG9MclpQT08temFjWTdZaHZmZlV4S1lI?oc=5",
-      "issuer": "CERT-In",
       "bangladesh": false
     },
     {
@@ -13086,51 +11907,6 @@
       "bangladesh": false
     },
     {
-      "id": "65c29dcc9e57",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "CISA Advisory Flags CEFALY Connected Vulnerability",
-      "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPV21MSklkN0JFeUxzVDlzSUt4Qjk1bWVQel9GNkxGUV9yOThVNWFHOU9NNUZMeExzdXVzYjVrYTRDblFBdWlNbEFaRmUzSDFOUXd5aFIxQm5oQXItRkxQbUZHN3NlTXFYMmthV3BkcGZWSGVkMnBNejRiUVdZRjFBUlRJUlJDd2cxTzRN?oc=5",
-      "issuer": "CISA",
-      "bangladesh": false
-    },
-    {
-      "id": "f146924fa033",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "CISA Adds Critical Azure API Flaw to KEV Catalog",
-      "source": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWC1XcVMtd284UU14dlRfTjVuNGZlNG9NeXdrbFQxbUlhWlh4LUFCb0V6a25mcU16a2tfdFo3SUdTNGRrV0phYTNYcDRLT21KTVlHcTJGdExmLWJDeEEwa2RoVzhwT2hiYk1GdUpxTlNoYmRJQ3o1Wm1JLTQ1eU1GRzA2WFZTMzNwcGVFWHJXTTFYMVZrOWhmS2NJS3FoZw?oc=5",
-      "issuer": "CISA",
-      "bangladesh": false
-    },
-    {
-      "id": "31a7eac24799",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "U.S. CISA adds Microsoft Exchange Server flaw to its Known Exploited Vulnerabilities catalog",
-      "source": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOZHVza1RvSmtOaE9reHcwQ2lKVHVEMTVrbFl4OHBqWkpsM0FHVkhDbUdYNTBZVGR6Rmg4Y1JocE1yN2NRS1dZNGtvSl90emVvbFMyTlNRZ2dTSGZteC05UDZ0VVIxdUpoNUExRkpBbGxneVRCdG9rTDU0ZHBZSkZkOWV1MlQ5cjFFYk1zYkJxTWZFVmViSldYZlFBenpGLWxzMU0wbzFMRHY5UkZYZllwWUVBYjlUQUNpazgwY1VmQkRDRV9UaW5UR2hvaGJ4SlpqRXM2T1B30gHbAUFVX3lxTE5KRTNUREttay1HN1c5ZG1tYlA4Z1NGVGRTOGpRTVNPVF90eWRVVm5SSUtwZUlNVVc2NjdQbDZfVlN2VHJUMjVSTjN4NGRmeVhOdFRyaEludGIzRDJFZy1pcjJjN29rejQ5bUJVNzFSUU9UaVVzMGlzQXRtOFRHYVFPVXZBWjZnM2RhQUJ5ekhvLUtpZkhQZzl3UVhXd0FBVThGcXVqalVkS1Fja0tMX0pvakJHVWlXakotRl91ZXFDNGlXMDUxb2pKTFBKS3hPaC1udlEzMEN6X0dibw?oc=5",
-      "issuer": "CISA",
-      "bangladesh": false
-    },
-    {
-      "id": "63a38edd7802",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "CISA Advisory Flags Ten Malcolm Vulnerabilities",
-      "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeU5fYVg3UldoNkN3LVZKX01ORVJEM01ZT01XZWFnU3R5OC1iZU11Wnc5elhGdDhQUGc2M3h4QjFnOVQ1ZXVZSXhrMzJYT05LMjl0TGtlZGs0cXEwbVh4MW5nZlVGYUxmaDdtN0Y2d2s5cWtacDNCWWFic25US0tBbGlxaHNXOFFNZXVB?oc=5",
-      "issuer": "CISA",
-      "bangladesh": false
-    },
-    {
-      "id": "bc040807efbf",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "CISA warns of Microsoft Azure vulnerability exploited in attacks – Lifeboat News: The Blog",
-      "source": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBPODQyZG5DdV8zMFlKcEtFUWlzX3dwemZMVFRidXhvcUVNNkFlRWliSzIzZmFmdWprNEhZ?oc=5",
-      "issuer": "CISA",
-      "bangladesh": false
-    },
-    {
       "id": "a2a4ae2fac71",
       "date": "09 Dec 2026",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
@@ -13140,39 +11916,12 @@
       "bangladesh": false
     },
     {
-      "id": "e026f3545746",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "Huntress Warns ARTEX AI-Linked Attacks Can Steal Payment Information and Compromise Business Servers",
-      "source": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4tYWR4YWJldFlfeUtmbUtVbHN1d1JHLWU1TzVac0gyZ3N1SGFVT3NZZFRZNU5GcXN0cU0way1wZVZvSEFRSWp3dzllLTJfbExDV0FHLWlFRkw1RlNrRzZ1NFpmMXHSAWpBVV95cUxOcmpueVZVN2dmM05GQ1VrbE1SVkFyMERXa0FRZGdDUHN2UjBYcHV4cDJ2dlljeVhTc3FsV2d2QVdPWEtQN2p0T2o0N3ZxN3c1ZGxKdFB1Ym40dElVLWx4bVlMY3FNdEpVNy1B?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
       "id": "ff7e952e9c5b",
       "date": "09 Dec 2026",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "title": "Attacks at Machine Speed: What CISA’s Recent Warning on Agentic Offensive Frameworks Means for Your Business",
       "source": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU1o5dExlSEMyNEtuOFdfcE8teXBGcU04bzNTTHJqdkVGZDdpVDRya1dSNkEzWlA3VHhic1JBQ0tuZU1zUlgyWFlRbDJfdml5OTA1V0tXSXMyMk43UWRodVdIQzRPRERKcndMYkdCY2pmNE9EQndZWG1rVVJrX01KLXJvWjNKSEc1VGlBLTJidWhtUWpaWm5HdTRQUUNLT3NmRzI1ZDNrMDA3SGg3ZzI0UW9QM2VCUdIBuwFBVV95cUxOblB1WUNTX21VMEg5eUJsSlRTR0swdTMxRi1XaDZ1VjJNSlJ3b0dYVlVFWEUxQS1pNjdiMUs1T2lpLTNRTncyemZrZ2xUT0dqUHNjUFA1X2hfcTB4Wk83YXRMM0JYb1ptWWVhcm1OUlBQNGZob245LU9XN19mcFBVRXo4T0pFMG1SYXA0SEdGYzFoNklNb3N1V0doeXQ2a0RteE1OU25TZmtXakZ5SWlCWkp1bVFFTnJKbkFr?oc=5",
       "issuer": "CISA",
-      "bangladesh": false
-    },
-    {
-      "id": "00fdfca8f1d6",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts",
-      "source": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBWUGJxTXBLWU1mX2dkLS1tSmY2T1lPd010VTcxUU1TM3hnUmpmdDRTUXdZd2ZaakpQeVpwcmEwZzJONHpCNmpHYnhDV2J6UWV5WFJHaDBYVERETmdBZ3N5aEl2NXRRcWlCOUlJWVlyWXJMV3BlcEltTVZDdw?oc=5",
-      "issuer": "CISA",
-      "bangladesh": false
-    },
-    {
-      "id": "291213080517",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "FBI Warns of AI-Enabled Cyberattacks Against U.S. Targets",
-      "source": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTGItZnA4MVBaakdWT3k4NHhkRlR0c1FONGo0LWZHOWl5TWlwZ29hbW1rbmdnS3RwazRtMWxUSGxmd2ZicjlaSEZBUWFIWW9tbnJTQ0NxRkY4V3pTbTBTNUFuc3d5TTVnVUdnVlpoRWFwcWR5ZVJJMlMwcDE2UHU3TQ?oc=5",
-      "issuer": "FBI",
       "bangladesh": false
     },
     {
@@ -13194,42 +11943,6 @@
       "bangladesh": false
     },
     {
-      "id": "590afacf66f7",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "WARNING❗️Microsoft Exchange Webmail Zero-Day Actively Exploited",
-      "source": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZ1NzRXBlSG5UMzVWYnlheXZnZWpuVlphaGd0OC1DbUpiM3BCajRpaEprVkZtYUNVVUdYNGFwSjI1Zkt4ZFNMbUN6T0RiVW1TZnJyVHdJVXhyRi0xMUtVcWpmM01vSEIyYXVJaTBPaEg0SVRaUmZOTGxIRkE1cVh5TUpfUTU2WXRra1cxYnNvU1Bhdw?oc=5",
-      "issuer": "Microsoft",
-      "bangladesh": false
-    },
-    {
-      "id": "b666481a8edd",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "Trump Administration Issues 'Safe Harbor' Guidance for AI Cyberattack Response, Easing Corporate Reporting Burden",
-      "source": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA4T2ttYzFyMUY5bFFJSlFRNkQxcVgyVmh6RjRQOExRdUVwNUE0TlZzWl90aEZYWkZBYkNzemFDLUJFU3gyWUNCNmhyZFhobGN4bkxHdWZtWVVEdmd6NWpWY2RLM1pWQlFwblcyY3E2anRpdkVBTmc?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "6b6c8a7cca5a",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "Trump Administration Moves to Boost Cyber Threat Reporting",
-      "source": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVGl2eWx5Zl92c2hYX3Y1amp6ck1DR2FkcldXVmFsS1dGVXBqamVRMWJFeGI1d3hhSzRDSUhManAwN3g2OEpISFY4QVp1TDN4WU9ReWxGNEtDcFp6Z2lJQVV2d1F2VHFsUWxLbnFKbTNSZlhHYndUNEtLRVhubGVDSU5uRkRsUlJ4NDNtWTFsa29nb2ZQanJwTzVxZGJ3WEFXcFRxbg?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "4ca24483cde6",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "FBI warns hackers are automating cyberattacks with AI. A blocklist isn’t enough.",
-      "source": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBobGV2NG9FU3ZSSTAyWEc0ZnhUbi1XTm5TLTdxN3VKUi1tRFJlMTNEeWt2TDV6Ml9ObWd2cndKbGFBdw?oc=5",
-      "issuer": "FBI",
-      "bangladesh": false
-    },
-    {
       "id": "4bcb2c3681dc",
       "date": "09 Dec 2026",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
@@ -13239,29 +11952,11 @@
       "bangladesh": false
     },
     {
-      "id": "540057a75ad6",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "FBI Warns of AI-Enabled Cyberattacks Against Government and Businesses",
-      "source": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeWQ4aG9ZOUdDa0NpdldWZEMzVm5lVnc5NEdsaWd1MmdhRnVwekhVcXc0bzQ3MkU4YTNQUTRTb05uTEM1djZMRVFDN1dVVjAyVm5iSVhpRmFhUThxSWlNRTI2OHRhajcwQW9RTGhmbll2ZUlxZVpIQ0JuNk9tQk9yc3c1czVGQkVrXzBVNkdGS1VFUEIydVRjTU9LdzdYaFIwUFZXZTFzQQ?oc=5",
-      "issuer": "FBI",
-      "bangladesh": false
-    },
-    {
       "id": "d66ba045f74a",
       "date": "09 Dec 2026",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "title": "FBI Warns AI Hackers Strike in Under 3 Hours at Machine Speed",
       "source": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdk9HNTF0NE5lVUNsOHhtY1E4YjduLWZDV04wR3Jaa3RsRmE3dzJWa2ZvYW9OODNUNVRBQk45SFVfYjhqaHNiNjk0M2M0c1VJSzdmUjlKRXNtOTdXQWF0Mk8wTVlfcEZqbGMxS0VOaWwwc0VwRndSWE9semtuRkljYW5nMjVRMVRnZG9FRXRibWltME9LSk4wYTJn?oc=5",
-      "issuer": "FBI",
-      "bangladesh": false
-    },
-    {
-      "id": "22f8d757b4fa",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "FBI Warns Cybercriminals Are Using Super Intelligence to Automate Attacks Against U.S. Government and Private Sector",
-      "source": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQOXZxbGtUVF9jeGVnaDdVaW5TUUZBSnlwbkxsNEZvejFzNDlaMjh4NWY4ZnI1NVBfRW40YzlJT3ZXWXZXdDBlVU1Wc2RRUnVrN3NqTlBMVjh2WnJUUzY4T0RtNDJJSG1kR3Zlb2hzYTFPX2ktOFFRLUstV0lqVTJyTVRTOXMzdXlPNEhEakIzM0pMaHRBYXVBdmI2c3dxUXdGVnc1XzlXRUxEQlhhUllRU01nYnJVVVJvWXJ5WV9zUGZOTW8yNUpCQlh0djdMWHZVRW5VcUxHN3prczc2LWl5eFJsRUhxamxuc2dpZGlQaGtlNHU0XzJuYVhKZGFKV0JGY2loZ3BZRmNEc0FhVXc?oc=5",
       "issuer": "FBI",
       "bangladesh": false
     },
@@ -13284,24 +11979,6 @@
       "bangladesh": false
     },
     {
-      "id": "17d04ad66492",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "AhnLab warns of AI hacking era as ransomware cases near 10,000",
-      "source": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5HWnRBNWg5LUdGYnZaOVNBVjB1cl9CVXlJQXA2MXNJd0dmMTJhWER4ZWc3eHFOOUhLaTk5RFpTUm56WWtaVXlITW5ONlFHbHdtV3FyMkRkYw?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "ea96c387d402",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "AhnLab warns of AI-driven attacks and evolving ransomware threats",
-      "source": "https://news.google.com/rss/articles/CBMiekFVX3lxTE55NGZHS2RjdWVoenh3ZTdSbVJNNWpVYjh4VjV1blVaUkpWVUp3eHl5Sm4wTVZ2U3dqd2FxNnpma1VVWWhQbE9odnJGdGY3Yk9CT3ZRTDBURkpsWHNPb0hmRXBJd2o0SHJDWjFyVzMtOVlSZDNYZE5XS0N30gGOAUFVX3lxTE5uT21NOElsTERsbmhJbDUyUUJpVzdzcG1nUmNzUy05MTc0V3M5enFlVl9NRkFMVTFrZHU2aXJ6LWpValpUMTJ6QkhVZGxmZUdZdDllUDZqdVlmQVpfR2d6OEIwc25uc1pNc2hqWlBTejd6MVotcmlvWmN4RU9kbGE0aW5iSTBNX2JrLWF6OHc?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
       "id": "49955c5360c0",
       "date": "09 Dec 2026",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
@@ -13316,24 +11993,6 @@
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "title": "Staples Canada reveals fresh breach, warns customers to be wary of unexpected emails, texts",
       "source": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSHlTM0ZpSFpzbnlWR2ZvOFJBZXM3cmNER1lYZFltZ1pyV1lpNHNYSzdodWY4X0Juc3FnR2tVYWtHZVdHNkdYNXM5UDRmWTU0dmJ0cmd6U3dyallmc2otVmh6YjZPQ19iQzNSaDY5UzBfUWlCaE5pTk5ueXd4ell0akZn?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "b07896eb07db",
-      "date": "10 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "FBI Warns AI Can Carry Out Cyberattacks in Hours That Take Humans Weeks",
-      "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPazR2S2dxSXlFWjVfYjNIWTJTLXdYZFJQLWdTWW1OTTVrajlTdEQ2ZWxVQ1Y1b1F3TDBzME5CaFFESW9FMEIyWXRCcXhYUFM0SnVTd3VSNVdRb1YtT0pteURPdmR0bjdtWW9RYnItWDdZZThGQlAzYnRWeEpxcDk0bVNXYm92bmJTYU1jaDBkeHVvVmlZamN6Szg0ZXNFU21VdW04UEViMWJ2Zw?oc=5",
-      "issuer": "FBI",
-      "bangladesh": false
-    },
-    {
-      "id": "8e1c22eedeb7",
-      "date": "08 Dec 2026",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "title": "ALEX BRUMMER: Putin targets British finances as we face cyber attacks and a grave new threat",
-      "source": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNLUF1ZTNqQ2pBcDNqdXZMRE85aU5haTgzTFM0Vk5tZHdxdEh6QXpiU0dLbVZJSDcydnVEdU1IWG5PUE90VGJlVzFBbTYwRlZWeDl6T0NTc3NQSm03OEl3d3ZGSEpZLWdjd1JCWnE0ekNNbkFUQnNfdng4bDBGSEdnT19DTDMwU3pWdGwtTFJVSkVuNkZaZTctX3B6aEpNTGE3YURFY2o3aGU1OXd1YWQ1TjdHc2U1M1FMVUtkSW1aNFNYRGFoZjVKOXdFVDI1WXVZOVc0bVpFM2VlbGoydGJSWGFKN0cyTXRMWkRGb0cxSFhidndRcklpdlo3cw?oc=5",
       "issuer": "Other",
       "bangladesh": false
     },
@@ -13392,6 +12051,312 @@
       "bangladesh": false
     },
     {
+      "id": "089b2bbca6e3",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Microsoft December Patch Tuesday covers 1,329 vulnerabilities, including two under active exploitation",
+      "source": "https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "288d32a71026",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
+      "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQl9XRnA0MVFGZnJOSVZGbzVNQVllUUNIS0VlNUZMOXhBUkhvNXd2ZEFLVElMZW00Z0tkdE9MSm9JSWZrUy14UjlLendxcVlnT2FPREpLZmV6ZHYwNUc0bDU3eENOSGozZDZFcmtKdGxkSmZwckdiRFYwOV9iRTMwb1FoekhYWFdpc1RVZ0hvTnc3WUlpNENISEFZVy0tMjRNdFVkcTVaUVhsZw?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "b5b46050bb1e",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "FBI Sounds Alarm As AI Accelerates Cyberattacks Against Businesses",
+      "source": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTG1xQ3g4WmpfV3NqUEs1SDF1THoyMDEtakxmeUk0ZEdEeTV1QXdaME1zWWlrVHZhMEVGcTBiSU1xTlo0OTlxRUV3THAxX1VpODB3UWdhNU5VcC13dGUwR1o3UUUta3pXcW1KbktFQjZLSUxCeXRTVGtLT2U3aGFaeWFKUzZFVVRLbEhWU2dFWk9tS2t1YjBV?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "542be9fc20cd",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "FBI Sounds Another Alarm as AI-Driven Cyberattacks Mount",
+      "source": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONzZFZmFGRzloQkZpMF83TkdZdWY2c2lUa2c2dDhNdEF5VHI5UUZQQTlzTDF4a1h3TnByRVI2LThGdlBOekdWSUJUekM1MlB2dHFaY253TnZaWjV2bGR3MGhjMGMzMFZXWDh3ekdpeUJHUGRiMFVLSjVuRWMzbzRuSDdqREFpeHNVZ3BNMk9EUlJ1OGNSNUdjNmoyOG1QU1Zj0gGgAUFVX3lxTE43NkVmYUZHOWhCRmkwXzdOR1l1ZjZzaVRrZzZ0OE10QXlUcjlRRlBBOXNMMXhrWHdOcHJFUjYtOEZ2UE56R1ZJQlR6QzUyUHZ0cVpjbndOdlpaNXZsZHcwaGMwYzMwVldYOHd6R2l5QkdQZGIwVUtKNW5FYzNvNG5IN2pEQWl4c1VncE0yT0RSUnU4Y1I1R2M2ajI4bVBTVmM?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "72434aa8713a",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Microsoft Exchange Server flaw added to CISA exploited list",
+      "source": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOalNfM3ROLU0tckRrRU9rWGMzV3JNZzJSdnd1clQxanVBWTBSTUFhcl81ekxVbnhhcWJmRExBcWwzNmZEWDdvWXFkM1QwaEtvTHNWRURCRFBYV1ItMVhPRmpwS3R5eTNnUmgwSTY3M0RZQVRHQnN2UV8xdENlejhGbUxLLVZpcmhxazA0MDdKcHBCZw?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "9223ca550992",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Microsoft ‘NemesIIS’ Vulnerability Exploited Within Hours of Disclosure",
+      "source": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRmJjM0JKS09HZFo2aDBsbEI4bnVxSkxTNWdqa012SWo4bTFiSHlMNVRlTzJnUzJNUDY4aXNTa21GUmdvNGhlMWpHdk1oQ2ZIcGk2SkZBcWR1WDY1NTYtUWpJbWRIS3hoenVxSTVEVExjcmdJVkZrRERab09UTk5xQm5kbWNWUzRlV1dNeTZJcmxGRUNGQkE2NFFOZFZVeGMz0gGmAUFVX3lxTE54R2FqNmd1TXlvakZZNHNIaXV2NWxFcFdnSllkTVdYTlJfaVRhcFYxTEFDVGU1U3BINmZ6Njd5ZzY0ekh1UjdQQXluWW16T3phYkhNN21yNlpMdFZRQm9rX3E3QnlJQlJOZ0ZubS1rbkFMODh2aXNMbWNJRjZjU2hlZDlkU2R1bmVwamg2UjBsdEJxTnBqQUNxZmlwV0ZWaGxVR240cmc?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "187aab4dd534",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Microsoft fixes 1,541 flaws in December Patch Tuesday, including two exploited zero-days · cyber.hendryadrian.com",
+      "source": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE55SlNlVk9ueGxjZ3JHTTVmS0w2Z3Z5azFQR0d0VTdrQWtyZUJYcHRfRXNvTmIwYVpqUFJn?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "0614af701743",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Microsoft’s December Patches Fix 1,329 Vulnerabilities; Exchange Zero-Day Remains Unpatched",
+      "source": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5uU0xzV1pFUW1XQjRJUTljV1R3bWpzZHlRX2ZydXVWRjBERHVhTFpiOUhpOWlHWW5xUjQ4?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "c758acf20560",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Microsoft Products Affected by Newly Exploited Flaws",
+      "source": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOT0gzM2VJanFuajJ5dUwzUDQzU0F5Yi1mU0pIdDJSd2N4QXVMVUFSQjFjOERhc3JvcVdYa1FiSXBBUXFvZ0pfR1RKSS00OHZ1TENQS0NUbTFzWFpxbDloc3VuaC1Zb0NqRU5NRjVHRU9DMzhEWHprWEowV2RXb1dUNU9TQmpHWUJiVjVBLWxXajF5SzdTLVl3?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "c43e4a162a89",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T16:28:25.718296+00:00",
+      "title": "AI-Linked Cyberattack Exposes Vulnerabilities in Ghana's Cash-Lite Financial Ecosystem",
+      "source": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaWxmOU9zNnAyNmc5d0tQSU05TUpwUzNfcUlaOFpTbGV0Z293b2V6ZmM5ZWYxcVlQeEpYOEkxbndySURWazBacXJ5b1c4WUk3dDJXOWE3dXBkRm9tTDltUzBkYi01OHpzZ1psNEZpTmU3WjgxVXhPYXAwUDh0LXI5MHpOWHg1Z3U4RGpYMVp3TmJTQURCQ3VjT1ZB0gGYAUFVX3lxTE1jbmVLYmFvNFViN1REU3lZU1czMTZyczhVbWdhVzhiSTZTdEM5MlZvWTNVNHJvN1Y4Z0tJZGl4Q1VKbHV5YlJ2cXNxQUQ4cHp6ZS04cFktT1czbncwdmY2QXcwU3ZrYXBjbkkzMHZEYjYzSWZCcy1mNklTT1JDWEdOdDdJVFgzSU5BcVVac0g3eVJZcWd3TmZt?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "bd1756ad1d91",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Canada Warns of Suspected Chinese Hack of Thomson Reuters",
+      "source": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVV94YV9qekRFREl5cjdFQ2tRWmZWQ281S1lKOWlaWlVYM2stZW1hRVhMWF9Nam4wSEtwWWZfb3ozelk5Z0Z3cjdWOTB3NTBvd0ZfTG11VUhZaUFkbWxVZXE3OUlfeGljLXZpdVZ5MG5OZGtSU3c3OVUzQTlkd2I0NnJWVmJfeXVfUG5DRUU2OWVEdXY0Njd2cQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "b213bcfdbf6f",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Cybersecurity alert: British PM changes phone number",
+      "source": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUkdyMTF1MFBsS2VYSUNLcGt0bGRaUWtoSUtJVXZmamNDS3lFS0JucDdqR0NEa3JiQV9hTHUyc1F0THdzZXIxTnVsNFFqajdHUlEwenRuLS0yVWtMU1pJOVl0LUc2cU5fZHlia190V2NjWE1QOHhDQTJfUWViTXh3V196MlVUUkR2RVJUbDdLVlRKNUt3ZkxjMVlXOXI3eGRYamxXYTJBRDA0RGhCR1EtSHBnZGhLc0Fh?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "cc1cc3c13d15",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "U.S. Quantum Cyber Warning Sparks Bitcoin Drop and Security Push",
+      "source": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOWxSRE5ZLUZVQVdiX1RwUEdqNnQtUUtoV1BIMU1hWWFjZHRGQnBpSWtyekdzWGs3WGFYX3hldDFFLTJlM0lmYkFKQnhiYVpfZkViRi1hM0ZxTWVqbUdxS2c1eTdNcm9YYkpfQWNZd05XWkFraEtQSUFfTk5NN2MtUE1NMWlvRVVIaktqdWFWajMwZjdy?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "fce284c5d6d8",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Cybersecurity Center Warns of Very High-Risk Android and Samsung Vulnerabilities, Urges Immediate Updates",
+      "source": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPLVVFRDVCUFFFWUp3Qmh0YmpsQ1ppcmFDdEZWbEpkdEZaNUtVeWdOMGk3bUZHYUZ0c2pWdFQ2dTVQYm1tYl9DalR1eG81YXk0bi1mWW1aS3NHV3c1RzdzV2ZVeHMzdVAzeDZ5V0doS1N5Q0w4NGJ3TE5zUGFZeVhOVTh2WS1YbDFodzZpQ2dUZC0tZDlDaUJKVUNGM0hzY05aM3hiWEEwSkV1ZDRq?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "c063f2aac1af",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Security Warning: Android 17 users should do this now; CERT-In issued a warning",
+      "source": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNRC1FTHE3NVIxZ2tBVVlFTFBjUzRoVko3TTAxWjR4Vy1SM0NGaTVpUFZ5VTI4MFVLOGdUU3hudlRvSVg2bHR5QWJVYXFZaTY2NXVsNHhxUHd5d0xBRWhJX1BJeE1GMnQwMnpzZGVHU3RtOWNtN3RUc2l5WlhTWVVXT1hDcF8yOFdHMERrMXVLR21jalZvVjlhU2hNaWhxUVhnMG00YXlCSmpheEdwblJMcUxEbHh5RnZUZVBMZ2pqamhfU3FuRUlRTzdMNG9JeXA0TGRRcWRFWDdrbWZrUWtIMWxobGxyYmZtd2JDbkoyT1htNkpu?oc=5",
+      "issuer": "CERT-In",
+      "bangladesh": false
+    },
+    {
+      "id": "2c4a6f34cbba",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "cert-in-sounds-quantum-alarm-asks-organisations-to-identify-encryption-gaps-and-upgrade-systems",
+      "source": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQM1BWVnJVM2FXTlZNbEx4MHQ5aEFhZ0IwWUFSa3RkTFVqazlLQkV0bHBfZVpCOWZ2VENrMkc2ZEFlSS1EWEtfX0E3RGVrRHBmd0szZXFub0RTN2JNV0VPUDdmckJSbEZRNVJfTVBTUGJRMFFGQWktME5mQXVJSU81dExHM3F3bTdacUdKYUY2UUc4Njg0Mi1RbnpxZUctaDBPZFdTVV9ubUlZWHJiM1ZjbDFGbndFN2szU3JON0kwX2w0WTUxejNJbEhTR05fbklfWVBHOUQxbWJ2bExLWFNEODYwMmpJWnM1WS1HbU94aVg4eTd2TnpTRDFhQjlMcjJuWlViRGdaTGtHUW1hVVRaS05uT01HUHZP?oc=5",
+      "issuer": "CERT-In",
+      "bangladesh": false
+    },
+    {
+      "id": "344383805a04",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "CERT-In issues critical warning for Android 17 QPR2 devices over 85 flaws",
+      "source": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVWtoeVFLRVJuZWdQMFZoem0zUWJQajhSUHBfSjdVeHdIMWxoZU5WOFJKOWx2c2hyVk9KZGc2R2VrSW9XR2Y1MG1hSklxS1ZGbWdmcFhmeDlZWkFtdEN5VFFFSkV6VDBDcnBTSU1CNGdtSTlQY2JzYVNFWm9SYmM2NHRyeFdzVDA5UFV3a054amtWRnR4MjNQVDVGbmJQcWRZTFlDQzd0SDNsWG01UGJ2Z0NKRzNfMnd5Z1BWT2N3QdIBxAFBVV95cUxPb0NPU0lqVDc3T3UyQW40bVlGdGh2anV5X3NjWEU4bG1aWTJDdDZ2TnZPakhGTW9NMnBkZFVKZWtkUUV1aWU4WEY0eFhwOVkzdjFVM2cwWHIwVnctU2ozeUxkT0VDMHEzRGtSMm14bjVYb25adGR0ZFpmamhOVXRQZEZ6cG1vaTJwQkd5Zl9WMkNoeXRCNHNscXlGVWJHMzl4ZDAtYTAzX3VqdHoxVG9MclpQT08temFjWTdZaHZmZlV4S1lI?oc=5",
+      "issuer": "CERT-In",
+      "bangladesh": false
+    },
+    {
+      "id": "65c29dcc9e57",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "CISA Advisory Flags CEFALY Connected Vulnerability",
+      "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPV21MSklkN0JFeUxzVDlzSUt4Qjk1bWVQel9GNkxGUV9yOThVNWFHOU9NNUZMeExzdXVzYjVrYTRDblFBdWlNbEFaRmUzSDFOUXd5aFIxQm5oQXItRkxQbUZHN3NlTXFYMmthV3BkcGZWSGVkMnBNejRiUVdZRjFBUlRJUlJDd2cxTzRN?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "f146924fa033",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "CISA Adds Critical Azure API Flaw to KEV Catalog",
+      "source": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWC1XcVMtd284UU14dlRfTjVuNGZlNG9NeXdrbFQxbUlhWlh4LUFCb0V6a25mcU16a2tfdFo3SUdTNGRrV0phYTNYcDRLT21KTVlHcTJGdExmLWJDeEEwa2RoVzhwT2hiYk1GdUpxTlNoYmRJQ3o1Wm1JLTQ1eU1GRzA2WFZTMzNwcGVFWHJXTTFYMVZrOWhmS2NJS3FoZw?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "31a7eac24799",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "U.S. CISA adds Microsoft Exchange Server flaw to its Known Exploited Vulnerabilities catalog",
+      "source": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOZHVza1RvSmtOaE9reHcwQ2lKVHVEMTVrbFl4OHBqWkpsM0FHVkhDbUdYNTBZVGR6Rmg4Y1JocE1yN2NRS1dZNGtvSl90emVvbFMyTlNRZ2dTSGZteC05UDZ0VVIxdUpoNUExRkpBbGxneVRCdG9rTDU0ZHBZSkZkOWV1MlQ5cjFFYk1zYkJxTWZFVmViSldYZlFBenpGLWxzMU0wbzFMRHY5UkZYZllwWUVBYjlUQUNpazgwY1VmQkRDRV9UaW5UR2hvaGJ4SlpqRXM2T1B30gHbAUFVX3lxTE5KRTNUREttay1HN1c5ZG1tYlA4Z1NGVGRTOGpRTVNPVF90eWRVVm5SSUtwZUlNVVc2NjdQbDZfVlN2VHJUMjVSTjN4NGRmeVhOdFRyaEludGIzRDJFZy1pcjJjN29rejQ5bUJVNzFSUU9UaVVzMGlzQXRtOFRHYVFPVXZBWjZnM2RhQUJ5ekhvLUtpZkhQZzl3UVhXd0FBVThGcXVqalVkS1Fja0tMX0pvakJHVWlXakotRl91ZXFDNGlXMDUxb2pKTFBKS3hPaC1udlEzMEN6X0dibw?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "63a38edd7802",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "CISA Advisory Flags Ten Malcolm Vulnerabilities",
+      "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeU5fYVg3UldoNkN3LVZKX01ORVJEM01ZT01XZWFnU3R5OC1iZU11Wnc5elhGdDhQUGc2M3h4QjFnOVQ1ZXVZSXhrMzJYT05LMjl0TGtlZGs0cXEwbVh4MW5nZlVGYUxmaDdtN0Y2d2s5cWtacDNCWWFic25US0tBbGlxaHNXOFFNZXVB?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "bc040807efbf",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "CISA warns of Microsoft Azure vulnerability exploited in attacks – Lifeboat News: The Blog",
+      "source": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBPODQyZG5DdV8zMFlKcEtFUWlzX3dwemZMVFRidXhvcUVNNkFlRWliSzIzZmFmdWprNEhZ?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "e026f3545746",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Huntress Warns ARTEX AI-Linked Attacks Can Steal Payment Information and Compromise Business Servers",
+      "source": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4tYWR4YWJldFlfeUtmbUtVbHN1d1JHLWU1TzVac0gyZ3N1SGFVT3NZZFRZNU5GcXN0cU0way1wZVZvSEFRSWp3dzllLTJfbExDV0FHLWlFRkw1RlNrRzZ1NFpmMXHSAWpBVV95cUxOcmpueVZVN2dmM05GQ1VrbE1SVkFyMERXa0FRZGdDUHN2UjBYcHV4cDJ2dlljeVhTc3FsV2d2QVdPWEtQN2p0T2o0N3ZxN3c1ZGxKdFB1Ym40dElVLWx4bVlMY3FNdEpVNy1B?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "00fdfca8f1d6",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts",
+      "source": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBWUGJxTXBLWU1mX2dkLS1tSmY2T1lPd010VTcxUU1TM3hnUmpmdDRTUXdZd2ZaakpQeVpwcmEwZzJONHpCNmpHYnhDV2J6UWV5WFJHaDBYVERETmdBZ3N5aEl2NXRRcWlCOUlJWVlyWXJMV3BlcEltTVZDdw?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "291213080517",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "FBI Warns of AI-Enabled Cyberattacks Against U.S. Targets",
+      "source": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTGItZnA4MVBaakdWT3k4NHhkRlR0c1FONGo0LWZHOWl5TWlwZ29hbW1rbmdnS3RwazRtMWxUSGxmd2ZicjlaSEZBUWFIWW9tbnJTQ0NxRkY4V3pTbTBTNUFuc3d5TTVnVUdnVlpoRWFwcWR5ZVJJMlMwcDE2UHU3TQ?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "590afacf66f7",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "WARNING❗️Microsoft Exchange Webmail Zero-Day Actively Exploited",
+      "source": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZ1NzRXBlSG5UMzVWYnlheXZnZWpuVlphaGd0OC1DbUpiM3BCajRpaEprVkZtYUNVVUdYNGFwSjI1Zkt4ZFNMbUN6T0RiVW1TZnJyVHdJVXhyRi0xMUtVcWpmM01vSEIyYXVJaTBPaEg0SVRaUmZOTGxIRkE1cVh5TUpfUTU2WXRra1cxYnNvU1Bhdw?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "b666481a8edd",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Trump Administration Issues 'Safe Harbor' Guidance for AI Cyberattack Response, Easing Corporate Reporting Burden",
+      "source": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA4T2ttYzFyMUY5bFFJSlFRNkQxcVgyVmh6RjRQOExRdUVwNUE0TlZzWl90aEZYWkZBYkNzemFDLUJFU3gyWUNCNmhyZFhobGN4bkxHdWZtWVVEdmd6NWpWY2RLM1pWQlFwblcyY3E2anRpdkVBTmc?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "6b6c8a7cca5a",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Trump Administration Moves to Boost Cyber Threat Reporting",
+      "source": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVGl2eWx5Zl92c2hYX3Y1amp6ck1DR2FkcldXVmFsS1dGVXBqamVRMWJFeGI1d3hhSzRDSUhManAwN3g2OEpISFY4QVp1TDN4WU9ReWxGNEtDcFp6Z2lJQVV2d1F2VHFsUWxLbnFKbTNSZlhHYndUNEtLRVhubGVDSU5uRkRsUlJ4NDNtWTFsa29nb2ZQanJwTzVxZGJ3WEFXcFRxbg?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "4ca24483cde6",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "FBI warns hackers are automating cyberattacks with AI. A blocklist isn’t enough.",
+      "source": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBobGV2NG9FU3ZSSTAyWEc0ZnhUbi1XTm5TLTdxN3VKUi1tRFJlMTNEeWt2TDV6Ml9ObWd2cndKbGFBdw?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "540057a75ad6",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "FBI Warns of AI-Enabled Cyberattacks Against Government and Businesses",
+      "source": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeWQ4aG9ZOUdDa0NpdldWZEMzVm5lVnc5NEdsaWd1MmdhRnVwekhVcXc0bzQ3MkU4YTNQUTRTb05uTEM1djZMRVFDN1dVVjAyVm5iSVhpRmFhUThxSWlNRTI2OHRhajcwQW9RTGhmbll2ZUlxZVpIQ0JuNk9tQk9yc3c1czVGQkVrXzBVNkdGS1VFUEIydVRjTU9LdzdYaFIwUFZXZTFzQQ?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "22f8d757b4fa",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "FBI Warns Cybercriminals Are Using Super Intelligence to Automate Attacks Against U.S. Government and Private Sector",
+      "source": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQOXZxbGtUVF9jeGVnaDdVaW5TUUZBSnlwbkxsNEZvejFzNDlaMjh4NWY4ZnI1NVBfRW40YzlJT3ZXWXZXdDBlVU1Wc2RRUnVrN3NqTlBMVjh2WnJUUzY4T0RtNDJJSG1kR3Zlb2hzYTFPX2ktOFFRLUstV0lqVTJyTVRTOXMzdXlPNEhEakIzM0pMaHRBYXVBdmI2c3dxUXdGVnc1XzlXRUxEQlhhUllRU01nYnJVVVJvWXJ5WV9zUGZOTW8yNUpCQlh0djdMWHZVRW5VcUxHN3prczc2LWl5eFJsRUhxamxuc2dpZGlQaGtlNHU0XzJuYVhKZGFKV0JGY2loZ3BZRmNEc0FhVXc?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "17d04ad66492",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "AhnLab warns of AI hacking era as ransomware cases near 10,000",
+      "source": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5HWnRBNWg5LUdGYnZaOVNBVjB1cl9CVXlJQXA2MXNJd0dmMTJhWER4ZWc3eHFOOUhLaTk5RFpTUm56WWtaVXlITW5ONlFHbHdtV3FyMkRkYw?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "ea96c387d402",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "AhnLab warns of AI-driven attacks and evolving ransomware threats",
+      "source": "https://news.google.com/rss/articles/CBMiekFVX3lxTE55NGZHS2RjdWVoenh3ZTdSbVJNNWpVYjh4VjV1blVaUkpWVUp3eHl5Sm4wTVZ2U3dqd2FxNnpma1VVWWhQbE9odnJGdGY3Yk9CT3ZRTDBURkpsWHNPb0hmRXBJd2o0SHJDWjFyVzMtOVlSZDNYZE5XS0N30gGOAUFVX3lxTE5uT21NOElsTERsbmhJbDUyUUJpVzdzcG1nUmNzUy05MTc0V3M5enFlVl9NRkFMVTFrZHU2aXJ6LWpValpUMTJ6QkhVZGxmZUdZdDllUDZqdVlmQVpfR2d6OEIwc25uc1pNc2hqWlBTejd6MVotcmlvWmN4RU9kbGE0aW5iSTBNX2JrLWF6OHc?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "8e1c22eedeb7",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "ALEX BRUMMER: Putin targets British finances as we face cyber attacks and a grave new threat",
+      "source": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNLUF1ZTNqQ2pBcDNqdXZMRE85aU5haTgzTFM0Vk5tZHdxdEh6QXpiU0dLbVZJSDcydnVEdU1IWG5PUE90VGJlVzFBbTYwRlZWeDl6T0NTc3NQSm03OEl3d3ZGSEpZLWdjd1JCWnE0ekNNbkFUQnNfdng4bDBGSEdnT19DTDMwU3pWdGwtTFJVSkVuNkZaZTctX3B6aEpNTGE3YURFY2o3aGU1OXd1YWQ1TjdHc2U1M1FMVUtkSW1aNFNYRGFoZjVKOXdFVDI1WXVZOVc0bVpFM2VlbGoydGJSWGFKN0cyTXRMWkRGb0cxSFhidndRcklpdlo3cw?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
       "id": "ef004efa8c9a",
       "date": "08 Dec 2026",
       "found_iso": "2026-12-08T16:54:44.771158+00:00",
@@ -13407,6 +12372,42 @@
       "title": "Canadian Government Flags Possible Cyberattack Linked to AI",
       "source": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOOFhiaTkzNEZYdUx5US1VUXlyMFh3WTN2U1dFazJJeVVTMWRxRURmZDR0b2ZEZkFqWU43bmJXb1ljdUdab1Q0Zkx3RHJJaWE4RURGb2pxcTZkZllBZHdyTm1PbktNMU8zUEVZZU81RlRkNkJKd0FIa1c0SVE1TlVDRzlhQnlwZHl5c2xkcTRlLXI1dXVfNnZBR0JsTWlCQmY5TGZ3TWRFa0FDVFMxVVQ0UVRaelJmeExraFFlTDVFdG4tek1p?oc=5",
       "issuer": "Government",
+      "bangladesh": false
+    },
+    {
+      "id": "827b0944f957",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "AI Cyberattacks Speed Up Hacking as FBI Logs $893 Million Losses",
+      "source": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdE0xem44dDhwQVNIeVpQUmdVNHhNV0RJTWVjaGZET3NJeGZGV3llMG1nQXFoTVczaWRnM0tGamJPcGVaTHg1MW1tVm1Hek9uYU96Q2luU01JTmdpdkRvSDlDczJ0V25fMUdERFptQ2p3MVRwQjdlTmN2anc4OWg2WGpOejRyemp0bzFnZHo4THQ0RVZybTl3?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "9434573c34f8",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "CISA orders feds to mitigate exploited Exchange zero-day by Thursday",
+      "source": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUkNKY2hDWGJkd0VzeUNrellSdnkwcUNzRXhsZTdQX3hfNkgwSlA0WHZOSFpOM3Rjc3hEeGQ4eV9RdmlZRFZ6NU5mLTNMbndzNzkteEMyT2czdXJZUmRxcmR3a3hFZXZ3WW9nUUFSWk44d19YT3ZMYlZreWppNnRVMjEwWmJpVjdaamVkUmRlMXk0MmlZNk5HanRndm9zM1VDWmpRZjFQelF2a2pOd0RXQWFB0gG3AUFVX3lxTE12OHhlZzFobHNBTWpjOXNVSTVmTXFEOUd5cWxPOHRxOWNTWnZEYjdzNExkUmY2QnpQMVh0RmtJU0YzZ3U2TG9sRmlyajJSeXNRMHNlQWU0VDJKaEd2R1kxbU5UX05LX2tqQTk0VDh2MlRrdlRDWXR5MnFOT1pFdTNLR2t1emRKYWRuUXpkbXRyQWZCYklsMkRkUFcteURqVHJkZ1NBbm5Hb1F4SXlhbVJiWU9XMnBKUQ?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "6874f1c1f532",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Critical Microsoft Exchange Flaw Could Let Hackers Read and Send Emails, With No Patch Yet",
+      "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdkhVWElLYXhKWkRGYzdScU5OVFZ0NDBfMmJBZXZ1bVNXWUk3RzlfM0pJOFBSY1hFZ2h5elozR0lOR0I0SFU5Q2VfaGVLSFN5S1lkdnV6bXd3bnNLb1pQbW1ZTHZmN2s3bHBBa2xCNXQ2bDl1bVZkcTk4NmdjbDRDUWRCcmJQbWlFVGhSRU93OA?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "b183b50b75b7",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T18:52:50.836498+00:00",
+      "title": "Exchange Zero-Day: CVSS 9.3, KEV Listed, No Patch Yet",
+      "source": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZzdJQTNaVnBrWDl0YTFCUkcxZ29aU2lpemc0Z3NSYzBESWRkQTJNcDZzY3hjNHFiaWxrY3JORmdiLUxhRWNEYkJVbkJvX3B6V25kazNFdm5uYndheVZleGFpMk8zLTc5OXJLbFpzanNleVhYT3prWVlWdVJqWXdpSDhvbWxCVFZrWVN2VUNUNFl1dndr?oc=5",
+      "issuer": "Other",
       "bangladesh": false
     },
     {
@@ -13488,6 +12489,15 @@
       "title": "CISA Warns of Continued AI Attacks on Government Systems",
       "source": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNT1lkRzVROUtRTU9RNENYT0U3QnVkQzdyOEZMalpsYXFpRjZIdnlwMjhta1Y4cVM2cEY1ek9NVVVvT205ZEZHVUZjeTZGN3daM0RGYkxvbEgxdGc5cTFXS0lIZXprTUZfc19BVmU5SUFMb3lfYncxekJHR2tKaDE4dlh4R2hRYlMt?oc=5",
       "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "fee88f43ba3a",
+      "date": "02 Dec 2026",
+      "found_iso": "2026-12-07T09:57:53.593507+00:00",
+      "title": "Waves of Cyberattacks Expose Serious Vulnerabilities in US Military and Intelligence Systems",
+      "source": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVS1WZTFqTmJQMVBzUmVfaTBHbEFUX1lCNWZ4QzEwU3RJUnNUc0MtQW9IRFFPYU9XaG1kQjBlSkJYZGN2dXRZWndPUE40WjVZT2FkNHFYUG9TVjZpWmV5SzIxcUREOXZydUFfVmtVZU5xTkJxRXdZZEpuMUVGQmFSb2pLUVNORkpqM01SSGNPNWNZUnlnRWxmeEdkTFphdDRCT0E1OHFDblJ0LTU2czJjcTR6ejd3UzNRSDFUMA?oc=5",
+      "issuer": "Other",
       "bangladesh": false
     },
     {
