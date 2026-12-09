@@ -40,15 +40,30 @@ jobs:
         run: python scripts/predict.py
 
       - name: Commit changes
+        env:
+          BACKFILL_WINDOW: ${{ github.event.inputs.window || '2d' }}
         run: |
           git config user.name "cyber-watch-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data.json predictions.json archive/ 2>/dev/null || git add data.json predictions.json
-          if git diff --cached --quiet; then
-            echo "No changes"
-          else
-            git commit -m "Cyber Watch update $(date -u +%Y-%m-%dT%H:%MZ)"
-            # A push made while this run was working would reject ours; apply ours on top of it first.
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push
-          fi
+          save() {
+            git add data.json predictions.json archive/ 2>/dev/null || git add data.json predictions.json
+            git diff --cached --quiet && return 1
+            git commit -q -m "Cyber Watch update $(date -u +%Y-%m-%dT%H:%MZ)"
+          }
+          save || { echo "No changes"; exit 0; }
+          for attempt in 1 2 3; do
+            # Fast path: apply our commit on top of anything pushed while this run was working.
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
+              exit 0
+            fi
+            # Conflict (two runs overlapped): drop our commit, take the latest data, collect again, push once.
+            echo "Rebase or push failed (attempt $attempt); recollecting on top of the latest data"
+            git rebase --abort 2>/dev/null || true
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            python scripts/collect.py
+            python scripts/predict.py || true
+            save || { echo "No changes after recollect"; exit 0; }
+          done
+          echo "Could not push after 3 attempts"
+          exit 1
