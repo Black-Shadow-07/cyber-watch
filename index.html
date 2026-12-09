@@ -1748,7 +1748,6 @@ function buildPdf(list){
   return doc.output('blob');
 }
 
-document.getElementById('yr').textContent = dhakaYMD(Date.now()).slice(0, 4);
 load()
   .then(() => render())
   .catch(() => { document.getElementById('status').textContent = 'Could not load data.json'; });
@@ -1756,6 +1755,7 @@ load()
 <footer class="site-footer" style="max-width:1100px;margin:28px auto 16px;padding:16px 12px 0;border-top:1px solid #3d5582;text-align:center;color:#b4c3dc;font-size:12px;line-height:1.7">
 <div>For Internal Use Only. Unauthorized use or disclosure is prohibited.</div>
 <div>All rights reserved. &copy; <span id="yr">2026</span> ACG.</div>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </footer>
 </body>
 </html>
