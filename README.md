@@ -7,3 +7,5 @@ Automated daily report on new cyber incidents affecting government and military 
 - `index.html` shows the report from `data.json`. Use the Update button to reload it.
 
 To change keywords, edit `scripts/keywords.json`. To add a news source, add its RSS URL to `FEEDS` in `scripts/collect.py`.
+
+To run the site on your own PC, see `LOCAL-RUN.txt`.
