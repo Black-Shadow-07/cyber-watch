@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-10T02:14:39+06:00",
+  "generated_at": "2026-12-10T03:03:33+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 4615
+    "reports": 4623
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 4615,
-      "events": 4615,
+      "reports": 4623,
+      "events": 4623,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        353
+        361
       ],
       "status": "ok",
       "trends": [
@@ -46,15 +46,15 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 563,
+              "last_3_months": 567,
               "previous_3_months": 484,
-              "change_pct": 16,
+              "change_pct": 17,
               "direction": "steady",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 146,
+              "last_3_months": 147,
               "previous_3_months": 132,
               "change_pct": 11,
               "direction": "steady",
@@ -70,9 +70,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 133,
+              "last_3_months": 136,
               "previous_3_months": 72,
-              "change_pct": 85,
+              "change_pct": 89,
               "direction": "rising",
               "precaution": ""
             },
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 92,
+              "last_3_months": 93,
               "previous_3_months": 51,
-              "change_pct": 80,
+              "change_pct": 82,
               "direction": "rising",
               "precaution": ""
             },
@@ -139,9 +139,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 59,
+              "last_3_months": 60,
               "previous_3_months": 105,
-              "change_pct": -44,
+              "change_pct": -43,
               "direction": "falling",
               "precaution": ""
             },
@@ -155,9 +155,9 @@
             },
             {
               "name": "Industry / manufacturing",
-              "last_3_months": 27,
+              "last_3_months": 28,
               "previous_3_months": 26,
-              "change_pct": 4,
+              "change_pct": 8,
               "direction": "steady",
               "precaution": ""
             },
@@ -192,9 +192,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 54,
+              "last_3_months": 55,
               "previous_3_months": 29,
-              "change_pct": 86,
+              "change_pct": 90,
               "direction": "rising",
               "precaution": ""
             },
@@ -216,9 +216,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 20,
+              "last_3_months": 21,
               "previous_3_months": 56,
-              "change_pct": -64,
+              "change_pct": -62,
               "direction": "falling",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1347,
+        "last_3_months": 1355,
         "previous_3_months": 1258,
-        "change_pct": 7
+        "change_pct": 8
       }
     },
     "bangladesh": {
