@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Watch — Live Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0b1220;--card:#131d33;--line:#25345a;--txt:#e6edf8;--mut:#8fa3c4;--acc:#4f8cff;--red:#ff5d6c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans Bengali",system-ui,sans-serif;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+h1{font-size:22px;margin:0}
+.meta{color:var(--mut);font-size:13px}
+.err{color:var(--red);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{background:transparent;color:var(--mut);border:0;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.toggle button.on{background:var(--acc);color:#fff}
+.full{grid-column:1/-1}
+.chartbox{position:relative;height:300px}
+.bell{position:relative;background:none;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;display:none}
+.feed{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+.feed li{border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}
+.feed li.new{background:rgba(79,140,255,.08)}
+.feed .t{color:var(--mut);font-size:12px}
+.feed a{color:var(--txt);text-decoration:none}
+.feed a:hover{text-decoration:underline}
+.ind{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.empty{color:var(--mut);font-size:13px;padding:40px 0;text-align:center}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:16px}
+@media(max-width:900px){.grid,.ind{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cyber Watch — লাইভ ড্যাশবোর্ড</h1>
+  <div>
+    <div class="meta" id="lastRun">লোড হচ্ছে…</div>
+    <div class="err" id="err"></div>
+  </div>
+</header>
+
+<div class="grid">
+  <!-- বক্স ১: তিন দেশের পাই চার্ট -->
+  <section class="card">
+    <h2>
+      <span>দেশভিত্তিক হামলা: <span id="pieTotal"></span></span>
+      <span class="toggle" data-sec="pie">
+        <button data-mode="week" class="on">সাপ্তাহিক</button>
+        <button data-mode="month">মাসিক</button>
+      </span>
+    </h2>
+    <div class="chartbox"><canvas id="pieChart"></canvas></div>
+    <div class="note" id="pieNote"></div>
+  </section>
+
+  <!-- বক্স ২: নোটিফিকেশন (সবসময় সক্রিয়, কোনো বাটন নেই) -->
+  <section class="card">
+    <h2>
+      <span>নোটিফিকেশন</span>
+      <button class="bell" id="bell" title="সব পড়া হয়েছে হিসেবে চিহ্নিত করুন">🔔 <span class="badge" id="badge"></span></button>
+    </h2>
+    <ul class="feed" id="feed"></ul>
+  </section>
+
+  <!-- বক্স ৩: সময়ভিত্তিক বার গ্রাফ -->
+  <section class="card full">
+    <h2>
+      <span>হামলার সময়রেখা</span>
+      <span class="toggle" data-sec="bar">
+        <button data-mode="week" class="on">সাপ্তাহিক</button>
+        <button data-mode="month">মাসিক</button>
+      </span>
+    </h2>
+    <div class="chartbox"><canvas id="barChart"></canvas></div>
+    <div class="note" id="barNote"></div>
+  </section>
+
+  <!-- নতুন সেকশন: ইন্ডাস্ট্রি ও টার্গেট -->
+  <section class="card full">
+    <h2>
+      <span>শীর্ষ ৫ ইন্ডাস্ট্রি ও টার্গেট</span>
+      <span class="toggle" data-sec="ind">
+        <button data-mode="week" class="on">সাপ্তাহিক</button>
+        <button data-mode="month">মাসিক</button>
+      </span>
+    </h2>
+    <div class="ind">
+      <div class="chartbox"><canvas id="indChart"></canvas></div>
+      <div id="indTable"></div>
+    </div>
+    <div class="note" id="indNote"></div>
+  </section>
+</div>
+
+<footer>
+  For Internal Use Only. Unauthorized use or disclosure is prohibited.<br>
+  All rights reserved. &copy; 2027 ACG.
+</footer>
+
+<script>
+const WEEK_MS = 7 * 864e5;
+const COUNTRY_KEYS = { 'Bangladesh': 'বাংলাদেশ', 'India': 'ভারত', 'Myanmar': 'মিয়ানমার' };
+const INDUSTRY_RULES = [
+  ['সরকার ও জনপ্রশাসন', /government|ministry|parliament|public sector|municipal|election/],
+  ['প্রতিরক্ষা ও সামরিক', /military|defen[cs]e|army|navy|air force|missile|nato/],
+  ['ব্যাংক ও ফিনটেক', /bank|fintech|payment|crypto|insurance|financial|stock exchange/],
+  ['স্বাস্থ্যসেবা', /hospital|health|medical|pharma|patient|clinic/],
+  ['জ্বালানি ও ইউটিলিটি', /energy|power grid|electric|\boil\b|utility|utilities|water supply|pipeline|nuclear/],
+  ['টেলিকম ও প্রযুক্তি', /telecom|\bisp\b|software|cloud|technology|semiconductor|saas/],
+  ['শিক্ষা', /university|school|college|education/],
+  ['খুচরা ও ই-কমার্স', /retail|e-?commerce|shopify|online store/],
+  ['পরিবহন ও লজিস্টিকস', /airline|airport|railway|rail\b|transport|shipping|logistics|port authority/],
+];
+
+let DATA = [];
+const state = { pie: 'week', bar: 'week', ind: 'week' };
+const charts = {};
+let lastSeen = 0;
+try {
+  const v = localStorage.getItem('cw_seen');
+  if (v) lastSeen = +v; else { lastSeen = Date.now(); localStorage.setItem('cw_seen', String(lastSeen)); }
+} catch (e) { lastSeen = Date.now(); }
+
+const fmtDate = d => d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' });
+const fmtMonth = d => d.toLocaleDateString('bn-BD', { month: 'short', year: '2-digit' });
+
+function parseItems(raw) {
+  return raw
+    .map(i => ({ ...i, t: new Date(i.found_iso) }))
+    .filter(i => !isNaN(i.t))
+    .sort((a, b) => b.t - a.t);
+}
+
+function windowItems(mode) {
+  const now = new Date();
+  const start = mode === 'month'
+    ? new Date(now.getFullYear(), now.getMonth(), 1)
+    : new Date(now.getTime() - WEEK_MS);
+  return DATA.filter(i => i.t >= start && i.t <= now);
+}
+
+function windowLabel(mode) {
+  return mode === 'month' ? 'এই মাসে' : 'গত ৭ দিনে';
+}
+
+function destroy(key) { if (charts[key]) { charts[key].destroy(); delete charts[key]; } }
+
+// ক্যানভাস না সরিয়ে শুধু বার্তা দেখানো, যাতে পরের রেন্ডারে ক্যানভাস পাওয়া যায়
+function setEmpty(canvasId, msg) {
+  const cv = document.getElementById(canvasId);
+  cv.style.display = 'none';
+  let m = cv.parentElement.querySelector('.empty');
+  if (!m) { m = document.createElement('div'); m.className = 'empty'; cv.parentElement.appendChild(m); }
+  m.textContent = msg;
+}
+
+function clearEmpty(canvasId) {
+  const cv = document.getElementById(canvasId);
+  cv.style.display = '';
+  const m = cv.parentElement.querySelector('.empty');
+  if (m) m.remove();
+}
+
+/* ---------- বক্স ১: পাই চার্ট ---------- */
+function renderPie() {
+  const items = windowItems(state.pie);
+  const counts = { 'Bangladesh': 0, 'India': 0, 'Myanmar': 0, 'other': 0, 'unknown': 0 };
+  items.forEach(i => {
+    const c = (i.country || '').trim();
+    if (!c) counts.unknown++;
+    else if (COUNTRY_KEYS[c]) counts[c]++;
+    else counts.other++;
+  });
+  const labels = ['বাংলাদেশ', 'ভারত', 'মিয়ানমার', 'অন্যান্য দেশ', 'দেশ জানা যায়নি'];
+  const values = [counts.Bangladesh, counts.India, counts.Myanmar, counts.other, counts.unknown];
+  const total = items.length;
+  document.getElementById('pieTotal').textContent = total + 'টি (' + windowLabel(state.pie) + ')';
+  document.getElementById('pieNote').textContent = 'মোট হিসাব: ' + total + 'টি ঘটনা। "দেশ জানা যায়নি" মানে নিউজে দেশের নাম পাওয়া যায়নি।';
+  destroy('pie');
+  if (total === 0) { setEmpty('pieChart', 'এই সময়ে কোনো ঘটনা পাওয়া যায়নি।'); return; }
+  clearEmpty('pieChart');
+  const cv = document.getElementById('pieChart');
+  charts.pie = new Chart(cv, {
+    type: 'pie',
+    data: { labels, datasets: [{ data: values, backgroundColor: ['#3ddc97', '#4f8cff', '#f5b841', '#b78cff', '#5b6b8c'], borderColor: '#131d33', borderWidth: 2 }] },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'right', labels: { color: '#e6edf8', font: { family: 'Noto Sans Bengali' } } },
+        tooltip: { callbacks: { label: ctx => {
+          const v = ctx.parsed; const pct = total ? ((v / total) * 100).toFixed(1) : 0;
+          return ctx.label + ': ' + v + 'টি (' + pct + '%)';
+        } } }
+      }
+    }
+  });
+}
+
+/* ---------- বক্স ৩: সময়রেখার বার গ্রাফ ---------- */
+function buckets(mode) {
+  const now = new Date();
+  const out = [];
+  if (mode === 'month') {
+    for (let k = 11; k >= 0; k--) {
+      const s = new Date(now.getFullYear(), now.getMonth() - k, 1);
+      const e = new Date(now.getFullYear(), now.getMonth() - k + 1, 1);
+      out.push({ label: fmtMonth(s), s, e });
+    }
+  } else {
+    const day = (now.getDay() + 6) % 7; // সোমবার থেকে শুরু
+    const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day);
+    for (let k = 7; k >= 0; k--) {
+      const s = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() - 7 * k);
+      const e = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 7);
+      out.push({ label: fmtDate(s) + ' – ' + fmtDate(new Date(e.getTime() - 1)), s, e });
+    }
+  }
+  return out;
+}
+
+function renderBar() {
+  const mode = state.bar;
+  const b = buckets(mode);
+  const counts = b.map(x => DATA.filter(i => i.t >= x.s && i.t < x.e).length);
+  document.getElementById('barNote').textContent = mode === 'month'
+    ? 'শেষ ১২ মাসের প্রতি মাসের হামলার সংখ্যা। ডিফল্ট ভিউ সাপ্তাহিক।'
+    : 'শেষ ৮ সপ্তাহের প্রতি সপ্তাহের হামলার সংখ্যা (সোমবার থেকে রবিবার)। সর্বশেষ সপ্তাহ হাইলাইট করা।';
+  destroy('bar');
+  if (counts.every(c => c === 0)) { setEmpty('barChart', 'এই সময়সীমায় কোনো ডেটা নেই।'); return; }
+  clearEmpty('barChart');
+  const cv = document.getElementById('barChart');
+  const colors = counts.map((_, idx) => idx === counts.length - 1 ? '#4f8cff' : '#3a5a96');
+  charts.bar = new Chart(cv, {
+    type: 'bar',
+    data: { labels: b.map(x => x.label), datasets: [{ label: 'হামলা', data: counts, backgroundColor: colors }] },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#8fa3c4' }, grid: { color: '#25345a' } },
+        y: { beginAtZero: true, ticks: { color: '#8fa3c4', precision: 0 }, grid: { color: '#25345a' } }
+      }
+    }
+  });
+}
+
+/* ---------- বক্স ২: নোটিফিকেশন ---------- */
+function renderBell() {
+  const list = document.getElementById('feed');
+  list.textContent = '';
+  const latest = DATA.slice(0, 25);
+  if (!latest.length) {
+    const li = document.createElement('li'); li.textContent = 'কোনো ঘটনা নেই।'; list.appendChild(li);
+  }
+  latest.forEach(i => {
+    const li = document.createElement('li');
+    if (i.t.getTime() > lastSeen) li.className = 'new';
+    const t = document.createElement('div'); t.className = 't'; t.textContent = (i.found_at || '') + (i.country ? ' · ' + i.country : '');
+    const a = document.createElement('a');
+    a.textContent = i.title || '(শিরোনাম নেই)';
+    if (i.source && /^https?:\/\//.test(i.source)) { a.href = i.source; a.target = '_blank'; a.rel = 'noopener'; }
+    li.appendChild(t); li.appendChild(a); list.appendChild(li);
+  });
+  const unread = DATA.filter(i => i.t.getTime() > lastSeen).length;
+  const badge = document.getElementById('badge');
+  badge.textContent = unread;
+  badge.style.display = unread ? 'inline-block' : 'none';
+}
+
+/* ---------- ইন্ডাস্ট্রি সেকশন ---------- */
+function classify(i) {
+  const text = [i.title, i.summary, i.target, i.group].filter(Boolean).join(' ').toLowerCase();
+  for (const [name, re] of INDUSTRY_RULES) if (re.test(text)) return name;
+  return null;
+}
+
+function renderIndustry() {
+  const items = windowItems(state.ind);
+  const byInd = {};
+  items.forEach(i => {
+    const ind = classify(i);
+    if (!ind) return;
+    byInd[ind] = byInd[ind] || { total: 0, countries: {} };
+    byInd[ind].total++;
+    const c = (i.country || '').trim() || 'দেশ জানা যায়নি';
+    byInd[ind].countries[c] = (byInd[ind].countries[c] || 0) + 1;
+  });
+  const top = Object.entries(byInd).sort((a, b) => b[1].total - a[1].total).slice(0, 5);
+  const classified = Object.values(byInd).reduce((s, v) => s + v.total, 0);
+  document.getElementById('indNote').textContent = windowLabel(state.ind) + ' মোট ' + items.length + 'টি ঘটনার মধ্যে ' + classified + 'টি শ্রেণিবদ্ধ করা গেছে। ইন্ডাস্ট্রি শ্রেণি শিরোনাম ও বিবরণের কীওয়ার্ড থেকে অনুমান করা, তাই এটি পুরোপুরি নির্ভুল নাও হতে পারে।';
+
+  destroy('ind');
+  const tableBox = document.getElementById('indTable');
+  tableBox.textContent = '';
+  if (!top.length) {
+    setEmpty('indChart', 'এই সময়ে শ্রেণিবদ্ধ ইন্ডাস্ট্রি ডেটা নেই।');
+    return;
+  }
+  clearEmpty('indChart');
+  const cv = document.getElementById('indChart');
+  charts.ind = new Chart(cv, {
+    type: 'bar',
+    data: { labels: top.map(t => t[0]), datasets: [{ label: 'হামলা', data: top.map(t => t[1].total), backgroundColor: ['#ff5d6c', '#f5b841', '#4f8cff', '#3ddc97', '#b78cff'] }] },
+    options: {
+      indexAxis: 'y', maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, ticks: { color: '#8fa3c4', precision: 0 }, grid: { color: '#25345a' } },
+        y: { ticks: { color: '#e6edf8' }, grid: { display: false } }
+      }
+    }
+  });
+
+  const table = document.createElement('table');
+  const thead = document.createElement('tr');
+  ['ইন্ডাস্ট্রি', 'মোট', 'কোথায় বেশি'].forEach(h => { const th = document.createElement('th'); th.textContent = h; thead.appendChild(th); });
+  table.appendChild(thead);
+  top.forEach(([name, v]) => {
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.textContent = name;
+    const td2 = document.createElement('td'); td2.textContent = v.total;
+    const td3 = document.createElement('td');
+    td3.textContent = Object.entries(v.countries).sort((a, b) => b[1] - a[1]).slice(0, 3)
+      .map(([c, n]) => c + ' (' + n + ')').join(', ');
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); table.appendChild(tr);
+  });
+  tableBox.appendChild(table);
+}
+
+/* ---------- নিয়ন্ত্রণ ও রিফ্রেশ ---------- */
+function renderAll() {
+  renderPie();
+  renderBar();
+  renderBell();
+  renderIndustry();
+}
+
+document.querySelectorAll('.toggle').forEach(tg => {
+  tg.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const sec = tg.dataset.sec;
+    state[sec] = b.dataset.mode;
+    tg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    renderAll();
+  });
+});
+
+document.getElementById('bell').addEventListener('click', () => {
+  lastSeen = Date.now();
+  try { localStorage.setItem('cw_seen', String(lastSeen)); } catch (e) {}
+  renderBell();
+});
+
+async function load() {
+  const err = document.getElementById('err');
+  try {
+    const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    DATA = parseItems(j.incidents || []);
+    document.getElementById('lastRun').textContent = 'সর্বশেষ সংগ্রহ: ' + (j.last_run || '-') + ' · প্রতি ৫ মিনিটে রিফ্রেশ হয়';
+    err.textContent = '';
+  } catch (e) {
+    err.textContent = 'ডেটা লোড করা যায়নি: ' + e.message;
+  }
+  renderAll();
+}
+
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
