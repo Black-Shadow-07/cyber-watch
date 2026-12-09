@@ -223,12 +223,36 @@ def normal_date(pub, fallback):
         return fallback
 
 
+# "hacked" and "breached" alone are used in non-cyber stories ("hacked to death"), so they need a cyber word too.
+WEAK_PHRASES = {"hacked", "breached"}
+CYBER_CONTEXT_RE = re.compile(
+    r"\b(hackers?|hacking|cyber\w*|ransomware|breach\w*|websites?|sites?|servers?|systems?|databases?|data|"
+    r"accounts?|networks?|portals?|platforms?|pages?|channels?|telegram|facebook|emails?|phishing|malware|leaks?|leaked|"
+    r"banks?|apps?|groups?|claims?|government|police|military|army|ministry|agencies?|cameras?|devices?|computers?|phones?|"
+    r"securities|depository|telecom|hospitals?|universities|airline|airports?|post office|"
+    r"television|tv|broadcasts?|department|corporation|company|firm|cloud|vendor)\b", re.I)
+# Hacked used as a violent act or a non-cyber idiom
+NON_CYBER_RE = re.compile(
+    r"\bhacked (?:to death|to pieces|down|off|apart|up)\b|"
+    r"\bhacked (?:with|using) (?:a |an |the )?(?:machete|axe|knife|sword|dao|stick|rod)\b|"
+    r"\bbreached the (?:border|fence|wall|barrier)\b|"
+    r"\b(?:killed|shot|stabbed|murdered|slain|machete)\b", re.I)
+
+
 def is_attack(title):
     """True if an English headline names an attack and has no excluded word."""
     t = title.lower()
     if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in EXCLUDE_WORDS):
         return False
-    return any(re.search(r"\b" + re.escape(p.lower()) + r"\b", t) for p in STRONG_PHRASES)
+    if any(re.search(r"\b" + re.escape(p.lower()) + r"\b", t) for p in STRONG_PHRASES if p not in WEAK_PHRASES):
+        return True
+    weak = any(re.search(r"\b" + re.escape(p) + r"\b", t) for p in WEAK_PHRASES)
+    if not weak or NON_CYBER_RE.search(title):
+        return False
+    # "got hacked", "been hacked" and "hacked by ..." describe a hack of a company or service
+    if re.search(r"\b(?:been|got|was|were|has been|have been|hacked by)\b.{0,12}\b(?:hacked|breached)\b|\bhacked by\b", t):
+        return True
+    return bool(CYBER_CONTEXT_RE.search(title))
 
 
 def translate(text, lang):
