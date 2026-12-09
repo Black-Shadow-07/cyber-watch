@@ -24,28 +24,38 @@ MIN_COVERAGE_RATIO = 0.3      # lowest month / highest month, last 6 months
 COUNTRIES = {'overall': None, 'bangladesh': 'Bangladesh', 'india': 'India', 'myanmar': 'Myanmar'}
 
 ATTACK_TYPES = [
-    ('Ransomware', r'ransomware|ransom'),
-    ('Data leak / breach', r'leak|breach|stolen|exposed|data theft|personal (?:data|information)'),
-    ('DDoS', r'ddos|denial[- ]of[- ]service'),
-    ('Defacement', r'defac'),
-    ('Phishing / fake sites', r'phish|fake (?:site|website|login)'),
-    ('Malware', r'malware|trojan|infostealer|spyware'),
-    ('Espionage', r'espionage|spying|spy'),
+    ('Ransomware', r'ransomware|ransom|extortion'),
+    ('Data leak / breach', r'leak|breach|stolen|exposed|data theft|personal (?:data|information)|records'),
+    ('DDoS', r'ddos|denial[- ]of[- ]service|flood'),
+    ('Defacement', r'defac|website (?:hacked|altered)|hacked (?:website|site)'),
+    ('Phishing / fake sites', r'phish|fake (?:site|website|login|government)|spoof|impersonat|smishing'),
+    ('Malware', r'malware|trojan|infostealer|spyware|backdoor'),
+    ('Espionage', r'espionage|spying|spy\b|surveillance'),
+    ('State-linked (claimed)', r'state[- ]linked|state[- ]sponsored|linked to (?:a )?(?:state|government)|attributed to|claimed (?:by|to be) (?:a )?state'),
+    ('AI-assisted attack', r'\\bai\\b|artificial intelligence|ai-powered|ai-assisted|autonomous ai|ai tool|ai hacking'),
+    ('Service disruption', r'offline|disrupt|halt|outage|shut down|shutdown|down for|suspend|paused|taken down'),
+    ('Broadcast / hacktivist', r'broadcast|tv channel|news channel|hacktivist|hijack|defiant message|propaganda'),
+    ('Intrusion / account takeover', r'intrusion|unauthori[sz]ed access|account takeover|compromised account'),
 ]
 SECTORS = [
-    ('Government / military', r'government|ministry|military|army|navy|air force|defen[cs]e|police'),
-    ('Banking / finance', r'bank|payment|fintech|card|financ'),
-    ('Healthcare', r'hospital|health|medical|clinic|patient'),
-    ('Retail / e-commerce', r'shop|retail|e-?commerce|store|customer'),
-    ('Telecom', r'telecom|mobile operator|isp|sim'),
-    ('Education', r'universit|school|student'),
+    ('Government / military', r'government|ministry|military|army|navy|air force|defen[cs]e|police|federal|embassy|state department|agency|council|municipal'),
+    ('Energy & utilities', r'energy|power grid|electric|utility|utilities|water supply|pipeline|gas company|oil'),
+    ('Media & broadcasting', r'broadcast|television|tv channel|news channel|media|newspaper|radio'),
+    ('Healthcare', r'hospital|health|medical|clinic|patient|pharma'),
+    ('Banking / finance', r'\bbank|payment|fintech|card|financ|lender|insurer|insurance|crypto|exchange'),
+    ('Retail / e-commerce', r'shop|retail|e-?commerce|store|supermarket|customer|doordash|delivery|booking|hotel|airline'),
+    ('Transport & logistics', r'port\b|ports|shipping|logistic|rail|airport|container|transport'),
+    ('Industry / manufacturing', r'manufactur|factory|automaker|battery|chemical|industrial|production|plant'),
+    ('Telecom', r'telecom|telco|mobile operator|\bisp\b|carrier'),
+    ('Education', r'universit|school|college|student|edtech'),
 ]
 DATA_TYPES = [
-    ('Personal information', r'personal (?:data|information|details)|identity|addresses'),
-    ('Payment / card data', r'card|payment|bank account'),
-    ('Phone numbers', r'phone number|mobile number'),
+    ('Personal information', r'personal (?:data|information|details)|identity|addresses|family|customer data|records'),
+    ('Email addresses', r'email address|e-mail|emails'),
+    ('Payment / card / financial data', r'card|payment|bank account|financial|crypto'),
+    ('Phone numbers', r'phone number|mobile number|\bsms\b'),
     ('Medical records', r'medical|health record|patient'),
-    ('Login credentials', r'password|credential|login'),
+    ('Login credentials', r'password|credential|login|account access'),
 ]
 
 PRECAUTIONS = {
@@ -79,7 +89,7 @@ def ym(i):
 def classify(text, rules):
     t = text.lower()
     hits = [name for name, pat in rules if re.search(pat, t)]
-    return hits or ['Other']
+    return hits or ['Type unclear']
 
 GENERIC = {
     'cyberattack', 'cyber', 'attack', 'attacks', 'hackers', 'hacked', 'hacker', 'breach', 'breaches',
@@ -91,23 +101,26 @@ GENERIC = {
 def _tokens(i):
     return {w for w in re.findall(r'[a-z]{4,}', (i.get('title') or '').lower()) if w not in GENERIC}
 
-def cluster(items):
+def cluster(items, thr=0.6, min_common=2, days=7):
     """Group reports of the same event.
 
-    Two reports join the same event when they are within 7 days and their
-    distinctive title words overlap strongly (Jaccard >= 0.5). Each event is
-    compared with its first report only, so long chains cannot form.
+    Two reports join the same event when they are within `days` of each other by
+    publish date, share at least `min_common` distinctive title words, and those
+    words make up at least `thr` of the smaller title. Each event is compared with
+    its first report, so long chains cannot form.
     """
     groups = []
     for i in sorted(items, key=lambda x: x.get('found_iso') or ''):
         w = _tokens(i)
         placed = False
-        if w:
+        pa = pub_dt(i)
+        if w and pa:
             for g in groups:
-                gw = g['tokens']
-                if not gw or abs(_day(i) - _day(g['first'])) > 7:
+                gw = g['tokens']; pb = pub_dt(g['first'])
+                if not gw or not pb or abs((pa - pb).days) > days:
                     continue
-                if len(w & gw) / len(w | gw) >= 0.5:
+                common = len(w & gw)
+                if common >= min_common and common / min(len(w), len(gw)) >= thr:
                     g['items'].append(i); placed = True; break
         if not placed:
             groups.append({'first': i, 'tokens': w, 'items': [i]})
@@ -162,7 +175,7 @@ def section(items, label):
         r = shares(rec_ev, rules); b = shares(bef_ev, rules)
         rows = []
         for name in set(r) | set(b):
-            if name == 'Other':
+            if name == 'Type unclear':
                 continue
             rn = r.get(name, 0); bn = b.get(name, 0)
             ch = round((rn - bn) / bn * 100) if bn else None
