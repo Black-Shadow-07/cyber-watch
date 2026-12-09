@@ -1,13 +1,13 @@
 """Cyber Watch collector.
 
-Reads free cyber-news RSS feeds and Google News search feeds (English only for
-now), keeps items about cyber attacks anywhere in the world, skips links already
-counted, pulls out the key fields (country, target, hacker group, impact) with
-simple rules, merges reports of the same story into one card, and appends new
-incidents. Runs on GitHub Actions about every hour.
+Reads free cyber-news RSS feeds and Google News search feeds (English), sorts every headline into an
+incident, an advisory (a warning from an authority) or neither with classify_headline(), skips links
+already counted, pulls out the key fields (victim country, attacker country, target, hacker group,
+impact) with simple rules, merges reports of the same story into one card, and saves data.json.
+Runs on GitHub Actions about every 1 to 3 hours.
 
-Non-English searches and translation (LibreTranslate) are paused until a
-translation service is chosen; the translate() code is kept for that day.
+The filter rules are tested with scripts/test_filter.py against scripts/filter_cases.json.
+Non-English searches are paused until a translation service is chosen (see the project task list).
 """
 
 import datetime as dt
@@ -26,9 +26,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data.json"
 
-LT_URL = os.environ.get("LIBRETRANSLATE_URL", "https://libretranslate.com/translate")
-LT_KEY = os.environ.get("LIBRETRANSLATE_KEY", "")
-MAX_TRANSLATIONS = 80  # per run, so a burst of foreign news cannot run up many calls
 
 FEEDS = [
     "https://www.bleepingcomputer.com/feed/",
@@ -85,24 +82,7 @@ GN_QUERIES = [
     "hackers breach",
 ]
 
-# Google News searches in other languages: (search words, Google hl, gl, ceid, language code).
-# Each search uses words in its own language; results are translated to English before they are shown.
-ML_QUERIES = [
-    ("সাইবার হামলা", "bn", "BD", "BD:bn", "bn"),
-    ("হ্যাক তথ্য ফাঁস", "bn", "BD", "BD:bn", "bn"),
-    ("साइबर हमला", "hi", "IN", "IN:hi", "hi"),
-    ("हैकिंग डेटा लीक", "hi", "IN", "IN:hi", "hi"),
-    ("网络攻击", "zh-CN", "CN", "CN:zh-Hans", "zh"),
-    ("黑客攻击 数据泄露", "zh-CN", "CN", "CN:zh-Hans", "zh"),
-    ("サイバー攻撃", "ja", "JP", "JP:ja", "ja"),
-    ("ハッキング 情報漏えい", "ja", "JP", "JP:ja", "ja"),
-    ("هجوم سيبراني", "ar", "SA", "SA:ar", "ar"),
-    ("اختراق تسريب بيانات", "ar", "SA", "SA:ar", "ar"),
-    ("ciberataque", "es", "ES", "ES:es", "es"),
-    ("hackeo filtración de datos", "es", "ES", "ES:es", "es"),
-    ("cyberaanval", "nl", "NL", "NL:nl", "nl"),
-    ("hack datalek", "nl", "NL", "NL:nl", "nl"),
-]
+# Non-English searches were removed on 10 Dec 2026 (no translation service yet); see the project task list.
 
 
 def gn_url(query, window, hl="en-US", gl="US", ceid="US:en"):
@@ -431,28 +411,6 @@ def is_attack(title):
     return bool(CYBER_CONTEXT_RE.search(title))
 
 
-def translate(text, lang):
-    """Translate one short text to English with LibreTranslate.
-
-    Returns (text, translated). On any failure the original text comes back unchanged.
-    """
-    if not text or lang == "en":
-        return text, False
-    if not LT_KEY:
-        return text, False
-    body = {"q": text, "source": lang, "target": "en", "format": "text", "api_key": LT_KEY}
-    try:
-        req = urllib.request.Request(
-            LT_URL, data=json.dumps(body).encode("utf-8"),
-            headers={**UA, "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            out = json.loads(r.read().decode("utf-8")).get("translatedText", "")
-        return (out or text), bool(out)
-    except Exception as e:
-        print(f"translate failed ({lang}): {e}", file=sys.stderr)
-        return text, False
-
-
 # A country named right before these words is the attacker ("Iran-linked hackers", "pro-Russia group",
 # "Russia hacked cameras"), not the victim. "hit by" after a country means the country was the victim.
 ATTACKER_AFTER_RE = re.compile(
@@ -673,7 +631,14 @@ def add_link(card, link):
     return True
 
 
+# Fields a merged card takes from the other card when its own value is empty.
+FILL_FIELDS = ("country", "attacker", "target", "target_key", "group", "group_key", "impact", "impact_key")
+
+
 def merge_card(keep, other):
+    for f in FILL_FIELDS:
+        if not keep.get(f) and other.get(f):
+            keep[f] = other[f]
     links = card_links(keep)
     for l in card_links(other):
         if l and l not in links:
@@ -932,32 +897,13 @@ def main():
             print(f"feed failed: {feed[:80]}: {e}", file=sys.stderr)
         stats[label] = st
 
-    # Older items left in "pending" by earlier runs are moved to the page as well.
     store["incidents"] = [x for x in store["incidents"] if x.get("title")]
-    for old in store.pop("pending", []):
-        if is_attack(old.get("title", "")):
-            new.insert(0, {"title": old["title"], "link": old.get("source", ""), "summary": old.get("impact", ""), "pub": "", "_date": old.get("date", ""), "lang": "en", "_k": old.get("source", "") or old["title"]})
-
-    # Translate the short fields of non-English items (headline and first 300 characters of the summary).
-    translated = 0
-    attempted = 0
-    for item in new:
-        if item.get("lang", "en") == "en" or attempted >= MAX_TRANSLATIONS:
-            continue
-        attempted += 1
-        orig = item["title"]
-        item["title"], ok1 = translate(orig, item["lang"])
-        item["summary"], ok2 = translate(item["summary"][:300], item["lang"])
-        if ok1:
-            item["orig_title"] = orig  # only when the headline really was translated
-        translated += 1 if (ok1 or ok2) else 0
 
     # Merge duplicates already stored (one card per incident, up to 3 links each).
     store["incidents"] = collapse(store["incidents"])
 
     fresh = []
     for item in new:
-        # After translation, the same story in another language may now match a card.
         # Look in this run's new cards first, then in the newest stored cards.
         t = item["title"].lower()
         toks = distinct_tokens(item["title"])
@@ -986,11 +932,12 @@ def main():
         }
         if is_backfill:
             rec["backfill"] = True
-        if item.get("orig_title"):
-            rec["orig_title"] = item["orig_title"]
         fresh.append(rec)
 
-    store["incidents"] = fresh + store["incidents"]
+    fresh_keys = {(c["source"], c["title"]) for c in fresh}
+    # Merge again with the new cards in, so a new report of a known story joins its card in this run.
+    store["incidents"] = collapse(fresh + store["incidents"])
+    fresh = [c for c in store["incidents"] if (c.get("source"), c.get("title")) in fresh_keys]
     # Archive after the new items are added, so older backfill items go to archive/ in the same run.
     store["incidents"], archived = archive_old(store["incidents"], now)
     if archived:
@@ -1007,7 +954,7 @@ def main():
     adv_cut = now.astimezone(dt.timezone.utc) - dt.timedelta(days=365)  # warnings are kept for a year
     store["advisories"] = [a for a in advisories if (publish_date(a) or adv_cut) >= adv_cut][:300]
     write_json(DATA, store)
-    print(f"new incidents added: {len(fresh)} (translated: {translated})")
+    print(f"new incidents added: {len(fresh)}, advisories stored: {len(store['advisories'])}")
 
 
 if __name__ == "__main__":

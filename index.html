@@ -412,7 +412,7 @@ const NC = '<span class="nc">Not confirmed</span>';
 // Up to 3 source links per incident, one per line. Older items have a single "source".
 function srcList(i){
   const list = Array.isArray(i.sources) && i.sources.length ? i.sources : (i.source ? [i.source] : []);
-  return list.filter(Boolean).slice(0, 3);
+  return list.filter(u => /^https?:\/\//.test(u || '')).slice(0, 3);  // only web links are shown
 }
 // Stable key of a card: its first link (or title). Positions in the list change when new data arrives.
 const keyOfCard = i => (i.source || '') + '|' + (i.title || '');

@@ -93,40 +93,14 @@ def classify(text, rules):
     hits = [name for name, pat in rules if re.search(pat, t)]
     return hits or ['Type unclear']
 
-GENERIC = {
-    'cyberattack', 'cyber', 'attack', 'attacks', 'hackers', 'hacked', 'hacker', 'breach', 'breaches',
-    'government', 'after', 'amid', 'warns', 'warning', 'says', 'could', 'more', 'their', 'with',
-    'from', 'that', 'over', 'into', 'about', 'data', 'systems', 'system', 'security', 'news',
-    'suspected', 'investigates', 'confirms', 'report', 'reports', 'this', 'week', 'today',
-}
+def cluster(items):
+    """One event per card.
 
-def _tokens(i):
-    return {w for w in re.findall(r'[a-z]{4,}', (i.get('title') or '').lower()) if w not in GENERIC}
-
-def cluster(items, thr=0.6, min_common=2, days=7):
-    """Group reports of the same event.
-
-    Two reports join the same event when they are within `days` of each other by
-    publish date, share at least `min_common` distinctive title words, and those
-    words make up at least `thr` of the smaller title. Each event is compared with
-    its first report, so long chains cannot form.
+    The collector already merges reports of the same story into one card (word overlap, or the same named
+    organisation within 7 days), so predictions count cards. Before 10 Dec 2026 this file had its own,
+    different rule, and the site showed two different event counts.
     """
-    groups = []
-    for i in sorted(items, key=lambda x: x.get('found_iso') or ''):
-        w = _tokens(i)
-        placed = False
-        pa = pub_dt(i)
-        if w and pa:
-            for g in groups:
-                gw = g['tokens']; pb = pub_dt(g['first'])
-                if not gw or not pb or abs((pa - pb).days) > days:
-                    continue
-                common = len(w & gw)
-                if common >= min_common and common / min(len(w), len(gw)) >= thr:
-                    g['items'].append(i); placed = True; break
-        if not placed:
-            groups.append({'first': i, 'tokens': w, 'items': [i]})
-    return groups
+    return [{'first': i, 'items': [i]} for i in items]
 
 def _day(i):
     d = pub_dt(i)
