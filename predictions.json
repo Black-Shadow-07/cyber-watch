@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-09T22:35:00+06:00",
+  "data_window": {
+    "from": "2026-12",
+    "to": "2026-12",
+    "reports": 516
+  },
+  "horizon": "3 months",
+  "sections": {
+    "overall": {
+      "label": "Overall",
+      "reports": 516,
+      "events": 513,
+      "months": [
+        "2026-12"
+      ],
+      "monthly_events": [
+        502
+      ],
+      "status": "not_enough_data",
+      "trends": [],
+      "note": "Only 1 month(s) of data. A trend needs at least 3 months."
+    },
+    "bangladesh": {
+      "label": "Bangladesh",
+      "reports": 1,
+      "events": 1,
+      "months": [
+        "2026-12"
+      ],
+      "monthly_events": [
+        1
+      ],
+      "status": "not_enough_data",
+      "trends": [],
+      "note": "Only 1 month(s) of data. A trend needs at least 3 months."
+    },
+    "india": {
+      "label": "India",
+      "reports": 5,
+      "events": 5,
+      "months": [
+        "2026-12"
+      ],
+      "monthly_events": [
+        5
+      ],
+      "status": "not_enough_data",
+      "trends": [],
+      "note": "Only 1 month(s) of data. A trend needs at least 3 months."
+    },
+    "myanmar": {
+      "label": "Myanmar",
+      "reports": 0,
+      "events": 0,
+      "months": [],
+      "monthly_events": [],
+      "status": "not_enough_data",
+      "trends": [],
+      "note": "Only 0 month(s) of data. A trend needs at least 3 months."
+    }
+  }
+}
