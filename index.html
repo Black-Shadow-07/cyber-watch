@@ -156,6 +156,9 @@ a{color:#cfe0ff;word-break:break-all}
 .dsh-table th,.dsh-table td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
 @media(max-width:620px){.dsh-grid{grid-template-columns:1fr}.dsh-notify{order:-1}.dsh-box{height:240px}}
 /* Dashboard threat level, dropdown bell and brand-coloured scrollbar */
+.dsh-ring{height:260px;display:flex;align-items:center;justify-content:center}
+.dsh-ring span{width:220px;height:220px;border-radius:50%;background:rgba(91,127,184,.35);display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;font-size:.9rem;padding:24px;line-height:1.5}
+@media (min-width:621px){.dsh-notify summary{pointer-events:none}.dsh-chev{display:none}}
 .dsh-threat{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;background:var(--card)}
 .dsh-threat-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
 .dsh-threat-label{font-size:.8rem;letter-spacing:.12em;color:var(--muted)}
@@ -849,6 +852,7 @@ function renderDashboard(){
   Object.keys(dshCharts).forEach(k => { dshCharts[k].destroy(); delete dshCharts[k]; });
   const todo = [];
   const threeCountry = all.filter(i => DSH_COUNTRIES.includes(i.country));
+  const desktop = window.matchMedia('(min-width:621px)').matches;
 
   // Notifications: bell badge = unread for these three countries (same unread rule as the site bell)
   const unreadSet = new Set(bellNew().filter(i => DSH_COUNTRIES.includes(i.country)));
@@ -863,7 +867,7 @@ function renderDashboard(){
   const pieItems = threeCountry.filter(i => dshInPeriod(i, dsh.pie));
   const pieCounts = DSH_COUNTRIES.map(c => pieItems.filter(i => i.country === c).length);
   const pieTotal = pieCounts.reduce((a, b) => a + b, 0);
-  let pieBody = '<div class="dsh-empty">No incidents for Bangladesh, India or Myanmar in this period.</div>';
+  let pieBody = '<div class="dsh-ring" role="img" aria-label="No attacks yet"><span>No attacks yet for Bangladesh, India or Myanmar</span></div>';
   if (pieTotal){
     pieBody = dshCanvas('dshPie');
     todo.push({ key: 'pie', id: 'dshPie', cfg: { type: 'pie', data: { labels: DSH_COUNTRIES, datasets: [{ data: pieCounts, backgroundColor: ['#9ee6a0', '#7fd1ff', '#ffc857'], borderColor: '#2a4068', borderWidth: 2 }] },
@@ -916,15 +920,15 @@ function renderDashboard(){
 <h3>Dashboard — Bangladesh, India, Myanmar</h3>
 ${dshThreatHtml(threeCountry)}
 <div class="dsh-grid">
-  <details class="dsh-card dsh-notify" id="dshNotify" ${dshNotifyOpen ? 'open' : ''}>
-    <summary><span class="sum-title">Notifications</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
-    <ul class="dsh-list">${rows}</ul>
-    <button type="button" class="dsh-older">${dshShowOlder ? 'Hide older' : 'Show older (up to 7 days)'}</button>
-  </details>
   <section class="dsh-card">
     <h4><span>Attacks by country · ${esc(dshPeriodLabel(dsh.pie))}</span>${dshToggle('pie')}</h4>
     ${pieBody}
   </section>
+  <details class="dsh-card dsh-notify" id="dshNotify" ${(desktop || dshNotifyOpen) ? 'open' : ''}>
+    <summary><span class="sum-title">Notifications</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
+    <ul class="dsh-list">${rows}</ul>
+    <button type="button" class="dsh-older">${dshShowOlder ? 'Hide older' : 'Show older (up to 7 days)'}</button>
+  </details>
   <section class="dsh-card dsh-full">
     <h4><span>Attack timeline · ${tlMode === 'monthly' ? 'last 12 months' : 'last 8 weeks'}</span>${dshToggle('timeline')}</h4>
     ${tlBody}
@@ -959,6 +963,7 @@ document.getElementById('reports').addEventListener('click', e => {
 // Opening the notifications dropdown marks them read, the same way the site bell does
 document.getElementById('reports').addEventListener('toggle', e => {
   if (!e.target || e.target.id !== 'dshNotify') return;
+  if (window.matchMedia('(min-width:621px)').matches) return;
   dshNotifyOpen = e.target.open;
   if (e.target.open){
     bellSetSeen(runs.length ? runs[runs.length - 1] : Date.now());
