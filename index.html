@@ -714,28 +714,54 @@ const DSH_COUNTRIES = ['Bangladesh', 'India', 'Myanmar'];
 const DSH_DAY_MS = 864e5;
 const DSH_WEEK_MS = 7 * 864e5;
 const DSH_COLORS = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a'];
-const DSH_INDUSTRIES = [
-  ['Government & Public Sector', /ministry|department|parliament|government|agency|senate|police|public sector|municipal|election/i],
-  ['Defense & Military', /military|defen[cs]e|army|navy|air force|armed forces|missile|nato/i],
-  ['Banking & Fintech', /bank|fintech|payment|crypto|insurance|financial|stock exchange/i],
-  ['Healthcare', /hospital|health|medical|pharma|patient|clinic/i],
-  ['Energy & Utilities', /energy|power grid|electric|\boil\b|utility|utilities|water supply|pipeline|nuclear/i],
-  ['Telecom & Technology', /telecom|\bisp\b|software|cloud|technology|semiconductor|saas/i],
-  ['Education', /university|school|college|education/i],
-  ['Retail & E-commerce', /retail|e-?commerce|shopify|online store/i]
+const DSH_SEGMENTS = [
+  ['Government', 'Military bases & defence', /military|defen[cs]e|army|navy|air force|armed forces|missile|nato|\bbase\b/i],
+  ['Government', 'Data centres & government IT', /data cent(er|re)|government (it|network|server|system|database)|federal (system|network)/i],
+  ['Government', 'Ministries & departments', /ministry|department|agency|cabinet|secretariat|government office/i],
+  ['Government', 'Police & intelligence', /police|intelligence|security service|\bcia\b|\bfbi\b|\bmi5\b|interpol/i],
+  ['Government', 'Parliament & elections', /parliament|senate|election|electoral|congress/i],
+  ['Government', 'Tax & customs', /\btax\b|revenue|customs|treasury/i],
+  ['Public Sector', 'Hospitals & healthcare', /hospital|health|medical|pharma|patient|clinic/i],
+  ['Public Sector', 'Public offices & councils', /council|municipal|city hall|local government|public administration/i],
+  ['Public Sector', 'Universities & schools', /university|school|college|education|student/i],
+  ['Public Sector', 'Transport (airports, rail, ports)', /airport|airline|railway|\brail\b|port authority|transport|shipping|logistics/i],
+  ['Public Sector', 'Energy & utilities', /energy|power grid|electric|\boil\b|\bgas\b|utility|utilities|water supply|pipeline|nuclear/i],
+  ['Public Sector', 'Public broadcasters & media', /broadcaster|public broadcast|news agency|radio|television/i],
+  ['Banking', 'Core banking & databases', /core banking|database|customer records/i],
+  ['Banking', 'Payment systems & cards', /payment|card network|\bvisa\b|mastercard|swift|shifts/i],
+  ['Banking', 'ATMs', /\batm/i],
+  ['Banking', 'Fintech & mobile wallets', /fintech|wallet|mobile money|neobank|crypto/i],
+  ['Banking', 'Stock exchanges & insurance', /stock exchange|securities|insurance|exchange\b/i],
+  ['Banking', 'Banks (general)', /bank|banking|financial/i],
+  ['Commercial', 'Shopping malls & retail', /retail|shopping mall|\bmall\b|supermarket|\bstore\b|\bshop\b/i],
+  ['Commercial', 'E-commerce & delivery', /e-?commerce|shopify|online store|delivery app|food delivery/i],
+  ['Tech & Telecom', 'Telecom & ISPs', /telecom|\bisp\b|mobile operator|carrier/i],
+  ['Tech & Telecom', 'Cloud & software vendors', /software|cloud|saas|technology company|vendor/i],
+  ['Tech & Telecom', 'Semiconductors', /semiconductor|\bchip/i]
 ];
-const DSH_SERIOUS_SECTORS = ['Government & Public Sector', 'Defense & Military', 'Banking & Fintech'];
+const DSH_MAIN_COLORS = { 'Government': '#ff8fa3', 'Public Sector': '#ffc857', 'Banking': '#7fd1ff', 'Commercial': '#9ee6a0', 'Tech & Telecom': '#c9a7ff' };
+const DSH_SERIOUS_SECTORS = ['Government', 'Banking'];
 const DSH_LEVELS = ['LOW', 'GUARDED', 'ELEVATED', 'RED ALERT'];
 const dsh = { pie: 'weekly', timeline: 'weekly', country: 'weekly', ind: 'weekly' };
 const dshCharts = {};
 let dshNotifyOpen = false;
 let dshShowOlder = false;
+let dshUnclassified = 0;
 
-function dshIndustry(i){
-  const t = [i.title, i.impact, i.target, i.group].filter(Boolean).join(' ');
-  for (const [name, re] of DSH_INDUSTRIES) if (re.test(t)) return name;
+// Main sector and segment. The attacked party (target) is checked first, then the title.
+function dshSegment(i){
+  const passes = [cleanTarget(i.target), [i.title, i.impact, i.group].filter(Boolean).join(' ')];
+  for (const text of passes){
+    if (!text) continue;
+    for (const [main, sub, re] of DSH_SEGMENTS) if (re.test(text)) return { main, sub };
+  }
   return null;
 }
+function dshIndustry(i){
+  const s = dshSegment(i);
+  return s ? s.main : null;
+}
+
 // "Serious" = ransomware, data breach or leak, or a government, defence or banking target
 function dshIsSerious(i){
   const t = [i.title, i.impact, i.target, i.group].filter(Boolean).join(' ');
@@ -864,23 +890,26 @@ function renderDashboard(){
     todo.push({ key: 'country', id: 'dshCountry', cfg: { type: 'bar', data: { labels: cTop.map(c => c[0]), datasets: [{ label: 'Attacks', data: cTop.map(c => c[1]), backgroundColor: cTop.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(false) } });
   }
 
-  // 4. Top 5 industries with the countries where they are hit most
-  const indItems = threeCountry.filter(i => dshInPeriod(i, dsh.ind));
-  const byInd = {};
-  indItems.forEach(i => {
-    const name = dshIndustry(i);
-    if (!name) return;
-    byInd[name] = byInd[name] || { total: 0, countries: {} };
-    byInd[name].total++;
-    byInd[name].countries[i.country] = (byInd[name].countries[i.country] || 0) + 1;
+  // 4. Attacks by sector and segment, with the named targets in each segment
+  const segItems = threeCountry.filter(i => dshInPeriod(i, dsh.ind));
+  const bySeg = {};
+  let unclassified = 0;
+  segItems.forEach(i => {
+    const s = dshSegment(i);
+    if (!s){ unclassified++; return; }
+    bySeg[s.sub] = bySeg[s.sub] || { main: s.main, total: 0, names: {} };
+    bySeg[s.sub].total++;
+    const n = cleanTarget(i.target) || '(name not stated)';
+    bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
   });
-  const indTop = Object.entries(byInd).sort((a, b) => b[1].total - a[1].total).slice(0, 5);
-  let indBody = '<div class="dsh-empty">No classified industry attacks in this period.</div>';
-  if (indTop.length){
-    indBody = dshCanvas('dshInd') + '<table class="dsh-table"><tr><th>Industry</th><th>Attacks</th><th>Where most</th></tr>' +
-      indTop.map(([name, v]) => `<tr><td>${esc(name)}</td><td>${v.total}</td><td>${esc(Object.entries(v.countries).sort((a, b) => b[1] - a[1]).map(([c, n]) => c + ' (' + n + ')').join(', '))}</td></tr>`).join('') + '</table>';
-    todo.push({ key: 'ind', id: 'dshInd', cfg: { type: 'bar', data: { labels: indTop.map(t => t[0]), datasets: [{ label: 'Attacks', data: indTop.map(t => t[1].total), backgroundColor: indTop.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(true) } });
+  const segTop = Object.entries(bySeg).sort((a, b) => b[1].total - a[1].total).slice(0, 12);
+  let indBody = '<div class="dsh-empty">No classified sector attacks in this period.</div>';
+  if (segTop.length){
+    indBody = dshCanvas('dshInd') + '<table class="dsh-table"><tr><th>Sector</th><th>Segment</th><th>Attacks</th><th>Named targets</th></tr>' +
+      segTop.map(([sub, v]) => `<tr><td>${esc(v.main)}</td><td>${esc(sub)}</td><td>${v.total}</td><td>${esc(Object.entries(v.names).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, c]) => n + ' (' + c + ')').join(', '))}</td></tr>`).join('') + '</table>';
+    todo.push({ key: 'ind', id: 'dshInd', cfg: { type: 'bar', data: { labels: segTop.map(t => t[0]), datasets: [{ label: 'Attacks', data: segTop.map(t => t[1].total), backgroundColor: segTop.map(t => DSH_MAIN_COLORS[t[1].main] || '#5b7fb8') }] }, options: dshBarOptions(true) } });
   }
+  dshUnclassified = unclassified;
 
   document.getElementById('reports').innerHTML = `
 <section class="report rpt dsh" id="dashboard">
@@ -906,9 +935,9 @@ ${dshThreatHtml(threeCountry)}
     <p class="dsh-note">All countries, highest first. Other sections show Bangladesh, India and Myanmar only.</p>
   </section>
   <section class="dsh-card dsh-full">
-    <h4><span>Top 5 industries targeted · ${esc(dshPeriodLabel(dsh.ind))}</span>${dshToggle('ind')}</h4>
+    <h4><span>Attacks by sector and segment · ${esc(dshPeriodLabel(dsh.ind))}</span>${dshToggle('ind')}</h4>
     ${indBody}
-    <p class="dsh-note">Industries are assigned by keywords in each title and summary, so the split is an estimate.</p>
+    <p class="dsh-note">Segments come from the named target and keywords in the title, so this is an estimate. Attacks outside these segments: ${dshUnclassified}.</p>
   </section>
 </div>
 </section>`;
