@@ -19,7 +19,10 @@
       "group_key": "",
       "impact": "How Vijay's \"Anil\" Army Hacked Tamil Nadu Politics in Just Six Moves NDTV",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "50be512968e4"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -33,14 +36,17 @@
       "source_count": 1,
       "status": "Reported",
       "lang": "en",
-      "country": "India",
+      "country": "US",
       "target": "",
       "target_key": "",
       "group": "",
       "group_key": "",
       "impact": "Canvas learning platform hacked, millions of students in US affected The Times of India",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "055f8ee36651"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -61,7 +67,10 @@
       "group_key": "",
       "impact": "How a 19-year-old student hacked CBSE’s OSM portal, exposed vulnerabilities ThePrint",
       "impact_key": "exposed",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "110c228faf3d"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -83,7 +92,11 @@
       "group_key": "",
       "impact": "CJP Instagram account hacked, website taken down, says founder Abhijeet Dipke ThePrint",
       "impact_key": "down",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "2cec0c750511",
+        "7b3c486ce323"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -97,14 +110,17 @@
       "source_count": 1,
       "status": "Reported",
       "lang": "en",
-      "country": "United States",
+      "country": "US",
       "target": "",
       "target_key": "",
       "group": "",
       "group_key": "",
       "impact": "Foxconn confirms cyberattack affecting some North American facilities Cybersecurity Dive",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "30f348072856"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -119,13 +135,16 @@
       "status": "Reported",
       "lang": "en",
       "country": "",
-      "target": "attack",
-      "target_key": "attack",
+      "target": "Canvas",
+      "target_key": "Canvas",
       "group": "",
       "group_key": "",
       "impact": "A Cyberattack on Canvas Could Cause Lasting Aftershocks for Schools Education Week",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "6720c1608186"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -142,11 +161,14 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "Canvas",
-      "group_key": "Canvas",
+      "group": "",
+      "group_key": "",
       "impact": "Duke among 9,000 schools affected by Canvas cyberattack The Duke Chronicle",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "b14b8d3848ed"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -167,7 +189,10 @@
       "group_key": "",
       "impact": "2nd Canvas data breach causes major disruptions for schools, colleges K-12 Dive",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "a1b8179c1f65"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -184,11 +209,14 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "NYC",
-      "group_key": "NYC",
+      "group": "",
+      "group_key": "",
       "impact": "Up to 1.8 Million Individuals Affected by NYC Health + Hospitals Data Breach The HIPAA Journal",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "e3835fb40103"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -209,7 +237,10 @@
       "group_key": "",
       "impact": "Millions Impacted Across Several US Healthcare Data Breaches SecurityWeek",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "61c1ec08adfa"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -230,7 +261,10 @@
       "group_key": "",
       "impact": "Edtech Firm Instructure Discloses Data Breach Amid Hacker Leak Threats SecurityWeek",
       "impact_key": "leak",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "84d2b5a72bd5"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -247,11 +281,14 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "Data",
-      "group_key": "Data",
+      "group": "",
+      "group_key": "",
       "impact": "266,000 Affected by Data Breach at Radiology Associates of Richmond SecurityWeek",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "58dff04fa506"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -272,7 +309,10 @@
       "group_key": "",
       "impact": "West Pharmaceutical starts restoring operations after ransomware attack Cybersecurity Dive",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "b06949880896"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -289,11 +329,14 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "Disruptive",
-      "group_key": "Disruptive",
+      "group": "",
+      "group_key": "",
       "impact": "West Pharmaceutical Services Hit by Disruptive Ransomware Attack SecurityWeek",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "37bd9d0652b9"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -314,7 +357,10 @@
       "group_key": "",
       "impact": "Foxconn Ransomware Attack Shows Nothing Is Safe Forever WIRED",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "cf266aad3730"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -328,14 +374,17 @@
       "source_count": 1,
       "status": "Reported",
       "lang": "en",
-      "country": "Iran",
+      "country": "",
       "target": "",
       "target_key": "",
       "group": "",
       "group_key": "",
       "impact": "Iranian APT Intrusion Masquerades as Chaos Ransomware Attack SecurityWeek",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "de792e4e79e6"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -356,7 +405,10 @@
       "group_key": "",
       "impact": "WannaCry, the ransomware attack that changed the history of cybersecurity Security Affairs",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "9fc7cd30e62a"
+      ]
     }
   ]
 }

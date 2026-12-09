@@ -1,18 +1,18 @@
 """Cyber Watch collector.
 
-Reads free cyber-news RSS feeds and Google News search feeds (English and
-other languages), keeps items about cyber attacks anywhere in the world,
-skips items already stored in data.json, translates the short fields of
-non-English items into English with LibreTranslate, pulls out the key fields
-(country, target, hacker group, impact) with simple rules, and appends new
-incidents. Runs on GitHub Actions three times a day.
+Reads free cyber-news RSS feeds and Google News search feeds (English only for
+now), keeps items about cyber attacks anywhere in the world, skips links already
+counted, pulls out the key fields (country, target, hacker group, impact) with
+simple rules, merges reports of the same story into one card, and appends new
+incidents. Runs on GitHub Actions about every hour.
 
-Optional: LIBRETRANSLATE_KEY (GitHub secret). Without it, non-English items
-are kept in their original language and are not translated.
+Non-English searches and translation (LibreTranslate) are paused until a
+translation service is chosen; the translate() code is kept for that day.
 """
 
 import datetime as dt
 import email.utils
+import hashlib
 import html
 import json
 import re
@@ -111,7 +111,7 @@ COUNTRIES = [
     "Poland", "Portugal", "Qatar", "Romania", "Russia", "Saudi Arabia", "Serbia", "Singapore",
     "Slovakia", "Slovenia", "South Africa", "South Korea", "Spain", "Sri Lanka", "Sweden",
     "Switzerland", "Syria", "Taiwan", "Thailand", "Tunisia", "Turkey", "Ukraine",
-    "United Arab Emirates", "United Kingdom", "UK", "United States", "US", "USA", "Vietnam",
+    "United Arab Emirates", "United Kingdom", "UK", "Britain", "England", "United States", "US", "USA", "Vietnam",
     "Yemen",
 ]
 
@@ -160,11 +160,31 @@ TARGET_PATTERNS += [
 SECTOR_WORDS = {"hospital": "Hospital", "bank": "Bank", "university": "University", "airline": "Airline",
                 "power grid": "Power grid", "water utility": "Water utility", "telecom": "Telecom"}
 TARGET_EXCLUDE = {"The", "Hackers", "Hacker", "Ransomware", "Cyber", "Cyberattack", "US", "Police", "Army"}
+# Words that may start a match by accident ("Breach Air Force", "attack on ...") and are never part of a name.
+TARGET_LEAD_WORDS = {"The", "A", "An", "We", "How", "What", "Why", "Hackers", "Hacker", "Ransomware", "Cyber",
+                     "Cyberattack", "Cyberattacks", "Breach", "Breaches", "Attack", "Attacks", "Hit", "Targets",
+                     "Targeted", "Data", "Major", "New", "Another", "Second", "Suspected", "Alleged", "Disrupts",
+                     "Hits", "Says", "Could", "Soar", "Soars", "Triggers", "Causes", "Forces", "Exposes", "Raises"}
+# A name stops at these words ("Canvas Could Cause ..." -> "Canvas").
+TARGET_STOP_WORDS = {"Could", "Hit", "Hits", "Says", "Say", "Soar", "Soars", "Disrupts", "Triggers", "Raises",
+                     "Causes", "Forces", "Exposes", "Is", "Are", "Was", "Were", "Part", "Highlights", "Leaves"}
+# Not a target: plural nouns and news publishers that appear next to attack words.
+TARGET_GENERIC = {"Companies", "Company", "Schools", "Systems", "Agencies", "Businesses", "Organizations",
+                  "Organisations", "Government", "Governments", "Equipment", "Inc", "Ltd", "Corp", "Corporation", "Limited"}
+TARGET_PUBLISHER_WORDS = {"Times", "Express", "Herald", "Reuters", "Tribune", "Journal", "Gazette", "News"}
+TARGET_PUBLISHER_NAMES = {"Defense Post", "Defence Post", "Washington Post", "Jerusalem Post"}
 
+# A hacker group is only taken from "<Name> group/gang/team". The old "by <Word>" rule named victims and
+# countries as hackers, so it was removed. Names that are really countries, nationalities, companies or
+# research teams are rejected.
 GROUP_PATTERNS = [
     r"\b((?!The\b)[A-Z][\w-]+(?: [A-Z][\w-]+)? (?:group|Group|gang|Gang|team|Team))\b",
-    r"\b(?:by|from) (?:the )?([A-Z][\w-]{2,30})\b(?! (?:hackers|group))",
 ]
+GROUP_BAD_WORDS = {"threat", "hacking", "cyber", "ransomware", "hacker", "hackers", "criminal", "hacktivist",
+                   "intelligence", "research", "response", "security", "analysis", "financial", "health",
+                   "medical", "insurance", "bank", "energy", "retail", "media", "holdings", "capital",
+                   "protection", "shipping", "unlimited", "disruptive", "stunning", "playbook", "recorded",
+                   "record", "data", "black", "beacon", "canvas", "ingram", "ibm", "nyc", "fakti", "principal"}
 
 IMPACT_WORDS = [
     "offline", "down", "leak", "leaked", "breach", "breached", "stolen", "wiped",
@@ -215,7 +235,10 @@ EXCLUDE_WORDS = [
 
 
 def normal_date(pub, fallback):
-    """Turn an RSS pubDate into a plain Dhaka date such as '06 Dec 2026'."""
+    """Turn an RSS pubDate into a plain Dhaka date such as '06 Dec 2026'.
+
+    `fallback` must itself be a plain date; a time-of-day text could not be read by the archive step.
+    """
     try:
         d = email.utils.parsedate_to_datetime(pub)
         return d.astimezone(dt.timezone(dt.timedelta(hours=6))).strftime("%d %b %Y")
@@ -277,44 +300,117 @@ def translate(text, lang):
         return text, False
 
 
-def extract_fields(item):
-    # Money amounts such as "US$80 million" must not be read as the country "US".
-    text = re.sub(r"[A-Z]{0,3}\$\s?\d[\d,.]*", " ", item["title"] + ". " + item["summary"])
-    country = next((c for c in COUNTRIES if re.search(r"\b" + re.escape(c) + r"\b", text)), "")
-    if not country:
-        country = next((DEMONYMS[d] for d in DEMONYMS if re.search(r"\b" + re.escape(d) + r"\b", text)), "")
+# A country named right before these words is the attacker ("Iran-linked hackers", "pro-Russia group",
+# "Russia hacked cameras"), not the victim. "hit by" after a country means the country was the victim.
+ATTACKER_AFTER_RE = re.compile(
+    r"^[\s-]*(?:linked|backed|based|sponsored|affiliated|nexus|speaking|state[- ](?:sponsored|backed|linked|actors?|hackers?|affiliated)|"
+    r"government hackers|hackers?|actors?|groups?|gangs?|threat|apt|spies|spy|behind|"
+    r"launched|launches|hacked|hacks|attacked|attacks|targeted|targets|breached|blamed|accused|used|uses|carried|"
+    r"hit(?!\s+by))\b", re.I)
+VICTIM_CUE_RE = re.compile(r"(?:\bon|\bagainst|\bin|\bat|\bof|\btargeting|\btargets?|\bhits?|\bto)\s+(?:the\s+)?$", re.I)
+# One label per country, so "US" and "United States" are not counted as two countries.
+CANON = {"USA": "US", "United States": "US", "United Kingdom": "UK", "Britain": "UK", "England": "UK"}
 
+
+def pick_country(text):
+    """The victim country of a headline.
+
+    Takes the first country named in the text that is not the attacker. A country right after a
+    victim word ("on", "against", "in", "targeting") is preferred. Countries and nationalities
+    are tried in text order, names before nationalities. Returns "" when only attackers are named.
+    """
+    def mentions(words):
+        found = []
+        for w in words:
+            for m in re.finditer(r"\b" + re.escape(w) + r"\b", text):
+                before = text[max(0, m.start() - 12):m.start()]
+                after = text[m.end():m.end() + 30]
+                attacker = bool(ATTACKER_AFTER_RE.match(after)) or before.lower().endswith("pro-")
+                if w == "Britain" and before.lower().endswith("new "):
+                    continue  # New Britain is a US city
+                found.append((m.start(), w, attacker, bool(VICTIM_CUE_RE.search(before))))
+        return sorted(found)
+
+    for words, mapping in ((COUNTRIES, None), (list(DEMONYMS), DEMONYMS)):
+        found = [f for f in mentions(words) if not f[2]]
+        if not found:
+            continue
+        cued = [f for f in found if f[3]]
+        pos, w, _, _ = (cued or found)[0]
+        name = mapping[w] if mapping else w
+        return CANON.get(name, name)
+    return ""
+
+
+def pick_target(text):
     target = ""
     for pat in TARGET_PATTERNS:
         m = re.search(pat, text)
-        if m:
-            cand = re.split(r"\s+(?:in|on|of the|from|by)\s", m.group(0).strip())[0]
-            cand = re.sub(r"\s+(?:probes|probing|investigates|investigating|hit by|hit|hacked|breached|suffers|suffered)$", "", cand).strip()
-            if cand and cand.split()[0] in TARGET_EXCLUDE:
-                cand = " ".join(cand.split()[1:]).strip()
-            if cand and cand not in TARGET_EXCLUDE:
-                target = cand
+        if not m:
+            continue
+        # Patterns with a capture group (attack on <Name>) name the target in the group, not the lead words.
+        cand = (m.group(m.lastindex) if m.lastindex else m.group(0)).strip()
+        cand = re.split(r"(?<!\.[A-Z])\.\s|[:;,]\s|\s+(?:in|on|of the|from|by)\s", cand)[0]  # stop at a sentence break
+        cand = re.sub(r"\s+(?:probes|probing|investigates|investigating|hit by|hit|hacked|breached|suffers|suffered)$", "", cand).strip()
+        words = cand.split()
+        while words and words[0] in TARGET_LEAD_WORDS | TARGET_EXCLUDE:
+            words = words[1:]
+        for n, w in enumerate(words):
+            if n and w in TARGET_STOP_WORDS:
+                words = words[:n]
                 break
-
+        cand = " ".join(words).strip(" .,:;")
+        if (cand and cand not in TARGET_EXCLUDE and cand not in TARGET_GENERIC and cand not in COUNTRIES
+                and cand not in DEMONYMS and len(cand) > 2 and cand.split()[-1] not in TARGET_PUBLISHER_WORDS and cand not in TARGET_PUBLISHER_NAMES):
+            target = cand
+            break
     if not target:
         low = text.lower()
         target = next((label for word, label in SECTOR_WORDS.items() if re.search(r"\b" + word + r"\b", low)), "")
+    return target
 
-    group = ""
+
+# Well-known groups named without the word "group" ("INC ransomware", "Emperador, the hacking group").
+KNOWN_GROUP_RE = re.compile(
+    r"\b(LockBit|BlackCat|ALPHV|Cl0p|Clop|Akira|Qilin|RansomHub|Lazarus|Scattered Spider|ShinyHunters|Emperador|"
+    r"Black Basta|Medusa|Rhysida|8Base|Conti|REvil|DragonForce|Everest|APT\d+|INC(?= ransomware))\b")
+
+
+def pick_group(text):
+    m = KNOWN_GROUP_RE.search(text)
+    if m:
+        return m.group(1)
     for pat in GROUP_PATTERNS:
         m = re.search(pat, text)
-        if m:
-            group = m.group(1).strip()
-            break
+        if not m:
+            continue
+        name = m.group(1).strip()
+        words = [w.lower() for w in re.split(r"[\s-]+", name)]
+        first = name.split()[0]
+        if any(w in GROUP_BAD_WORDS for w in words[:-1]) or first in COUNTRIES or first in DEMONYMS:
+            continue
+        return name
+    return ""
 
+
+def impact_word(text):
+    low = text.lower()
+    return next((w for w in IMPACT_WORDS if re.search(r"\b" + re.escape(w.lower()) + r"(?:s|es|ed|d)?\b", low)), "")
+
+
+def extract_fields(item):
+    # Money amounts such as "US$80 million" must not be read as the country "US".
+    text = re.sub(r"[A-Z]{0,3}\$\s?\d[\d,.]*", " ", item["title"] + ". " + item["summary"])
+    target = pick_target(text)
+    group = pick_group(text)
     return {
-        "country": country,
+        "country": pick_country(text),
         "target": target,
         "target_key": target,
         "group": group,
         "group_key": group,
         "impact": item["summary"][:300] or item["title"],
-        "impact_key": next((w for w in IMPACT_WORDS if w.lower() in text.lower()), ""),
+        "impact_key": impact_word(text),
     }
 
 
@@ -339,6 +435,11 @@ def same_story(a, b):
     return common >= 2 and common / len(a | b) >= 0.35
 
 
+def link_id(link):
+    """Short stable id of a link. Used so one report is counted once, however many links a card shows."""
+    return hashlib.sha1(link.encode("utf-8")).hexdigest()[:12]
+
+
 def card_links(card):
     links = list(card.get("sources") or [])
     if not links and card.get("source"):
@@ -346,24 +447,37 @@ def card_links(card):
     return links
 
 
-def source_total(card):
-    return card.get("source_count") or max(1, len(card_links(card)))
+def card_ids(card):
+    """Ids of every report counted for this card (the 3 shown links plus the ones only counted)."""
+    return set(card.get("link_ids") or []) | {link_id(l) for l in card_links(card) if l}
 
 
-def set_sources(card, links, total):
+# Statuses set by hand (a group's claim, a checked story). Counting new links never overwrites them.
+MANUAL_STATUS = {"Claimed", "Verified"}
+
+
+def set_sources(card, links, ids):
     card["sources"] = links[:3]
-    card["source_count"] = total
-    card["status"] = f"Confirmed by {total} sources" if total >= 2 else "Reported"
+    card["link_ids"] = sorted(ids)
+    card["source_count"] = max(1, len(ids))
+    if card.get("status") not in MANUAL_STATUS:
+        card["status"] = f"Confirmed by {card['source_count']} sources" if card["source_count"] >= 2 else "Reported"
 
 
 def add_link(card, link):
-    """Attach one more source report to an existing card (one incident, up to 3 links shown)."""
-    links = card_links(card)
-    if link and link in links:
-        return
-    if link:
-        links.append(link)
-    set_sources(card, links, source_total(card) + (1 if link else 0))
+    """Attach one more source report to an existing card (one incident, up to 3 links shown).
+
+    Returns True when the report was new for this card. A link already counted changes nothing.
+    """
+    if not link:
+        return False
+    ids = card_ids(card)
+    lid = link_id(link)
+    if lid in ids:
+        return False
+    ids.add(lid)
+    set_sources(card, card_links(card) + [link], ids)
+    return True
 
 
 def merge_card(keep, other):
@@ -371,7 +485,7 @@ def merge_card(keep, other):
     for l in card_links(other):
         if l and l not in links:
             links.append(l)
-    set_sources(keep, links, source_total(keep) + source_total(other))
+    set_sources(keep, links, card_ids(keep) | card_ids(other))
 
 
 def collapse(cards):
@@ -432,30 +546,77 @@ def archive_old(incidents, now):
         for x in items:
             if x.get("title", "").lower() not in titles and x.get("source", "") not in links:
                 existing["incidents"].append(x)
-        path.write_text(json.dumps(existing, ensure_ascii=False, indent=2), encoding="utf-8")
+                titles.add(x.get("title", "").lower())  # also guards against repeats inside this batch
+                links.add(x.get("source", ""))
+        write_json(path, existing)
     return keep, sum(len(v) for v in by_month.values())
 
 
+KEEP_SEEN_DAYS = 400
+
+
+def write_json(path, obj):
+    """Write through a temporary file so a stopped run can never leave a half-written JSON file."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+
+
+def load_seen(store, today):
+    """Links already counted: {link id: first-seen date}. Older files stored full links in a list."""
+    raw = store.get("seen", {})
+    if isinstance(raw, list):
+        return {link_id(u): today for u in raw}
+    return dict(raw)
+
+
+def known_ids(store):
+    """Ids of every report on a stored card, live and archived, so none is counted twice."""
+    ids = set()
+    for card in store["incidents"]:
+        ids |= card_ids(card)
+    if ARCHIVE_DIR.exists():
+        for f in ARCHIVE_DIR.glob("*.json"):
+            for card in load_json(f, {"incidents": []}).get("incidents", []):
+                ids |= card_ids(card)
+    return ids
+
+
+def window_days(window):
+    m = re.match(r"(\d+)d$", window.strip())
+    return int(m.group(1)) if m else 2
+
+
 def main():
-    store = load_json(DATA, {"incidents": [], "seen": []})
-    seen = set(store.get("seen", []))
+    store = load_json(DATA, {"incidents": [], "seen": {}})
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
+    today = now.strftime("%Y-%m-%d")
+    run_time = now.strftime("%d %b %Y, %H:%M (Dhaka)")
+    seen = load_seen(store, today)
+    for lid in known_ids(store):
+        seen.setdefault(lid, today)
 
     window = os.environ.get("BACKFILL_WINDOW", "2d")
-    feeds = [(u, "en") for u in FEEDS]
-    feeds += [(gn_url(q, window), "en") for q in GN_QUERIES]
+    is_backfill = window_days(window) > 3  # a long search window means older news is being filled in
+    feeds = [(u, "en", u.split("/")[2]) for u in FEEDS]
+    feeds += [(gn_url(q, window), "en", "GN " + q) for q in GN_QUERIES]
     bd_feeds = {gn_url(q, window) for q in BD_QUERIES}
-    feeds += [(f, "en") for f in bd_feeds]
+    feeds += [(gn_url(q, window), "en", "GN " + q) for q in BD_QUERIES]
     # Non-English searches are paused until a translation service is chosen (see the project task list).
     new = []
-    for feed, lang in feeds:
+    stats = {}
+    for feed, lang, label in feeds:
+        st = {"items": 0, "new": 0, "error": ""}
         try:
             for item in parse_items(fetch(feed)):
+                st["items"] += 1
                 # Google News titles end with " - Publisher"; drop that part for matching and storage.
                 item["title"] = re.sub(r"\s+-\s+[^-]{2,60}$", "", item["title"]) if "news.google.com" in feed else item["title"]
                 k = item["link"] or item["title"]
-                if not k or k in seen:
+                if not k or link_id(k) in seen:
                     continue
-                seen.add(k)
+                # Only items that are kept are remembered, so a rejected headline is judged again
+                # whenever the rules change.
                 if lang == "en" and not is_attack(item["title"]):
                     continue
                 if feed in bd_feeds and not BD_NAME_RE.search(item["title"]):
@@ -463,18 +624,19 @@ def main():
                 # Non-English items come from a search in their own language, so they are kept here
                 # and checked after translation.
                 item["lang"] = lang
+                item["_k"] = k
                 new.append(item)
+                st["new"] += 1
         except Exception as e:  # keep going if one feed fails
+            st["error"] = str(e)[:80]
             print(f"feed failed: {feed[:80]}: {e}", file=sys.stderr)
-
-    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
-    run_time = now.strftime("%d %b %Y, %H:%M (Dhaka)")
+        stats[label] = st
 
     # Older items left in "pending" by earlier runs are moved to the page as well.
     store["incidents"] = [x for x in store["incidents"] if x.get("title")]
     for old in store.pop("pending", []):
         if is_attack(old.get("title", "")):
-            new.insert(0, {"title": old["title"], "link": old.get("source", ""), "summary": old.get("impact", ""), "pub": "", "_date": old.get("date", ""), "lang": "en"})
+            new.insert(0, {"title": old["title"], "link": old.get("source", ""), "summary": old.get("impact", ""), "pub": "", "_date": old.get("date", ""), "lang": "en", "_k": old.get("source", "") or old["title"]})
 
     # Translate the short fields of non-English items (headline and first 300 characters of the summary).
     translated = 0
@@ -504,6 +666,7 @@ def main():
             if c.get("title", "").lower() == t or same_story(toks, distinct_tokens(c.get("title", ""))):
                 card = c
                 break
+        seen[link_id(item["_k"])] = today
         if card is not None:
             add_link(card, item["link"])
             continue
@@ -511,15 +674,18 @@ def main():
         rec = {
             "found_at": run_time,
             "found_iso": now.astimezone(dt.timezone.utc).isoformat(),
-            "date": item.get("_date") or normal_date(item["pub"], run_time),
+            "date": item.get("_date") or normal_date(item["pub"], now.strftime("%d %b %Y")),
             "title": item["title"],
             "source": item["link"],
             "sources": [item["link"]] if item["link"] else [],
+            "link_ids": [link_id(item["link"])] if item["link"] else [],
             "source_count": 1,
             "status": "Reported",
             "lang": item.get("lang", "en"),
             **fields,
         }
+        if is_backfill:
+            rec["backfill"] = True
         if item.get("orig_title"):
             rec["orig_title"] = item["orig_title"]
         fresh.append(rec)
@@ -529,11 +695,13 @@ def main():
     store["incidents"], archived = archive_old(store["incidents"], now)
     if archived:
         print(f"archived {archived} older incidents")
-    store["seen"] = sorted(seen)[-2000:]
+    cut = (now - dt.timedelta(days=KEEP_SEEN_DAYS)).strftime("%Y-%m-%d")
+    store["seen"] = dict(sorted((k, v) for k, v in seen.items() if v >= cut))
     store["last_run"] = run_time
     store["runs"] = (store.get("runs", []) + [now.astimezone(dt.timezone.utc).isoformat()])[-200:]
     store["last_new_count"] = len(fresh)
-    DATA.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding="utf-8")
+    store["feed_stats"] = stats
+    write_json(DATA, store)
     print(f"new incidents added: {len(fresh)} (translated: {translated})")
 
 

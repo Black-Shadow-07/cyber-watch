@@ -19,7 +19,10 @@
       "group_key": "",
       "impact": "Taiwan confirms AI-assisted cyberattack on government systems SC Media",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "b1303091e583"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -40,7 +43,10 @@
       "group_key": "",
       "impact": "Virginia Guard Tests Cyberattack Scenarios at Cyber Fortress 26 National Guard.mil",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "47b9582d5c03"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -54,14 +60,17 @@
       "source_count": 1,
       "status": "Reported",
       "lang": "en",
-      "country": "Iran",
+      "country": "UK",
       "target": "",
       "target_key": "",
       "group": "",
       "group_key": "",
       "impact": "UK power plant forced offline after Iran-backed cyberattack Arab News PK",
       "impact_key": "offline",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "3b773028ed74"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -83,7 +92,11 @@
       "group_key": "",
       "impact": "Pro-Russian Hackers Claim Norway’s Biggest-Ever Government Cyberattack eSecurity Planet",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "231098e33b4c",
+        "d7f1917462fc"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -104,7 +117,10 @@
       "group_key": "",
       "impact": "AI Agents Autonomously Hacked Taiwan's Government for Four Days Straight Startup Fortune",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "d3ee93e3c1ca"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -126,7 +142,11 @@
       "group_key": "",
       "impact": "Nigerian Army's Social Media Account Hacked allAfrica.com",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "279d1cf9ffce",
+        "4f2cee09f168"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -147,7 +167,10 @@
       "group_key": "",
       "impact": "Nigerian Army X account hacked again, posts memecoin updates The Sun Nigeria",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "1198953d35b5"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -168,7 +191,10 @@
       "group_key": "",
       "impact": "Uttarakhand: Cyberattack hits 10 govt websites, including CM's Relief Fund; ITDA restores services within hours ANI News",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "229a97c7c72e"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -189,7 +215,10 @@
       "group_key": "",
       "impact": "Brits told to take action amid extreme weather and cyber attack threat The Independent",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "de85a07b78d9"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -204,13 +233,16 @@
       "status": "Reported",
       "lang": "en",
       "country": "Russia",
-      "target": "attack",
-      "target_key": "attack",
+      "target": "Wildberries",
+      "target_key": "Wildberries",
       "group": "",
       "group_key": "",
       "impact": "Cyberattack on Wildberries: Ukrainian Hackers Disrupt Russian Marketplace Мілітарний",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "97aacea2c78a"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -225,13 +257,16 @@
       "status": "Reported",
       "lang": "en",
       "country": "",
-      "target": "attack",
-      "target_key": "attack",
-      "group": "Recorded",
-      "group_key": "Recorded",
+      "target": "North Carolina Ports",
+      "target_key": "North Carolina Ports",
+      "group": "",
+      "group_key": "",
       "impact": "Cyberattack on North Carolina Ports ‘contained’ as Coast Guard, state officials investigate The Record from Recorded Future News",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "4037cf70d630"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -252,7 +287,10 @@
       "group_key": "",
       "impact": "UK power facility disabled for days after suspected state-linked cyberattack Cybersecurity Dive",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "84a1e6cedd75"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -269,11 +307,14 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "Cyberattack",
-      "group_key": "Cyberattack",
+      "group": "",
+      "group_key": "",
       "impact": "Ceva Logistics Operations Disrupted by Cyberattack SecurityWeek",
       "impact_key": "disrupted",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "8431e051b86e"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -294,7 +335,10 @@
       "group_key": "",
       "impact": "Cyberattack Causes Global Disruption at Boston Scientific SecurityWeek",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "d59e47e95c59"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -315,7 +359,10 @@
       "group_key": "",
       "impact": "Boston Scientific Still Recovering From Cyberattack SecurityWeek",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "8f7b5b424547"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -332,11 +379,14 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "Recorded",
-      "group_key": "Recorded",
+      "group": "",
+      "group_key": "",
       "impact": "Cyberattack on logistics giant Ceva hits retailers and Steam customers across Europe The Record from Recorded Future News",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "ea6ae039b7fe"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -353,11 +403,14 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "RingCentral",
-      "group_key": "RingCentral",
+      "group": "",
+      "group_key": "",
       "impact": "1.6 Million Likely Impacted by RingCentral Data Breach SecurityWeek",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "8a8dce8aa0ec"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -374,11 +427,14 @@
       "country": "",
       "target": "Unlimited Technology Systems",
       "target_key": "Unlimited Technology Systems",
-      "group": "Unlimited",
-      "group_key": "Unlimited",
+      "group": "",
+      "group_key": "",
       "impact": "3.8 Million Impacted by Unlimited Technology Systems Data Breach SecurityWeek",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "919a4a532c2c"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -395,11 +451,14 @@
       "country": "France",
       "target": "",
       "target_key": "",
-      "group": "French",
-      "group_key": "French",
+      "group": "",
+      "group_key": "",
       "impact": "680,000 Impacted by French Tax Authority Data Breach SecurityWeek",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "9ca38e857cab"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -420,7 +479,10 @@
       "group_key": "",
       "impact": "Apollo discloses data breach from ongoing wave of attacks hitting financial sector CyberScoop",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "142dabd6806b"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -441,7 +503,10 @@
       "group_key": "",
       "impact": "Coweta, Okla., Confronts Systemwide Ransomware Attack GovTech",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "3e80afcaac3b"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -462,7 +527,10 @@
       "group_key": "",
       "impact": "River Bank Says Hackers Deleted Data Stolen in Ransomware Attack SecurityWeek",
       "impact_key": "stolen",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "9bf903a87d64"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -477,13 +545,16 @@
       "status": "Reported",
       "lang": "en",
       "country": "Canada",
-      "target": "Attack Disrupts Hospital",
-      "target_key": "Attack Disrupts Hospital",
+      "target": "Hospital",
+      "target_key": "Hospital",
       "group": "",
       "group_key": "",
       "impact": "Ransomware Attack Disrupts Hospital Doors, Elevators & HVAC Canada Cybersecurity Insiders",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "b7f456a9b625"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -504,7 +575,10 @@
       "group_key": "",
       "impact": "Ransomware attack hits Norcross' computer systems, leaving disruptions, officials say CBS News",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "bd9978bac03f"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -525,7 +599,10 @@
       "group_key": "",
       "impact": "French taxpayers' data stolen in cyber attack, French Finance Ministry says Reuters",
       "impact_key": "stolen",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "955b0833002e"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -540,13 +617,16 @@
       "status": "Reported",
       "lang": "en",
       "country": "France",
-      "target": "breach at French",
-      "target_key": "breach at French",
+      "target": "",
+      "target_key": "",
       "group": "",
       "group_key": "",
       "impact": "Cybercriminal claims massive data breach at French education ministry Brussels Signal",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "1297371847cd"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -567,28 +647,10 @@
       "group_key": "",
       "impact": "X account of Nigerian military headquarters hacked – Official Premium Times Nigeria",
       "impact_key": "",
-      "backfill": true
-    },
-    {
-      "found_at": "09 Dec 2026, 22:38 (Dhaka)",
-      "found_iso": "2026-12-09T16:38:38.367980+00:00",
-      "date": "28 Aug 2026",
-      "title": "Hubballi: Man Hacked To Death In Broad Daylight Over Suspected Old Rivalry | Video",
-      "source": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUDh0TmdSWDY5aEQ0dTEwYk5JdGstSTBFMExWTEtaZktJTndfUUhhWThQUWdpeXVLLVZiZ0Q1TFNCTjJUejlyVEJydlVrTlJEOFF1QlJ3ZzJIS3pNLVhNWHVvRVhPNkZxbHJwdEE2NUJDeGZGUzZ1SmJuY2dnWl96SmRIQWJBc0hMaG1DWlNnelBzclJwUnhabUcyYzE2NWw3VTlvYzhMNmNBQ2NLYS1INEpIX1lCTlBi0gG-AUFVX3lxTE9UREVlS0pjT0Z6b3dzTUpsanZJdTVSRzNrZE5xSTQ4d2V6aHNTa0lzaVRYekpSZUV4THREQWI1TW1zZ0FTdWRzQkZIZzk4bGRVbzJSNDlRUUxZQzhmaUxoVDVaaDZIRkIwT0F2QmtvLTZhVFNQakxkaVh5Z0dWaHJjVWRBUHkzNThsSTBEMDVGUXZqLWZuWVE5MlVyZENMZ3VEOTlISkZ1NTlNZmNaRy05WmJ5YnlKNUpEYU5VdUE?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUDh0TmdSWDY5aEQ0dTEwYk5JdGstSTBFMExWTEtaZktJTndfUUhhWThQUWdpeXVLLVZiZ0Q1TFNCTjJUejlyVEJydlVrTlJEOFF1QlJ3ZzJIS3pNLVhNWHVvRVhPNkZxbHJwdEE2NUJDeGZGUzZ1SmJuY2dnWl96SmRIQWJBc0hMaG1DWlNnelBzclJwUnhabUcyYzE2NWw3VTlvYzhMNmNBQ2NLYS1INEpIX1lCTlBi0gG-AUFVX3lxTE9UREVlS0pjT0Z6b3dzTUpsanZJdTVSRzNrZE5xSTQ4d2V6aHNTa0lzaVRYekpSZUV4THREQWI1TW1zZ0FTdWRzQkZIZzk4bGRVbzJSNDlRUUxZQzhmaUxoVDVaaDZIRkIwT0F2QmtvLTZhVFNQakxkaVh5Z0dWaHJjVWRBUHkzNThsSTBEMDVGUXZqLWZuWVE5MlVyZENMZ3VEOTlISkZ1NTlNZmNaRy05WmJ5YnlKNUpEYU5VdUE?oc=5"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "Hubballi: Man Hacked To Death In Broad Daylight Over Suspected Old Rivalry | Video Free Press Journal",
-      "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "cc5fdb6056f5"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -603,34 +665,16 @@
       "status": "Reported",
       "lang": "en",
       "country": "US",
-      "target": "targets The Indian Express",
-      "target_key": "targets The Indian Express",
-      "group": "Chinese",
-      "group_key": "Chinese",
-      "impact": "US officials revise claims that government agencies were hacked by Chinese, now say they were targets The Indian Express",
-      "impact_key": "",
-      "backfill": true
-    },
-    {
-      "found_at": "09 Dec 2026, 22:38 (Dhaka)",
-      "found_iso": "2026-12-09T16:38:38.367980+00:00",
-      "date": "26 Aug 2026",
-      "title": "Root ‘really Hacked Off’ As Carse Incident Overshadows England’s Pakistan Victory",
-      "source": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVc3NVhQa3VfQXZ5TWZCUzdzRTlaNWhhbDN5SDgwN2Q2SG5hMXdRYXFJUUlRWkRzTWJBMHdLMDJoR1JMcnNSSUpKem9QRmE2cTVxZW5xclpQY0lQWm1BQkd5ajBPNjljb09sVHBJT1FGM3B4aGVWd1hpa3o4Vy00eW1XNEc4UGh4NXMxaEVpa2YtRFIxNW9vQTdZVjFHakdVeHNjaDRnSk43eGtBbEYyUWQ0NEswSnJWZ3NkWTRYV091Nmt6ZlHSAcsBQVVfeXFMT0ZKQ1BSMjVhMFNZNVFUeUN4NklFZVNhcFpYRU1QYVRxa1FfcVpVMDFnWEJ6MEltc3NCUW0zWWJVcGM5SGdQMEMxWnFEZGw1M2RjOW5wM1VUaVpiLWhLN3FSZ1FjYzVHUlFrWHdwUXpsaC11SW5kZkwxdDZ6cVVxa1VnMFFqNEx3QmtyWUhZTnFlTXpDRHAtOTJNVHR1VmhHQ3ZZQ0J4cXFXMGxJZFZ6TXVKNlZmdG14U2lOT3pBWHpUWG8yNU5uM2M5cDg?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVc3NVhQa3VfQXZ5TWZCUzdzRTlaNWhhbDN5SDgwN2Q2SG5hMXdRYXFJUUlRWkRzTWJBMHdLMDJoR1JMcnNSSUpKem9QRmE2cTVxZW5xclpQY0lQWm1BQkd5ajBPNjljb09sVHBJT1FGM3B4aGVWd1hpa3o4Vy00eW1XNEc4UGh4NXMxaEVpa2YtRFIxNW9vQTdZVjFHakdVeHNjaDRnSk43eGtBbEYyUWQ0NEswSnJWZ3NkWTRYV091Nmt6ZlHSAcsBQVVfeXFMT0ZKQ1BSMjVhMFNZNVFUeUN4NklFZVNhcFpYRU1QYVRxa1FfcVpVMDFnWEJ6MEltc3NCUW0zWWJVcGM5SGdQMEMxWnFEZGw1M2RjOW5wM1VUaVpiLWhLN3FSZ1FjYzVHUlFrWHdwUXpsaC11SW5kZkwxdDZ6cVVxa1VnMFFqNEx3QmtyWUhZTnFlTXpDRHAtOTJNVHR1VmhHQ3ZZQ0J4cXFXMGxJZFZ6TXVKNlZmdG14U2lOT3pBWHpUWG8yNU5uM2M5cDg?oc=5"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "Pakistan",
       "target": "",
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Root ‘really Hacked Off’ As Carse Incident Overshadows England’s Pakistan Victory Cricketnmore",
+      "impact": "US officials revise claims that government agencies were hacked by Chinese, now say they were targets The Indian Express",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "3bef7a1b205e"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -644,14 +688,17 @@
       "source_count": 1,
       "status": "Reported",
       "lang": "en",
-      "country": "Russia",
+      "country": "Ukraine",
       "target": "",
       "target_key": "",
-      "group": "Black",
-      "group_key": "Black",
+      "group": "",
+      "group_key": "",
       "impact": "Sberbank analysts put Russia’s chances of winning war against Ukraine at 7%, internal documents hacked by Black Mirror reveal https://theins.press/en",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "6a2d9e6e157f"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -672,7 +719,10 @@
       "group_key": "",
       "impact": "Boston Scientific says cyberattack disrupted order processing, shipping Cybersecurity Dive",
       "impact_key": "disrupted",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "0904576455cc"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -693,7 +743,10 @@
       "group_key": "",
       "impact": "10 AnMed facilities remain closed a week after cyberattack Healthcare Dive",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "6b904c994fbe"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -714,7 +767,10 @@
       "group_key": "",
       "impact": "Cyberattack Slows Operations at North Carolina’s Three Ports The Maritime Executive",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "6e27fc4be4e3"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -731,11 +787,14 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "Health Medical Group",
-      "group_key": "Health Medical Group",
+      "group": "",
+      "group_key": "",
       "impact": "311,000 Impacted by Brown Health Medical Group-MA Data Breach SecurityWeek",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "ff8a115c96ab"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -752,11 +811,14 @@
       "country": "",
       "target": "",
       "target_key": "",
-      "group": "Beacon",
-      "group_key": "Beacon",
+      "group": "",
+      "group_key": "",
       "impact": "Over 1,000 Charities Hit by Beacon CRM Data Breach SecurityWeek",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "be62029e266b"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -777,7 +839,10 @@
       "group_key": "",
       "impact": "McKesson Confirms Data Breach as Attacker Deadline Looms SecurityWeek",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "25f0fb2efd0c"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -798,7 +863,10 @@
       "group_key": "",
       "impact": "Brinks Home Discloses Data Breach as Hackers Leak Files SecurityWeek",
       "impact_key": "leak",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "e94c4e544731"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -819,7 +887,10 @@
       "group_key": "",
       "impact": "Hackers claim millions of patient records stolen during data breach at healthcare giant McKesson TechCrunch",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "0f17c328148f"
+      ]
     }
   ]
 }

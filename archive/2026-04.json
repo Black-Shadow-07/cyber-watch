@@ -13,13 +13,16 @@
       "status": "Reported",
       "lang": "en",
       "country": "France",
-      "target": "attack",
-      "target_key": "attack",
+      "target": "",
+      "target_key": "",
       "group": "",
       "group_key": "",
       "impact": "Cyberattack on French government agency triggers phishing alert Help Net Security",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "23a01ff462fb"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -40,7 +43,10 @@
       "group_key": "",
       "impact": "Iranian hacking group claims it breached ex-Israeli army chief’s phone Anadolu Ajansı",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "76d4e70963e2"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -61,28 +67,10 @@
       "group_key": "",
       "impact": "Chitrangda Singh alerts fans as her X account gets hacked; asks to ignore recent activity The Times of India",
       "impact_key": "",
-      "backfill": true
-    },
-    {
-      "found_at": "09 Dec 2026, 22:44 (Dhaka)",
-      "found_iso": "2026-12-09T16:44:15.320964+00:00",
-      "date": "13 Apr 2026",
-      "title": "Alex gang leader Emon hacked to death",
-      "source": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdGY4TTBPWUlINTdrQW0xcGE0Z1kzbF9sV0ZwN096NjZzWjVUWFgwQ0lwLXB3Y3pLRnZ5el9ZYjhVdnNEY2ZoazBTVWZwcnBTVkJsLWVCM2FBQnhMdVBoVG43RGQwNGw3OUJLZDQ4MzF0TlVBQ0NTaXNCUHZVemsyMQ?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdGY4TTBPWUlINTdrQW0xcGE0Z1kzbF9sV0ZwN096NjZzWjVUWFgwQ0lwLXB3Y3pLRnZ5el9ZYjhVdnNEY2ZoazBTVWZwcnBTVkJsLWVCM2FBQnhMdVBoVG43RGQwNGw3OUJLZDQ4MzF0TlVBQ0NTaXNCUHZVemsyMQ?oc=5"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "Emon",
-      "target_key": "Emon",
-      "group": "Alex gang",
-      "group_key": "Alex gang",
-      "impact": "Alex gang leader Emon hacked to death https://dailyasianage.com/",
-      "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "1177c5fa4982"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -103,7 +91,10 @@
       "group_key": "",
       "impact": "Cyberattack hits Hasbro, impacting orders and shipping Cybersecurity Dive",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "6aa3e9e04d0a"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -124,7 +115,10 @@
       "group_key": "",
       "impact": "Stryker Cyberattack Has Impacted First Quarter Earnings The HIPAA Journal",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "e7f585bbc1b4"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -145,7 +139,10 @@
       "group_key": "",
       "impact": "Major critical infrastructure supplier reports cyberattack Cybersecurity Dive",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "332ca65aed9f"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -166,7 +163,10 @@
       "group_key": "",
       "impact": "Threat actor abuse of AI accelerates from tool to cyberattack surface Microsoft",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "ca56f658d8fe"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -187,7 +187,10 @@
       "group_key": "",
       "impact": "Why that next data breach alert could be a trap ESET",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "2f75e3001f5d"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -209,7 +212,11 @@
       "group_key": "",
       "impact": "Water treatment plant in North Dakota suffered ransomware attack StateScoop",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "0369e4e1a128",
+        "dd51e3c1c2bf"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -229,8 +236,11 @@
       "group": "",
       "group_key": "",
       "impact": "Brockton Hospital Ransomware Attack: Downtime Procedures to Continue for Two Weeks The HIPAA Journal",
-      "impact_key": "down",
-      "backfill": true
+      "impact_key": "ransomware",
+      "backfill": true,
+      "link_ids": [
+        "f7dd6e2eaced"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -247,11 +257,14 @@
       "country": "Netherlands",
       "target": "",
       "target_key": "",
-      "group": "Recorded",
-      "group_key": "Recorded",
+      "group": "",
+      "group_key": "",
       "impact": "Dutch hospitals face disruptions after ransomware attack on software provider ChipSoft The Record from Recorded Future News",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "c015c78b1cb1"
+      ]
     }
   ]
 }

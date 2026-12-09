@@ -999,7 +999,7 @@ function dshYearPool(){
 function dshStatusKind(i){
   const s = i.status || '';
   if (s === 'Claimed') return 'Claimed';
-  if (s.startsWith('Confirmed')) return 'Confirmed';
+  if (s.startsWith('Confirmed') || s === 'Verified') return 'Confirmed';  // same green as on the cards
   return 'Reported';
 }
 function dshStatusInPeriod(i, mode){

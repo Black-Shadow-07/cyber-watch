@@ -32,31 +32,31 @@ ATTACK_TYPES = [
     ('Malware', r'malware|trojan|infostealer|spyware|backdoor'),
     ('Espionage', r'espionage|spying|spy\b|surveillance'),
     ('State-linked (claimed)', r'state[- ]linked|state[- ]sponsored|linked to (?:a )?(?:state|government)|attributed to|claimed (?:by|to be) (?:a )?state'),
-    ('AI-assisted attack', r'\\bai\\b|artificial intelligence|ai-powered|ai-assisted|autonomous ai|ai tool|ai hacking'),
-    ('Service disruption', r'offline|disrupt|halt|outage|shut down|shutdown|down for|suspend|paused|taken down'),
+    ('AI-assisted attack', r'\bai\b|artificial intelligence|\bai-powered|\bai-assisted|autonomous ai|\bai tool|\bai hacking'),
+    ('Service disruption', r'offline|disrupt|\bhalt|outage|shut down|shutdown|down for|suspend|paused|taken down'),
     ('Broadcast / hacktivist', r'broadcast|tv channel|news channel|hacktivist|hijack|defiant message|propaganda'),
     ('Intrusion / account takeover', r'intrusion|unauthori[sz]ed access|account takeover|compromised account'),
 ]
 SECTORS = [
-    ('Government / military', r'government|ministry|military|army|navy|air force|defen[cs]e|police|federal|embassy|state department|agency|council|municipal'),
-    ('Energy & utilities', r'energy|power grid|electric|utility|utilities|water supply|pipeline|gas company|oil'),
-    ('Media & broadcasting', r'broadcast|television|tv channel|news channel|media|newspaper|radio'),
-    ('Healthcare', r'hospital|health|medical|clinic|patient|pharma'),
-    ('Banking / finance', r'\bbank|payment|fintech|card|financ|lender|insurer|insurance|crypto|exchange'),
-    ('Retail / e-commerce', r'shop|retail|e-?commerce|store|supermarket|customer|doordash|delivery|booking|hotel|airline'),
-    ('Transport & logistics', r'port\b|ports|shipping|logistic|rail|airport|container|transport'),
-    ('Industry / manufacturing', r'manufactur|factory|automaker|battery|chemical|industrial|production|plant'),
-    ('Telecom', r'telecom|telco|mobile operator|\bisp\b|carrier'),
-    ('Education', r'universit|school|college|student|edtech'),
+    ('Government / military', r'\b(?:government|ministry|military|army|navy|air force|defen[cs]e|police|federal|embassy|state department|agency|council|municipal)'),
+    ('Energy & utilities', r'\b(?:energy|power grid|electric|utilit|water supply|pipeline|gas company|oil\b)'),
+    ('Media & broadcasting', r'\b(?:broadcast|television|tv channel|news channel|media|newspaper|radio)'),
+    ('Healthcare', r'\b(?:hospital|health|medical|clinic|patient|pharma)'),
+    ('Banking / finance', r'\b(?:bank|payment|fintech|cards?\b|financ|lender|insurer|insurance|crypto|exchange\b)'),
+    ('Retail / e-commerce', r'\b(?:shop|retail|e-?commerce|stores?\b|supermarket|doordash|delivery|booking|hotel|airline)'),
+    ('Transport & logistics', r'\b(?:ports?\b|shipping|logistic|rail\b|railway|airport|container|transport)'),
+    ('Industry / manufacturing', r'\b(?:manufactur|factory|automaker|batter(?:y|ies)|chemical|industrial|production|plants?\b)'),
+    ('Telecom', r'\b(?:telecom|telco|mobile operator|isp\b|carrier)'),
+    ('Education', r'\b(?:universit|school|college|student|edtech)'),
 ]
 DATA_TYPES = [
     ('Personal information', r'personal (?:data|information|details)|identity|addresses|family|customer (?:data|information|details|records)|user (?:data|information|details)|citizen|national id|\bnid\b|aadhaar|social security|\bpii\b|names? and|personal records|records'),
     ('Email addresses', r'email address|e-mail|emails|email accounts|mailbox'),
-    ('Payment / card / financial data', r'card|payment|bank (?:account|details|data|records)|financial|crypto|transaction|account numbers|wallet|billing'),
+    ('Payment / card / financial data', r'\bcards?\b|payment|bank (?:account|details|data|records)|financial|crypto|transaction|account numbers|wallet|billing'),
     ('Phone numbers', r'phone number|mobile number|contact numbers?|\bsms\b|whatsapp numbers?'),
     ('Medical records', r'medical|health (?:record|data|information)|patient|test results|hospital records|prescription'),
-    ('Login credentials', r'password|credential|login|account access|usernames?|session tokens?|api keys?|two-factor|otp'),
-    ('Documents & internal files', r'documents?|internal (?:files|data|records|emails)|classified|confidential|files|secret'),
+    ('Login credentials', r'password|credential|login|account access|usernames?|session tokens?|api keys?|two-factor|\botp\b'),
+    ('Documents & internal files', r'documents?|internal (?:files|data|records|emails)|classified|confidential|\bfiles\b|\bsecrets?\b'),
     ('Source code & system data', r'source code|database|server data|system data|backup files|configuration'),
 ]
 
@@ -134,16 +134,30 @@ def _day(i):
 
 def months_range(items):
     months = sorted({ym(i) for i in items if ym(i)})
-    return months
+    return calendar_months(months)
+
+def calendar_months(months):
+    """Every month from the first to the last, so a month with no news shows up as zero."""
+    if not months:
+        return []
+    y, m = map(int, months[0].split('-'))
+    last = months[-1]
+    out = []
+    while f'{y:04d}-{m:02d}' <= last:
+        out.append(f'{y:04d}-{m:02d}')
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    return out
 
 def section(items, label):
     """Events (not reports) per month, plus type and sector shares."""
     events = cluster(items)
     # one event = one row, dated by its first report
     per_month = Counter(ym(g['first']) for g in events if ym(g['first']))
-    months = sorted(per_month)
+    months = calendar_months(sorted(per_month))
     out = {'label': label, 'reports': len(items), 'events': len(events), 'months': months,
-           'monthly_events': [per_month[m] for m in months], 'status': 'ok', 'trends': [], 'note': ''}
+           'monthly_events': [per_month.get(m, 0) for m in months], 'status': 'ok', 'trends': [], 'note': ''}
     if len(months) < MIN_MONTHS_FOR_TREND:
         out['status'] = 'not_enough_data'
         out['note'] = f'Only {len(months)} month(s) of data. A trend needs at least {MIN_MONTHS_FOR_TREND} months.'
@@ -154,14 +168,14 @@ def section(items, label):
         return out
     # Coverage check: the news we collected must be spread evenly over the months used.
     # If one month has far more or far fewer events, a 'rise' would only reflect how much was collected.
-    last6 = [per_month[m] for m in months[-6:]]
+    last6 = [per_month.get(m, 0) for m in months[-6:]]
     if len(last6) < 6 or min(last6) < MIN_EVENTS_PER_MONTH or min(last6) / max(last6) < MIN_COVERAGE_RATIO:
         out['status'] = 'coverage_low'
         out['note'] = 'Collection is not even across the last 6 months yet, so no trend is shown.'
         return out
     recent = months[-3:]; before = months[-6:-3] if len(months) >= 6 else months[:-3]
-    rc = sum(per_month[m] for m in recent)
-    bc = sum(per_month[m] for m in before) or 1
+    rc = sum(per_month.get(m, 0) for m in recent)
+    bc = sum(per_month.get(m, 0) for m in before) or 1
     change = round((rc - bc) / bc * 100)
     out['trend_events'] = {'last_3_months': rc, 'previous_3_months': bc, 'change_pct': change}
     # attack type and sector shares for the last 3 months, compared with before
@@ -195,6 +209,15 @@ def main():
     items = list(data.get('incidents', []))
     for f in sorted((ROOT / 'archive').glob('*.json')):
         items += json.loads(f.read_text(encoding='utf-8')).get('incidents', [])
+    # The same card can sit in two files (live and archive); count it once.
+    seen_cards, unique = set(), []
+    for i in items:
+        key = (i.get('source') or '', (i.get('title') or '').lower())
+        if key in seen_cards:
+            continue
+        seen_cards.add(key)
+        unique.append(i)
+    items = unique
     result = {
         'generated_at': dt.datetime.now(dt.timezone(dt.timedelta(hours=6))).isoformat(timespec='seconds'),
         'data_window': None,

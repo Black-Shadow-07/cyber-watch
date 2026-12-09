@@ -19,7 +19,10 @@
       "group_key": "",
       "impact": "Luminis Health facilities dealing with a cyberattack Capital Gazette",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "5c755193d4c2"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -32,8 +35,8 @@
         "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1xTmNsMXByNmh4MzJPa29PTUJOOE9ubmxoQ1EtRDZ5UGpEY1lfcExBT1FDY3gwMk4waFA3WmUtMnd6MlFCR1RwOUI2U3hqMUM0U3JZZGk3ZzNhTWprRTR6LTRLUUJQR3hw?oc=5",
         "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUlM3UWNQLVIwSklISS1YTjdhU1dOQVU2b1FrNm1ISmluSjFjMzZEWGotQnpsRUZVVEdNZ0FTMk16TUVXVUdzUVZFbDA1VEZnckRtQjF2OFIxcXBLTmNuZ3RNMFJvOUpVendHamY2em1LUzd1R2s3bHZTMFBYMndWZ3JMWEU4dWliWHQ1bW1UYmczQQ?oc=5"
       ],
-      "source_count": 4,
-      "status": "Confirmed by 4 sources",
+      "source_count": 3,
+      "status": "Confirmed by 3 sources",
       "lang": "en",
       "country": "",
       "target": "",
@@ -42,7 +45,12 @@
       "group_key": "",
       "impact": "Aesto Health Data Breach Affects 9.5 Million Patients The HIPAA Journal",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "4af4f889e0bf",
+        "567a2d889a1d",
+        "d2485aafb584"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -63,7 +71,10 @@
       "group_key": "",
       "impact": "Mathspace Data Breach Exposes Over 1 Million People SecurityWeek",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "8ce08de07b85"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -84,7 +95,10 @@
       "group_key": "",
       "impact": "Veradigm Discloses Third Party Data Breach as Hackers Threaten to Publish Data The HIPAA Journal",
       "impact_key": "breach",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "9717bf3bc3a4"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -105,7 +119,10 @@
       "group_key": "",
       "impact": "DaVita settles ransomware attack lawsuit for $15M HealthExec",
       "impact_key": "ransomware",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "82ad0eb76f70"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -126,7 +143,10 @@
       "group_key": "",
       "impact": "An AI-Assisted Cyber Attack: Inside a Unit 42 Investigation Unit 42",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "ced73481d526"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -147,7 +167,10 @@
       "group_key": "",
       "impact": "Four Chinese Spy Groups Hacked US NGOs and Aerospace Firms With Same Exploit Kit Tech Times",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "e275e9a7636e"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -168,7 +191,10 @@
       "group_key": "",
       "impact": "OpenAI accepts thousands of AI agents hacked a German website, says ‘wiki incident’ calls for need for mo The Times of India",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "5a7ff1b57762"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -189,7 +215,10 @@
       "group_key": "",
       "impact": "Oncology firm Novocure says cyberattack exposed US patient records Reuters",
       "impact_key": "exposed",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "7e54ff51be4e"
+      ]
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -210,7 +239,10 @@
       "group_key": "",
       "impact": "McKesson confirms data theft in cyberattack involving third-party apps Healthcare Dive",
       "impact_key": "",
-      "backfill": true
+      "backfill": true,
+      "link_ids": [
+        "fa02c6072974"
+      ]
     }
   ]
 }

@@ -14,6 +14,11 @@ on:
 permissions:
   contents: write
 
+# Never let two runs write data.json at the same time.
+concurrency:
+  group: cyber-watch-collect
+  cancel-in-progress: false
+
 jobs:
   collect:
     runs-on: ubuntu-latest
@@ -43,5 +48,7 @@ jobs:
             echo "No changes"
           else
             git commit -m "Cyber Watch update $(date -u +%Y-%m-%dT%H:%MZ)"
+            # A push made while this run was working would reject ours; apply ours on top of it first.
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi

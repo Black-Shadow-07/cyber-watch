@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-09T23:22:44+06:00",
+  "generated_at": "2026-12-10T00:03:58+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 720
+    "reports": 714
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 720,
-      "events": 654,
+      "reports": 714,
+      "events": 648,
       "months": [
         "2026-01",
         "2026-02",
@@ -21,21 +21,23 @@
         "2026-07",
         "2026-08",
         "2026-09",
+        "2026-10",
         "2026-11",
         "2026-12"
       ],
       "monthly_events": [
         9,
-        14,
+        13,
         24,
-        12,
+        11,
         16,
-        16,
+        15,
         46,
-        38,
+        36,
         10,
+        0,
         41,
-        428
+        427
       ],
       "status": "coverage_low",
       "trends": [],
@@ -43,45 +45,65 @@
     },
     "bangladesh": {
       "label": "Bangladesh",
-      "reports": 4,
-      "events": 4,
+      "reports": 2,
+      "events": 2,
       "months": [
         "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
         "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
         "2026-11"
       ],
       "monthly_events": [
-        2,
         1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1
       ],
       "status": "not_enough_data",
       "trends": [],
-      "note": "Only 4 separate events. A trend needs at least 20."
+      "note": "Only 2 separate events. A trend needs at least 20."
     },
     "india": {
       "label": "India",
-      "reports": 12,
-      "events": 12,
+      "reports": 9,
+      "events": 9,
       "months": [
         "2026-04",
         "2026-05",
         "2026-06",
         "2026-07",
+        "2026-08",
         "2026-09",
+        "2026-10",
+        "2026-11",
         "2026-12"
       ],
       "monthly_events": [
         1,
+        0,
         1,
         2,
-        2,
+        0,
         1,
-        5
+        0,
+        0,
+        4
       ],
       "status": "not_enough_data",
       "trends": [],
-      "note": "Only 12 separate events. A trend needs at least 20."
+      "note": "Only 9 separate events. A trend needs at least 20."
     },
     "myanmar": {
       "label": "Myanmar",
