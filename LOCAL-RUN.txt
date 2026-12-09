@@ -38,7 +38,28 @@ CYBER WATCH - PC-তে চালানোর নির্দেশ
 - এটা ইন্টারনেট থেকে নতুন নিউজ এনে data.json আপডেট করবে।
 - চললে সময় লাগতে পারে। শেষ হলে ব্রাউজারে পেজটা আবার রিফ্রেশ করো।
 
-৫. গুরুত্বপূর্ণ কথা
+৫. প্রতি ঘণ্টায় নিজে থেকে নিউজ আনা (Windows Task Scheduler)
+----------------------------------------------------------
+- Start মেনুতে "Task Scheduler" লিখে খোলো।
+- ডান দিকে "Create Task..." ক্লিক করো (Create Basic Task নয়)।
+- General ট্যাবে নাম দাও, যেমন: Cyber Watch Collect।
+- Triggers ট্যাবে New ক্লিক করো:
+    - Begin the task: On a schedule, Daily, শুরুর সময় এখন।
+    - Advanced settings-এ "Repeat task every" টিক দিয়ে 1 hour বেছে নাও।
+    - for a duration of: Indefinitely।
+    - OK চাপো।
+- Actions ট্যাবে New ক্লিক করো:
+    - Action: Start a program।
+    - Program/script: python
+    - Add arguments: scripts/collect.py
+    - Start in: cyber-watch ফোল্ডারের পুরো পথ, যেমন C:\Users\তোমার নাম\cyber-watch
+    - OK চাপো।
+- Conditions ট্যাবে "Start the task only if the computer is on AC power" বন্ধ করো, যদি ল্যাপটপ ব্যবহার করো।
+- OK চাপো। এখন থেকে PC চালু থাকলে প্রতি ঘণ্টায় নিউজ আপডেট হবে।
+- পরীক্ষা করতে Task Scheduler-এ কাজটির উপর ডান-ক্লিক করে Run চাপো।
+- মনে রাখো: PC বন্ধ বা ঘুমে থাকলে এবং ইন্টারনেট না থাকলে এই কাজ চলবে না।
+
+৬. গুরুত্বপূর্ণ কথা
 --------------------
 - PC-র ডেটা GitHub-এর সাথে আপনা-আপনি মিলবে না। GitHub-এ স্বয়ংক্রিয় সংগ্রহ চলতে থাকলে সেখানে নতুন নিউজ যোগ হয়, তোমার PC-তে নয়।
 - PC-তে নিউজ আনতে চাইলে ৪ নম্বর ধাপ নিজে চালাও।
