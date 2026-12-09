@@ -492,9 +492,6 @@ def main():
 
     # Merge duplicates already stored (one card per incident, up to 3 links each).
     store["incidents"] = collapse(store["incidents"])
-    store["incidents"], archived = archive_old(store["incidents"], now)
-    if archived:
-        print(f"archived {archived} older incidents")
 
     fresh = []
     for item in new:
@@ -528,6 +525,10 @@ def main():
         fresh.append(rec)
 
     store["incidents"] = fresh + store["incidents"]
+    # Archive after the new items are added, so older backfill items go to archive/ in the same run.
+    store["incidents"], archived = archive_old(store["incidents"], now)
+    if archived:
+        print(f"archived {archived} older incidents")
     store["seen"] = sorted(seen)[-2000:]
     store["last_run"] = run_time
     store["runs"] = (store.get("runs", []) + [now.astimezone(dt.timezone.utc).isoformat()])[-200:]
