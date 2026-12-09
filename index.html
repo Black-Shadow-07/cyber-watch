@@ -49,6 +49,11 @@ header p{margin:4px 0 0;color:#dce8f8}
 .rc5{color:#ffb36b}
 .rc6{color:#7ee8c7}
 .rc7{color:#f5f08a}
+.dc-date{color:#7fd1ff}.dc-month{color:#6fd3c4}.dc-country{color:#ffc857}.dc-sector{color:#9ee6a0}.dc-target{color:#ff8fa3}.dc-kw{color:#c9a7ff}.dc-num{color:#ffa86b}
+.dsh-ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px;font-size:14px;color:#b4c3dc}
+.dsh-ctrl label{display:flex;gap:6px;align-items:center}
+.dsh-ctrl select{background:#2a4068;color:#eef3fb;border:1px solid #3d5582;border-radius:6px;padding:5px 8px;font:inherit}
+.dsh-ctrl input{accent-color:#5b7fb8;width:16px;height:16px}
 .collected{color:var(--muted);font-size:.85rem;margin-left:12px}
 .grp-head{margin:20px 0 10px;padding:6px 0;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}
 .grp-head span{color:var(--muted);font-weight:400}
@@ -795,6 +800,10 @@ const dshCharts = {};
 let dshNotifyOpen = false;
 let dshShowOlder = false;
 let dshUnclassified = 0;
+let dshPeriod = 'live';        // 'live' or 'YYYY-MM' (an archived month)
+let dshBackfillOn = true;      // include backfill items (archived by publish date)
+const dshArchive = {};         // 'YYYY-MM' -> incidents from archive/YYYY-MM.json
+let dshLoading = false;
 
 // Main sector and segment. The attacked party (target) is checked first, then the title.
 function dshSegment(i){
@@ -821,13 +830,74 @@ function dshInPeriod(i, mode){
   const now = Date.now();
   return mode === 'monthly' ? monthKey(t) === monthKey(now) : weekKey(t) === weekKey(now);
 }
+function dshMonthName(ym){
+  const [y, m] = ym.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+function dshMonthRange(ym){
+  const [y, m] = ym.split('-').map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return [`${ym}-01`, `${ym}-${String(last).padStart(2, '0')}`];
+}
+// Items for the current view: live data, or live plus loaded archive months. Backfill items follow the switch.
+function dshBase(){
+  const live = all.filter(i => dshBackfillOn || !i.backfill);
+  if (dshPeriod === 'live') return live;
+  const seen = new Set(), out = [];
+  [...live, ...Object.values(dshArchive).flat()].forEach(i => {
+    if (!dshBackfillOn && i.backfill) return;
+    const k = (i.source || '') + '|' + (i.title || '');
+    if (seen.has(k)) return;
+    seen.add(k); out.push(i);
+  });
+  return out;
+}
+// Live sections follow their Weekly/Monthly toggle; an archived month means the whole month.
+function dshWithin(i, mode){
+  if (dshPeriod === 'live') return dshInPeriod(i, mode);
+  return monthKey(whenOf(i)) === dshPeriod;
+}
+// Loads one month from archive/YYYY-MM.json on demand; a missing file counts as no items.
+async function dshLoadMonth(ym){
+  if (dshArchive[ym]) return;
+  try {
+    const r = await fetch(`archive/${ym}.json`, { cache: 'no-cache' });
+    dshArchive[ym] = r.ok ? ((await r.json()).incidents || []) : [];
+  } catch (e) { dshArchive[ym] = []; }
+}
+async function dshLoadYear(ym){
+  const y = ym.slice(0, 4);
+  await Promise.all(Array.from({ length: 12 }, (_, k) => dshLoadMonth(`${y}-${String(k + 1).padStart(2, '0')}`)));
+}
 function dshPeriodLabel(mode){
+  if (dshPeriod !== 'live'){
+    const [a, b] = dshMonthRange(dshPeriod);
+    return `<span class="dc-date">${fmtYMD(a)}</span> <span class="dc-month">to</span> <span class="dc-date">${fmtYMD(b)}</span>`;
+  }
   const now = Date.now(), today = dhakaYMD(now);
   const start = mode === 'monthly' ? monthKey(now) + '-01' : weekKey(now);
-  return `${fmtYMD(start)} – ${fmtYMD(today)}`;
+  return `<span class="dc-date">${fmtYMD(start)}</span> <span class="dc-month">to</span> <span class="dc-date">${fmtYMD(today)}</span>`;
 }
 function dshBuckets(mode){
   const now = Date.now(), out = [];
+  if (dshPeriod !== 'live'){
+    const y = Number(dshPeriod.slice(0, 4)), m = Number(dshPeriod.slice(5, 7));
+    if (mode === 'monthly'){
+      for (let k = 1; k <= 12; k++){
+        const key = `${y}-${String(k).padStart(2, '0')}`;
+        const first = new Date(Date.UTC(y, k - 1, 1));
+        out.push({ label: first.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), test: i => monthKey(whenOf(i)) === key });
+      }
+      return out;
+    }
+    const [, b] = dshMonthRange(dshPeriod);
+    const weeks = [];
+    for (let d = 1; d <= Number(b.slice(8)); d++){
+      const k = weekKey(Date.UTC(y, m - 1, d, 12));
+      if (!weeks.includes(k)) weeks.push(k);
+    }
+    return weeks.map(key => ({ label: 'Week of ' + fmtYMD(key), test: i => weekKey(whenOf(i)) === key }));
+  }
   if (mode === 'monthly'){
     const d = new Date(now);
     for (let k = 11; k >= 0; k--){
@@ -855,6 +925,7 @@ function dshBarOptions(horizontal){
   };
 }
 function dshToggle(sec){
+  if (dshPeriod !== 'live' && sec !== 'timeline') return '';
   return `<span class="dsh-tog" data-sec="${sec}">` + ['weekly', 'monthly'].map(m =>
     `<button data-m="${m}" class="${dsh[sec] === m ? 'on' : ''}">${m === 'weekly' ? 'Weekly' : 'Monthly'}</button>`).join('') + '</span>';
 }
@@ -875,11 +946,11 @@ function dshThreatHtml(threeCountry){
   const sector = dshTop(dshTally(day.map(dshIndustry)));
   const country = dshTop(dshTally(day.map(i => i.country)));
   const latest = serious[0];
-  const latestText = latest ? `${esc(latest.title || '')} (${esc(latest.date || latest.found_at || '')})` : 'None in the last 24 hours';
+  const latestText = latest ? `${esc(latest.title || '')} (<span class="dc-date">${esc(latest.date || latest.found_at || '')}</span>)` : 'None in the last 24 hours';
   return `<section class="dsh-threat lvl${level}">
   <div class="dsh-threat-head"><span class="dsh-threat-label">THREAT LEVEL</span><span class="dsh-threat-name">${DSH_LEVELS[level - 1]}</span></div>
   <div class="dsh-steps">${[1, 2, 3, 4].map(n => `<span class="s${n}${n <= level ? ' on' : ''}"></span>`).join('')}</div>
-  <div class="dsh-threat-meta">Serious incidents, last 24 hours: ${serious.length} · Most targeted sector: ${esc(sector)} · Most affected country: ${esc(country)}</div>
+  <div class="dsh-threat-meta">Serious incidents, last 24 hours: <span class="dc-num">${serious.length}</span> · Most targeted sector: <span class="dc-sector">${esc(sector)}</span> · Most affected country: <span class="dc-country">${esc(country)}</span></div>
   <div class="dsh-threat-meta">Latest serious: ${latestText}</div>
   <p class="dsh-note">Estimate from collected news for Bangladesh, India and Myanmar. Not an official warning.</p>
 </section>`;
@@ -893,9 +964,10 @@ function dshRow(i, unread){
 
 // Each chart section is built and drawn on its own, so its toggle only changes that section.
 function dshSection(key){
-  const three = all.filter(i => DSH_COUNTRIES.includes(i.country));
+  const base = dshBase();
+  const three = base.filter(i => DSH_COUNTRIES.includes(i.country));
   if (key === 'pie'){
-    const items = three.filter(i => dshInPeriod(i, dsh.pie));
+    const items = three.filter(i => dshWithin(i, dsh.pie));
     const counts = DSH_COUNTRIES.map(c => items.filter(i => i.country === c).length);
     const total = counts.reduce((a, b) => a + b, 0);
     const title = 'Attacks by country · ' + dshPeriodLabel(dsh.pie);
@@ -907,12 +979,13 @@ function dshSection(key){
   if (key === 'timeline'){
     const b = dshBuckets(dsh.timeline);
     const counts = b.map(x => three.filter(x.test).length);
-    const title = 'Attack timeline · ' + (dsh.timeline === 'monthly' ? 'last 12 months' : 'last 8 weeks');
+    const tl = dsh.timeline === 'monthly' ? (dshPeriod === 'live' ? 'last 12 months' : dshPeriod.slice(0, 4) + ' by month') : (dshPeriod === 'live' ? 'last 8 weeks' : dshMonthName(dshPeriod) + ' by week');
+    const title = 'Attack timeline · <span class="dc-month">' + tl + '</span>';
     if (!counts.some(Boolean)) return { title, body: '<div class="dsh-empty">No attacks in this range.</div>', canvas: null };
     return { title, body: dshCanvas('dshTimeline'), canvas: 'dshTimeline', cfg: { type: 'bar', data: { labels: b.map(x => x.label), datasets: [{ label: 'Attacks', data: counts, backgroundColor: counts.map((_, n) => n === counts.length - 1 ? '#5b7fb8' : '#3a5a8c') }] }, options: dshBarOptions(false) } };
   }
   if (key === 'country'){
-    const items = all.filter(i => (i.country || '').trim() && dshInPeriod(i, dsh.country));
+    const items = base.filter(i => (i.country || '').trim() && dshWithin(i, dsh.country));
     const top = dshTally(items.map(i => i.country)).slice(0, 10);
     const title = 'Attacks by country · ' + dshPeriodLabel(dsh.country);
     const note = 'All countries, highest first. Other sections show Bangladesh, India and Myanmar only.';
@@ -923,7 +996,7 @@ function dshSection(key){
   const title = 'Attacks by sector and segment · ' + dshPeriodLabel(dsh.ind);
   const bySeg = {};
   let unclassified = 0;
-  three.filter(i => dshInPeriod(i, dsh.ind)).forEach(i => {
+  three.filter(i => dshWithin(i, dsh.ind)).forEach(i => {
     const s = dshSegment(i);
     if (!s){ unclassified++; return; }
     bySeg[s.sub] = bySeg[s.sub] || { main: s.main, total: 0, names: {} };
@@ -932,7 +1005,7 @@ function dshSection(key){
     bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
   });
   const segs = Object.entries(bySeg).sort((x, y) => y[1].total - x[1].total).slice(0, 12);
-  const note = `Segments come from the named target and keywords in the title, so this is an estimate. Attacks outside these segments: ${unclassified}.`;
+  const note = `Segments come from the named target and keywords in the title, so this is an estimate. Attacks outside these segments: <span class="dc-num">${unclassified}</span>.`;
   if (!segs.length) return { title, body: '<div class="dsh-empty">No classified sector attacks in this period.</div>', note, canvas: null };
   // Bar length is relative to the largest count shown, so it always fills the row for the top segment.
   const max = segs[0][1].total;
@@ -940,11 +1013,11 @@ function dshSection(key){
   segs.forEach(([sub, v]) => { (groups[v.main] = groups[v.main] || []).push([sub, v]); });
   const body = Object.keys(groups).map(main => {
     const color = DSH_MAIN_COLORS[main] || '#5b7fb8';
-    return `<div class="dsh-seg-group"><h5>${esc(main)}</h5>` + groups[main].map(([sub, v]) => {
-      const names = Object.entries(v.names).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, c]) => `${esc(n)} (${c})`).join(', ');
+    return `<div class="dsh-seg-group"><h5><span class="dc-sector">${esc(main)}</span></h5>` + groups[main].map(([sub, v]) => {
+      const names = Object.entries(v.names).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, c]) => `<span class="dc-target">${esc(n)}</span> (<span class="dc-num">${c}</span>)`).join(', ');
       const pct = Math.max(4, Math.round(v.total / max * 100));
-      return `<div class="dsh-seg-row"><div class="dsh-seg-text"><b>${esc(sub)}</b><span>${names}</span></div>` +
-        `<div class="dsh-seg-bar"><i style="width:${pct}%;background:${color}"></i><em>${v.total}</em></div></div>`;
+      return `<div class="dsh-seg-row"><div class="dsh-seg-text"><b class="dc-kw">${esc(sub)}</b><span>${names}</span></div>` +
+        `<div class="dsh-seg-bar"><i style="width:${pct}%;background:${color}"></i><em class="dc-num">${v.total}</em></div></div>`;
     }).join('') + '</div>';
   }).join('');
   return { title, body, note, canvas: null };
@@ -953,9 +1026,10 @@ function dshSection(key){
 function dshDraw(key){
   const el = document.getElementById('dsh-' + key);
   if (!el) return;
-  const s = dshSection(key);
   if (dshCharts[key]) { dshCharts[key].destroy(); delete dshCharts[key]; }
-  el.innerHTML = `<h4><span>${esc(s.title)}</span>${dshToggle(key)}</h4>${s.body}${s.note ? `<p class="dsh-note">${esc(s.note)}</p>` : ''}`;
+  if (dshLoading){ el.innerHTML = '<h4><span>Loading archive…</span></h4>'; return; }
+  const s = dshSection(key);
+  el.innerHTML = `<h4><span>${s.title}</span>${dshToggle(key)}</h4>${s.body}${s.note ? `<p class="dsh-note">${s.note}</p>` : ''}`;
   if (s.canvas) dshCharts[key] = new Chart(document.getElementById(s.canvas), s.cfg);
 }
 
@@ -981,6 +1055,7 @@ function renderDashboard(){
 <section class="report rpt dsh" id="dashboard">
 <h3>Dashboard — Bangladesh, India, Myanmar</h3>
 ${dshThreatHtml(threeCountry)}
+${dshPickerHtml()}
 <div class="dsh-grid">
   <section class="dsh-card" id="dsh-pie"></section>
   <details class="dsh-card dsh-notify" id="dshNotify" ${(desktop || dshNotifyOpen) ? 'open' : ''}>
@@ -996,6 +1071,18 @@ ${dshThreatHtml(threeCountry)}
   window.scrollTo(0, scrollY);
 }
 
+function dshPickerHtml(){
+  const today = dhakaYMD(Date.now()), year = today.slice(0, 4), curM = Number(today.slice(5, 7));
+  const opts = [`<option value="live"${dshPeriod === 'live' ? ' selected' : ''}>Live: this week and this month</option>`];
+  for (let m = 1; m <= 12; m++){
+    const ym = `${year}-${String(m).padStart(2, '0')}`;
+    opts.push(`<option value="${ym}"${dshPeriod === ym ? ' selected' : ''}${m > curM ? ' disabled' : ''}>${dshMonthName(ym)}</option>`);
+  }
+  return `<div class="dsh-ctrl"><label>Period <select id="dshPeriod">${opts.join('')}</select></label>` +
+    `<label><input type="checkbox" id="dshBackfill"${dshBackfillOn ? ' checked' : ''}> Include backfill items</label></div>`;
+}
+function dshDrawAll(){ ['pie', 'timeline', 'country', 'ind'].forEach(dshDraw); }
+
 function reportBarOn(mode){
   document.querySelectorAll('#reportBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
 }
@@ -1006,6 +1093,19 @@ document.getElementById('reports').addEventListener('click', e => {
   const sec = b.closest('.dsh-tog').dataset.sec;
   dsh[sec] = b.dataset.m;
   dshDraw(sec);
+});
+// Month picker and backfill switch redraw all four sections; an archived month loads its year first
+document.getElementById('reports').addEventListener('change', async e => {
+  if (e.target.id === 'dshBackfill'){ dshBackfillOn = e.target.checked; dshDrawAll(); return; }
+  if (e.target.id !== 'dshPeriod') return;
+  const ym = e.target.value;
+  dshPeriod = ym;
+  if (ym === 'live'){ dshLoading = false; dshDrawAll(); return; }
+  dshLoading = true;
+  dshDrawAll();
+  await dshLoadYear(ym);
+  dshLoading = false;
+  if (dshPeriod === ym) dshDrawAll();
 });
 // Opening the notifications dropdown marks them read, the same way the site bell does
 document.getElementById('reports').addEventListener('toggle', e => {
