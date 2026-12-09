@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-10T00:59:26+06:00",
+  "generated_at": "2026-12-10T01:00:21+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 543
+    "reports": 530
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 543,
-      "events": 543,
+      "reports": 530,
+      "events": 530,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         10,
         0,
         37,
-        344
+        331
       ],
       "status": "coverage_low",
       "trends": [],

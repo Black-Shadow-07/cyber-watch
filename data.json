@@ -1,19 +1,45 @@
 {
   "incidents": [
     {
+      "found_at": "10 Dec 2026, 00:59 (Dhaka)",
+      "found_iso": "2026-12-09T18:59:55.546233+00:00",
+      "date": "08 Dec 2026",
+      "title": "Home | DWP Cyber Attack",
+      "source": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9VWTIwYmlsZ21rTkkzZXhDa1ZHY0hfTHBUUDdGZTR5MzZmamRuRTNDX2ZIZUk3ZXNTWXNWMklVTVRsTndEUTVEdGNyN2F3NGNINTBHaWxPV2dPQ0s1NXlzRTlKUUZLZW02d3RleUpZbGh5LXQ3YlJhcw?oc=5",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMieEFVX3lxTE9VWTIwYmlsZ21rTkkzZXhDa1ZHY0hfTHBUUDdGZTR5MzZmamRuRTNDX2ZIZUk3ZXNTWXNWMklVTVRsTndEUTVEdGNyN2F3NGNINTBHaWxPV2dPQ0s1NXlzRTlKUUZLZW02d3RleUpZbGh5LXQ3YlJhcw?oc=5"
+      ],
+      "link_ids": [
+        "c6bf6d052b52"
+      ],
+      "source_count": 1,
+      "status": "Reported",
+      "lang": "en",
+      "country": "",
+      "attacker": "",
+      "target": "",
+      "target_key": "",
+      "group": "",
+      "group_key": "",
+      "impact": "",
+      "impact_key": ""
+    },
+    {
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
       "title": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
       "source": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
       "sources": [
-        "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html"
+        "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE8tQ195bm1IRFY3YllIeksycTBtR1c0MVl3dGpxNElLSEtkejdIa29wbFRBZ2gxZXpRR3hsSTZ0TER4VGF6RVZkTThOWC1LMDJTcy1OX1Z2NlFlWWd1ZGxBRDJqX2VsdG4xampjS3FtV1J4cU5Sb3NNN1AwVWpFLTg?oc=5"
       ],
       "link_ids": [
-        "9bb4bb039a5d"
+        "9bb4bb039a5d",
+        "bf4b5fd38855"
       ],
-      "source_count": 1,
-      "status": "Reported",
+      "source_count": 2,
+      "status": "Confirmed by 2 sources",
       "lang": "en",
       "country": "Russia",
       "target": "",
@@ -172,56 +198,6 @@
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
-      "title": "Hargreaves Lansdown cyber attack sees 'some client data obtained'",
-      "source": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdFgxSF9qeTAteWhwcTd0akJ6TjN5WHlnMGk5bmVSUmJkTk4xTDRPTzVzY1NybFgzNFp5YnJkdUNnQkRnOHlyWGRuZ2JhSXdhcUVSanktbWdFQ1g0OWFjQ3E0aVZidld3OWNjWDd3cWtsZXNzc3dIUGRWNHZCZVhra0lRRTJ3WDNEcFBrQjBJX1gzaEVMX2FVWHp5RTBpVWJiRGEw?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdFgxSF9qeTAteWhwcTd0akJ6TjN5WHlnMGk5bmVSUmJkTk4xTDRPTzVzY1NybFgzNFp5YnJkdUNnQkRnOHlyWGRuZ2JhSXdhcUVSanktbWdFQ1g0OWFjQ3E0aVZidld3OWNjWDd3cWtsZXNzc3dIUGRWNHZCZVhra0lRRTJ3WDNEcFBrQjBJX1gzaEVMX2FVWHp5RTBpVWJiRGEw?oc=5",
-        "https://news.google.com/rss/articles/CBMiowFBVV95cUxOYVFjbElEckdJRG12SXJoUEJWVVB1V0RvbjhoT1lTR0tqdlpOZHpPaWp1cDF0aUJMbmxteDVBek5PeENZVm5xQS1CcmNHRlRWZ2V4YTlBSzdjRTF3ZGVzckItOWwwVlNPMFNQRUZIYW4tbFkxYXhxRDZLck1iRkpVQm1jVFlpUl9MMGR2Zmg5QmZzY1hpUzI3ZUtBUFlnR2RXRl9Z?oc=5"
-      ],
-      "link_ids": [
-        "c1162c816168",
-        "e2d2adc900aa"
-      ],
-      "source_count": 2,
-      "status": "Confirmed by 2 sources",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "Megaport Shares Halted After Security Breach Hits Latitude.sh Cloud Platform",
-      "source": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBlSWppeEpaNWFYZkxMSDl5TTNuWlRlTVhMa01wbHJxZVVQVE5uc0tjeVNBbzdFUF8wb0d0YXNuak84WUFwTEZXeDVyMl93VWFaR01YNU1DZXRyT3pBZUsySkU0WTB3UnNKMkw2NzhlcGx1SlBPMHc?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMidkFVX3lxTFBlSWppeEpaNWFYZkxMSDl5TTNuWlRlTVhMa01wbHJxZVVQVE5uc0tjeVNBbzdFUF8wb0d0YXNuak84WUFwTEZXeDVyMl93VWFaR01YNU1DZXRyT3pBZUsySkU0WTB3UnNKMkw2NzhlcGx1SlBPMHc?oc=5"
-      ],
-      "link_ids": [
-        "763fefa423f4"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
       "title": "Hackers breach govt servers, target interconnected networks",
       "source": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUFpQckJ1WFlOdjlHeExVRU03aUN2eUo5cXB2c2NrTlRlZ3l2ZHBqX1FtRFRBOEtocmM4cTlmVW83X1NZOGhRVVVOdHJoUFBGM1dpY3BscWhPVWVOUVhabnZjZENLYmx0Z2VLR1VzSmpVYl95Vm03SGVOLWhyY21Mb0U3VXpVQW1FVUk1b0lLN0I0OEI4QVo5X3FXc3VaRkhJSUJmc2F3?oc=5",
       "sources": [
@@ -240,30 +216,6 @@
       "group_key": "",
       "impact": "",
       "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "Woolworths and Australia Post hit by cyber-attacks days apart",
-      "source": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1JNUZaVFFpblR5Z09FRVk4a3I4UkV4bE1seFV3NWJ2REtxR3JEeUZtbHJOeVY5SUVmZlpxbktQU05VLTY4QjZFTDJpWmZTUnBqWlIwaldMOWx5XzNiYkVpYlN0bWhCQ3ozMzNDZ0ZCSQ?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMib0FVX3lxTE1JNUZaVFFpblR5Z09FRVk4a3I4UkV4bE1seFV3NWJ2REtxR3JEeUZtbHJOeVY5SUVmZlpxbktQU05VLTY4QjZFTDJpWmZTUnBqWlIwaldMOWx5XzNiYkVpYlN0bWhCQ3ozMzNDZ0ZCSQ?oc=5"
-      ],
-      "link_ids": [
-        "d85db7cdddf3"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "Australia",
-      "target": "Australia Post",
-      "target_key": "Australia Post",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
       "attacker": ""
     },
     {
@@ -422,54 +374,6 @@
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
-      "title": "Staples Canada hit twice in weeks as cyberattacks pile up across Canada",
-      "source": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObHZzTU51RlhIaUQtVEtBdV8zNUpORW1reEZxcE9LMUhMOXRETVZrX3R0Zzl3WW8xa1hRdGRKYWVDQllEWDdmQUQ1Nk1PNTk4RThsaGFKRGI0anlFQ2VtX0lRNUNXZlN0ZXpYdHIzLUp0R2V0U0JUSUE0XzRFd0R1eGJrNHNteG9iZE04WWtKYzBCMU9rZ09qSWxrcjZTYzdwOXVENWhoenk5eExmQ2pzaXZwRHhsRVl5STNISDFRZDdibTF0MGxjMkgwdlBhYVk?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMizwFBVV95cUxObHZzTU51RlhIaUQtVEtBdV8zNUpORW1reEZxcE9LMUhMOXRETVZrX3R0Zzl3WW8xa1hRdGRKYWVDQllEWDdmQUQ1Nk1PNTk4RThsaGFKRGI0anlFQ2VtX0lRNUNXZlN0ZXpYdHIzLUp0R2V0U0JUSUE0XzRFd0R1eGJrNHNteG9iZE04WWtKYzBCMU9rZ09qSWxrcjZTYzdwOXVENWhoenk5eExmQ2pzaXZwRHhsRVl5STNISDFRZDdibTF0MGxjMkgwdlBhYVk?oc=5"
-      ],
-      "link_ids": [
-        "e60624dfd50a"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "Canada",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": "Canada"
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
-      "title": "NHN Cloud Breach Exposes Data of 6.06 Million PAYCO Members",
-      "source": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBfZDNOTGN5YXI2dTlvaTd2eUwwTzJBWDFFQWtZdlI2Y0o3MlBBMzQtMHZ0WWtzNzdveUpZQ3VucS1ScVoxZXN1NDhUYWlfbTJ0RWxLem94RU90NDVnU0JlbWxtQ2NxM2l5dGtwbzllc1pwd3lH?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMidEFVX3lxTFBfZDNOTGN5YXI2dTlvaTd2eUwwTzJBWDFFQWtZdlI2Y0o3MlBBMzQtMHZ0WWtzNzdveUpZQ3VucS1ScVoxZXN1NDhUYWlfbTJ0RWxLem94RU90NDVnU0JlbWxtQ2NxM2l5dGtwbzllc1pwd3lH?oc=5"
-      ],
-      "link_ids": [
-        "da2cef3d92a4"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
       "title": "MSI Hit By Another Security Scare As Customer Accounts May Have Been Compromised; One User Reports Unauthorized Login From Russia",
       "source": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPa0pEX2tQUEFjM0g5TklUM2VEaVZZMU1JSE5UZHl5YUtIaVBwU2U4Z1hOMUNkRWdHcVYxZG9id2txMENkazEteEtiOEVTYlpMQWcxbE9idnRCcEcwWUNDZkxfcUFCUUVmVnBmV200TF93LW5uRjFuUDhYc0MyU3VzbjB6akxBcnhtT0VDYld4dFFBajhwTnpibkJRRFZNYlRmcnkwX3hTLUtUQ3dnRE9vREVGbFJRMkhMeW15Z0FrWU5odmJ4WmZqeWNBNl9GejZPUE9aeWN1dlR3WXM3QnFmN21ITkbSAeoBQVVfeXFMUFprbUN5VVo4Zm5INXNZaVVoSEZKV3h6R2NQM2ZadHljX2ptaW1uZUNydUxlNXBZaGNaWVNUSF9TQmdRbWlseDd6Y2V5Z29HYWwtT2lzZHpHSlRMaWhiNEFzWkxhWTYyVlpKbzhXTVM2SjBuUklCa2RyWHZDeklyRkRyeVJjUHh3ejRXYzZWU294b2l3Nm5nY2dVbWhDcWlybXRVVWZJWjgzTWU4V0xZNmFIZmhLdzNYQnFmVDQ5TDZ5V1ZIUWRpbk5vMk1lMWlzcWdNSTY0dkdRb2VPUlhyVUxraEF5MXJ0YVJ3?oc=5",
       "sources": [
@@ -517,30 +421,6 @@
     {
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "LG Energy Recovers After Cyber-Attack Forced Global Shutdown",
-      "source": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA0NnhOZ05mSkRQQ3N6SDJoWUFNd1JOWmhtUU9CeU0wM0kyTlNtMnB5TnhCNzdtQWJPaHFiU09ucmVyVmtXRWlseUFseWhEZURyNjh4MVhIcm05anVUNzZFRWlRcDBYWXVLZ3h1aE0xamVBa1VsbE9ZdnA2S3BOdlU?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMif0FVX3lxTFA0NnhOZ05mSkRQQ3N6SDJoWUFNd1JOWmhtUU9CeU0wM0kyTlNtMnB5TnhCNzdtQWJPaHFiU09ucmVyVmtXRWlseUFseWhEZURyNjh4MVhIcm05anVUNzZFRWlRcDBYWXVLZ3h1aE0xamVBa1VsbE9ZdnA2S3BOdlU?oc=5"
-      ],
-      "link_ids": [
-        "07d484320ab4"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "LG Energy",
-      "target_key": "LG Energy",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
       "title": "Emperador Ransomware Deploys SystemKiller to Disable Major Cybersecurity Products",
       "source": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNVFQ4OTVrWXhZSzVJM213eUxHYjhEZ0E2QXRla1VURUFGNlY0alNEZUMtbWVMV3Rld2FvZlRXeV9mRG9uem9KRWNxaFMxZ3ZEd2ZqYUdfd1B3NFRLVWQxTFVNaW9BOGk5RlVqcUtibVhQVmpkVVZsaHpraDdHNDhlWHdDSEx0elQ1Tm1aMklwQng0WkdXSk1QUWRsdU1KeVFWZUE?oc=5",
@@ -558,30 +438,6 @@
       "target_key": "",
       "group": "Emperador",
       "group_key": "Emperador",
-      "impact": "",
-      "impact_key": "ransomware",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "LG Energy Solution Ransomware Fallout: Q4 Operating Profit Could Shrink by Up to 400 Billion Won",
-      "source": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9FVjhZN1V6LUVsUWg3NEpaZWFzMDVLU3ZDRWk2a3o4QzMwZTFXa3JCYzM2Sm9FYnlobW1DN1JfSUtPOUhGaHREbllLNjM4bTVwNkNSbVQ3VDJ0ZS13SmRrVUpicHdqandiSGRMTmxZOEt2MVlRd1E?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMidkFVX3lxTE9FVjhZN1V6LUVsUWg3NEpaZWFzMDVLU3ZDRWk2a3o4QzMwZTFXa3JCYzM2Sm9FYnlobW1DN1JfSUtPOUhGaHREbllLNjM4bTVwNkNSbVQ3VDJ0ZS13SmRrVUpicHdqandiSGRMTmxZOEt2MVlRd1E?oc=5"
-      ],
-      "link_ids": [
-        "56c65d49fb63"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "LG Energy",
-      "target_key": "LG Energy",
-      "group": "",
-      "group_key": "",
       "impact": "",
       "impact_key": "ransomware",
       "attacker": ""
@@ -663,30 +519,6 @@
     {
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "Why Is Wockhardt Share Price Falling? Ransomware Filing Facts",
-      "source": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBoQ19VMEFHamtGZTRlTnJXU0Mwc0tMMXBfeHNxN0JDR0VxaTNmYWxRR0VhbHlSQXNqTWdvNWRCUnppLXNTbDFPOTBHcVZfNEVUM3lxNElwMXdDRVBMUDlZTWhQaXI5eXJLam14clp3SjJxRWtvRFE?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMidkFVX3lxTFBoQ19VMEFHamtGZTRlTnJXU0Mwc0tMMXBfeHNxN0JDR0VxaTNmYWxRR0VhbHlSQXNqTWdvNWRCUnppLXNTbDFPOTBHcVZfNEVUM3lxNElwMXdDRVBMUDlZTWhQaXI5eXJLam14clp3SjJxRWtvRFE?oc=5"
-      ],
-      "link_ids": [
-        "b0e55ffb54cb"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "ransomware",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
       "title": "US State Dept reports cybersecurity breach",
       "source": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE50SU5qRmJuS2lMZnhfaDQ5S2FIaXc4ZDZuWnNMWGEySDZhdktONUsxSTZaTGREelJUaDIxUHlfcEdpX0dYelNSUg?oc=5",
@@ -730,102 +562,6 @@
       "group_key": "",
       "impact": "",
       "impact_key": "",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "DoorDash breach allegedly includes 274M email addresses",
-      "source": "https://news.google.com/rss/articles/CBMia0FVX3lxTE92N1UtWlg4ajRaN2lfRjd6TWgyd0JqcDhtQnFQWUVNbW5FWU01Z21jOEFkc0ZoNEJEbmNDSXZqdGFOeHFxQzc0Rk1Vay1WX28zT3ZsVnNGOWFfWmU3YzJRd1ZpaG5nazYwWW00?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMia0FVX3lxTE92N1UtWlg4ajRaN2lfRjd6TWgyd0JqcDhtQnFQWUVNbW5FWU01Z21jOEFkc0ZoNEJEbmNDSXZqdGFOeHFxQzc0Rk1Vay1WX28zT3ZsVnNGOWFfWmU3YzJRd1ZpaG5nazYwWW00?oc=5"
-      ],
-      "link_ids": [
-        "9ad031700640"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "Hackers Use AI Agents to Breach Apereo CAS Servers and Steal Login Credentials",
-      "source": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9mZzY3aDBCeDJVdkQxSERteUZUN01aWE9YTWFHTFg5dGtjX3hMVGpUOVNRMGNGcE16T1FaWU9IaEl4RkRlQjM0RWp1d3VtcUtHX2xoejd3VTRwZnZOUHBFVDlnak1KZGvSAWxBVV95cUxQeE81b3NEMDl5Tk1NUU5iZ0hnSHF3NE52TWVIVF8xajVuVzNsN2VfbVc3NnZ2eXY4bGJVNUY5OWVxanU2Y2llVlFyajZMRFAzZjZ4VlNlZThqVlRybnk2aEtMc3hhQjJTVjJHUGs?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9mZzY3aDBCeDJVdkQxSERteUZUN01aWE9YTWFHTFg5dGtjX3hMVGpUOVNRMGNGcE16T1FaWU9IaEl4RkRlQjM0RWp1d3VtcUtHX2xoejd3VTRwZnZOUHBFVDlnak1KZGvSAWxBVV95cUxQeE81b3NEMDl5Tk1NUU5iZ0hnSHF3NE52TWVIVF8xajVuVzNsN2VfbVc3NnZ2eXY4bGJVNUY5OWVxanU2Y2llVlFyajZMRFAzZjZ4VlNlZThqVlRybnk2aEtMc3hhQjJTVjJHUGs?oc=5"
-      ],
-      "link_ids": [
-        "8e2dc2303d9a"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "Woolworths cyber breach escalates as hackers advertise millions of customer records for sale",
-      "source": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTGFhdzJNQWNKZGJQMXdnUXRtT2xwdmdhNUVfUzA1VTFjS0hDdWVxUXFlQmVFajNCeGlNUWFaWnV6dkh5LW1lb0tiTnNwbkl1OVMxUG5nQlZBYTBpMUpnMTdscFB3eUNXenhnWUhCRVgxSzdqU2RHcTNqVmNiaWNHUWs1Y3N3OEptZkh6bEZxT0NMZk10UkFLOVRndmRRV3FnTlJ6TGJ2UV9jX0YydjloR2J1cVp3YVBhQTEzTmhmZ3JjUUZBMTVnQVFMNDBIV2tZcXNodGxqWQ?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTGFhdzJNQWNKZGJQMXdnUXRtT2xwdmdhNUVfUzA1VTFjS0hDdWVxUXFlQmVFajNCeGlNUWFaWnV6dkh5LW1lb0tiTnNwbkl1OVMxUG5nQlZBYTBpMUpnMTdscFB3eUNXenhnWUhCRVgxSzdqU2RHcTNqVmNiaWNHUWs1Y3N3OEptZkh6bEZxT0NMZk10UkFLOVRndmRRV3FnTlJ6TGJ2UV9jX0YydjloR2J1cVp3YVBhQTEzTmhmZ3JjUUZBMTVnQVFMNDBIV2tZcXNodGxqWQ?oc=5"
-      ],
-      "link_ids": [
-        "68d7f2bed719"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "breach",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "South Korea's Korea Securities Depository Hit by Hackers as Brokerage Breach Spreads to Capital Market Infrastructure",
-      "source": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBPMUZiTFM3ZVRtR1ROU0tuM3Fpb0YyR1NaR3VTMjZidzFHTGlYTmR1ZlhXY1YzSUZLeGlIN08tYXJJZUpuN3hNS2o4eS1BUURnRjdTYlNlMDdNcEw4VVJKN2ZRREtoeENKdl9uQmVqdkdNWXkxTkE?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMidkFVX3lxTFBPMUZiTFM3ZVRtR1ROU0tuM3Fpb0YyR1NaR3VTMjZidzFHTGlYTmR1ZlhXY1YzSUZLeGlIN08tYXJJZUpuN3hNS2o4eS1BUURnRjdTYlNlMDdNcEw4VVJKN2ZRREtoeENKdl9uQmVqdkdNWXkxTkE?oc=5"
-      ],
-      "link_ids": [
-        "83c87db92c34"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "South Korea",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "breach",
       "attacker": ""
     },
     {
@@ -904,40 +640,18 @@
       "found_at": "10 Dec 2026, 00:52 (Dhaka)",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
       "date": "09 Dec 2026",
-      "title": "JPMorgan Chase investigates alleged dark web leak of client data",
-      "source": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5tY2p6MDRrRVg0cjNoMVdBT0tNWXh0c2ZzUHdkbVNoNzFZWkZXMjRHaE1uZHVOUnpFbWo0WWJCaEgtTVRTSkhBTjVOMG5YUU1IaUxRQmlaNnpNMGJXZF9IV0dTQnRIcWZrcHd0NTBzZnptTndHdDVTeWFyOA?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMie0FVX3lxTE5tY2p6MDRrRVg0cjNoMVdBT0tNWXh0c2ZzUHdkbVNoNzFZWkZXMjRHaE1uZHVOUnpFbWo0WWJCaEgtTVRTSkhBTjVOMG5YUU1IaUxRQmlaNnpNMGJXZF9IV0dTQnRIcWZrcHd0NTBzZnptTndHdDVTeWFyOA?oc=5"
-      ],
-      "link_ids": [
-        "579257c65d57"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "JPMorgan Chase",
-      "target_key": "JPMorgan Chase",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "leak",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "09 Dec 2026",
       "title": "NBC News Hit by Suspected Cyberattack as Critical Video Production System Goes Offline",
       "source": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQejN4UXVuUHk4UjVWUk5VZmY1M0tYSFZLMXRnd25TNTFoT0dpbXNvOGhoazBOQ1NBdU9ubUd5cXBKaVhxUXg0dlJ0bnFPWl9RdjQ0V3dqajYwQlVwOWhuYUhMSEEydmpqdVB2RHFsanFDSjdESXRHbG0wQ2pOazZmb3dwRHZBdTVWSFI1UUYyNEJUaEZQcHFFR2EyZXlrRWhBaTlDcnVGSWtkX2NZLW5wWTlR?oc=5",
       "sources": [
-        "https://news.google.com/rss/articles/CBMisgFBVV95cUxQejN4UXVuUHk4UjVWUk5VZmY1M0tYSFZLMXRnd25TNTFoT0dpbXNvOGhoazBOQ1NBdU9ubUd5cXBKaVhxUXg0dlJ0bnFPWl9RdjQ0V3dqajYwQlVwOWhuYUhMSEEydmpqdVB2RHFsanFDSjdESXRHbG0wQ2pOazZmb3dwRHZBdTVWSFI1UUYyNEJUaEZQcHFFR2EyZXlrRWhBaTlDcnVGSWtkX2NZLW5wWTlR?oc=5"
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxQejN4UXVuUHk4UjVWUk5VZmY1M0tYSFZLMXRnd25TNTFoT0dpbXNvOGhoazBOQ1NBdU9ubUd5cXBKaVhxUXg0dlJ0bnFPWl9RdjQ0V3dqajYwQlVwOWhuYUhMSEEydmpqdVB2RHFsanFDSjdESXRHbG0wQ2pOazZmb3dwRHZBdTVWSFI1UUYyNEJUaEZQcHFFR2EyZXlrRWhBaTlDcnVGSWtkX2NZLW5wWTlR?oc=5",
+        "https://news.google.com/rss/articles/CBMilwFBVV95cUxQYW9RVV9xOFJCdGV3SGhOSENDR2JXWm9DdDVROGJsZExBb0lmNkNEMTFqTHBiQzJxRFNOdktTWW9tak40TWZYR0MtYTl5RWMxaTVaX1NpZEs2dUZ6Z2szZWlVbmRvNmhpNEZ5T1NhaUdyNmp6d29LSjFlUEVwN2U1RW1xWmwydWxCRFkwR3RycFdaM2VnazFB?oc=5"
       ],
       "link_ids": [
+        "5fc176a58e9f",
         "6d7ef8721dc4"
       ],
-      "source_count": 1,
-      "status": "Reported",
+      "source_count": 2,
+      "status": "Confirmed by 2 sources",
       "lang": "en",
       "country": "",
       "target": "",
@@ -946,30 +660,6 @@
       "group_key": "",
       "impact": "",
       "impact_key": "offline",
-      "attacker": ""
-    },
-    {
-      "found_at": "10 Dec 2026, 00:52 (Dhaka)",
-      "found_iso": "2026-12-09T18:52:50.836498+00:00",
-      "date": "08 Dec 2026",
-      "title": "Hackers Use ARTEX AI in Rapid Cyberattacks That Target Payment Data and Login Credentials",
-      "source": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5kQ2ZQZXU4RkxkODlEazVRZGlaTjRvU29iVm9yQXZWTGo1eVlnelFmZlZUUk1sZ1p4SXpwVTZMR0U5OElkeWloSVNGMUFaaE5nal9PY3Rpc2R0cEHSAWBBVV95cUxPM0gyLXlWM0VXUG1YTW9FYzNEMmNUZnpiQUwtMGk1RmtHMldSR0ZQQTgyV3hSR1phU01UclRoS3ppN1FGTDJpRE5TdExOTzRZY0JFLXdkaEJKOWFBa0U0cmg?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5kQ2ZQZXU4RkxkODlEazVRZGlaTjRvU29iVm9yQXZWTGo1eVlnelFmZlZUUk1sZ1p4SXpwVTZMR0U5OElkeWloSVNGMUFaaE5nal9PY3Rpc2R0cEHSAWBBVV95cUxPM0gyLXlWM0VXUG1YTW9FYzNEMmNUZnpiQUwtMGk1RmtHMldSR0ZQQTgyV3hSR1phU01UclRoS3ppN1FGTDJpRE5TdExOTzRZY0JFLXdkaEJKOWFBa0U0cmg?oc=5"
-      ],
-      "link_ids": [
-        "d8e1416c0881"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
       "attacker": ""
     },
     {
@@ -1133,11 +823,12 @@
       ],
       "link_ids": [
         "1a2019561523",
+        "282a76aa36fe",
         "369e5df266d5",
         "d1965af74583"
       ],
-      "source_count": 3,
-      "status": "Confirmed by 3 sources",
+      "source_count": 4,
+      "status": "Confirmed by 4 sources",
       "lang": "en",
       "country": "Australia",
       "target": "Australia Post",
@@ -1479,8 +1170,8 @@
         "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQYjBCU2gxM2N1R1plZTlWRlFsdV9sTHR3STlHdi1nSUZkSkh1WW5PcUpJS2lQWExXZEZIaWhFRUlwUjR1bWlycVZqNnN0VklRZjhNVXVuRGxFTlg1cFEwR09Eb1diWVpXZURRbWMzdzB4NzI5Z2t1bjdYV19MYUh1bWlYeDI0MDFWN3NiYXUyclZNbjlDVWFYT3Brdl93dGQ2dVRZNUpGelUwa2ZwMkdrbDZKWmZyY0d6RmxDQTFBRlE?oc=5",
         "https://news.google.com/rss/articles/CBMitAFBVV95cUxObEE4ejNFUlU5YjlGTXpRd3NNbE5KTUZGOXdLdElLR3ZTSjM3RURCN3dvLW44SUtObFFKUE04Vm14MDljamNTT3BoQnRJanYzNEUxUXR3aTdKakdkRlY5bGVfLTR2RTRyRm5lNUdBdkYwd2wyYXpYODB4Z0J2QkFNbU8xVHZ2cXlHcWwzaThHY05EeDFlUEh5ZTFnLUFpbWt0WjBjOWFJWFhEVHhIZVR6bGVESWU?oc=5"
       ],
-      "source_count": 4,
-      "status": "Confirmed by 4 sources",
+      "source_count": 6,
+      "status": "Confirmed by 6 sources",
       "lang": "en",
       "country": "",
       "target": "Hargreaves Lansdown",
@@ -1493,6 +1184,8 @@
         "09f76b058043",
         "0ee1e88a2a0a",
         "3ce923b8f90c",
+        "c1162c816168",
+        "e2d2adc900aa",
         "ed3a32a022e3"
       ],
       "attacker": ""
@@ -1552,10 +1245,11 @@
       "title": "Staples Canada hit by second data breach - OPI",
       "source": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONVI2LTFOaHBHVVgzTzg2bGZ4RVNtd2h0bDVxOXAtbHRCejJ3NEl0S1BpS0J0Z2I3R0dXWVlQcXVJMExtWF9NNEhOcjZxUGo1Nl95U2VIR1hIcHdlTkNFMFpqYTFBSkJSeDgybWR1emR1bW1zNDkyVUpTSV9KS1NqUGdGRVh3dVhEbm1GbUpsTnItd3NUb3c?oc=5",
       "sources": [
-        "https://news.google.com/rss/articles/CBMilgFBVV95cUxONVI2LTFOaHBHVVgzTzg2bGZ4RVNtd2h0bDVxOXAtbHRCejJ3NEl0S1BpS0J0Z2I3R0dXWVlQcXVJMExtWF9NNEhOcjZxUGo1Nl95U2VIR1hIcHdlTkNFMFpqYTFBSkJSeDgybWR1emR1bW1zNDkyVUpTSV9KS1NqUGdGRVh3dVhEbm1GbUpsTnItd3NUb3c?oc=5"
+        "https://news.google.com/rss/articles/CBMilgFBVV95cUxONVI2LTFOaHBHVVgzTzg2bGZ4RVNtd2h0bDVxOXAtbHRCejJ3NEl0S1BpS0J0Z2I3R0dXWVlQcXVJMExtWF9NNEhOcjZxUGo1Nl95U2VIR1hIcHdlTkNFMFpqYTFBSkJSeDgybWR1emR1bW1zNDkyVUpTSV9KS1NqUGdGRVh3dVhEbm1GbUpsTnItd3NUb3c?oc=5",
+        "https://news.google.com/rss/articles/CBMizwFBVV95cUxObHZzTU51RlhIaUQtVEtBdV8zNUpORW1reEZxcE9LMUhMOXRETVZrX3R0Zzl3WW8xa1hRdGRKYWVDQllEWDdmQUQ1Nk1PNTk4RThsaGFKRGI0anlFQ2VtX0lRNUNXZlN0ZXpYdHIzLUp0R2V0U0JUSUE0XzRFd0R1eGJrNHNteG9iZE04WWtKYzBCMU9rZ09qSWxrcjZTYzdwOXVENWhoenk5eExmQ2pzaXZwRHhsRVl5STNISDFRZDdibTF0MGxjMkgwdlBhYVk?oc=5"
       ],
-      "source_count": 1,
-      "status": "Reported",
+      "source_count": 2,
+      "status": "Confirmed by 2 sources",
       "lang": "en",
       "country": "Canada",
       "target": "Staples Canada",
@@ -1565,9 +1259,10 @@
       "impact": "",
       "impact_key": "breach",
       "link_ids": [
-        "cd66fa07d1de"
+        "cd66fa07d1de",
+        "e60624dfd50a"
       ],
-      "attacker": ""
+      "attacker": "Canada"
     },
     {
       "found_at": "09 Dec 2026, 20:41 (Dhaka)",
@@ -2484,8 +2179,8 @@
         "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOTFuYWt2N2VuOFRzWG5UNzlHSFMzRzRzZlZIRnhrLThaWWxoRk1zbkZ0WEoxejFzMFVJeVVnR2tHLU9PR3ZTSTdCeW1vSldSMkZFQ0lNdjdwRlNnWGdndFNzWTdTMkg4TEFfbHlzOTFkQllSd3czc29VclEtRWx3MlpDU09uV1NyZHMxU0d5bFNUWWE3bmhsMF9oRVBKV3VTeHFUc2N30gG2AUFVX3lxTE9jM3lLc0xTWk1RWWZTRHJSY1pfNG5UckRNZ0xlN2VyUHBnMFdCVjMxeDlnb0c0VEZfbzRpbVhOdjl2dWtYRFdBOFc1eVVmRjdhMGhfVFhGVUtTNUc1OWFDaUlXWC16ZEZZQURFWWRqeVByZTAySV9xTzczN3JBODRfaDFNOTdid09hby1ZSXk4TWpwanZvZEJtQUJ3LUMyZEs0T1NYaElxRXdUTnFlRUM3TXN5X2hB?oc=5",
         "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbDZSX2ZTNVc0bm5URXZFU204SHVGblNteWxONVhoSmxtX0cwSzhzSF9VVjcyNlBYLVNrZ3RBOVFodXBpT3hWYi1Pd3c2Rnl2ZDV1blFzQWIwVThTMnplMnB6aEp5aE40TERNNmNqNGNqRzVvUF83UHRMR2drcDJKWlppY25URzFhWDIwRk5aVEFXcE1LdHo1akdWV0dqSFRRblFPREJkdw?oc=5"
       ],
-      "source_count": 3,
-      "status": "Confirmed by 3 sources",
+      "source_count": 4,
+      "status": "Confirmed by 4 sources",
       "lang": "en",
       "country": "Australia",
       "target": "",
@@ -2497,6 +2192,7 @@
       "link_ids": [
         "273ef6c5f62b",
         "621ad7df5fda",
+        "a516c2b1fb3c",
         "f6303acf9914"
       ],
       "attacker": ""
@@ -2732,8 +2428,8 @@
         "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQm43S09kSzZjekw2bVUwM3lVbFhpcU9rdlU4RDZ4OXJyWXpiNndsUEkzWHFrcnZqOHY4bGVURnBIT3FQckJXRm5Dc0VySE9yMlVESWtYNmJVckowRkdRdU9lRjlWeUZlUkZOOXNkTnhERUtfejM4SHRmT1dIbmhkdHdUdlVDSm9zaGljYWo5bw?oc=5",
         "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPTVNWaDd4MEk3bW0teEhRbnVNMkRjZlFlQ2xuOUhNN2FCYWFWRTI3LUNGNzl4MVRLNExSMnExRnhTTzJUTVNLa2ozOU9OUXhjMjhzQjUyVWpWV0x5YUswTkV0dU5MYVlqdmtWQVI5ajJPMDZzbGtSYS1nZWVrQW9ob0FqSGU2a2JmaHNJc05aYUZMbkpDX1F4MVQzMWQ3aEdidjdSSkF5N3VabVRvZ2VJMUtDaDc5amlhVXpKcTNaS21vdlZ6dWFwZWpnMldoX21RdTUzSklB?oc=5"
       ],
-      "source_count": 3,
-      "status": "Confirmed by 3 sources",
+      "source_count": 4,
+      "status": "Confirmed by 4 sources",
       "lang": "en",
       "country": "",
       "target": "",
@@ -2741,9 +2437,10 @@
       "group": "",
       "group_key": "",
       "impact": "",
-      "impact_key": "",
+      "impact_key": "breach",
       "link_ids": [
         "14cdd15c1ef7",
+        "763fefa423f4",
         "a74af7ad688e",
         "aa03d6ead13b"
       ],
@@ -3355,8 +3052,8 @@
         "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdlBDMldVeHFZUE91bVFYN0ROcGx1clVpUlNNQndEU1h4Z25aSHdIbE0wSFNMRm9VSmN0SkRQUFNpMmZnbXdlNnVkSGt3ZXk5NlhuS29MM01LdktrU21DWjliSjdYWlJCdl9hRzJweFM1MnNKTi00N0U3Q0JUOVhNNy1vUWxocHN2SFJkS01pam1YV29QdWpEcHduNjNEYXVib2RaWGxn?oc=5",
         "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUG1SWjVFcXhweF80MXIwQkhCMGJCQlZORzMxekx5RGhHQmlyWEhGQ0xNemZBMGF4NDZCbkFuZlFqWHpTTkFTckZwMDYyaEhCTzRfRDV2TElXb2M3d2xSd3M5eUNTTHJ5UmVDRU1mMV9TRkJNVXhjNjhqNmFMVjJpSjFBMFVqZlFqa0cxMjFrOTN0WlFNWkpOOWlkS19Pc3BDdWlRWm9mVFgxZUZ4Q0kzTVh2OVByNjd5ZnN3amNOSUZvZ3YzYUhUUzdLa1p2bnZFR1JFZg?oc=5"
       ],
-      "source_count": 5,
-      "status": "Confirmed by 5 sources",
+      "source_count": 6,
+      "status": "Confirmed by 6 sources",
       "lang": "en",
       "country": "",
       "target": "JPMorgan",
@@ -3366,6 +3063,7 @@
       "impact": "",
       "impact_key": "leak",
       "link_ids": [
+        "579257c65d57",
         "61e906847d46",
         "ac9dfef534a0",
         "af962c23daf9",
@@ -6316,9 +6014,10 @@
         "https://news.google.com/rss/articles/CBMihgFBVV95cUxNZlhqZG1JVDBqdVFiY0UyVGNvd2xSVEs1cXU0azNvM1JQZGd2Wl9aV3Y3OC1zOEh1LTdWOVJxVDMwUEJkeXNZMVRGbjNTcGwyQ0lTOGhCSDNnUkU4TGJyb0JrZm02Q2RiVzdJaXR1UE1VM3dBd3pxa3M2bzV6ay0wd1l3My1BZw?oc=5",
         "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44RjlTSy1CUnA2eXRBNU5hSUtTTEtyMHpfelBiUmtIcnJWNUdBd3hFbENEcnZTZnFDQlZZbE96d1MwWVRyUFFpcGNjYjhRLVRmZ0dCbTljWkVnTVRDUEpTMQ?oc=5"
       ],
-      "source_count": 3,
-      "status": "Confirmed by 3 sources",
+      "source_count": 4,
+      "status": "Confirmed by 4 sources",
       "link_ids": [
+        "3ded9a3e2054",
         "85df76cb5107",
         "d22cb7819703",
         "f76105b4cbce"
@@ -6474,8 +6173,8 @@
         "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTUdBN2NfMkFYQ1JvZmlDMWt5VEJpX1lNVjdCaVdwTVhLcC12NllneWJWLS1NZDhkN0pFTTJiRXNheFRIMTZLSkxOQkdjWHpVSURrZDE2UUJOdTBpbkp1NklmOFZ5LXF1RmVDbURQbzh4RkVlRHUxLTNOSVppS054OGFld1dDLUFHY3pkczlCNGF2OUdMbDh6ZDVRcWNSVVRXWHR1OE4tX21kUS1yMkdnQ0t6N0VVR2s1dnVJa3A0NTNwMlpJNnYyYkdDRllzVnkyalFF?oc=5",
         "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNa3Y2Zkdpdk4zNzdwdnJDMHByYTd3dk1JWkpXdFJUdnh3MG1RdFhwa3dpN3hDMHpwY0w1b2xxeFFEVjFwSWFDM3pCelZyMFVUa2NxQV9RTk9kY3pjTDNtTXg3T2dLVjNXTmNDcU1PSVRXV0diM25ZUXF3SjVrOEtLMVVFbXRpbFBEV29RX3NDS29tMjFNYTBOc3BWY2NBeHMtWVFqQ1MzalFsSFl2S3VMbnRNZkEzNi1xNWVzMUQxazBCdHJtdl9MVXlMY2k4QTNVOVF2WUU3b0hxaUtkbW1qWGFTd1FReUZVcG9JMVhwOElhbFNNWmJJ?oc=5"
       ],
-      "source_count": 21,
-      "status": "Confirmed by 21 sources",
+      "source_count": 23,
+      "status": "Confirmed by 23 sources",
       "link_ids": [
         "01676b89762d",
         "03c9ba8ee6d4",
@@ -6489,6 +6188,7 @@
         "47aac96422d7",
         "55c8a9072b50",
         "7a34beaf459f",
+        "83c87db92c34",
         "91e87dea66b2",
         "94d50cb06811",
         "9b10c00eb81a",
@@ -6496,6 +6196,7 @@
         "c5bd145c7cdb",
         "ca3198f8d8d9",
         "d36b3071910b",
+        "da2cef3d92a4",
         "f18300122440",
         "f6949b722690"
       ],
@@ -6676,8 +6377,8 @@
         "https://news.google.com/rss/articles/CBMi1gJBVV95cUxPZmFzSTR2ckc1NmwzTzN2SGFQOXFMMnZHbjRpWllTTnNOUkE4VjdMNEs2U2JqYVcxbXRqT2VNSXlpUEE2amV4cnMxanVGOVdBMWtMZGhqcW5oaGl4TzFiNFNfMXhCZFBqbkdXSUE1MEFiZWEyVDFVVDRJcUF1b2czTnp1WWFiMl9vejRGYkE4VDBncDZiM3NWNFp3REJwZWdKMHZSRlFrV21Pd1BCRUdxaDh3MjhCeVpCMGZxaXh6WjItY1lhOWdvOXFDM211V1dqWHhWbENaTjV4eGxEOU00UUtRd2JHV1IxN0ozbnBCcWo4WWEwWk5DVkp0Sng1SzVaT05xTnRNd2FMSjRmanpRNGJqZHJnNFozaGs1ckJzaE1ldDcyUVJxR3Vub3ljNkIwZ25hbk9GN0tNU19QWTlpWElCeUk1Rkl6Q0xyalhsM25TVE1jblE?oc=5",
         "https://news.google.com/rss/articles/CBMixAFBVV95cUxORlVxOGpjcTY0UzdoRFhlN2E0NE16REs4UEtmMzdteDczTU44bTRJem43THRudUZPZ1dOWjE2T3dvZlJZbDJHNkZlWmgxUFJucHBsenZ3V0NWMVd3RmdxaFpKMHJxdTJwQmNKX1FReVBJR0czZm9OSUNxUVV6V0t6LThIQXkzTkxJYi1FZDNqYVJfeFRHc2ZaZWVfWF81bWNkcVF6em56WE9xdFZCYzlCTlRlNWI3OHlSRmlqNXFXbVNnaWtG0gHKAUFVX3lxTE9jR2pqYjNXYjRjYXRJN3laSGVqUll1QTRLcFFPeGV0b1c2ZXdTQzltTkEtbllsT2VnZVVLM1llOU1OeVpLN1dxejNIcllndjhIUS1SYmFWUGlEZVV3Nk9nWjVpSWVYZFFXLTlnM25RTXpXWGxwSnA0dS1tX3hoalM3T1k0aW9ack5yRVBqcW9DR3gtLUNHN1hoMzZaUEdjRnFSbmN4ZzhkaExqUjRDdGlZUm1jd1ZacjRMdVRMME9iMFZMY2FGQzg3MUE?oc=5"
       ],
-      "source_count": 11,
-      "status": "Confirmed by 11 sources",
+      "source_count": 12,
+      "status": "Confirmed by 12 sources",
       "link_ids": [
         "2bdc07f3a17d",
         "7d51c3b36847",
@@ -6686,6 +6387,7 @@
         "9f035df64dbb",
         "ad8f93793195",
         "b06efce33cf0",
+        "b0e55ffb54cb",
         "cad225142070",
         "dadecf176afa",
         "deae7d9a96ff",
@@ -6795,9 +6497,9 @@
       "title": "Woolworths faces data breach as hackers expose 14 million customers' personal information online",
       "source": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOYzhZNkE2dDhrQlM5OTM5SEprbEt3NDVFRFJ4ejhqa3pUSGJta2htRVh3bmVmLVh4MkdYZEFWM29pZGh5TkhvdDE2YWw5ZEZWQ2k4QXlpQk0teksxQnBQLUI3VHBKaGpTMGZCTmZwWDdManhaN1JqWkdFN1pDSHVxNzJzM1c5S3dValROOERoVW5uQkpMejRScV9IWmo5MDAzTENubTctZFRhZjZuc0RxUmZHdTlCcHNHSFlMNHpQcVlqYlI0ZkpTUGFuZjZUeGJlZ0hjeGlKbmNyNWPSAeABQVVfeXFMUE5fRVBZQmU4QVBMOWZleGYwY2hZNVNfdW83eDlWOU9KOWJQTUdJMjQ4QVFrNDFpRk5fdHhKdlg0aUEyT2J0cFBDTGtnU2pHMTgwQlhQZkN5LXNaWThFbHJMY1IwSXl4TUFybDV2SFd0cTBHUUxKSnhJQk8wWGZlVW1JN1QwbGJ1R3M1WWlSTjl0Y2NKZ212ZDU4TlB4cEl3Z2IwS0FxeTJCV3ZFSkxjV0t4NC0yQ3BRMFg2TmVGbTFILUdmS3NIbEI2aTBzaXVjQjZNcHNKMzhOaWo4c3I0aUc?oc=5",
       "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
+      "country": "Australia",
+      "target": "Australia Post",
+      "target_key": "Australia Post",
       "group": "",
       "group_key": "",
       "impact": "",
@@ -6818,6 +6520,7 @@
         "53933bc15e41",
         "6118f86d2186",
         "67f4a519cac2",
+        "68d7f2bed719",
         "6a981e7b25f2",
         "761dad44a4ea",
         "7c0f6a0b7890",
@@ -6833,13 +6536,14 @@
         "aedd4526d4ad",
         "b8af6406cfb0",
         "cc8872998418",
+        "d85db7cdddf3",
         "e893f926732b",
         "e9d63762fa2c",
         "ef5197aa9150",
         "fa5b0b38f9b2"
       ],
-      "source_count": 29,
-      "status": "Confirmed by 29 sources",
+      "source_count": 31,
+      "status": "Confirmed by 31 sources",
       "attacker": ""
     },
     {
@@ -7611,13 +7315,14 @@
       "group": "",
       "group_key": "",
       "impact": "",
-      "impact_key": "",
+      "impact_key": "ransomware",
       "sources": [
         "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9yemFpMHJ3bklZaHdrdnlLNThvWWhla1lmdFkzb2FlcG4tejdWNkVQcVNJSlBGVnoxTkNBejBOZy00LW5Dc3R1dU8wS0pSVVk0MmNucGF4QkE?oc=5",
         "https://news.google.com/rss/articles/CBMizAFBVV95cUxQR0poZzRVRTNnZnJ2VFFEbEljWEVZVVJFTDRkSDNkcjFQdjM5dUlOM25XbV92UHEyWGVyZ3lOY3hJMjREcTRTazdRczNlMlhqVlQ2ZWJ4UE9ldjNUVFZJMDNCdXlDNzEtUTduRWE3UGlfb05xeXZfTWZIY21SbF9fQklMczZtZHBZejhFdW5XRzRJMDNiRGIybDdsZk1HcFdsdGhsLWhYcHVYeDZ4M2tCS3pqNjZtSXVrd1lSTVNxdGE3dXB1RTkyQTc3aVjSAdIBQVVfeXFMT2FaWUtzLTRURkt3Z2MwMDhHUFFLSVJhM2J0dWgtOVQ1c3QwSk1KeFk2Z3lpdGo5V1REcmJXWkpDWDM1bWljQjN2UjR5OHVxSGNpZzFMN0RPZ1NUZTg3Y1podDRsQzdacmZRUFlmejhzbF9GVDdIQWZfNzQ5UzgydURJalJxUGhIMnlDZ011M2ZpanEwaHVwVmJuQ1ducE9tazBrNkx1bU9GUnhXTFMzOEJOVWg4VUR1aGpEdm9PUENiaGdsVjBmMVVzbXBNRm5kanFn?oc=5",
         "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQb3NCVXE5WVNOc1hZYUI1OGdHXzJKOVFDOUVIbFRFUGRfTTlLdFRmcEp6SkRUMlNCYWdqODM3d2Vpc25GNG4wWUtBT3ZNdWs5N3lXa0hHSXFOQUFnQXczSlN3LTZSVUZSTFFBcnlzczZQMzJCcUdQcmhEOXZsMHhTQ0plcFBfZjZUV29JQVhDdDZxM29LcDdjY19PdGRvOE95eXlXSnVKYzAzQTBuQWVpSGRtYWw4Wk1Eb2k0cEpEVnJuVE1JdFd5LUIxZmpIWGtkV0lR0gHTAUFVX3lxTFBvc0JVcTlZU05zWFlhQjU4Z0dfMko5UUM5RUhsVEVQZF9NOUt0VGZwSnpKRFQyU0JhZ2o4Mzd3ZWlzbkY0bjBZS0FPdk11azk3eVdrSEdJcU5BQWdBdzNKU3ctNlJVRlJMUUFyeXNzNlAzMkJxR1ByaEQ5dmwweFNDSmVwUF9mNlRXb0lBWEN0NnEzb0twN2NjX090ZG84T3l5eVdKdUpjMDNBMG5BZWlIZG1hbDhaTURvaTRwSkRWcm5UTUl0V3ktQjFmakhYa2RXSVE?oc=5"
       ],
       "link_ids": [
+        "07d484320ab4",
         "0a6d1d75fc4b",
         "10d6915d5dda",
         "1e3be6c616de",
@@ -7634,6 +7339,7 @@
         "495f6d44014b",
         "4b42c9bf9ec4",
         "4cbd559a8188",
+        "56c65d49fb63",
         "6371052c9e93",
         "73075518c2f3",
         "761df3504086",
@@ -7657,8 +7363,8 @@
         "fa3914a216ab",
         "fed13c526656"
       ],
-      "source_count": 38,
-      "status": "Confirmed by 38 sources",
+      "source_count": 40,
+      "status": "Confirmed by 40 sources",
       "attacker": ""
     },
     {
@@ -8385,7 +8091,7 @@
       "group": "",
       "group_key": "",
       "impact": "",
-      "impact_key": "",
+      "impact_key": "breach",
       "sources": [
         "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbVE0SkpxMkFzUG56N1RqZkNPa2Z4MHRlRi1BWG84RXlKbG1vSkp5ZlFBV1JwbWFaSjY0cHJ4dVBnTVNycUFmYkhrZFYzZWdqbXZrOU45ZDBVazRKR0xud1RuS1RqNURDUGU1VEhaMF9Wc0hwYmJEeHQza0N3dFNEek12Zk40T0ZvUTZmZjZqUVl1TG1kSG5QanhEQQ?oc=5",
         "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaVlFWmVQS21jOVNiajBkTDF3ZWs1NjRBNXE3V0V4ZzNlQVZ1VlpjRi1SQzJEMy0xazU3Z09FODJUNWdDSU5wbkR6THVXMi04ZGJOWUFVd1pTMWN6VlVUZTdrT21rUEhVRl9ITG1zazBiU0ZpeEtRaEg4WTlPRlpaU0xCUmJYN1k50gGOAUFVX3lxTE42c3d1U3pvQXhqU2hmQUxnU2VPV0VoQWxqclBDb0dSU1ZEX0tRVWk5ZGxIbkY1U1lTeVBmLVFNRFBTWmFCSVdtLU9PdllkT2FNV3ZPVVQxRm1vTnZMSUxxN3g5aTFHdlgxRjFDYlJXRHJLZVhPQ0MyX0YxWEdSOGlxQW04ZVJ5UFp6QTBxS0E?oc=5",
@@ -8412,6 +8118,7 @@
         "8c20c1067801",
         "8d7b490296fc",
         "9aa0d4cc34f3",
+        "9ad031700640",
         "ab1b3e5fd0df",
         "b74f09ff421f",
         "cae3769340bb",
@@ -8422,8 +8129,8 @@
         "e4950da998d7",
         "f142343fe417"
       ],
-      "source_count": 29,
-      "status": "Confirmed by 29 sources",
+      "source_count": 30,
+      "status": "Confirmed by 30 sources",
       "attacker": ""
     },
     {
@@ -8943,16 +8650,20 @@
       "group": "",
       "group_key": "",
       "impact": "",
-      "impact_key": "",
+      "impact_key": "breach",
       "attacker": "",
       "sources": [
-        "https://news.google.com/rss/articles/CBMidEFVX3lxTE9EZEZ1SmpTaUpxanNobnNyN3BnZHFuOFo0eTRMTkV0NjBlblNmeHVjTWtZMmdDeDlhcktTc1BNUmZLWXNhMDRCYk15TEJMZ0tmMlJ2dnphVHNWZXhINk1MX1Vod1dLeGp3N1ZaS2FPbUdKYlE50gF0QVVfeXFMT0RkRnVKalNpSnFqc2huc3I3cGdkcW44WjR5NExORXQ2MGVuU2Z4dWNNa1kyZ0N4OWFyS1NzUE1SZktZc2EwNEJiTXlMQkxnS2YyUnZ2emFUc1ZleEg2TUxfVWh3V0t4anc3VlpLYU9tR0piUTk?oc=5"
+        "https://news.google.com/rss/articles/CBMidEFVX3lxTE9EZEZ1SmpTaUpxanNobnNyN3BnZHFuOFo0eTRMTkV0NjBlblNmeHVjTWtZMmdDeDlhcktTc1BNUmZLWXNhMDRCYk15TEJMZ0tmMlJ2dnphVHNWZXhINk1MX1Vod1dLeGp3N1ZaS2FPbUdKYlE50gF0QVVfeXFMT0RkRnVKalNpSnFqc2huc3I3cGdkcW44WjR5NExORXQ2MGVuU2Z4dWNNa1kyZ0N4OWFyS1NzUE1SZktZc2EwNEJiTXlMQkxnS2YyUnZ2emFUc1ZleEg2TUxfVWh3V0t4anc3VlpLYU9tR0piUTk?oc=5",
+        "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5kQ2ZQZXU4RkxkODlEazVRZGlaTjRvU29iVm9yQXZWTGo1eVlnelFmZlZUUk1sZ1p4SXpwVTZMR0U5OElkeWloSVNGMUFaaE5nal9PY3Rpc2R0cEHSAWBBVV95cUxPM0gyLXlWM0VXUG1YTW9FYzNEMmNUZnpiQUwtMGk1RmtHMldSR0ZQQTgyV3hSR1phU01UclRoS3ppN1FGTDJpRE5TdExOTzRZY0JFLXdkaEJKOWFBa0U0cmg?oc=5",
+        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9mZzY3aDBCeDJVdkQxSERteUZUN01aWE9YTWFHTFg5dGtjX3hMVGpUOVNRMGNGcE16T1FaWU9IaEl4RkRlQjM0RWp1d3VtcUtHX2xoejd3VTRwZnZOUHBFVDlnak1KZGvSAWxBVV95cUxQeE81b3NEMDl5Tk1NUU5iZ0hnSHF3NE52TWVIVF8xajVuVzNsN2VfbVc3NnZ2eXY4bGJVNUY5OWVxanU2Y2llVlFyajZMRFAzZjZ4VlNlZThqVlRybnk2aEtMc3hhQjJTVjJHUGs?oc=5"
       ],
       "link_ids": [
+        "8e2dc2303d9a",
+        "d8e1416c0881",
         "dcbd150c143d"
       ],
-      "source_count": 1,
-      "status": "Reported"
+      "source_count": 3,
+      "status": "Confirmed by 3 sources"
     },
     {
       "found_at": "07 Dec 2026, 15:57 (Dhaka)",
@@ -10079,6 +9790,7 @@
     "27e5cb9d0162": "2026-12-10",
     "27ea6a8dd81f": "2026-12-10",
     "282a61ea455d": "2026-12-10",
+    "282a76aa36fe": "2026-12-10",
     "28454bda1125": "2026-12-10",
     "2847561d60f8": "2026-12-10",
     "2859342fb0ce": "2026-12-10",
@@ -10306,6 +10018,7 @@
     "3dcb457d63e6": "2026-12-10",
     "3dd54b346aae": "2026-12-10",
     "3dde4c2627bb": "2026-12-10",
+    "3ded9a3e2054": "2026-12-10",
     "3df56d616a35": "2026-12-10",
     "3dfafc973f74": "2026-12-10",
     "3e03fdae9f95": "2026-12-10",
@@ -10660,6 +10373,7 @@
     "5f6117e4999b": "2026-12-10",
     "5fa4d20b9035": "2026-12-10",
     "5fa708d60cb6": "2026-12-10",
+    "5fc176a58e9f": "2026-12-10",
     "5fc58ea1e79f": "2026-12-10",
     "5fec40eba825": "2026-12-10",
     "5ff620debeea": "2026-12-10",
@@ -11396,6 +11110,7 @@
     "a4cfef01f417": "2026-12-10",
     "a4d4ababa578": "2026-12-10",
     "a514f13b09a4": "2026-12-10",
+    "a516c2b1fb3c": "2026-12-10",
     "a516c9545798": "2026-12-10",
     "a51874a53fd7": "2026-12-10",
     "a57880e6a153": "2026-12-10",
@@ -11709,6 +11424,7 @@
     "bf1836ab18d5": "2026-12-10",
     "bf2f6d03dd8d": "2026-12-10",
     "bf36e13f72d6": "2026-12-10",
+    "bf4b5fd38855": "2026-12-10",
     "bf5b1116b5d1": "2026-12-10",
     "bfc8b50758ad": "2026-12-10",
     "bfd9993bbc5c": "2026-12-10",
@@ -11779,6 +11495,7 @@
     "c63f10602811": "2026-12-10",
     "c649266a76dc": "2026-12-10",
     "c67c04ee1824": "2026-12-10",
+    "c6bf6d052b52": "2026-12-10",
     "c6c1a1c4af15": "2026-12-10",
     "c6c9dc44c98f": "2026-12-10",
     "c718f0a4bf63": "2026-12-10",
@@ -12380,8 +12097,8 @@
     "ffe27f0a07f2": "2026-12-10",
     "fffaf9a44e9b": "2026-12-10"
   },
-  "last_run": "10 Dec 2026, 00:52 (Dhaka)",
-  "last_new_count": 89,
+  "last_run": "10 Dec 2026, 00:59 (Dhaka)",
+  "last_new_count": 1,
   "runs": [
     "2026-12-08T07:52:29.471159+00:00",
     "2026-12-08T08:01:18.986488+00:00",
@@ -12416,7 +12133,8 @@
     "2026-12-09T18:06:57.960403+00:00",
     "2026-12-09T18:08:28.024700+00:00",
     "2026-12-09T18:22:45.874908+00:00",
-    "2026-12-09T18:52:50.836498+00:00"
+    "2026-12-09T18:52:50.836498+00:00",
+    "2026-12-09T18:59:55.546233+00:00"
   ],
   "feed_stats": {
     "www.bleepingcomputer.com": {
@@ -12426,17 +12144,17 @@
     },
     "feeds.feedburner.com": {
       "items": 50,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "dig.watch": {
       "items": 10,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "therecord.media": {
       "items": 5,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "www.securityweek.com": {
@@ -12446,12 +12164,12 @@
     },
     "hackread.com": {
       "items": 10,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "cyberscoop.com": {
       "items": 10,
-      "new": 5,
+      "new": 0,
       "error": ""
     },
     "www.darkreading.com": {
@@ -12461,7 +12179,7 @@
     },
     "krebsonsecurity.com": {
       "items": 10,
-      "new": 4,
+      "new": 0,
       "error": ""
     },
     "www.cybersecuritydive.com": {
@@ -12475,33 +12193,33 @@
       "error": ""
     },
     "GN government cyberattack": {
-      "items": 70,
-      "new": 2,
+      "items": 73,
+      "new": 1,
       "error": ""
     },
     "GN ministry hacked": {
       "items": 60,
-      "new": 4,
+      "new": 0,
       "error": ""
     },
     "GN military cyberattack": {
       "items": 57,
-      "new": 4,
+      "new": 0,
       "error": ""
     },
     "GN defence ministry hackers": {
       "items": 11,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "GN government website hacked": {
       "items": 27,
-      "new": 2,
+      "new": 0,
       "error": ""
     },
     "GN hackers target government": {
-      "items": 14,
-      "new": 4,
+      "items": 16,
+      "new": 1,
       "error": ""
     },
     "GN army hacked": {
@@ -12511,17 +12229,17 @@
     },
     "GN navy cyberattack": {
       "items": 17,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "GN air force hackers": {
-      "items": 58,
-      "new": 12,
+      "items": 59,
+      "new": 0,
       "error": ""
     },
     "GN Bangladesh government hackers": {
       "items": 7,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "GN India government website hacked": {
@@ -12530,38 +12248,38 @@
       "error": ""
     },
     "GN Pakistan government hackers": {
-      "items": 9,
-      "new": 2,
+      "items": 10,
+      "new": 1,
       "error": ""
     },
     "GN Ukraine government cyberattack": {
-      "items": 23,
+      "items": 0,
       "new": 0,
       "error": ""
     },
     "GN Ukraine military hackers": {
-      "items": 16,
+      "items": 17,
       "new": 0,
       "error": ""
     },
     "GN cyberattack": {
       "items": 100,
-      "new": 4,
+      "new": 1,
       "error": ""
     },
     "GN data breach": {
       "items": 100,
-      "new": 8,
+      "new": 2,
       "error": ""
     },
     "GN ransomware attack": {
-      "items": 78,
-      "new": 14,
+      "items": 80,
+      "new": 0,
       "error": ""
     },
     "GN hackers breach": {
       "items": 100,
-      "new": 20,
+      "new": 0,
       "error": ""
     },
     "GN Bangladesh cyberattack": {
@@ -12575,7 +12293,7 @@
       "error": ""
     },
     "GN Bangladesh data breach": {
-      "items": 14,
+      "items": 12,
       "new": 0,
       "error": ""
     },
@@ -12625,7 +12343,7 @@
       "error": ""
     },
     "GN gov.bd hacked": {
-      "items": 32,
+      "items": 31,
       "new": 0,
       "error": ""
     },
@@ -12645,7 +12363,7 @@
       "error": ""
     },
     "GN Myanmar cyberattack": {
-      "items": 7,
+      "items": 6,
       "new": 0,
       "error": ""
     },
@@ -12666,48 +12384,43 @@
     },
     "ADV FBI warns cyber": {
       "items": 60,
-      "new": 9,
+      "new": 0,
       "error": ""
     },
     "ADV CISA warns": {
       "items": 44,
-      "new": 10,
+      "new": 0,
       "error": ""
     },
     "ADV CISA advisory": {
       "items": 26,
-      "new": 8,
+      "new": 0,
       "error": ""
     },
     "ADV NCSC warns cyber": {
-      "items": 12,
-      "new": 1,
+      "items": 13,
+      "new": 0,
       "error": ""
     },
     "ADV CERT-In advisory": {
-      "items": 9,
-      "new": 3,
+      "items": 10,
+      "new": 0,
       "error": ""
     },
     "ADV BGD e-GOV CIRT": {
       "items": 5,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "ADV Bangladesh cyber security advisory": {
       "items": 4,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "ADV cyber security alert government": {
-      "items": 51,
-      "new": 12,
+      "items": 53,
+      "new": 1,
       "error": ""
-    },
-    "ADV www.cirt.gov.bd": {
-      "items": 0,
-      "new": 0,
-      "error": "HTTP Error 404: "
     }
   },
   "advisories": [
@@ -14152,6 +13865,20 @@
         "title": "Bitcoin Drops 11% to $43,178 After U.S. Quantum Cyber Warnings",
         "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMnpqUU95aXRaeEFXbkU5bzRjOWZkOFF5bjNINTNfaFRkS2tYVTd5SDF1c19kbHNGdXhyaTJWTXR0LTVETmpUUHZmaC1TNEt0ZkRsd013WUdIdnZtQUZnYUlzT3JGZ1JGei1PTXdnZlZyMThNd2NEN3JQSjdqRXJZbTFfZFU2X1ZNaHo4QQ?oc=5",
         "feed": "ADV cyber security alert government"
+      },
+      {
+        "id": "bf4b5fd38855",
+        "date": "2026-12-10",
+        "title": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8tQ195bm1IRFY3YllIeksycTBtR1c0MVl3dGpxNElLSEtkejdIa29wbFRBZ2gxZXpRR3hsSTZ0TER4VGF6RVZkTThOWC1LMDJTcy1OX1Z2NlFlWWd1ZGxBRDJqX2VsdG4xampjS3FtV1J4cU5Sb3NNN1AwVWpFLTg?oc=5",
+        "feed": "GN hackers target government"
+      },
+      {
+        "id": "282a76aa36fe",
+        "date": "2026-12-10",
+        "title": "Australia Post Says Hack Exposes Data of 5 Million Customers",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5UdFRoWlB0OEw4MENuWHFucnFrUTRyVlE1SlE5cFAxdk5nV3FXSWhTdFhVV1NaTXNfc2xfR3NXUXFuc2ZkWU4xSWpHU29wd1ZBSXE4STNjRFE3dEh2cHhWY1h1a2NMVWVGRlV6TExBd2Q4bkdnZFpyZHVuY3ZRUQ?oc=5",
+        "feed": "GN data breach"
       }
     ],
     "would_drop": [],
