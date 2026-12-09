@@ -29,11 +29,16 @@ jobs:
           BACKFILL_WINDOW: ${{ github.event.inputs.window || '2d' }}
         run: python scripts/collect.py
 
+      - name: Update predictions
+        # Standard library only. If this step fails, the news data is still committed below.
+        continue-on-error: true
+        run: python scripts/predict.py
+
       - name: Commit changes
         run: |
           git config user.name "cyber-watch-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data.json archive/ 2>/dev/null || git add data.json
+          git add data.json predictions.json archive/ 2>/dev/null || git add data.json predictions.json
           if git diff --cached --quiet; then
             echo "No changes"
           else
