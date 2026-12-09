@@ -45,7 +45,7 @@ CYBER_STRONG_RE = re.compile(
     r"\bransom\s?ware\b|\bmalware\b|\bspyware\b|\bwiper\b|\binfostealer\w*|\bbotnets?\b|\bbackdoors?\b|\btrojans?\b|"
     r"\bddos\b|\bdenial[- ]of[- ]service\b|\bphishing\b|\bsmishing\b|\bdata (?:breach|leak|theft|hack)\w*|"
     r"\bhackers?\b|\bhacking\b|\bhacktivis\w*|\bhack(?:s)? (?:of|on|at|into)\b|\bdefac(?:ed|es|ing|ement)\b|"
-    r"\bthreat actors?\b|\bzero[- ]day\b|\bcredential (?:theft|stuffing)\b|\bunauthori[sz]ed access\b|"
+    r"\bthreat actors?\b|\b(?:zero|0)[- ]?days?\b|\bcredential (?:theft|stuffing)\b|\bunauthori[sz]ed access\b|"
     r"\bsim[- ]swap\w*|\bcybercrim\w*|\bapt ?\d+\b|\bstate[- ](?:backed|sponsored) (?:hack|group|actor)\w*|"
     r"\bhack(?:ed|s)?\b|\bdark ?web\b|\bleak sites?\b|\bsextortion\b|\b(?:online|cyber|digital|ai[- ]\w+) (?:fraud|scams?)\b|\bai[- ](?:powered |enabled |assisted |driven |run |linked )?(?:cyber)?attacks?\b|"
     r"\bcyber[- ]?(?:alert|warning|advisory|safety|security|defen[cs]e)\w*|"
@@ -101,11 +101,16 @@ NOT_NEWS_RE = re.compile(
     r"\bidentif(?:ies|ied) growing\b|\bright to\b|\bfreedom of expression\b|\black basic\b|\bare being targeted\b|"
     r"\boutpace\b|\bcan (?:steal|encrypt|disable|read)\b|\bdismantles? (?:a |the )?botnet|\btakedown\b|\bsuspects? .{0,30}\bran\b|"
     r"\bcaught in hacks\b|\bmore .{0,25}\b(?:firms|companies) targeted\b|\bgitex\b|\bcustom tool\b|\bfor as little as\b|"
-    r"\bsecurity concerns\b|\bbitcoin drops?\b|\bcrypto market\b|\bweakening\b", re.I)
+    r"\bsecurity concerns\b|\bbitcoin drops?\b|\bcrypto market\b|\bweakening\b|"
+    # studies, rankings, think pieces and career news (seen in the March 2026 backfill)
+    r"\bmost \w+ (?:victims|companies|firms|organi[sz]ations|businesses)\b|\bmore than half\b|\bstudy\b|\bleader in\b|"
+    r"\bforrester\b|\bgartner\b|\bmagic quadrant\b|\blandscape\b|\bopportunit\w*|\bdefen[cs]e framework\b|\bseason\b|"
+    r"\bthe big one\b|\bcould cripple\b|\bnow spreading\b|\bdetection tools?\b|\bdon'?t get\b|\bnominee\b|"
+    r"\bchief of staff\b|\bnow (?:cto|ceo|ciso)\b|\bteetering\b|\bstrengthens\b|\bin-depth analysis\b", re.I)
 
 
 # Software flaws and patches: a warning, unless the headline also reports a breach of a named victim.
-VULN_RE = re.compile(r"\b(?:flaws?|vulnerabilit\w*|zero-?days?|cve-\d|patch\w*|kev\b|exploited (?:list|vulnerabilities))\b", re.I)
+VULN_RE = re.compile(r"\b(?:flaws?|vulnerabilit\w*|(?:zero|0)-?days?|cve-\d|patch\w*|kev\b|exploited (?:list|vulnerabilities))\b", re.I)
 
 
 # Softer signs of a general piece. They drop a headline only when it names no specific attack.
@@ -180,6 +185,9 @@ def classify_headline(title):
         return ""
     if VULN_RE.search(t) and not re.search(r"\bbreach\w*|\bstole|\bstolen|\bleak\w*|\bdata of\b|\bcustomers?\b|\bhacked\b", t, re.I):
         return "advisory"
+    # An agency name (CISA, NCSC, CERT-In, CIRT) is the only cyber word: a warning at most, never an incident.
+    if not CYBER_STRONG_RE.search(re.sub(r"(?i)\b(?:cert-?in|cisa|ncsc|bgd e-?gov cirt|cirt|csirt|enisa)\b", " ", t)) and not weak:
+        return "advisory" if WARN_RE.search(t) else ""
     warns = bool(WARN_RE.search(t))
     if warns:
         m = SPECIFIC_RE.search(t)

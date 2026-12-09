@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-10T01:56:26+06:00",
+  "generated_at": "2026-12-10T01:57:26+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 896
+    "reports": 877
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 896,
-      "events": 896,
+      "reports": 877,
+      "events": 877,
       "months": [
         "2026-01",
         "2026-02",
@@ -28,7 +28,7 @@
       "monthly_events": [
         9,
         12,
-        369,
+        350,
         26,
         14,
         13,
@@ -241,9 +241,9 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (896 events over 12 months, but collection is uneven (fewest 0, most 333 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (877 events over 12 months, but collection is uneven (fewest 0, most 333 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "896 events over 12 months, but collection is uneven (fewest 0, most 333 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "877 events over 12 months, but collection is uneven (fewest 0, most 333 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
         "last_3_months": 370,
         "previous_3_months": 83,
@@ -320,8 +320,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 4,
-      "events": 4,
+      "reports": 3,
+      "events": 3,
       "months": [
         "2026-03",
         "2026-04",
@@ -330,7 +330,7 @@
         "2026-07"
       ],
       "monthly_events": [
-        2,
+        1,
         0,
         0,
         1,
@@ -377,13 +377,13 @@
           "rows": []
         }
       ],
-      "note": "Confidence: Low (only 4 event(s) over 5 month(s); treat this as an early sign, not a trend). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Low (only 3 event(s) over 5 month(s); treat this as an early sign, not a trend). Based on past reported news only; not a certain forecast.",
       "confidence": "Low",
-      "confidence_reason": "only 4 event(s) over 5 month(s); treat this as an early sign, not a trend",
+      "confidence_reason": "only 3 event(s) over 5 month(s); treat this as an early sign, not a trend",
       "trend_events": {
         "last_3_months": 2,
-        "previous_3_months": 2,
-        "change_pct": 0
+        "previous_3_months": 1,
+        "change_pct": 100
       }
     },
     "myanmar": {
