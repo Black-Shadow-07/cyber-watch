@@ -18,7 +18,7 @@ const DSH_COLORS = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb
 const DSH_SEGMENTS = [
   ['Government', 'Military bases & defence', /military|defen[cs]e|army|navy|air force|armed forces|missile|nato|\bbase\b/i],
   ['Government', 'Data centres & government IT', /data cent(er|re)|government (it|network|server|system|database)|federal (system|network)/i],
-  ['Government', 'Ministries & departments', /ministry|department|agency|cabinet|secretariat|government office/i],
+  ['Government', 'Ministries & departments', /ministry|ministries|department|\bdept\b|agency|agencies|cabinet|secretariat|government|\bgovt\b|federal|embassy|embassies|white house|state department|\bdwp\b|\bun agency\b|united nations|public services?|portal/i],
   ['Government', 'Police & intelligence', /police|intelligence|security service|\bcia\b|\bfbi\b|\bmi5\b|interpol/i],
   ['Government', 'Parliament & elections', /parliament|senate|election|electoral|congress/i],
   ['Government', 'Tax & customs', /\btax\b|revenue|customs|treasury/i],
@@ -27,7 +27,8 @@ const DSH_SEGMENTS = [
   ['Public Sector', 'Universities & schools', /university|school|college|education|student/i],
   ['Public Sector', 'Transport (airports, rail, ports)', /airport|airline|railway|\brail\b|port authority|transport|shipping|logistics/i],
   ['Public Sector', 'Energy & utilities', /energy|power grid|electric|\boil\b|\bgas\b|utility|utilities|water supply|pipeline|nuclear/i],
-  ['Public Sector', 'Public broadcasters & media', /broadcaster|public broadcast|news agency|radio|television/i],
+  ['Public Sector', 'Public broadcasters & media', /broadcaster|public broadcast|news agency|radio|television|\bnews\b|\bmedia\b|newspaper|\btv\b/i],
+  ['Public Sector', 'Postal services', /\bpost\b|postal|courier/i],
   ['Banking', 'Core banking & databases', /core banking|database|customer records/i],
   ['Banking', 'Payment systems & cards', /payment|card network|\bvisa\b|mastercard|swift|shifts/i],
   ['Banking', 'ATMs', /\batms?\b/i],
@@ -38,10 +39,16 @@ const DSH_SEGMENTS = [
   ['Commercial', 'E-commerce & delivery', /e-?commerce|shopify|online store|delivery app|food delivery/i],
   ['Tech & Telecom', 'Telecom & ISPs', /telecom|\bisp\b|mobile operator|carrier/i],
   ['Tech & Telecom', 'Cloud & software vendors', /software|cloud|saas|technology company|vendor/i],
-  ['Tech & Telecom', 'Semiconductors', /semiconductor|\bchip/i]
+  ['Tech & Telecom', 'Semiconductors', /semiconductor|\bchip/i],
+  ['Private Sector', 'Manufacturing & industry', /manufactur|factory|factories|\bplants?\b|industrial|battery|automaker|production|engineering|construction/i],
+  ['Private Sector', 'Law & professional services', /law firms?|lawyers|accounting|consult\w*|audit firm|\bey\b|ernst/i],
+  ['Private Sector', 'Food & consumer brands', /\bfood|restaurant|nestl|beverage|coffee|consumer brand/i],
+  ['Private Sector', 'Crypto & online services', /\bcrypto|bitcoin|exchange platform|online service|app users|platform users/i],
+  ['Private Sector', 'Customers & personal data', /customers?|\busers\b|members|personal data|personal information|households|consumers|people's data|patients/i],
+  ['Private Sector', 'Companies (other)', /company|companies|\bfirm\b|\bcorp\b|corporation|\binc\b|\bltd\b|technologies|holdings|\bgroup\b|\bmaker\b|retailer|insurer|business/i]
 ];
 
-const DSH_MAIN_COLORS = { 'Government': '#ff8fa3', 'Public Sector': '#ffc857', 'Banking': '#7fd1ff', 'Commercial': '#9ee6a0', 'Tech & Telecom': '#c9a7ff' };
+const DSH_MAIN_COLORS = { 'Government': '#ff8fa3', 'Public Sector': '#ffc857', 'Banking': '#7fd1ff', 'Commercial': '#9ee6a0', 'Tech & Telecom': '#c9a7ff', 'Private Sector': '#ffb36b' };
 
 const DSH_SERIOUS_SECTORS = ['Government', 'Banking'];
 

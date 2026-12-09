@@ -151,6 +151,24 @@ function dshTally(values){
   return Object.entries(c).sort((a, b) => b[1] - a[1]);
 }
 
+// Organisation named at the start of a headline when no target was extracted: "LG Energy Solution halts ..." -> "LG Energy Solution".
+const ORG_SKIP = /^(?:hackers?|cyber\S*|ransomware|data|the|a|an|major|massive|suspected|new|second|another|breaking|exclusive|report|update|how|why|what|who|is|are|more|ai|ai-\S+|dark|home|watch|video|live|your|our|millions?|thousands?|attackers?|threat|police|officials?|experts?|critical|first|everything|one|two|three|when|was|why|which|could|student|students|\S*ians|\d\S*|pro-\S+|\S+-linked|\S+-backed|\S+-speaking)$/iu;
+// Title-case headlines capitalise verbs too; the name stops at the first of these.
+const ORG_STOP = /^(?:hit|hits|confirms?|investigates?|says|said|also|hacked|suffers?|reports?|discloses?|faces?|probes?|warns?|halts?|shuts?|restores?|resumes?|recovers?|breach\S*|data|attack\S*|cyber\S*|ransomware|claims?|denies|sued|loses?|takes?|pulls?|hackers?|hacks?|hacking|was|when|leads?|exposed|unnoticed|alleged|partially|free|to|in|on|at|after|by|of|and|with|for|as|is|under|amid)$/iu;
+function orgFromTitle(title){
+  const out = [];
+  for (const w of String(title || '').split(/\s+/)){
+    const clean = w.replace(/[’']s$|[:;,.!?…]+$/gu, '');
+    if (!out.length && ORG_SKIP.test(clean)) continue;
+    if (!/^[\p{Lu}0-9][\p{L}\p{N}&.-]*$/u.test(clean) || ORG_STOP.test(clean)) break;
+    out.push(clean);
+    if (out.length === 4 || /[:;,!?…]$/.test(w)) break;
+  }
+  const name = out.join(' ');
+  // A country name alone is not an organisation.
+  return name.length >= 3 && !COUNTRY_WORDS.includes(name) && !['US', 'UK', 'U.S.', 'U.K.', 'EU'].includes(name) ? name : '';
+}
+
 // Bangladesh alert from the last 7 days (levels and words in rules.js: BD_CRITICAL).
 function bdAlertHtml(){
   const weekAgo = Date.now() - DSH_WEEK_MS;
@@ -267,20 +285,21 @@ function dshSection(key){
       cfg: { type: 'doughnut', data: { labels: ['Confirmed', 'Claimed', 'Reported'], datasets: [{ data: [c.Confirmed, c.Claimed, c.Reported], backgroundColor: [col.Confirmed, col.Claimed, col.Reported], borderColor: '#2a4068', borderWidth: 3 }] },
         options: { maintainAspectRatio: false, cutout: '55%', plugins: { legend: { position: 'bottom', labels: { color: '#eef3fb' } } } } } };
   }
-  // ind: sector and segment, three countries
-  const title = 'Attacks by sector and segment · ' + dshPeriodLabel(dsh.ind);
+  // ind: sector, segment and the organisations hit, all countries (the three-country filter left it empty
+  // whenever Bangladesh, India and Myanmar had no attack in the period)
+  const title = 'Attacks by sector and organisation · all countries · ' + dshPeriodLabel(dsh.ind);
   const bySeg = {};
   let unclassified = 0;
-  three.filter(i => dshWithin(i, dsh.ind)).forEach(i => {
+  base.filter(i => dshWithin(i, dsh.ind)).forEach(i => {
     const s = dshSegment(i);
     if (!s){ unclassified++; return; }
     bySeg[s.sub] = bySeg[s.sub] || { main: s.main, total: 0, names: {} };
     bySeg[s.sub].total++;
-    const n = cleanTarget(i.target) || '(name not stated)';
+    const n = cleanTarget(i.target) || orgFromTitle(i.title) || '(name not stated)';
     bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
   });
-  const segs = Object.entries(bySeg).sort((x, y) => y[1].total - x[1].total).slice(0, 12);
-  const note = `Segments come from the named target and keywords in the title, so this is an estimate. Attacks outside these segments: <span class="dc-num">${unclassified}</span>.`;
+  const segs = Object.entries(bySeg).sort((x, y) => y[1].total - x[1].total).slice(0, 16);
+  const note = `Sector and organisation come from the named target and words in the headline, so this is an estimate. Attacks with no sector named: <span class="dc-num">${unclassified}</span>. The other sections show Bangladesh, India and Myanmar only.`;
   if (!segs.length) return { title, body: '<div class="dsh-empty">No classified sector attacks in this period.</div>', note, canvas: null };
   // Bar length is relative to the largest count shown, so it always fills the row for the top segment.
   const max = segs[0][1].total;
