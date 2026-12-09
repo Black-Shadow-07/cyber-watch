@@ -465,14 +465,13 @@ const fmtDhakaTime = ms => new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhak
 function renderDaily(){
   const today = dhakaYMD(Date.now());
   if (dailyMode === 'live'){
-    // Live: incidents found after the last automatic run, up to the moment Live was clicked.
-    // No automatic run before the click means no window: never show the whole archive as "new".
-    const liveItems = !liveStart ? [] : all.filter(i => { const t = foundMs(i); return t >= liveStart && t <= liveEnd; })
+    // Live: incidents found in the 1 hour before the moment Live was clicked.
+    const liveItems = all.filter(i => { const t = foundMs(i); return t >= liveStart && t <= liveEnd; })
                          .sort((a, b) => foundMs(b) - foundMs(a));
-    dailyItems = liveItems.slice(0, 1);
-    const period = liveStart ? `${fmtDhakaTime(liveStart)} – ${fmtDhakaTime(liveEnd)}` : fmtDhakaTime(liveEnd);
+    dailyItems = liveItems;
+    const period = `${fmtDhakaTime(liveStart)} – ${fmtDhakaTime(liveEnd)}`;
     statsFor(liveItems, period);
-    const emptyLive = liveStart ? 'No new news since ' + fmtDhakaTime(liveStart) : 'No automatic run before ' + fmtDhakaTime(liveEnd);
+    const emptyLive = 'No news found between ' + fmtDhakaTime(liveStart) + ' and ' + fmtDhakaTime(liveEnd);
     document.getElementById('reports').innerHTML = dailyItems.length ? dailyItems.map(cardWithCopy).join('') : `<div class="nothing">${emptyLive}</div>`;
     return dailyItems.length ? dailyItems.map(textOf).join('\n\n') : emptyLive;
   }
@@ -557,7 +556,7 @@ let copyText = '';
 let pageCopyText = '';
 let runs = [];              // times (ms) of the automatic collection runs, oldest first
 let lastNewCount = 0;       // items found in the latest collector run (from data.json)
-let liveStart = 0, liveEnd = 0; // Live window: last run before the Live click, up to the click
+let liveStart = 0, liveEnd = 0; // Live window: 1 hour before the Live click, up to the click
 
 // ---------- Report (Weekly Summary / Monthly Summary) ----------
 let reportMode = 'weekly';   // weekly | monthly
@@ -837,7 +836,7 @@ document.getElementById('btnLive').addEventListener('click', async () => {
   updateLine();
   btn.textContent = 'Live (Refresh)';
   liveEnd = Date.now();
-  liveStart = runs.filter(r => r <= liveEnd).pop() || 0;
+  liveStart = liveEnd - 60 * 60 * 1000; // 1 hour before the click
   dailyMode = 'live';
   render();
 });
