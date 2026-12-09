@@ -1,6 +1,52 @@
 {
   "incidents": [
     {
+      "found_at": "10 Dec 2026, 00:22 (Dhaka)",
+      "found_iso": "2026-12-09T18:22:45.874908+00:00",
+      "date": "10 Dec 2026",
+      "title": "Data breach affects some Brown University Health patients",
+      "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxON1JLQkN5Tk5RRjA4b0xLbzFuY1Y2XzFtekxDdnRlbUxJc0REWUduSUNubkNDS3VxUDFYS3l3Qm85S0tGSE45M2ZVdUh4WVl6OVFFNmtxZC1tWnQwelViX0ZTRWJNRE5kMU9TUUg3NUJIaUgzSzdneHBRYnR3NXBBZDM1TWU3WnN6RzdoUnFLUkc2aTVsazlhMkUzbXRObmw4STNMN1dqLTVVQdIBrwFBVV95cUxOU0QxVU5FLUZBUm83Y3FRS3VIR3lsTmt6cFQ2R1E0VnJfdUlxbWJLRnkyZFBGaGpLVjlOVlJBdWZ0T1RMT3Q5akhibUhQVTdyaFNrVUVrRGYwLUxWUU1KeF9LQWhXNXJUdXpPUFZuUkVZckIwd21XV1hjSTVWYzh4U2ZmUWxjb0Y2eUZhNEFPOHhKOFFCVUpKbHgyV2loYmdDVmhaMnVLTk9GNVVSS0tz?oc=5",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxON1JLQkN5Tk5RRjA4b0xLbzFuY1Y2XzFtekxDdnRlbUxJc0REWUduSUNubkNDS3VxUDFYS3l3Qm85S0tGSE45M2ZVdUh4WVl6OVFFNmtxZC1tWnQwelViX0ZTRWJNRE5kMU9TUUg3NUJIaUgzSzdneHBRYnR3NXBBZDM1TWU3WnN6RzdoUnFLUkc2aTVsazlhMkUzbXRObmw4STNMN1dqLTVVQdIBrwFBVV95cUxOU0QxVU5FLUZBUm83Y3FRS3VIR3lsTmt6cFQ2R1E0VnJfdUlxbWJLRnkyZFBGaGpLVjlOVlJBdWZ0T1RMT3Q5akhibUhQVTdyaFNrVUVrRGYwLUxWUU1KeF9LQWhXNXJUdXpPUFZuUkVZckIwd21XV1hjSTVWYzh4U2ZmUWxjb0Y2eUZhNEFPOHhKOFFCVUpKbHgyV2loYmdDVmhaMnVLTk9GNVVSS0tz?oc=5"
+      ],
+      "link_ids": [
+        "cbc9d8796c46"
+      ],
+      "source_count": 1,
+      "status": "Reported",
+      "lang": "en",
+      "country": "",
+      "target": "Brown University",
+      "target_key": "Brown University",
+      "group": "",
+      "group_key": "",
+      "impact": "Data breach affects some Brown University Health patients WPRI.com",
+      "impact_key": "breach"
+    },
+    {
+      "found_at": "10 Dec 2026, 00:22 (Dhaka)",
+      "found_iso": "2026-12-09T18:22:45.874908+00:00",
+      "date": "10 Dec 2026",
+      "title": "Liberty Mutual Sued Over Data Breach of Home Interior Photos",
+      "source": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTDgxa0IwWTlScDFNYTZYSjRKM1o2WWpabE13cmJFZlBCdDItQVZWanhYZEZaTlhBbUxQSmxsdzRQd1E2OHhyb0NGZXpobjRfYldMMkFtTnpMMkFXd2NWTjljZkMwa1R4ZHVaT0VFWFJTVjFicFVNZzBSSkdtQzdHVm5NMUtwN1Fzbk00Z1k3ZHdzbHJtNW1NRWM2a20xYUt0UjhVbS1CN21QZU5odEtLTUln?oc=5",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTDgxa0IwWTlScDFNYTZYSjRKM1o2WWpabE13cmJFZlBCdDItQVZWanhYZEZaTlhBbUxQSmxsdzRQd1E2OHhyb0NGZXpobjRfYldMMkFtTnpMMkFXd2NWTjljZkMwa1R4ZHVaT0VFWFJTVjFicFVNZzBSSkdtQzdHVm5NMUtwN1Fzbk00Z1k3ZHdzbHJtNW1NRWM2a20xYUt0UjhVbS1CN21QZU5odEtLTUln?oc=5"
+      ],
+      "link_ids": [
+        "438fcb1a0ab2"
+      ],
+      "source_count": 1,
+      "status": "Reported",
+      "lang": "en",
+      "country": "",
+      "target": "",
+      "target_key": "",
+      "group": "",
+      "group_key": "",
+      "impact": "Liberty Mutual Sued Over Data Breach of Home Interior Photos Bloomberg Law News",
+      "impact_key": "breach"
+    },
+    {
       "found_at": "10 Dec 2026, 00:06 (Dhaka)",
       "found_iso": "2026-12-09T18:06:57.960403+00:00",
       "date": "09 Dec 2026",
@@ -378,10 +424,11 @@
       "source": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUU1peUVzV3hoU3pQNF9XZjFHVkFOTFJFVE9sSi1WOTc1REFmR0p1aFYtVkp1T1B1WGEyOGlpTlZiM2hQS0laUGNSLW5pUGhTV0pvNUlmSk9xai1BYWU2T2VhMm9SeFp5WHk3X043aG5Kdm1xLUZQelB4aThES19XWF80WEd3UFBkTGI2T2dHQzBjOXBzdVNJTS1NUHJiRlN3YlcwYWxsOHlTSC1ReTA5dkNvUWR5VTVWUWc?oc=5",
       "sources": [
         "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUU1peUVzV3hoU3pQNF9XZjFHVkFOTFJFVE9sSi1WOTc1REFmR0p1aFYtVkp1T1B1WGEyOGlpTlZiM2hQS0laUGNSLW5pUGhTV0pvNUlmSk9xai1BYWU2T2VhMm9SeFp5WHk3X043aG5Kdm1xLUZQelB4aThES19XWF80WEd3UFBkTGI2T2dHQzBjOXBzdVNJTS1NUHJiRlN3YlcwYWxsOHlTSC1ReTA5dkNvUWR5VTVWUWc?oc=5",
-        "https://news.google.com/rss/articles/CBMiakFVX3lxTE5HcEpNV3JzVktnMEtvVzBUaUtPZURXdll5LXRCSlR4S1pCcW9Hczl2ZTJCb0N5bjdtYTY1cTV6bDRjV3phVHN6eWw4N1FZUDV2LUUzUnQzUklDVjl4bUF5emxwXzluMjY3SUE?oc=5"
+        "https://news.google.com/rss/articles/CBMiakFVX3lxTE5HcEpNV3JzVktnMEtvVzBUaUtPZURXdll5LXRCSlR4S1pCcW9Hczl2ZTJCb0N5bjdtYTY1cTV6bDRjV3phVHN6eWw4N1FZUDV2LUUzUnQzUklDVjl4bUF5emxwXzluMjY3SUE?oc=5",
+        "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOSGpnSEFrRk12bXMwV0JrTElyQlNOTjRIZnJxelk2RWxsbG9GM3pTZ0JTSFRESHVtSkVEMzk3eDZ5cmFiZjZPNGpjOVV1ZndYbFJCRlVOTmtab3o3R2dJVGdUVGxCRkpHTTNIN1ROZ1VCNnJfSlRIeGt0SDJ4NnIyejVkR0Nnb1IyQllV?oc=5"
       ],
-      "source_count": 2,
-      "status": "Confirmed by 2 sources",
+      "source_count": 3,
+      "status": "Confirmed by 3 sources",
       "lang": "en",
       "country": "UK",
       "target": "Industrial Equipment",
@@ -392,6 +439,7 @@
       "impact_key": "",
       "link_ids": [
         "2a292cf69bb3",
+        "5ccba6d41a23",
         "b5a94796222e"
       ]
     },
@@ -425,10 +473,11 @@
       "title": "Australian bank confirms cyberattack, as supermarkets also fight hack",
       "source": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQU01OdFZlaUpmWm53eVNmMGN6NzZoSlcxbnZhdHd0SGN4dHpMXzdQTWxmcmRuWHdvam1sZFpIbWVaclBsLXNZR1VWWlhQMGpIUWR3MHhyQjVYX1M1N1BpZ1JVUFlpbHBBVHZDZVhOMjZmbHBtamdXU0p5RlJVM01XU1pjTzh4X1VkOWY5andscXBhcTdHcGkxUk5FRlI?oc=5",
       "sources": [
-        "https://news.google.com/rss/articles/CBMinAFBVV95cUxQU01OdFZlaUpmWm53eVNmMGN6NzZoSlcxbnZhdHd0SGN4dHpMXzdQTWxmcmRuWHdvam1sZFpIbWVaclBsLXNZR1VWWlhQMGpIUWR3MHhyQjVYX1M1N1BpZ1JVUFlpbHBBVHZDZVhOMjZmbHBtamdXU0p5RlJVM01XU1pjTzh4X1VkOWY5andscXBhcTdHcGkxUk5FRlI?oc=5"
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxQU01OdFZlaUpmWm53eVNmMGN6NzZoSlcxbnZhdHd0SGN4dHpMXzdQTWxmcmRuWHdvam1sZFpIbWVaclBsLXNZR1VWWlhQMGpIUWR3MHhyQjVYX1M1N1BpZ1JVUFlpbHBBVHZDZVhOMjZmbHBtamdXU0p5RlJVM01XU1pjTzh4X1VkOWY5andscXBhcTdHcGkxUk5FRlI?oc=5",
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxQODZwSGtxdzM3c0ZTaEhjb3lST0lydTd6QlI5dUpNcjN3SUhTakNVbjJUTU45VzFaN0dtdFpVZWpOeE5LQ3ROaG56UHZxTkZEVDlsVHBFZzZ6MkFtbl9mZWZnQnhlcVBWeUlNUk1QZm5taGJROWZqSkM3QXJIZWdaS2FaVzlGWERtZzVJNVhoNFI3OEhVTkUwdWhpeE5WYVJMamhuVmRWSk91b0FVaUFBMlZn?oc=5"
       ],
-      "source_count": 1,
-      "status": "Reported",
+      "source_count": 2,
+      "status": "Confirmed by 2 sources",
       "lang": "en",
       "country": "Australia",
       "target": "Bank",
@@ -438,6 +487,7 @@
       "impact": "Australian bank confirms cyberattack, as supermarkets also fight hack CNA",
       "impact_key": "",
       "link_ids": [
+        "873ff7e4b420",
         "d46cf88d1b4c"
       ]
     },
@@ -1010,8 +1060,8 @@
         "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSG1rdUg1ZGFvRU9uNkhVWFRPLVhTR1RkNENWRmZPN2doZHp6eHFta2xSQkduaVlseVRpSVRlbFk0Ymh5N0F1SXFCTlk3LUh2YWJpT2w0R2pqOWVUVzFUWUxkcHdyRHRRaHNxSVN1S1JMbWNJNjNYUVpmRFBiU0hMVdIBlAFBVV95cUxOUXR6R1l6Y25SQ09DM3Q0T192Tm9WVW1yS29PdzFpdDVJdnBTa2NuX0VqZVV2OEdtcHhjTVZsWG1BUDhvbjMtU2tySXd5R1dmVHhIRlRyZ2VKUGQwaV9FQlVZa04yUU9MR0U2NVNCQVhTdDhNa2tHbzRmNmh0TmVFOUtnVFZEdTZHcnlZcmJLN25GSlhE?oc=5",
         "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPM1VNVlFGZ1ZJeEY5RU50ajhqTFhWaUNCQVh1ZUJ1NGEyU2tBNGk1ZWVROUhwcWpYVTNMdVFpTTdhTFlHY2FienNSTlhnSXViVXZuZkgwWEZmM2lFemNSeFRBQ05tTHl4TS1QWUZKaXJZUHd5UWhLTUluYXNacG5PUFowaDhPMDFnUzJR0gGfAUFVX3lxTE9mb1hUaE9xOEZ2aFVObXZBZllSUGFPeWRsd3pyRnRLem9MY2tpRFhQUnF1LVQ5ZlY4QTlNd2JmOEtUcmNjSnMwQkEwQzhBckdkM2hqNDlaZmFQbEQ2cEQ1bWVxMk9FRHdwRGNkYlZFczZ3ZXFfTGRxWVNOSDQ4MHRSaFowUjBtY3RXREhRSTZzSnhnaktwa1BycXVoaDRtTQ?oc=5"
       ],
-      "source_count": 20,
-      "status": "Confirmed by 20 sources",
+      "source_count": 24,
+      "status": "Confirmed by 24 sources",
       "lang": "en",
       "country": "UK",
       "target": "",
@@ -1021,8 +1071,10 @@
       "impact": "UK says Iranian state actors likely carried out July cyberattack that disrupted a British company WINK News - Southwest Florida",
       "impact_key": "disrupted",
       "link_ids": [
+        "0543ad0b3407",
         "0da874f93f62",
         "0ecd1b1c01d0",
+        "11b613b8ffcc",
         "2aad31d137cd",
         "33e36d69112e",
         "37b6f6f1b697",
@@ -1031,6 +1083,7 @@
         "5f1e11ea0229",
         "65c92ce95446",
         "82cbe25c3ba8",
+        "83445f89817a",
         "8dd38497e599",
         "8f26de3ebd2a",
         "99fae16c0772",
@@ -1040,7 +1093,8 @@
         "d93fd3cdb91b",
         "e7bf61069084",
         "ead354f2c956",
-        "f1a301da1bcb"
+        "f1a301da1bcb",
+        "f235fb5427ea"
       ]
     },
     {
@@ -1707,29 +1761,6 @@
       "impact_key": "breach",
       "link_ids": [
         "13b333a6b2e1"
-      ]
-    },
-    {
-      "found_at": "09 Dec 2026, 10:09 (Dhaka)",
-      "found_iso": "2026-12-09T04:09:38.866456+00:00",
-      "date": "09 Dec 2026",
-      "title": "Could you be affected by the Australia Post cyber attack? Here's what you need to know",
-      "source": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOemFqYllFdHJTZzJnR3lSZmhQTzFCanc5NFM5eWNsbEtjU2lwX2tiVHNyNXA2TXhmaUN3SUNOUVg5VURPaXgxRUpLbDNHT0ZKRVVLNnVZdlJlcHdudjd0U0tKMHZ5R0RtcUJHOEo0UDJ4RmZnYUZuQm5nNjF2WjVYTHI1c1FCTnhEV1BkQWxDUzAtQlFlM21rRDM3SFU1dXc?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMinwFBVV95cUxOemFqYllFdHJTZzJnR3lSZmhQTzFCanc5NFM5eWNsbEtjU2lwX2tiVHNyNXA2TXhmaUN3SUNOUVg5VURPaXgxRUpLbDNHT0ZKRVVLNnVZdlJlcHdudjd0U0tKMHZ5R0RtcUJHOEo0UDJ4RmZnYUZuQm5nNjF2WjVYTHI1c1FCTnhEV1BkQWxDUzAtQlFlM21rRDM3SFU1dXc?oc=5"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "Australia",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "Could you be affected by the Australia Post cyber attack? Here's what you need to know SBS",
-      "impact_key": "",
-      "link_ids": [
-        "a30709994ce5"
       ]
     },
     {
@@ -3092,29 +3123,6 @@
       ]
     },
     {
-      "found_at": "08 Dec 2026, 21:49 (Dhaka)",
-      "found_iso": "2026-12-08T15:49:21.515177+00:00",
-      "date": "08 Dec 2026",
-      "title": "Japan's PASMO Halts Card-to-Android Migration After Seibu Data Breach Exposes 2.86 Million Users' IDs",
-      "source": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1XWllHSi14dlZYX2N6VDAyT3JtbmMxQjhXbFFsQVlRZ3IzX3hrTXlvaTZzNmlqc3diNmdmMUVKeVNBRTJmRUloM0s3cHR5R1lacVB1T1ZUUFUxX3QzMjBXbnRSWXAzdVNnQzloQ0pWZUwxSnZSLVE?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMidkFVX3lxTE1XWllHSi14dlZYX2N6VDAyT3JtbmMxQjhXbFFsQVlRZ3IzX3hrTXlvaTZzNmlqc3diNmdmMUVKeVNBRTJmRUloM0s3cHR5R1lacVB1T1ZUUFUxX3QzMjBXbnRSWXAzdVNnQzloQ0pWZUwxSnZSLVE?oc=5"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "Japan",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "Japan's PASMO Halts Card-to-Android Migration After Seibu Data Breach Exposes 2.86 Million Users' IDs BigGo Finance",
-      "impact_key": "breach",
-      "link_ids": [
-        "063ebea4f2a1"
-      ]
-    },
-    {
       "found_at": "08 Dec 2026, 20:06 (Dhaka)",
       "found_iso": "2026-12-08T14:06:12.199650+00:00",
       "date": "08 Dec 2026",
@@ -3991,10 +3999,11 @@
       "title": "Cyberattack Halts LG Battery Production Worldwide » News of Kyrgyzstan, Bishkek and Osh - latest events today",
       "source": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPR3dnaU8zWlBIVnFUaXA2VVNYT1ZTQW41QXNmbElCNkota0RDakw4MEhpZFdkUF9lTVJkN2dlRkdCUTdLNWpuSTZUcUFaaU11Y2JWYU9WVU52ZFJkWHZsLXA4QnZqRjh0b1VlX1lPOFRRb1p4bzlxR2hPOFhoZFl3QmpTX2x0cWNLaXd0d2hxaWVvR2M3TjFGOVVLU042U1VMUUZyVDJBdUhFRHFtT2ttUUc1Smladw?oc=5",
       "sources": [
-        "https://news.google.com/rss/articles/CBMitgFBVV95cUxPR3dnaU8zWlBIVnFUaXA2VVNYT1ZTQW41QXNmbElCNkota0RDakw4MEhpZFdkUF9lTVJkN2dlRkdCUTdLNWpuSTZUcUFaaU11Y2JWYU9WVU52ZFJkWHZsLXA4QnZqRjh0b1VlX1lPOFRRb1p4bzlxR2hPOFhoZFl3QmpTX2x0cWNLaXd0d2hxaWVvR2M3TjFGOVVLU042U1VMUUZyVDJBdUhFRHFtT2ttUUc1Smladw?oc=5"
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxPR3dnaU8zWlBIVnFUaXA2VVNYT1ZTQW41QXNmbElCNkota0RDakw4MEhpZFdkUF9lTVJkN2dlRkdCUTdLNWpuSTZUcUFaaU11Y2JWYU9WVU52ZFJkWHZsLXA4QnZqRjh0b1VlX1lPOFRRb1p4bzlxR2hPOFhoZFl3QmpTX2x0cWNLaXd0d2hxaWVvR2M3TjFGOVVLU042U1VMUUZyVDJBdUhFRHFtT2ttUUc1Smladw?oc=5",
+        "https://news.google.com/rss/articles/CBMidkFVX3lxTE1XWllHSi14dlZYX2N6VDAyT3JtbmMxQjhXbFFsQVlRZ3IzX3hrTXlvaTZzNmlqc3diNmdmMUVKeVNBRTJmRUloM0s3cHR5R1lacVB1T1ZUUFUxX3QzMjBXbnRSWXAzdVNnQzloQ0pWZUwxSnZSLVE?oc=5"
       ],
-      "source_count": 1,
-      "status": "Reported",
+      "source_count": 2,
+      "status": "Confirmed by 2 sources",
       "lang": "en",
       "country": "",
       "target": "",
@@ -4004,6 +4013,7 @@
       "impact": "Cyberattack Halts LG Battery Production Worldwide » News of Kyrgyzstan, Bishkek and Osh - latest events today open.kg",
       "impact_key": "",
       "link_ids": [
+        "063ebea4f2a1",
         "e3dd7f57993a"
       ]
     },
@@ -4515,13 +4525,15 @@
       "impact_key": "down",
       "sources": [
         "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRnowSXdHSHNuUUpWLVp0RzZ1cnRjWTJ0UjJNQ25HTjFmQ2trLW5YWEFVMHhWdDFIcUtJU1p0ZUpHdU5fOWFPWXh1Qm90QzVPYi1jME5qLXVHc2JvSGo3aXJMT09kMEJhblRuQlBObk1wemUwdHlVNGFHR0N1eUFyb052V1V1Z3E4?oc=5",
-        "https://news.google.com/rss/articles/CBMihAFBVV95cUxPR2N2MHQ0TENHYWczTGpFY1loc0lVazZzQ05rZWw4WXd2OElwMldhMlJ2ZHNUMndXc3NZRXdBd2E4anJpRlJRdVhsNjFzRXZxZkdFOGpkcXpkb3V3Znh2THoyNkVIaURRMDZwalVWWFAydVgzNk84UGNKN2RMc3dBc1RidFY?oc=5"
+        "https://news.google.com/rss/articles/CBMihAFBVV95cUxPR2N2MHQ0TENHYWczTGpFY1loc0lVazZzQ05rZWw4WXd2OElwMldhMlJ2ZHNUMndXc3NZRXdBd2E4anJpRlJRdVhsNjFzRXZxZkdFOGpkcXpkb3V3Znh2THoyNkVIaURRMDZwalVWWFAydVgzNk84UGNKN2RMc3dBc1RidFY?oc=5",
+        "https://news.google.com/rss/articles/CBMinwFBVV95cUxOemFqYllFdHJTZzJnR3lSZmhQTzFCanc5NFM5eWNsbEtjU2lwX2tiVHNyNXA2TXhmaUN3SUNOUVg5VURPaXgxRUpLbDNHT0ZKRVVLNnVZdlJlcHdudjd0U0tKMHZ5R0RtcUJHOEo0UDJ4RmZnYUZuQm5nNjF2WjVYTHI1c1FCTnhEV1BkQWxDUzAtQlFlM21rRDM3SFU1dXc?oc=5"
       ],
-      "source_count": 2,
-      "status": "Confirmed by 2 sources",
+      "source_count": 3,
+      "status": "Confirmed by 3 sources",
       "link_ids": [
         "3ef8f046eb52",
-        "8bf1d65955d6"
+        "8bf1d65955d6",
+        "a30709994ce5"
       ]
     },
     {
@@ -5358,35 +5370,6 @@
     {
       "found_at": "08 Dec 2026, 13:52 (Dhaka)",
       "found_iso": "2026-12-08T07:52:29.471159+00:00",
-      "date": "08 Dec 2026",
-      "title": "Roche Investigates Claimed Data Breach Involving 169 Gigabytes of Patient Records",
-      "source": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcjRqQl9idlU0OFJiSm44OGplTXJ6dHVpdHV1UkJIWElWLVZMTkc0RGhWb3VyNmxCZ09neEVqZjNOUzZodXE4d0RKaTFXOTJ5TlFKTU45ZHZCYXczVFlXVi1TM2hhOXJiQkxVeWhpRDVqMzlGUVBXcEV4QzhfRE9uVFlQZXNpV1J2ZjIyWXZJclB1NDl2QUpieHRSTHFxa20yS0dRd3JKdXV3SkhrWUE?oc=5",
-      "lang": "en",
-      "country": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "Roche Investigates Claimed Data Breach Involving 169 Gigabytes of Patient Records GeneOnline",
-      "impact_key": "breach",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcjRqQl9idlU0OFJiSm44OGplTXJ6dHVpdHV1UkJIWElWLVZMTkc0RGhWb3VyNmxCZ09neEVqZjNOUzZodXE4d0RKaTFXOTJ5TlFKTU45ZHZCYXczVFlXVi1TM2hhOXJiQkxVeWhpRDVqMzlGUVBXcEV4QzhfRE9uVFlQZXNpV1J2ZjIyWXZJclB1NDl2QUpieHRSTHFxa20yS0dRd3JKdXV3SkhrWUE?oc=5",
-        "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUU9qY2FqV3JJNFo2M3ZWTExPZEU3dDRzZzl0MEZVME1Ndzk5YTVid25nOTNZZUI0dEdvTGJHQm54elBqS3hPV0c4eU9fa3hXZ3BXMmdFQWtDMkQ5ZEJSVzdoWl94TFlRX0Z6Zi1zVFdsLWxwZkJsa1RrNnJMb1lPSGZ4RU5pVFhwYVk2Q0lXUll4TlZUZWR0XzFiQUY5bTkweGc?oc=5",
-        "https://www.cybersecuritydive.com/news/roche-investigates-cyberattack-group-link-ShinyHunters/876535/"
-      ],
-      "source_count": 5,
-      "status": "Confirmed by 5 sources",
-      "link_ids": [
-        "490867fd960c",
-        "7935bf22e837",
-        "832d7e0cf7d3",
-        "897fabb270ac",
-        "af1697be70b5"
-      ]
-    },
-    {
-      "found_at": "08 Dec 2026, 13:52 (Dhaka)",
-      "found_iso": "2026-12-08T07:52:29.471159+00:00",
       "date": "07 Dec 2026",
       "title": "Liberty Mutual investigates data breach after hackers email customers",
       "source": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQU5JREVyVWM1WXNSSkdKQ0t3U1dySzZIRFBWMFRlYXFvU09oVm9ySmRnMUdJcDhpVGIxWlR3VVlieHlrSTZUZ0dQbnVva3FzYXZiWG12UDVmS3dDM2FVRUF2dnZVMHhka2EzQ1JpYThOMlJ5blhDU2lmcjZVMWVTLTMxQ005aU9hNEhUcHhrR19ZMEIydzNJMDZLQTk5elJxbWdUOFdzbXVQb0ZKMERCZkVCc2tVNmhJ?oc=5",
@@ -6068,8 +6051,8 @@
         "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
         "https://news.google.com/rss/articles/CBMirAFBVV95cUxPc2stc0V3c0NVUHlHRUFobmFCd1doQkc1Q085N0pkOVU3YXJsVm5xTUpWb2tWOFVPYXVKb2Q3QnlPZklmWlc1OEZjUGpzWGl2UzdlTEUxeFNzVE9DSXJBSFd2TEFMVm8xcmNVQVdMSGJ2NEloeG9UVF9UMnluWm9jQnJrV1d6U2hvTGlVc0hodXFrcW1BcXp0OFozOGp2Sms0aHVLbmtHVmtuSDda?oc=5"
       ],
-      "source_count": 22,
-      "status": "Confirmed by 22 sources",
+      "source_count": 27,
+      "status": "Confirmed by 27 sources",
       "link_ids": [
         "09242e19580f",
         "155187b630d4",
@@ -6079,18 +6062,23 @@
         "2b641860ecb6",
         "3a0dc4cf2162",
         "3df56d616a35",
+        "490867fd960c",
         "4a8c9c3c79b8",
         "58f646877e93",
         "66390e8eb1fb",
         "78553716b6db",
+        "7935bf22e837",
         "7ee5d9832c87",
+        "832d7e0cf7d3",
         "8890fd1fddaf",
+        "897fabb270ac",
         "9962b6df694e",
         "9fcc55709542",
         "a0a43258f9f8",
         "a4adf45fc6d3",
         "a99b5b08d945",
         "ad3e920a0c58",
+        "af1697be70b5",
         "bf36e13f72d6",
         "ecce79db2c65"
       ]
@@ -8582,6 +8570,7 @@
     "051610b39572": "2026-12-10",
     "0524961c71f6": "2026-12-10",
     "053de5e9cbbe": "2026-12-10",
+    "0543ad0b3407": "2026-12-10",
     "055f8ee36651": "2026-12-10",
     "05685d761f4b": "2026-12-10",
     "05afac9fdf89": "2026-12-10",
@@ -8703,6 +8692,7 @@
     "1177c5fa4982": "2026-12-10",
     "1198953d35b5": "2026-12-10",
     "119a07b857f4": "2026-12-10",
+    "11b613b8ffcc": "2026-12-10",
     "11c2d4a6ca34": "2026-12-10",
     "11e9dbd61117": "2026-12-10",
     "11f0f662faef": "2026-12-10",
@@ -9172,6 +9162,7 @@
     "4353b1955c32": "2026-12-10",
     "4357845e162c": "2026-12-10",
     "43665e7336a5": "2026-12-10",
+    "438fcb1a0ab2": "2026-12-10",
     "43b399d66a77": "2026-12-10",
     "43b5b85ff9ef": "2026-12-10",
     "43d13679d0ee": "2026-12-10",
@@ -9423,6 +9414,7 @@
     "5c89b66aa0e5": "2026-12-10",
     "5ca7e2ac2dad": "2026-12-10",
     "5cb1f8e1cb51": "2026-12-10",
+    "5ccba6d41a23": "2026-12-10",
     "5d1231768246": "2026-12-10",
     "5d210a175d6a": "2026-12-10",
     "5d348122b87a": "2026-12-10",
@@ -9795,6 +9787,7 @@
     "82fe696ec270": "2026-12-10",
     "832d7e0cf7d3": "2026-12-10",
     "832dc96bcb8d": "2026-12-10",
+    "83445f89817a": "2026-12-10",
     "8394f86669c7": "2026-12-10",
     "83efe4a67594": "2026-12-10",
     "83fd9b3f77d6": "2026-12-10",
@@ -9835,6 +9828,7 @@
     "86a2b8e5fa46": "2026-12-10",
     "8723576118b6": "2026-12-10",
     "8735a35e2d46": "2026-12-10",
+    "873ff7e4b420": "2026-12-10",
     "8746780457fd": "2026-12-10",
     "874915ca50af": "2026-12-10",
     "8772b3a27dab": "2026-12-10",
@@ -10538,6 +10532,7 @@
     "cba7368e3f4a": "2026-12-10",
     "cbba06cbf165": "2026-12-10",
     "cbbf5c924e3d": "2026-12-10",
+    "cbc9d8796c46": "2026-12-10",
     "cbd7df5af6fd": "2026-12-10",
     "cbe0e836cd31": "2026-12-10",
     "cbea88d6ba70": "2026-12-10",
@@ -10912,6 +10907,7 @@
     "f1a301da1bcb": "2026-12-10",
     "f1ad34292135": "2026-12-10",
     "f214eac18f5c": "2026-12-10",
+    "f235fb5427ea": "2026-12-10",
     "f24cce9c3a91": "2026-12-10",
     "f2748d6cb4d3": "2026-12-10",
     "f289af08125e": "2026-12-10",
@@ -11065,8 +11061,8 @@
     "ffe27f0a07f2": "2026-12-10",
     "fffaf9a44e9b": "2026-12-10"
   },
-  "last_run": "10 Dec 2026, 00:08 (Dhaka)",
-  "last_new_count": 0,
+  "last_run": "10 Dec 2026, 00:22 (Dhaka)",
+  "last_new_count": 2,
   "runs": [
     "2026-12-08T07:52:29.471159+00:00",
     "2026-12-08T08:01:18.986488+00:00",
@@ -11099,7 +11095,8 @@
     "2026-12-09T16:28:25.718296+00:00",
     "2026-12-09T17:22:43.928958+00:00",
     "2026-12-09T18:06:57.960403+00:00",
-    "2026-12-09T18:08:28.024700+00:00"
+    "2026-12-09T18:08:28.024700+00:00",
+    "2026-12-09T18:22:45.874908+00:00"
   ],
   "feed_stats": {
     "www.bleepingcomputer.com": {
@@ -11158,8 +11155,8 @@
       "error": ""
     },
     "GN government cyberattack": {
-      "items": 65,
-      "new": 0,
+      "items": 69,
+      "new": 2,
       "error": ""
     },
     "GN ministry hacked": {
@@ -11218,7 +11215,7 @@
       "error": ""
     },
     "GN Ukraine government cyberattack": {
-      "items": 21,
+      "items": 22,
       "new": 0,
       "error": ""
     },
@@ -11229,12 +11226,12 @@
     },
     "GN cyberattack": {
       "items": 100,
-      "new": 0,
+      "new": 4,
       "error": ""
     },
     "GN data breach": {
       "items": 100,
-      "new": 0,
+      "new": 2,
       "error": ""
     },
     "GN ransomware attack": {
@@ -11258,7 +11255,7 @@
       "error": ""
     },
     "GN Bangladesh data breach": {
-      "items": 14,
+      "items": 13,
       "new": 0,
       "error": ""
     },
