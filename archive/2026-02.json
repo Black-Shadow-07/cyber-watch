@@ -13,16 +13,17 @@
       "status": "Reported",
       "lang": "en",
       "country": "",
-      "target": "University",
-      "target_key": "University",
+      "target": "",
+      "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Notice of UH Cancer Center cyberattack affecting personal information University of Hawaii System",
+      "impact": "",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "0cea1d193c05"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -41,12 +42,13 @@
       "target_key": "UFP Technologies",
       "group": "",
       "group_key": "",
-      "impact": "UFP Technologies investigating cyberattack that impacted company data Cybersecurity Dive",
+      "impact": "",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "43b399d66a77"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -65,12 +67,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "The Coupang Data Breach: A Timeline Korea Economic Institute of America -",
+      "impact": "",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "31bab6fa200a"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -89,12 +92,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Discord Voluntarily Pushes Mandatory Age Verification Despite Recent Data Breach Electronic Frontier Foundation",
+      "impact": "",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "5ba8bb2530e7"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -113,12 +117,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "South Korea blames Coupang data breach on management failure, not sophisticated attack Reuters",
+      "impact": "",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "ec0bc4ad6a70"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -138,13 +143,14 @@
       "target_key": "Clinics Closed After University",
       "group": "",
       "group_key": "",
-      "impact": "Surgeries Canceled, Clinics Closed After University of Mississippi Medical Center Suffers Ransomware Attack Mississippi Free Press",
+      "impact": "",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "13bd42bc2cfc",
         "f796683d25b4"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -163,12 +169,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "UMMC Shuts Clinics While it Grapples with Ransomware Attack The HIPAA Journal",
+      "impact": "",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "e544158f9955"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -187,12 +194,13 @@
       "target_key": "Local Government Payment Systems",
       "group": "",
       "group_key": "",
-      "impact": "Cyber Attack Disrupts Local Government Payment Systems GovTech",
+      "impact": "",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "94166991c30d"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -211,12 +219,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Leading Japanese semiconductor supplier responding to ransomware attack The Record from Recorded Future News",
+      "impact": "",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "502feab606ed"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -235,12 +244,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "UAE claims it stopped ‘terrorist’ ransomware attack The Record from Recorded Future News",
+      "impact": "",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "a1daf474a64a"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -260,13 +270,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Mississippi health system shuts down clinics statewide after ransomware attack NPR",
+      "impact": "",
       "impact_key": "down",
       "backfill": true,
       "link_ids": [
         "7dab9fc31efa",
         "df358a9159b9"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -285,12 +296,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Dhaka Stream, Bangla Stream Facebook pages hacked The Business Standard",
+      "impact": "",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "96fed4f71c0d"
-      ]
+      ],
+      "attacker": ""
     }
   ]
 }

@@ -384,7 +384,9 @@ def classify_headline(title):
         return ""
     if NOT_NEWS_RE.search(t):
         return ""
-    named = re.search(r"\b[A-Z][\w&.-]+ (?:cyber ?attack|cyber-attack|hack|data breach|ransomware attack)\b", t)
+    named = any(m.group(1).lower() not in {"ai", "major", "massive", "large-scale", "global", "federal", "government", "suspected",
+                                             "new", "big", "next", "the", "a", "an", "any", "future", "possible", "cyber"}
+                for m in re.finditer(r"\b([A-Z][\w&.-]+) (?:cyber ?attack|cyber-attack|hack|data breach|ransomware attack)\b", t))
     if SOFT_NOT_NEWS_RE.search(t) and not (named or SPECIFIC_RE.search(t) or re.search(
             r"\b(?:hacked|breached|confirms?|ransomware attack on|cyber ?attack on)\b|"
             r"\b(?:after|following) (?:a |the )?(?:[\w-]+ ){0,3}(?:cyber\w*|ransomware|hack\w*|data breach)", t, re.I)):
@@ -442,7 +444,7 @@ def translate(text, lang):
 # "Russia hacked cameras"), not the victim. "hit by" after a country means the country was the victim.
 ATTACKER_AFTER_RE = re.compile(
     r"^[\s-]*(?:linked|backed|based|sponsored|affiliated|nexus|speaking|state[- ](?:sponsored|backed|linked|actors?|hackers?|affiliated)|"
-    r"government hackers|hackers?|actors?|groups?|gangs?|threat|apt|spies|spy|behind|"
+    r"government hackers|hackers?|hacktivists?|cyber ?criminals?|actors?|groups?|gangs?|threat|apt|spies|spy|behind|"
     r"launched|launches|hacked|hacks|attacked|attacks|targeted|targets|breached|blamed|accused|used|uses|carried|"
     r"hit(?!\s+by))\b", re.I)
 VICTIM_CUE_RE = re.compile(r"(?:\bon|\bagainst|\bin|\bat|\bof|\btargeting|\btargets?|\bhits?|\bto)\s+(?:the\s+)?$", re.I)
@@ -511,7 +513,12 @@ def pick_target(text):
 # Well-known groups named without the word "group" ("INC ransomware", "Emperador, the hacking group").
 KNOWN_GROUP_RE = re.compile(
     r"\b(LockBit|BlackCat|ALPHV|Cl0p|Clop|Akira|Qilin|RansomHub|Lazarus|Scattered Spider|ShinyHunters|Emperador|"
-    r"Black Basta|Medusa|Rhysida|8Base|Conti|REvil|DragonForce|Everest|APT\d+|INC(?= ransomware))\b")
+    r"Black Basta|Medusa|Rhysida|8Base|Conti|REvil|DragonForce|Everest|APT\d+|INC(?= ransomware)|Handala|"
+    r"Anonymous Sudan|NoName057\(16\)|NoName057|Killnet|Volt Typhoon|Salt Typhoon|Flax Typhoon|Sandworm|Fancy Bear|"
+    r"Cozy Bear|Kimsuky|Andariel|Charming Kitten|MuddyWater|Cyber Av3ngers|CyberAv3ngers|Play(?= ransomware)|"
+    r"Hunters International|SafePay|Interlock|Kraken|Lapsus\$|Scattered Lapsus\$ Hunters|Crimson Collective|"
+    r"SideWinder|SideCopy|Transparent Tribe|Bitter APT|Mysterious Team Bangladesh|Team Insane PK|Indian Cyber Force|"
+    r"Silent Ransom|Embargo|BianLian|Cicada3301|Fog(?= ransomware)|Lynx(?= ransomware)|Sinobi|Warlock)\b")
 
 
 def pick_group(text):
@@ -536,18 +543,53 @@ def impact_word(text):
     return next((w for w in IMPACT_WORDS if re.search(r"\b" + re.escape(w.lower()) + r"(?:s|es|ed|d)?\b", low)), "")
 
 
+def real_summary(title, summary):
+    """The summary without the repeated headline and publisher name.
+
+    Google News summaries are just "<headline> <publisher>", so they hold no extra facts, and the publisher
+    ("The Times of India", "Yahoo News Canada") must never be read as the country of the attack.
+    """
+    t, s = (title or "").strip(), (summary or "").strip()
+    if not s:
+        return ""
+    head = re.sub(r"\W+", " ", t.lower())[:40].strip()
+    if head and re.sub(r"\W+", " ", s.lower()).strip().startswith(head):
+        return ""
+    return s
+
+
+def attacker_country(text):
+    """Country named as the attacker ("Iran-linked", "pro-Russian", "Chinese-speaking hackers"), or ""."""
+    for words, mapping in ((COUNTRIES, None), (list(DEMONYMS), DEMONYMS)):
+        hits = []
+        for w in words:
+            for m in re.finditer(r"\b" + re.escape(w) + r"\b", text):
+                before = text[max(0, m.start() - 12):m.start()].lower()
+                after = text[m.end():m.end() + 30]
+                if ATTACKER_AFTER_RE.match(after) or before.endswith("pro-") or re.search(r"(?:attributed to|blamed on|behind it was)\s+$", before):
+                    hits.append((m.start(), w))
+        if hits:
+            w = sorted(hits)[0][1]
+            name = mapping[w] if mapping else w
+            return CANON.get(name, name)
+    return ""
+
+
 def extract_fields(item):
+    summary = real_summary(item["title"], item["summary"])
     # Money amounts such as "US$80 million" must not be read as the country "US".
-    text = re.sub(r"[A-Z]{0,3}\$\s?\d[\d,.]*", " ", item["title"] + ". " + item["summary"])
+    text = re.sub(r"[A-Z]{0,3}\$\s?\d[\d,.]*", " ", item["title"] + ". " + summary)
+    text = re.sub(r"\bU\.S\.(?:A\.)?", "US", re.sub(r"\bU\.K\.", "UK", text))
     target = pick_target(text)
     group = pick_group(text)
     return {
         "country": pick_country(text),
+        "attacker": attacker_country(text),
         "target": target,
         "target_key": target,
         "group": group,
         "group_key": group,
-        "impact": item["summary"][:300] or item["title"],
+        "impact": summary[:300],
         "impact_key": impact_word(text),
     }
 

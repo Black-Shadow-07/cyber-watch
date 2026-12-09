@@ -17,12 +17,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Luminis Health facilities dealing with a cyberattack Capital Gazette",
+      "impact": "",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "5c755193d4c2"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -43,14 +44,15 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Aesto Health Data Breach Affects 9.5 Million Patients The HIPAA Journal",
+      "impact": "",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "4af4f889e0bf",
         "567a2d889a1d",
         "d2485aafb584"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -69,12 +71,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Mathspace Data Breach Exposes Over 1 Million People SecurityWeek",
+      "impact": "",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "8ce08de07b85"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -93,12 +96,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Veradigm Discloses Third Party Data Breach as Hackers Threaten to Publish Data The HIPAA Journal",
+      "impact": "",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "9717bf3bc3a4"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -117,12 +121,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "DaVita settles ransomware attack lawsuit for $15M HealthExec",
+      "impact": "",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "82ad0eb76f70"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -141,12 +146,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "An AI-Assisted Cyber Attack: Inside a Unit 42 Investigation Unit 42",
+      "impact": "",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "ced73481d526"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -165,12 +171,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Four Chinese Spy Groups Hacked US NGOs and Aerospace Firms With Same Exploit Kit Tech Times",
+      "impact": "",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "e275e9a7636e"
-      ]
+      ],
+      "attacker": "China"
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -184,17 +191,18 @@
       "source_count": 1,
       "status": "Reported",
       "lang": "en",
-      "country": "India",
+      "country": "Germany",
       "target": "",
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "OpenAI accepts thousands of AI agents hacked a German website, says ‘wiki incident’ calls for need for mo The Times of India",
+      "impact": "",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "5a7ff1b57762"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -213,12 +221,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "Oncology firm Novocure says cyberattack exposed US patient records Reuters",
+      "impact": "",
       "impact_key": "exposed",
       "backfill": true,
       "link_ids": [
         "7e54ff51be4e"
-      ]
+      ],
+      "attacker": ""
     },
     {
       "found_at": "09 Dec 2026, 22:38 (Dhaka)",
@@ -237,12 +246,13 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "McKesson confirms data theft in cyberattack involving third-party apps Healthcare Dive",
+      "impact": "",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "fa02c6072974"
-      ]
+      ],
+      "attacker": ""
     }
   ]
 }

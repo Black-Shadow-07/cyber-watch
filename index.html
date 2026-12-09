@@ -20,7 +20,6 @@ header h1{margin:0;font-size:2.6rem;font-weight:900;letter-spacing:.3px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .enter{animation:rise .45s ease both}
 @media (prefers-reduced-motion:reduce){.enter{animation:none}}
-button.on{box-shadow:inset 0 0 0 1px #cfe0ff}
 header p{margin:4px 0 0;color:#dce8f8}
 .hidden{display:none !important}
 .bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0}
@@ -34,6 +33,14 @@ header p{margin:4px 0 0;color:#dce8f8}
 .rpt h3{margin:0 0 10px;font-size:1.1rem;color:var(--ink)}
 .rpt ol{margin:0;padding:6px 18px 6px 34px;line-height:1.75;color:var(--ink)}
 .rpt .num{color:var(--ink);font-weight:700}
+.rpt .cw-h{margin:12px 0 6px;color:#ffc857;font-size:1rem}
+.bd-alert{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;background:var(--card)}
+.bd-alert.lv-red{border-color:#ff5d6c;background:#4a2437}
+.bd-alert.lv-amber{border-color:#ffb36b}
+.bd-alert .bd-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.bd-alert .bd-name{font-size:1.25rem;font-weight:800}
+.bd-alert.lv-red .bd-name{color:#ff8a96}.bd-alert.lv-amber .bd-name{color:#ffb36b}.bd-alert.lv-green .bd-name{color:#9ee6a0}
+.bd-alert ul{margin:8px 0 0;padding-left:20px;line-height:1.7;font-size:.9rem}
 .rpt .cat-kind{color:#7fd1ff;font-weight:700}
 .rpt .cat-country{color:#9be39b;font-weight:700}
 .rpt .cat-org{color:#ffd166;font-weight:700}
@@ -64,12 +71,15 @@ header p{margin:4px 0 0;color:#dce8f8}
 .grp-head{margin:20px 0 10px;padding:6px 0;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}
 .grp-head span{color:var(--muted);font-weight:400}
 .rpt-bar{margin-bottom:14px}
+.search-bar{margin:0 0 12px}
+.search-bar input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.search-bar input::placeholder{color:var(--muted)}
 .pager button.on{background:var(--active);border-color:#7fa2d6;color:var(--ink);font-weight:700;box-shadow:none}
 .pager button:disabled{opacity:.3;cursor:default}
 .bar button{width:100%}
 button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s}
 button:hover{background:var(--hover);border-color:#7fa2d6}
-button.on{background:var(--active);border-color:#7fa2d6}
+button.on{background:var(--active);border-color:#7fa2d6;box-shadow:inset 0 0 0 1px #cfe0ff}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0 20px}
 .stats div{background:var(--card);border-radius:12px;padding:14px 16px}
 .stats small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
@@ -97,7 +107,7 @@ th{width:160px;background:var(--label);color:#f4f7fc;font-weight:600}
 tr:last-child th,tr:last-child td{border-bottom:none}
 .tag{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:999px;color:#fff;font-weight:600}
 .verified{background:#2e8a45}
-.claimed{background:#a06a00}
+.claimed{background:#a06a00;color:#fff}
 .reported{background:#2a6fb8}
 .nothing{margin-top:14px;padding:24px 16px;text-align:center;color:var(--muted);font-weight:600;background:var(--card);border-radius:12px}
 a{color:#cfe0ff;word-break:break-all}
@@ -168,7 +178,6 @@ a{color:#cfe0ff;word-break:break-all}
 .dsh-list .t{color:var(--muted);font-size:.8rem}
 .dsh-list a{color:var(--ink);text-decoration:none}
 .dsh-list a:hover{text-decoration:underline}
-.dsh-notify summary{cursor:pointer;font-size:1rem;font-weight:600;margin-bottom:8px}
 .dsh-table{width:100%;font-size:.9rem;margin-top:10px}
 .dsh-table th,.dsh-table td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
 @media(max-width:620px){.dsh-grid{grid-template-columns:1fr}.dsh-notify{order:-1}.dsh-box{height:240px}}
@@ -272,16 +281,18 @@ a{color:#cfe0ff;word-break:break-all}
 <button class="rpt-sub" data-m="weekly">Weekly Summary</button>
 <button class="rpt-sub" data-m="monthly">Monthly Summary</button>
 <button class="rpt-sub" data-m="dashboard">Dashboard</button>
+<button class="rpt-sub" data-m="warnings">Warnings</button>
 </div>
 <div class="bar noshot hidden" id="xyzBar">
 <button class="sub-btn" data-grp="xyz" data-sub="bd">Bangladesh</button>
 <button class="sub-btn" data-grp="xyz" data-sub="in">India</button>
 <button class="sub-btn" data-grp="xyz" data-sub="mm">Myanmar</button>
 </div>
+<div class="search-bar noshot hidden" id="searchBar"><input id="q" type="search" placeholder="Search: title, country, target, group" aria-label="Search news"></div>
 <div class="plabel" id="statsLabel"></div>
 <div class="stats" id="stats">
 <div class="s-total"><small>Total incidents</small><b id="sTotal">—</b></div>
-<div class="s-attacks"><small>Total attacks</small><b id="sAttacks">—</b></div>
+<div class="s-attacks"><small>Confirmed by 2+ sources</small><b id="sAttacks">—</b></div>
 </div>
 
 <div id="reports"></div>
@@ -311,14 +322,14 @@ let numBlock = 0; // which block of 5 page numbers is showing; moves with the ar
 function pagerHtml(total, size){
   const pages = Math.ceil(total / size);
   if (pages <= 1) return '';
-  const blocks = Math.ceil(pages / 5);
-  numBlock = Math.max(0, Math.min(numBlock, blocks - 1));
+  curPage = Math.min(Math.max(1, curPage), pages);
+  // ‹ and › go to the previous and next page; the numbers follow in blocks of 5.
+  numBlock = Math.floor((curPage - 1) / 5);
   const from = numBlock * 5 + 1;
   const to = Math.min(pages, from + 4);
-  // Right arrow moves forward to the next block (6-10), left arrow moves back (1-5).
-  let b = `<button class="pg-nav" data-dir="-1" aria-label="Previous numbers"${numBlock === 0 ? ' disabled' : ''}>&#8249;</button>`;
+  let b = `<button class="pg-nav" data-dir="-1" aria-label="Previous page"${curPage <= 1 ? ' disabled' : ''}>&#8249;</button>`;
   for (let i = from; i <= to; i++) b += `<button class="pg${i === curPage ? ' on' : ''}" data-p="${i}">${i}</button>`;
-  b += `<button class="pg-nav" data-dir="1" aria-label="Next numbers"${numBlock >= blocks - 1 ? ' disabled' : ''}>&#8250;</button>`;
+  b += `<button class="pg-nav" data-dir="1" aria-label="Next page"${curPage >= pages ? ' disabled' : ''}>&#8250;</button>`;
   return `<div class="pager">${b}</div>`;
 }
 function pageSlice(items, size){
@@ -341,12 +352,6 @@ function statusClass(st){
   const s = (st || '').split(' by ')[0];
   return {Confirmed:'verified', Verified:'verified', Claimed:'claimed', Reported:'reported'}[s] || 'reported';
 }
-function topOf(list){
-  const c = {};
-  list.forEach(v => { if (v) c[v] = (c[v] || 0) + 1; });
-  const best = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
-  return best ? best[0] : '—';
-}
 // Plain dates like "03 Dec 2026" are Dhaka dates; parse as UTC midnight so the day does not shift.
 function whenOf(i){
   // Backfilled news without a publish date is not placed in any week or month.
@@ -366,23 +371,6 @@ function weekKey(ms){
   return dt.toISOString().slice(0, 10);
 }
 function monthKey(ms){ return dhakaYMD(ms).slice(0, 7); }
-function groupBy(list, keyFn){
-  const m = new Map();
-  list.forEach(i => {
-    const ms = whenOf(i);
-    if (!ms) return;
-    const k = keyFn(ms);
-    if (!m.has(k)) m.set(k, []);
-    m.get(k).push(i);
-  });
-  return [...m.entries()].sort((a, b) => b[0].localeCompare(a[0]));
-}
-function weekLabel(key){
-  return 'Week of ' + new Date(Date.parse(key + 'T00:00:00Z')).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
-}
-function monthLabel(key){
-  return new Date(Date.parse(key + '-01T00:00:00Z')).toLocaleDateString('en-GB', {month:'long', year:'numeric', timeZone:'UTC'});
-}
 
 // Short words coloured inside the impact text (all matches, whole words, case-insensitive).
 const IMPACT_HINTS = ['FBI','warning','warns','hackers','hacker','artificial intelligence','AI','cyberattacks','cyberattack','attacks','attack','ransomware','breach','breached','offline','leak','leaked','exposed','DDoS','defaced','wiped','espionage'];
@@ -420,28 +408,18 @@ function markMulti(text, groups){
   }
   return out + esc(t.slice(last));
 }
-function markAll(text, keys, cls){
-  const t = String(text ?? '');
-  const list = [...new Set(keys.filter(Boolean))].sort((a, b) => b.length - a.length);
-  if (!list.length) return esc(t);
-  const re = new RegExp('\\b(?:' + list.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi');
-  let out = '', last = 0, m;
-  while ((m = re.exec(t))) {
-    out += esc(t.slice(last, m.index)) + `<span class="k ${cls}">${esc(m[0])}</span>`;
-    last = m.index + m[0].length;
-  }
-  return out + esc(t.slice(last));
-}
 const NC = '<span class="nc">Not confirmed</span>';
 // Up to 3 source links per incident, one per line. Older items have a single "source".
 function srcList(i){
   const list = Array.isArray(i.sources) && i.sources.length ? i.sources : (i.source ? [i.source] : []);
   return list.filter(Boolean).slice(0, 3);
 }
+// Stable key of a card: its first link (or title). Positions in the list change when new data arrives.
+const keyOfCard = i => (i.source || '') + '|' + (i.title || '');
 function card(i, selectable){
   if (selectable) {
-    const idx = all.indexOf(i);
-    return `<div class="cell" data-sel="${idx}">` + cardInner(i) + `<label class="sel-row"><input type="checkbox" class="sel-cb" data-sel="${idx}"><span class="sel-box"></span><span class="sel-label">Select</span></label></div>`;
+    const key = esc(keyOfCard(i));
+    return `<div class="cell" data-sel="${key}">` + cardInner(i) + `<label class="sel-row"><input type="checkbox" class="sel-cb" data-sel="${key}"><span class="sel-box"></span><span class="sel-label">Select</span></label></div>`;
   }
   return `<div class="cell">` + cardInner(i) + `</div>`;
 }
@@ -451,10 +429,11 @@ function cardInner(i){
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
 <tr><th>Date</th><td>${i.date ? esc(i.date) : '<span class="nc">Date not confirmed</span>'}${i.backfill ? `<span class="collected">Added by backfill${i.found_iso ? ' on ' + esc(fmtYMD(dhakaYMD(Date.parse(i.found_iso)))) : ''}</span>` : (i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '')}</td></tr>
-${i.orig_title ? `<tr><th>Headline</th><td>${esc(i.title)}</td></tr><tr><th>Original headline</th><td>${esc(i.orig_title)}<span class="collected">${esc((i.lang || '').toUpperCase())}</span></td></tr>` : ''}
+<tr><th>Headline</th><td>${markMulti(i.title, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact']])}</td></tr>
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
+${i.attacker ? `<tr><th>Attacker (claimed)</th><td><span class="k k-actor">${esc(i.attacker)}</span></td></tr>` : ''}
 <tr><th>Loss / impact</th><td>${markMulti(i.impact, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact']]) || NC}</td></tr>
 <tr><th>Source</th><td>${srcList(i).length ? srcList(i).map((u, k) => `<div style="margin:0 0 10px">${k + 1}. <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(srcLabel(u))}</a></div>`).join('') : '—'}</td></tr>
 </table>
@@ -471,9 +450,11 @@ function textOf(i){
   return [
     `*Cyber Watch*`,
     `*Date:* ${i.date || i.found_at}`,
+    `*Headline:* ${i.title || '—'}`,
     `*Country:* ${i.country || '—'}`,
     `*Target:* ${i.target || '—'}`,
     `*Hacked by:* ${i.group || '—'}`,
+    ...(i.attacker ? [`*Attacker (claimed):* ${i.attacker}`] : []),
     `*Loss / impact:* ${i.impact || '—'}`,
     `*Status:* ${i.status || 'Reported'}`,
     `*Source:*\n${srcList(i).join('\n') || '—'}`
@@ -481,6 +462,7 @@ function textOf(i){
 }
 
 let all = [];
+let advisories = []; // warnings from authorities (FBI, CISA, NCSC, CERT-In, BGD e-GOV CIRT, ...); never counted as incidents
 let view = 'daily';      // daily | weekly | monthly | all | predict
 let dailyMode = 'latest'; // latest | live  (Daily only)
 
@@ -499,13 +481,6 @@ function monthEnd(firstYmd){
   d.setUTCDate(0);
   return d.toISOString().slice(0, 10);
 }
-function periodOfGroup(key, isWeek){
-  const today = dhakaYMD(Date.now());
-  let start = isWeek ? key : key + '-01';
-  let end = isWeek ? ymdAdd(key, 6) : monthEnd(start);
-  if (end > today) end = today;
-  return `${fmtYMD(start)} – ${fmtYMD(end)}`;
-}
 function periodOfItems(items){
   const days = items.map(i => whenOf(i)).filter(Boolean).map(dhakaYMD).sort();
   if (!days.length) return '—';
@@ -513,7 +488,7 @@ function periodOfItems(items){
 }
 function statsFor(items, period){
   document.getElementById('sTotal').textContent = items.length;
-  document.getElementById('sAttacks').textContent = items.length;
+  document.getElementById('sAttacks').textContent = items.filter(i => statusClass(i.status) === 'verified').length;
   // The time range shows on the line above the boxes.
   // Month names and the dash get their own colours.
   const styled = esc(period || '').replace(/([A-Za-z]{3})/g, '<span class="pm">$1</span>').replace('–', '<span class="pd">–</span>');
@@ -528,7 +503,7 @@ function cardWithCopy(i, idx){
 }
 document.getElementById('reports').addEventListener('click', e => {
   const nav = e.target.closest('.pg-nav');
-  if (nav) { numBlock += Number(nav.dataset.dir); render(); return; }
+  if (nav) { curPage = Math.max(1, curPage + Number(nav.dataset.dir)); render(); return; }
   const pg = e.target.closest('.pg');
   if (!pg) return;
   curPage = Number(pg.dataset.p);
@@ -592,20 +567,15 @@ function renderDaily(){
     statsFor(liveItems, period);
     const emptyLive = 'No news found between ' + fmtDhakaTime(liveStart) + ' and ' + fmtDhakaTime(liveEnd);
     document.getElementById('reports').innerHTML = dailyItems.length ? dailyItems.map(cardWithCopy).join('') : `<div class="nothing">${emptyLive}</div>`;
-    return dailyItems.length ? dailyItems.map(textOf).join('\n\n') : emptyLive;
+    return;
   }
   // Latest: the 3 newest incidents, whatever their date. Total boxes show all of today's incidents.
   const todays = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today);
   dailyItems = all.slice(0, 3);
   statsFor(todays, fmtYMD(today));
   document.getElementById('reports').innerHTML = dailyItems.length ? dailyItems.map(cardWithCopy).join('') : nothing();
-  return dailyItems.length ? dailyItems.map(textOf).join('\n\n') : 'Nothing found';
 }
 
-function renderGroups(isWeek){
-  // Weekly and Monthly show all incidents in pages of 8 (5 on phones), numbered below the list.
-  return renderAll();
-}
 
 function renderAll(){
   const items = all;
@@ -625,6 +595,8 @@ function renderAll(){
     shown = items;
     period = periodOfItems(items);
   }
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  if (q) shown = shown.filter(i => [i.title, i.country, i.target, i.group, i.attacker, i.impact].join(' ').toLowerCase().includes(q));
   statsFor(shown, period);
 
   const grouped = view === 'weekly' || view === 'monthly';
@@ -637,10 +609,10 @@ function renderAll(){
     return `${fmtYMD(k + '-01')} – ${fmtYMD(last)}`;
   };
   const counts = {};
-  if (grouped) items.forEach(i => { const k = keyOf(i); counts[k] = (counts[k] || 0) + 1; });
+  if (grouped) shown.forEach(i => { const k = keyOf(i); counts[k] = (counts[k] || 0) + 1; });
 
   const size = pageSize();
-  const page = pageSlice(items, size);
+  const page = pageSlice(shown, size);
   let html = '', prev = null;
   page.forEach(i => {
     if (grouped){
@@ -652,12 +624,10 @@ function renderAll(){
     }
     html += card(i, true);
   });
-  document.getElementById('reports').innerHTML = (page.length ? html : nothing()) + pagerHtml(items.length, size);
+  document.getElementById('reports').innerHTML = (page.length ? html : nothing()) + pagerHtml(shown.length, size);
   updateSelFloat();
-  pageCopyText = page.length ? page.map(textOf).join('\n\n') : 'Nothing found';
   pageItems = page;
-  viewItems = items;
-  return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
+  viewItems = shown;
 }
 
 let xyzSub = 'bd'; // active Country Watch sub-button: bd, in or mm
@@ -673,8 +643,6 @@ function setActive(){
   document.getElementById('btnLive').classList.toggle('on', dailyMode === 'live');
 }
 
-let copyText = '';
-let pageCopyText = '';
 let runs = [];              // times (ms) of the automatic collection runs, oldest first
 let lastNewCount = 0;       // items found in the latest collector run (from data.json)
 let liveStart = 0, liveEnd = 0; // Live window: 1 hour before the Live click, up to the click
@@ -694,11 +662,7 @@ function kindOf(i){
   if (/\bai\b/.test(t)) return 'AI-assisted attack';
   return 'Other cyberattack';
 }
-function topN(values, n){
-  const c = {};
-  values.forEach(v => { if (v) c[v] = (c[v] || 0) + 1; });
-  return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n);
-}
+function topN(values, n){ return dshTally(values).slice(0, n); }
 function listOf(pairs){
   return pairs.length ? pairs.map(([k, c]) => `${k} (${c})`).join(', ') : 'Not confirmed';
 }
@@ -722,15 +686,41 @@ function reportLines(items, mode){
   const targets = topN(items.map(i => cleanTarget(i.target)).filter(t => GOV_TARGET.test(t)), 5);
   const countries = topN(items.map(i => i.country), 5);
   return [
-    `Total attacks this month: ${total}`,
+    `Total incidents this month: ${total}`,
     `Most common types: ${listOf(kinds)}`,
     `Most targeted institutions: ${listOf(targets)}`,
     `Most affected countries: ${listOf(countries)}`,
     `Groups carrying out attacks: ${listOf(groups)}`
   ];
 }
+// ---------- Warnings: advisories from authorities, Bangladesh first ----------
+function advLine(a){
+  const url = /^https?:\/\//.test(a.source || '') ? a.source : '';
+  const title = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>` : esc(a.title);
+  return `<li><span class="rc0">${esc(a.date || '')}</span> · <span class="rc1">${esc(a.issuer || 'Other')}</span> · ${title}</li>`;
+}
+function renderWarnings(){
+  reportBarOn('warnings');
+  document.getElementById('stats').classList.add('hidden');
+  document.getElementById('statsLabel').classList.add('hidden');
+  const bd = advisories.filter(a => a.bangladesh);
+  const rest = advisories.filter(a => !a.bangladesh);
+  rptText = ['*Cyber Watch — Warnings*', ...advisories.map(a => `- ${a.date} | ${a.issuer} | ${a.title}${a.source ? ' | ' + a.source : ''}`)].join('\n');
+  document.getElementById('reports').innerHTML = `
+<section class="report rpt" id="rptBox">
+<h3>Warnings and advisories</h3>
+<p class="dsh-note" style="margin:0 0 10px">Warnings from authorities such as FBI, CISA, NCSC, CERT-In and BGD e-GOV CIRT. They are not counted as incidents.</p>
+<h4 class="cw-h">Bangladesh</h4>
+<ol>${bd.length ? bd.map(advLine).join('') : '<li>No warning for Bangladesh yet.</li>'}</ol>
+<h4 class="cw-h">All countries (${rest.length})</h4>
+<ol>${rest.length ? rest.slice(0, 60).map(advLine).join('') : '<li>No warnings yet.</li>'}</ol>
+</section>
+<div class="foot card-foot"><button class="rpt-text">Text</button></div>`;
+}
+
 function renderReport(){
   if (reportMode === 'dashboard') { renderDashboard(); return; }
+  if (reportMode === 'warnings') { renderWarnings(); return; }
   const now = Date.now();
   const today = dhakaYMD(now);
   let items, period, title;
@@ -756,7 +746,7 @@ function renderReport(){
     : /^Groups/.test(l) ? 'group' : null;
   const fmtLine = l => {
     // "Total incidents" and "Total attacks" numbers use the same colours as the boxes above.
-    const tot = /^Total incidents/.test(l) ? 'tot-inc' : /^Total attacks/.test(l) ? 'tot-att' : null;
+    const tot = /^Total incidents/.test(l) ? 'tot-inc' : null;
     if (tot) { const j = l.indexOf(': '); return esc(l.slice(0, j + 2)) + `<span class="${tot}">${esc(l.slice(j + 2))}</span>`; }
     const c = catOf(l), i = l.indexOf(': ');
     // Each comma-separated item in a list line gets its own colour, cycling through 8 colours,
@@ -787,7 +777,7 @@ const DSH_SEGMENTS = [
   ['Government', 'Police & intelligence', /police|intelligence|security service|\bcia\b|\bfbi\b|\bmi5\b|interpol/i],
   ['Government', 'Parliament & elections', /parliament|senate|election|electoral|congress/i],
   ['Government', 'Tax & customs', /\btax\b|revenue|customs|treasury/i],
-  ['Public Sector', 'Hospitals & healthcare', /hospital|health|medical|pharma|patient|clinic/i],
+  ['Public Sector', 'Hospitals & healthcare', /\bhospitals?\b|\bhealth(?:care)?\b|\bmedical\b|\bpharma\w*|\bpatients?\b|\bclinics?\b/i],
   ['Public Sector', 'Public offices & councils', /council|municipal|city hall|local government|public administration/i],
   ['Public Sector', 'Universities & schools', /university|school|college|education|student/i],
   ['Public Sector', 'Transport (airports, rail, ports)', /airport|airline|railway|\brail\b|port authority|transport|shipping|logistics/i],
@@ -795,10 +785,10 @@ const DSH_SEGMENTS = [
   ['Public Sector', 'Public broadcasters & media', /broadcaster|public broadcast|news agency|radio|television/i],
   ['Banking', 'Core banking & databases', /core banking|database|customer records/i],
   ['Banking', 'Payment systems & cards', /payment|card network|\bvisa\b|mastercard|swift|shifts/i],
-  ['Banking', 'ATMs', /\batm/i],
+  ['Banking', 'ATMs', /\batms?\b/i],
   ['Banking', 'Fintech & mobile wallets', /fintech|wallet|mobile money|neobank|crypto/i],
-  ['Banking', 'Stock exchanges & insurance', /stock exchange|securities|insurance|exchange\b/i],
-  ['Banking', 'Banks (general)', /bank|banking|financial/i],
+  ['Banking', 'Stock exchanges & insurance', /stock exchange|\bsecurities\b|\binsur(?:ance|er)\b|\bcrypto exchange\b/i],
+  ['Banking', 'Banks (general)', /\bbanks?\b|\bbanking\b|\bfinancial\b/i],
   ['Commercial', 'Shopping malls & retail', /retail|shopping mall|\bmall\b|supermarket|\bstore\b|\bshop\b/i],
   ['Commercial', 'E-commerce & delivery', /e-?commerce|shopify|online store|delivery app|food delivery/i],
   ['Tech & Telecom', 'Telecom & ISPs', /telecom|\bisp\b|mobile operator|carrier/i],
@@ -809,7 +799,7 @@ const DSH_MAIN_COLORS = { 'Government': '#ff8fa3', 'Public Sector': '#ffc857', '
 const DSH_SERIOUS_SECTORS = ['Government', 'Banking'];
 const DSH_LEVELS = ['LOW', 'GUARDED', 'ELEVATED', 'RED ALERT'];
 const dsh = { pie: 'weekly', timeline: 'weekly', country: 'weekly', ind: 'weekly', status: 'monthly' };
-const DSH_STATUS_COLORS = { Confirmed: '#9ee6a0', Claimed: '#ff8fa3', Reported: '#7fd1ff', Total: '#ffc857' };
+const DSH_STATUS_COLORS = { Confirmed: '#9ee6a0', Claimed: '#ffc857', Reported: '#7fd1ff', Total: '#c9a7ff' };
 const dshCharts = {};
 let dshNotifyOpen = false;
 let dshShowOlder = false;
@@ -855,16 +845,7 @@ function dshMonthRange(ym){
 }
 // Items for the current view: live data, or live plus loaded archive months. Backfill items follow the switch.
 function dshBase(){
-  const live = all.filter(i => dshBackfillOn || !i.backfill);
-  if (dshPeriod === 'live') return live;
-  const seen = new Set(), out = [];
-  [...live, ...Object.values(dshArchive).flat()].forEach(i => {
-    if (!dshBackfillOn && i.backfill) return;
-    const k = (i.source || '') + '|' + (i.title || '');
-    if (seen.has(k)) return;
-    seen.add(k); out.push(i);
-  });
-  return out;
+  return dshPeriod === 'live' ? all.filter(i => dshBackfillOn || !i.backfill) : dshYearPool();
 }
 // Live sections follow their Weekly/Monthly toggle; an archived month means the whole month.
 function dshWithin(i, mode){
@@ -880,8 +861,11 @@ async function dshLoadMonth(ym){
   } catch (e) { dshArchive[ym] = []; }
 }
 async function dshLoadYear(ym){
-  const y = ym.slice(0, 4);
-  await Promise.all(Array.from({ length: 12 }, (_, k) => dshLoadMonth(`${y}-${String(k + 1).padStart(2, '0')}`)));
+  const y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
+  // The whole year, plus the months before it that the "last 12 months" timeline reaches.
+  const months = Array.from({ length: 12 }, (_, k) => `${y}-${String(k + 1).padStart(2, '0')}`);
+  for (let k = m; k < 12; k++) months.push(`${y - 1}-${String(k + 1).padStart(2, '0')}`);
+  await Promise.all(months.map(dshLoadMonth));
 }
 function dshPeriodLabel(mode){
   if (dshPeriod !== 'live'){
@@ -959,10 +943,32 @@ function dshTally(values){
   return Object.entries(c).sort((a, b) => b[1] - a[1]);
 }
 
+// Bangladesh alert: last 7 days of Bangladesh incidents and Bangladesh warnings.
+// RED: an attack on government, banks or mobile money, telecom, power, ports or citizens' ID data.
+// AMBER: any other Bangladesh incident, or a Bangladesh warning. GREEN: nothing in 7 days.
+const BD_CRITICAL = /government|ministry|\bgov\.bd\b|police|army|navy|air force|election|bank|bkash|nagad|rocket|sonali|telecom|teletalk|grameenphone|robi|banglalink|power|electric|grid|gas|port|airport|\bnid\b|national id|passport|birth registration|citizen/i;
+function bdAlertHtml(){
+  const weekAgo = Date.now() - DSH_WEEK_MS;
+  const recent = i => (whenOf(i) || foundMs(i)) >= weekAgo;  // by publish date
+  const inc = all.filter(i => bellIsBD(i) && recent(i));
+  const adv = advisories.filter(a => a.bangladesh && recent(a));
+  const critical = inc.filter(i => BD_CRITICAL.test([i.title, i.target].join(' ')));
+  const lv = critical.length ? 'red' : (inc.length || adv.length) ? 'amber' : 'green';
+  const name = { red: 'RED ALERT', amber: 'WATCH', green: 'CLEAR' }[lv];
+  const why = lv === 'red' ? 'Attack on critical services in Bangladesh in the last 7 days.'
+    : lv === 'amber' ? 'Bangladesh incident or warning in the last 7 days.' : 'No Bangladesh incident or warning in the last 7 days.';
+  const rows = [...critical, ...inc.filter(i => !critical.includes(i))].slice(0, 6).map(i =>
+    `<li><span class="dc-date">${esc(i.date || '')}</span> · ${esc(i.title)}</li>`).concat(adv.slice(0, 4).map(a =>
+    `<li><span class="dc-date">${esc(a.date || '')}</span> · <span class="dc-sector">${esc(a.issuer)}</span> warning · ${esc(a.title)}</li>`));
+  return `<section class="bd-alert lv-${lv}"><div class="bd-head"><span class="dsh-threat-label">BANGLADESH ALERT</span><span class="bd-name">${name}</span></div>
+  <div class="dsh-threat-meta">${why} Incidents: <span class="dc-num">${inc.length}</span> · Critical: <span class="dc-num">${critical.length}</span> · Warnings: <span class="dc-num">${adv.length}</span></div>
+  ${rows.length ? `<ul>${rows.join('')}</ul>` : ''}</section>`;
+}
+
 // Threat level from the last 24 hours of the three countries' serious incidents
 function dshThreatHtml(threeCountry){
   const now = Date.now();
-  const day = threeCountry.filter(i => { const t = whenOf(i); return t && now - t <= DSH_DAY_MS; });
+  const day = threeCountry.filter(i => { const t = foundMs(i) || whenOf(i); return t && now - t <= DSH_DAY_MS; });
   const serious = day.filter(dshIsSerious);
   const level = serious.length >= 5 ? 4 : serious.length >= 2 ? 3 : serious.length === 1 ? 2 : 1;
   const sector = dshTop(dshTally(day.map(dshIndustry)));
@@ -978,19 +984,13 @@ function dshThreatHtml(threeCountry){
 </section>`;
 }
 
-function dshRow(i, unread){
-  const url = /^https?:\/\//.test(i.source || '') ? i.source : '';
-  const title = esc(i.title || '(no title)');
-  return `<li class="${unread ? 'new' : ''}"><div class="t">${esc(i.date || i.found_at || '')} · ${esc(i.country)}</div>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${title}</a>` : title}</li>`;
-}
 
 // All news for the year: live data plus every loaded archive month, with the backfill switch applied.
 function dshYearPool(){
-  const live = all.filter(i => dshBackfillOn || !i.backfill);
   const seen = new Set(), out = [];
-  [...live, ...Object.values(dshArchive).flat()].forEach(i => {
+  [...all, ...Object.values(dshArchive).flat()].forEach(i => {
     if (!dshBackfillOn && i.backfill) return;
-    const k = (i.source || '') + '|' + (i.title || '');
+    const k = keyOfCard(i);
     if (seen.has(k)) return;
     seen.add(k); out.push(i);
   });
@@ -1028,7 +1028,9 @@ function dshSection(key){
   }
   if (key === 'timeline'){
     const b = dshBuckets(dsh.timeline);
-    const counts = b.map(x => three.filter(x.test).length);
+    // Months older than the live 90 days come from the archive, so the 12-month view uses the year pool.
+    const pool = dsh.timeline === 'monthly' ? dshYearPool().filter(i => DSH_COUNTRIES.includes(i.country)) : three;
+    const counts = b.map(x => pool.filter(x.test).length);
     const tl = dsh.timeline === 'monthly' ? (dshPeriod === 'live' ? 'last 12 months' : dshPeriod.slice(0, 4) + ' by month') : (dshPeriod === 'live' ? 'last 8 weeks' : dshMonthName(dshPeriod) + ' by week');
     const title = 'Attack timeline · <span class="dc-month">' + tl + '</span>';
     if (!counts.some(Boolean)) return { title, body: '<div class="dsh-empty">No attacks in this range.</div>', canvas: null };
@@ -1110,10 +1112,10 @@ function renderDashboard(){
   // Notifications: all countries, last 7 days, same colours and layout as the site bell
   const unreadSet = new Set(bellNew());
   const unread = unreadSet.size;
-  const weekAgo = Date.now() - 7 * DSH_WEEK_MS;
+  const weekAgo = Date.now() - DSH_WEEK_MS;
   const feed = all.filter(i => foundMs(i) >= weekAgo).sort((x, y) => foundMs(y) - foundMs(x));
   const bdFeed = feed.filter(bellIsBD);
-  const feedHtml = feed.length ? feed.slice(0, 100).map(bellLine).join('') : '<div class="bn-empty">No news in the last 7 days.</div>';
+  const feedHtml = feed.length ? feed.slice(0, 100).map(bellLine).join('') + (feed.length > 100 ? `<div class="bn-empty">Showing the latest 100 of ${feed.length}.</div>` : '') : '<div class="bn-empty">No news in the last 7 days.</div>';
   const bdHtml = bdFeed.length ? bdFeed.slice(0, 10).map(bellLine).join('') : '<div class="bn-empty">Nothing recent about Bangladesh.</div>';
   const notifyBody = `<h4>Latest (last 7 days)</h4>${feedHtml}<h4>Bangladesh</h4>${bdHtml}<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${unread}</b></span></div>`;
 
@@ -1122,6 +1124,7 @@ function renderDashboard(){
   document.getElementById('reports').innerHTML = `
 <section class="report rpt dsh" id="dashboard">
 <h3>Dashboard — Bangladesh, India, Myanmar</h3>
+${bdAlertHtml()}
 ${dshThreatHtml(threeCountry)}
 ${dshPickerHtml()}
 <div class="dsh-grid">
@@ -1138,7 +1141,7 @@ ${dshPickerHtml()}
 </section>`;
   ['pie', 'timeline', 'country', 'ind', 'status'].forEach(dshDraw);
   // The yearly status count needs the whole current year, so load it once and redraw that section
-  dshLoadYear(dhakaYMD(Date.now()).slice(0, 7)).then(() => dshDraw('status'));
+  dshLoadYear(dhakaYMD(Date.now()).slice(0, 7)).then(() => { dshDraw('status'); dshDraw('timeline'); });
   window.scrollTo(0, scrollY);
 }
 
@@ -1193,8 +1196,11 @@ document.getElementById('reports').addEventListener('toggle', e => {
 
 // ---- Country Watch: per-country Analysis and Prediction, built from the stored cards ----
 const CW_COUNTRIES = {bd: 'Bangladesh', in: 'India', mm: 'Myanmar'};
-function cwAgeDays(i){ const t = Date.parse(i.found_iso); return isNaN(t) ? 9999 : (Date.now() - t) / 86400000; }
-function cwTally(arr){ const c = {}; arr.forEach(v => { if (v) c[v] = (c[v] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]); }
+// Same periods as the rest of the site: publish date, week from Sunday, calendar month.
+function cwAgeDays(i){ const t = whenOf(i); return t ? (Date.now() - t) / 86400000 : 9999; }
+const cwThisWeek = i => whenOf(i) && weekKey(whenOf(i)) === weekKey(Date.now());
+const cwThisMonth = i => whenOf(i) && monthKey(whenOf(i)) === monthKey(Date.now());
+const cwTally = arr => dshTally(arr);
 function cwTargetType(t){
   const s = (t || '').toLowerCase();
   if (/ministry|department|army|navy|police|parliament|senate|government|agency|authority|defen/.test(s)) return 'Government';
@@ -1217,8 +1223,8 @@ function cwPlace(name, i){
 function cwText(key){
   const name = CW_COUNTRIES[key];
   const list = all.filter(i => i.country === name);
-  const week = list.filter(i => cwAgeDays(i) <= 7).length;
-  const month = list.filter(i => cwAgeDays(i) <= 30).length;
+  const week = list.filter(cwThisWeek).length;
+  const month = list.filter(cwThisMonth).length;
   const groups = cwTally(list.map(i => i.group)).slice(0, 3).map(g => `${g[0]} (${g[1]})`).join(', ') || 'Not confirmed';
   const types = cwTally(list.filter(i => i.target).map(i => cwTargetType(i.target))).map(t => `${t[0]} (${t[1]}) - ${CW_MOTIVE[t[0]]}`).join('; ') || 'Not confirmed';
   const rows = list.slice().sort((a, b) => cwAgeDays(a) - cwAgeDays(b)).slice(0, 20).map(i => {
@@ -1248,8 +1254,8 @@ document.getElementById('reports').addEventListener('click', async e => {
 function countryWatchHtml(key){
   const name = CW_COUNTRIES[key];
   const list = all.filter(i => i.country === name);
-  const week = list.filter(i => cwAgeDays(i) <= 7).length;
-  const month = list.filter(i => cwAgeDays(i) <= 30).length;
+  const week = list.filter(cwThisWeek).length;
+  const month = list.filter(cwThisMonth).length;
   const groups = cwTally(list.map(i => i.group));
   const typed = list.filter(i => i.target);
   const types = cwTally(typed.map(i => cwTargetType(i.target)));
@@ -1296,6 +1302,7 @@ function countryWatchHtml(key){
 
 function render(){
   setActive();
+  document.getElementById('searchBar').classList.toggle('hidden', !['weekly', 'monthly', 'all'].includes(view));
   const isPredict = view === 'predict';
   const isPlaceholder = view === 'xyz';
   document.getElementById('stats').classList.toggle('hidden', isPredict || isPlaceholder);
@@ -1317,21 +1324,20 @@ function render(){
   if (isPlaceholder){
     // XYZ: the sections are not defined yet, so each sub-button shows a placeholder.
     document.getElementById('reports').innerHTML = countryWatchHtml(xyzSub);
-    copyText = '';
     return;
   }
-  if (view === 'daily') copyText = renderDaily();
-  else if (view === 'weekly') copyText = renderGroups(true);
-  else if (view === 'monthly') copyText = renderGroups(false);
-  else if (view === 'report') { renderReport(); copyText = ''; }
-  else copyText = renderAll();
+  if (view === 'daily') renderDaily();
+  else if (view === 'report') renderReport();
+  else renderAll();
   // Weekly, Monthly and Show all: two copy buttons (this page / all news). Daily keeps one.
   const paged = view === 'weekly' || view === 'monthly' || view === 'all';
   document.getElementById('copyPage').classList.toggle('hidden', !paged);
+  document.getElementById('searchBar').classList.toggle('hidden', !paged);
   document.getElementById('copyText').textContent = paged ? 'Copy all news' : 'Copy text';
 }
 
 function replay(id){ const el = document.getElementById(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
+document.getElementById('q').addEventListener('input', () => { curPage = 1; render(); });
 function go(v){ view = v; curPage = 1; numBlock = 0; if (v === 'daily') dailyMode = 'latest'; document.querySelectorAll('.sel-cb:checked').forEach(cb => { cb.checked = false; const c = cb.closest('.cell'); if (c) c.classList.remove('selected'); }); updateSelFloat(); render(); replay('reports'); replay('stats'); }
 document.getElementById('btnDaily').addEventListener('click', () => go('daily'));
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
@@ -1437,6 +1443,7 @@ async function load(){
   const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
   const data = await r.json();
   all = [...(data.incidents || [])].sort((a, b) => whenOf(b) - whenOf(a));
+  advisories = [...(data.advisories || [])].sort((a, b) => whenOf(b) - whenOf(a));
   // Run times come from the collector's list; until that exists, use the times items were found.
   const runList = (data.runs && data.runs.length) ? data.runs : [...new Set((data.incidents || []).map(i => i.found_iso).filter(Boolean))];
   runs = runList.map(r => Date.parse(r)).filter(Number.isFinite).sort((a, b) => a - b);
@@ -1502,12 +1509,9 @@ function bellNums(text){
   return m.slice(0, 2).map(x => x.trim());
 }
 function bellIsBD(i){
-  return /bangladesh|bangladeshi|dhaka|chittagong|bd\b/i.test([i.country, i.target, i.title, i.impact].join(' '));
+  return i.country === 'Bangladesh' || /\b(bangladesh\w*|dhaka|chattogram|chittagong|bkash|nagad|gov\.bd)\b/i.test(i.title || '');
 }
-function bellLink(i){
-  const list = Array.isArray(i.sources) && i.sources.length ? i.sources : (i.source ? [i.source] : []);
-  return list[0] || '';
-}
+function bellLink(i){ return srcList(i)[0] || ''; }
 function bellKeyword(i){
   if (i.target) return i.target;
   if (i.group) return i.group;
@@ -1606,9 +1610,10 @@ document.getElementById('reports').addEventListener('change', (e) => {
 });
 document.getElementById('selFloat').addEventListener('click', () => {
   const picked = [];
+  const byKey = new Map(all.map(i => [keyOfCard(i), i]));
   document.querySelectorAll('.sel-cb:checked').forEach(cb => {
-    const idx = parseInt(cb.dataset.sel, 10);
-    if (!isNaN(idx) && all[idx]) picked.push(all[idx]);
+    const item = byKey.get(cb.dataset.sel);
+    if (item) picked.push(item);
   });
   openFmtMenu(picked, 'Selected');
 });
@@ -1743,13 +1748,14 @@ function buildPdf(list){
   return doc.output('blob');
 }
 
+document.getElementById('yr').textContent = dhakaYMD(Date.now()).slice(0, 4);
 load()
   .then(() => render())
   .catch(() => { document.getElementById('status').textContent = 'Could not load data.json'; });
 </script>
 <footer class="site-footer" style="max-width:1100px;margin:28px auto 16px;padding:16px 12px 0;border-top:1px solid #3d5582;text-align:center;color:#b4c3dc;font-size:12px;line-height:1.7">
 <div>For Internal Use Only. Unauthorized use or disclosure is prohibited.</div>
-<div>All rights reserved. &copy; 2027 ACG.</div>
+<div>All rights reserved. &copy; <span id="yr">2026</span> ACG.</div>
 </footer>
 </body>
 </html>
