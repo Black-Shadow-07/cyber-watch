@@ -18,6 +18,9 @@ DATA = ROOT / 'data.json'
 OUT = ROOT / 'predictions.json'
 
 MIN_MONTHS_FOR_TREND = 3       # below this, no trend is shown
+MIN_EVENTS_FOR_TREND = 20     # fewer separate events than this: too few to show a trend
+MIN_EVENTS_PER_MONTH = 15     # each of the last 6 months needs at least this many events
+MIN_COVERAGE_RATIO = 0.3      # lowest month / highest month, last 6 months
 COUNTRIES = {'overall': None, 'bangladesh': 'Bangladesh', 'india': 'India', 'myanmar': 'Myanmar'}
 
 ATTACK_TYPES = [
@@ -55,9 +58,23 @@ PRECAUTIONS = {
     'Espionage': 'Limit access to sensitive files and log every access.',
 }
 
-def ym(i):
+def pub_dt(i):
+    """Publish date of the news (the site's 'date' field). Falls back to the found time."""
+    d = (i.get('date') or '').strip()
+    for fmt in ('%d %b %Y', '%Y-%m-%d'):
+        try:
+            return dt.datetime.strptime(d, fmt).replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            pass
     s = i.get('found_iso') or ''
-    return s[:7] if len(s) >= 7 else None
+    try:
+        return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
+    except ValueError:
+        return None
+
+def ym(i):
+    d = pub_dt(i)
+    return d.strftime('%Y-%m') if d else None
 
 def classify(text, rules):
     t = text.lower()
@@ -97,11 +114,8 @@ def cluster(items):
     return groups
 
 def _day(i):
-    s = i.get('found_iso') or ''
-    try:
-        return dt.datetime.fromisoformat(s.replace('Z', '+00:00')).timestamp() / 86400
-    except Exception:
-        return 0
+    d = pub_dt(i)
+    return d.timestamp() / 86400 if d else 0
 
 def months_range(items):
     months = sorted({ym(i) for i in items if ym(i)})
@@ -118,6 +132,17 @@ def section(items, label):
     if len(months) < MIN_MONTHS_FOR_TREND:
         out['status'] = 'not_enough_data'
         out['note'] = f'Only {len(months)} month(s) of data. A trend needs at least {MIN_MONTHS_FOR_TREND} months.'
+        return out
+    if len(events) < MIN_EVENTS_FOR_TREND:
+        out['status'] = 'not_enough_data'
+        out['note'] = f'Only {len(events)} separate events. A trend needs at least {MIN_EVENTS_FOR_TREND}.'
+        return out
+    # Coverage check: the news we collected must be spread evenly over the months used.
+    # If one month has far more or far fewer events, a 'rise' would only reflect how much was collected.
+    last6 = [per_month[m] for m in months[-6:]]
+    if len(last6) < 6 or min(last6) < MIN_EVENTS_PER_MONTH or min(last6) / max(last6) < MIN_COVERAGE_RATIO:
+        out['status'] = 'coverage_low'
+        out['note'] = 'Collection is not even across the last 6 months yet, so no trend is shown.'
         return out
     recent = months[-3:]; before = months[-6:-3] if len(months) >= 6 else months[:-3]
     rc = sum(per_month[m] for m in recent)
@@ -152,7 +177,9 @@ def section(items, label):
 
 def main():
     data = json.loads(DATA.read_text(encoding='utf-8'))
-    items = data.get('incidents', [])
+    items = list(data.get('incidents', []))
+    for f in sorted((ROOT / 'archive').glob('*.json')):
+        items += json.loads(f.read_text(encoding='utf-8')).get('incidents', [])
     result = {
         'generated_at': dt.datetime.now(dt.timezone(dt.timedelta(hours=6))).isoformat(timespec='seconds'),
         'data_window': None,

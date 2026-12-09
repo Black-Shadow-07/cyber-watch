@@ -377,19 +377,28 @@ KEEP_DAYS = 90
 ARCHIVE_DIR = ROOT / "archive"
 
 
+def publish_date(x):
+    """The news publish date (the card's 'date' field), or None when it is missing or unreadable."""
+    try:
+        return dt.datetime.strptime((x.get("date") or "").strip(), "%d %b %Y").replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return None
+
+
 def archive_old(incidents, now):
-    """Keep the last KEEP_DAYS days in data.json; move older cards to archive/YYYY-MM.json by month."""
-    cutoff = now - dt.timedelta(days=KEEP_DAYS)
+    """Keep news published in the last KEEP_DAYS days in data.json.
+
+    Older news goes to archive/YYYY-MM.json by PUBLISH month, not by the time it was collected.
+    Items without a readable publish date always stay in data.json (never archived by guess).
+    """
+    cutoff = now.astimezone(dt.timezone.utc) - dt.timedelta(days=KEEP_DAYS)
     keep, by_month = [], {}
     for x in incidents:
-        try:
-            ts = dt.datetime.fromisoformat(x.get("found_iso", ""))
-        except ValueError:
-            ts = None
-        if ts is None or ts >= cutoff:
+        pub = publish_date(x)
+        if pub is None or pub >= cutoff:
             keep.append(x)
         else:
-            by_month.setdefault(x["found_iso"][:7], []).append(x)
+            by_month.setdefault(pub.strftime("%Y-%m"), []).append(x)
     ARCHIVE_DIR.mkdir(exist_ok=True)
     for month, items in by_month.items():
         path = ARCHIVE_DIR / f"{month}.json"

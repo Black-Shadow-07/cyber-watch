@@ -338,6 +338,8 @@ function topOf(list){
 }
 // Plain dates like "03 Dec 2026" are Dhaka dates; parse as UTC midnight so the day does not shift.
 function whenOf(i){
+  // Backfilled news without a publish date is not placed in any week or month.
+  if (i.backfill && !i.date) return 0;
   const d = String(i.date || '');
   const ms = /^\d{1,2} \w{3} \d{4}$/.test(d) ? Date.parse(d + ' UTC') : Date.parse(d);
   return ms || Date.parse(i.found_at) || 0;
@@ -437,7 +439,7 @@ function cardInner(i){
 <section class="report">
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
-<tr><th>Date</th><td>${esc(i.date || i.found_at)}${i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : ''}</td></tr>
+<tr><th>Date</th><td>${i.date ? esc(i.date) : '<span class="nc">Date not confirmed</span>'}${i.backfill ? `<span class="collected">Added by backfill${i.found_iso ? ' on ' + esc(fmtYMD(dhakaYMD(Date.parse(i.found_iso)))) : ''}</span>` : (i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '')}</td></tr>
 ${i.orig_title ? `<tr><th>Headline</th><td>${esc(i.title)}</td></tr><tr><th>Original headline</th><td>${esc(i.orig_title)}<span class="collected">${esc((i.lang || '').toUpperCase())}</span></td></tr>` : ''}
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>

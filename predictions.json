@@ -1,53 +1,87 @@
 {
-  "generated_at": "2026-12-09T22:35:00+06:00",
+  "generated_at": "2026-12-09T22:45:04+06:00",
   "data_window": {
-    "from": "2026-12",
+    "from": "2026-01",
     "to": "2026-12",
-    "reports": 516
+    "reports": 709
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 516,
-      "events": 513,
+      "reports": 709,
+      "events": 705,
       "months": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-11",
         "2026-12"
       ],
       "monthly_events": [
-        502
+        9,
+        15,
+        24,
+        12,
+        17,
+        17,
+        49,
+        39,
+        10,
+        41,
+        472
       ],
-      "status": "not_enough_data",
+      "status": "coverage_low",
       "trends": [],
-      "note": "Only 1 month(s) of data. A trend needs at least 3 months."
+      "note": "Collection is not even across the last 6 months yet, so no trend is shown."
     },
     "bangladesh": {
       "label": "Bangladesh",
-      "reports": 1,
-      "events": 1,
+      "reports": 4,
+      "events": 4,
       "months": [
-        "2026-12"
+        "2026-02",
+        "2026-07",
+        "2026-11"
       ],
       "monthly_events": [
+        2,
+        1,
         1
       ],
       "status": "not_enough_data",
       "trends": [],
-      "note": "Only 1 month(s) of data. A trend needs at least 3 months."
+      "note": "Only 4 separate events. A trend needs at least 20."
     },
     "india": {
       "label": "India",
-      "reports": 5,
-      "events": 5,
+      "reports": 12,
+      "events": 12,
       "months": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-09",
         "2026-12"
       ],
       "monthly_events": [
+        1,
+        1,
+        2,
+        2,
+        1,
         5
       ],
       "status": "not_enough_data",
       "trends": [],
-      "note": "Only 1 month(s) of data. A trend needs at least 3 months."
+      "note": "Only 12 separate events. A trend needs at least 20."
     },
     "myanmar": {
       "label": "Myanmar",
