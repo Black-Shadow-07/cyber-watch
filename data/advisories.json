@@ -1,6 +1,96 @@
 {
   "advisories": [
     {
+      "id": "e040f2ffe93b",
+      "date": "08 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "CERT-In issues critical warning for Android 17 QPR2 devices over 85 flaws",
+      "source": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPVmJHakFLRWtwWm1YT3Y1UWRPc2VpNXVBZDNya25VQzRKS1lyeHZ6WTlEek5WNGtSLTJjaS1fcUo2ellGZnRKVC04cXdRUU14UEFFQ0tmbDFKYXg4a3hOMUNab0g0UTRPdmhTeUk4Z1FrRmdGb044U09GZDIyTDJSZ3JpX3Vrc2FQS3c3Sk5pOF9hc2xKMWVQaTh2YUMzdkMzUUhXX3VZWEkzMTdGd0pQOXlsNXAzd2ZJSjd0TEo0N3J6My0ydWFzTDFuc054ZkM0Nl82RDhnTEk2NXhHYXZ2VjR2U1VqeEVxWl9VclVaNTVTUWh50gHEAUFVX3lxTE9vQ09TSWpUNzdPdTJBbjRtWUZ0aHZqdXlfc2NYRThsbVpZMkN0NnZOdk9qSEZNb00ycGRkVUpla2RRRXVpZThYRjR4WHA5WTN2MVUzZzBYcjBWdy1TajN5TGRPRUMwcTNEa1IybXhuNVhvblp0ZHRkWmZqaE5VdFBkRnpwbW9pMnBCR3lmX1YyQ2h5dEI0c2xxeUZVYkczOXhkMC1hMDNfdWp0ejFUb0xyWlBPTy16YWNZN1lodmZmVXhLWUg?oc=5",
+      "issuer": "CERT-In",
+      "bangladesh": false
+    },
+    {
+      "id": "2a22539cb6e4",
+      "date": "10 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "National Cyber Security Centre warns of ‘critical’ Microsoft vulnerability",
+      "source": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSk92dkFxSVNSaUllVS1pUWswRTJTUXNjMXl1Mklpa01Bek50akVHNjhvU2dWUlZJMWhKWTZPMDlXTGtKRnh5cXlITmVGMVhXakEyRm4xWVYxaWZORUFya0FRUTlEYmNMWURubFFiUThEakZNQjYwSjhpQjRrZ3ByLV9aemdoeERFanM2dmcxQ3dQYVpXdUtvaWpMeGtlaUZYdUxLQ1ZpVGxMUUdNbk9NZWgwOTE3VFpNMnd0WnpkQ3JYVTEzNEg2Yg?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "af04d92c5213",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "UK warns of active exploitation of critical Microsoft software flaw",
+      "source": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbFJLcUVkSzVRQzJzYlpud2Q2TmN5X0k0eVJ1eWZLVFhLNVZpcHQydjZhM0J0RmpPNzdnVTMwTmJNVmlfSlgwT3VjQm1pZEtxVm9pcjlkWE9ScjYtUExycnVwLVdVSkVLelMwbG10YThBeW9qaHc1d3pJOTQ2QlR3bDhqR3ZlbUFx?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "4cc1d3a17c84",
+      "date": "10 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "Microsoft .NET Framework flaw: NCSC urges UK organisations to act now",
+      "source": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObWZDbEN1OWtwREJKcU52YW1NV2JDNU5jMzZ6RlhHMGFuRExFa3VyLU9OcUxERlZZZ2JwMTFFdVlwQVlibGpYUlpkaTBhcGNIZXJYcjVNbVh3RC1sNE5PZFgydFhNbVQ0X2w4THhERUF3SWFYYzlia052ZlI5NmVMalFmSEF1SUZ6T1VGV2k1ZU1HRHFyVEVyWDJ0T1lkUEl0Qmw0Sg?oc=5",
+      "issuer": "NCSC",
+      "bangladesh": false
+    },
+    {
+      "id": "c372bbe289c7",
+      "date": "10 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "F5 BIG-IP APM flaw already exploited, patch by December 12",
+      "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPTjNZdFFDYlhKLVdnaXpsMU1ZaExkbjZjbXZhbEEzNldwUHZ6dU5ld1dNTERjQ2ltMkxKMkpkZzRHS05xUlBkRURLdzdLOVRiUlp3d0FDa0xqa3d2ZFpHMGhic1hfVnZOX1FBZWJVdFlLN2YtYkdwc1dxVHREdGRna3pMMlBDR2tPZFFv?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "d0cc91ec8de5",
+      "date": "10 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "Critical Cisco Secure Email Gateway Flaw CVE-2026-131530 Exploited in Attacks",
+      "source": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOU1RsTnI4M2hvMXFqZkNOSEhiWWtuQkZsYWFZb3lTemY3dUlmcTk2N0JfZFo1eElJTlJqTXJMa1E1Vi0wQmZjaU1kT3o1N0xPUVp3dk8wUVV0bC04OTFfTllDMHlfSjRhU1V3R0gzcmo3QUNyM190aFV0Y1cwMjdkSEVkWkxiQzBIMll4NEN2TVY5T1I4Vlh1TGo1X1l4LWhtQ044?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "74c86ff9f669",
+      "date": "10 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "F5 BIG-IP APM Flaw Exploited for Remote Code Execution: Install the Hotfix Now",
+      "source": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQQmRmQlNhRkpTR3FuT3hjYk1DRXFPYk03V2VaYWJxTDNrZmdzM3VCS0tIa2tibGJQdEdEVWFyYnBRWW9mSXJfVXB4WkkwT2QyMGJGdS1pLUZMZ0xnd2FuZ2o0YnZudTRsazJ3M1NYRVJSaFFpV2dmdDRIRzBPSWtIUzNiZHBIa2paWkk4MVhSX01rN3ZLUGgtWGU0MVJnWE16MzdpTFV0RkM5cGJJRy1ScldhejcySTVTb1E?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "402d49f6585b",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "Final Patch Tuesday of 2026 puts Microsoft on the naughty list with 1,329 CVEs, 2 zero-days",
+      "source": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNMWtJem9pS19iRG5PN21HcloxRUVEbXladUV4VjNRNUhoYlhtbmlhc0FONE5OTTE1MTRIcG9yWE1NdnBwQ05iQ0xhTVZXb1JyUjdJeUhpTnFMX0Fka1BGdFdwWjJxTHZyNGZkN3pwcjJGZWhxb3pCZmQyMEViVkFJRjd0YTVlZ0pBQ3lCMERjY0xTT2szMnRrSjRDdTZ0dTZlX094UVZKZ2VNdHlyZnpWQ2dmUERQT3E3enIza01fY0hHVXJ0WTIzenEyeGFTeXFrZWVPMXFPSWJKem5n?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "221a8c1f3ef5",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "Microsoft’s December 2026 Patch Tuesday Fixes 1,541 Flaws and Four Zero-Days · cyber.hendryadrian.com",
+      "source": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5JVjBwVzdYcVVUZTdVVDBrNkFNTk9jc0FkRjVERlo4Y29KSXNOekxqOEstZWJwdHdyRDRB?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "60a1f84eb100",
+      "date": "10 Dec 2026",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "title": "NCSC Warns All Organisations To Take Immediate Action Over Critical Microsoft .NET Framework Vulnerability",
+      "source": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQXd4QTZfZDhHSkpCRUxGYWJveXJKcGFzNVUwZ2MyQ3dlemQ3ZWxac0M1dUVGcVBkdWhyMzhiSjZXcjhJTjVLZkQ2NUpQcFJHWm41Uk9kTHVrelBJYmZBbHJ4SVdaTWZKNnphdTNpQlhsZEZEUHE1aVd3SVliWXB4TkY4Y0JvVWJjN09oRHNoSDA?oc=5",
+      "issuer": "NCSC",
+      "bangladesh": false
+    },
+    {
       "id": "a16a59212971",
       "date": "19 Nov 2026",
       "found_iso": "2026-12-09T19:57:36.992626+00:00",
@@ -2607,96 +2697,6 @@
       "found_iso": "2026-12-09T19:57:36.992626+00:00",
       "title": "More than 30 government services are offline as PHP weakness sparks global cybersecurity alert",
       "source": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSThlM3pmYkJ0WUlTa1ViZnVHZF9IMEhVb3VMSVFjVlNaekNiZjgwSExra0FuakNZSTZBUkVoN1VwWlB0WEplaG9wcTA4T180bkU4cFhnS3dPaEVDRzRHSDFBTjhXZVpEMnlydnBFV1lsdW9KM0JIeTE0MEpCVU9UWjFfbm9ibHJwLVRGTFZWMzFyaEh1LUQ0ald0dTFmZklSVjNhYm9QWHVDN3pDZDhodGw1SU13aUJlLUE1V21vLTRIV3h4dm1WY0kwcVNaTGtT0gHWAUFVX3lxTE1oV0VCcEppcFVnSEhhYkJKY3RwS2x0QThXSXdsMEZsLTRVckQxTk5rSHo5T29hUERWVzJ5RmV1UVE3VGhhQ2Y1aEhadi1ocE5COHp6ckZtX0pCTGJobnZFYTZkYkJZR29lYlRNX3lPa3ZhcHpqaDh0SUVURC1xcWM5alc3anhVOGJIeThlZG1Xb0ZfbHM3Ql9GUXBVV191Q1NkV2lwUTFFVEN2NDJvMEVCbDU0MkNyeFNuRmh0RE14bGpoMjBJajF2OWZZMHBvUTdrcGNvMVE?oc=5",
-      "issuer": "Government",
-      "bangladesh": false
-    },
-    {
-      "id": "075d71a1ccf2",
-      "date": "22 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "Isle of Man school websites back online after cyber security warning",
-      "source": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQR2tQNHZSYTNzQjNla1JXbkFGRDZTaWxhcWJvNEFGYTJiUFhMWktjakt5N2QtQ1VZbnFGZ0VSQ0g2N3MyX1M1cl9CUUQ5eFN1S01hYkk4MjRqTDAtdXF5Q1ZrZXNOMjBtem1fbTNEY05GelZ3cXByMnlHd0owaEF1ODUzOG4wVEZKaGVHMnlOMF8zUkt5RjQ2N21vNC1BNGRBRWZfVFpRbWp4WnM?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "5047c7e30c1f",
-      "date": "22 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "State issues urgent cybersecurity alert over critical PHP vulnerabilities",
-      "source": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZmpqVnVqOXpvSzJWUmxYNmg1YlBXZzR3dG9FZzlwbU9yZVowc3BZUWl2bU1fXzc0WVVxNW1KR0hCdWRoOHhYVnphb3dRc2lfVF9ZUE96Nm9LR1FQckNtVVlheUlpVjZFTW04T19oTS1sbk9ISjJwNFhlQlgxbGUxdFFrQlZHT09wRXdjeEhyajhEQ05KbDdhU2VSZDN2UnZGZjdFVThn?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "688797df4856",
-      "date": "22 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "Libya’s GNU orders immediate shutdown of government systems over critical cybersecurity vulnerabilities",
-      "source": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWlNnYk9TQ01LdDRoZ2FxdUxTY3hmZXZ6UTFTVDBUYTM2cEZNX0xocnBSUEpIOHd1QzdkenE3V3RMRXlRTEtPY1NqcXBDeENwb3I5WlMwSXRhZWFRVGplQ0o4STdNWGU0YVdHaDNmcEpRbmpuQ0pacHlIU2hHVWNUdmwyQTVVMGVIQ25Id0llaEFZYm93Y2diSGw2Ym5oeUJsZmNOa3VQMjQwNkhvbHplekZ1SQ?oc=5",
-      "issuer": "Government",
-      "bangladesh": false
-    },
-    {
-      "id": "729183ffdf89",
-      "date": "22 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "Global PHP Security Emergency: S. Korea Raises Cyber Alert to 'Caution'",
-      "source": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5CSVRGS21NNi1MX1lZX3ZGSlk2TktvTVJ3N0FsdElIcS0yUmhOc1E5TU1xT05FVVJKc1VZaW5sZWNaWnk5YU9KNWIzS1dXb0twaHFhd1BGejYtbVBZd0R0OVBUU0hOaDFXQXlWcnZ3?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "0429b46da5c9",
-      "date": "22 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "AI-discovered PHP flaws trigger global cyber alert, force websites offline",
-      "source": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOT0dfVzJpU3FzVElqc0ktRDR1R2V0UVVnYlc2NVhTSGluYVROYXhfLXdwdmNYMW05b3Z0TUg1RVViTjlQZjN1TzdmdUQ1bHhEUl90ZzhTM1lDQmg1Umo5ZTg3TW1xNmQxU2ZLODc1OXNZakJjZDdicmM4Z2V5MWlyeWdqRl9CdHdzM2JZb2hVUUZHZGpiNUt2b18ydnMwakZmbGljWHIwV0t3N0luS2lKbWRkMkg1UEZZVThUQQ?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "c83ba449a049",
-      "date": "28 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "Advisory on Malware Campaigns Spreading Through WhatsApp",
-      "source": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1UWVdMV3FpUl8wbkIwSHFnejlvcFVpLVpUdmQ3d05GNTFfMHVuZUREdFo4SXlXRDgtMTN1al9YMW1hVjN5QXVabVF3dF9YX3I0eTVTejA2TGRxbnl4a1dMRGdKX2FGUEl2TjhCRFVPTS1uUDJJWGd3?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "04a1cc9b3860",
-      "date": "22 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "Amazon Hit by Cyber Attacks Before Global Security Warning",
-      "source": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZFZqYktDMWVQVHhPQi0ta2poa3BGUUNzTVFGbWJmTG15dUpJcEZBeTZVRndpaG00aV85R0VGZUVOdFgwRTZLenRjTW9fTTljTzR2TDFNQ3FrUGNMOGRtTEh1dmhQYW5CUTUzcDgwWWF6Z0IwWTVjT0lCSzN1cGRSTC1WZVJBZ2VKRTYySndOamJia2pickE?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "a0e99a083080",
-      "date": "21 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "Some N.L. government sites taken offline due to 'global cybersecurity vulnerability'",
-      "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbmUwR1hmeDdOX2wyUmMwRkNKWmh4b2pVS3lveHAyTC1FUWxUeVYydF9pdUhoeG1TYjU1bi15YkdXV04xbEhZQ2lmRkJBM3hQaVVJbHhlNmstY05KcExqNWZuVEFHUFF3RjlFa05fNDlEdGVkQk1qeDFheGdvOFFfVVlPTmFtaW5Yck9fOW1vX1JjS0dITnY3NThoWEFjMGtqdnNKQW5CY1p2UQ?oc=5",
-      "issuer": "Government",
-      "bangladesh": false
-    },
-    {
-      "id": "8c77505070a8",
-      "date": "26 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "Shields up: Telangana shores up cyber defences after national alert",
-      "source": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNX3c0ZWZlTjJtQzNyQWZCZVdkLTNyWElDdlQtZWRnRVg5SnZ1T2NGREh3LWpKMXFrc2Iyd1NWeGl3dzNRN01wS2c5cV9xbjlFdUVPMnZsM0dMR0JwM0haazhpTGJ6VmFaQVhpLXpMVWI5WVJvTU43a1A0b2l1NFZTa0hUZDVwWHJRazhNa0dvOWNMbVhQRU1yOFEzdnlrT1dSaDFKbGY4Mm1VWWZHWmE1dExSMFRpV1pIWVMweTNucF9BalQtQkpJ0gHUAUFVX3lxTE03Qi0wWFNCSFJpUUozMXEwWXJtWU9QRWVHdGJDeDE1b2RhaEN0anZyd0tBQ1VhbGJZdFdESjZDdTdwazZ6bzNNWWs2V0I3Z2pWdmptVjBzSXRCZllRQkVfNGJXMlE0UUVodldlY3pmVjFTeG5BdEI5Skc2enIxX3U2VWFwSHFGTm83V2hYTGRhdFFDUzRUWWQ4UTBZV01fRHJPZC1fVFcySGh5Tk4tQlc4RDZ4QzRIdXluZjI2d09Sem1lbUdMT2N3c1Z4a2Z3TXpGMEdX?oc=5",
-      "issuer": "Other",
-      "bangladesh": false
-    },
-    {
-      "id": "da7a09d850a8",
-      "date": "05 Oct 2026",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "title": "Government alert sounded over EPR cyber security risk",
-      "source": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQXJZVVdjNnlnTnJjOFhhRnEwNldsbzVzMmd0UXRpcmJxNFQ5ZWlZT2taOWFYaE80dVBGZDYzZFpsUkVqTTNOZFdVbU5nSWllNGdCZXpWcHAxbXg5WkZfWWk2UmU1NVB5bnhCUGN5ZUFCU3NTc3A1bW1odUtkbjFMUzRpdnhsVVE4dzdoMnU0U2czNW8yVkpyY2c1VTJ0bVFGSGR6TW9LX1dVeTdtMkMxVkJEQVFaMTJj?oc=5",
       "issuer": "Government",
       "bangladesh": false
     }

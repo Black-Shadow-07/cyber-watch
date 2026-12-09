@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-10T02:12:11+06:00",
+  "generated_at": "2026-12-10T02:13:22+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 4622
+    "reports": 4621
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 4622,
-      "events": 4622,
+      "reports": 4621,
+      "events": 4621,
       "months": [
         "2026-01",
         "2026-02",
@@ -34,10 +34,10 @@
         367,
         397,
         445,
-        418,
+        416,
         508,
-        488,
-        350
+        486,
+        353
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 562,
+              "last_3_months": 563,
               "previous_3_months": 484,
               "change_pct": 16,
               "direction": "steady",
@@ -70,9 +70,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 130,
-              "previous_3_months": 73,
-              "change_pct": 78,
+              "last_3_months": 133,
+              "previous_3_months": 72,
+              "change_pct": 85,
               "direction": "rising",
               "precaution": ""
             },
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 91,
+              "last_3_months": 92,
               "previous_3_months": 51,
-              "change_pct": 78,
+              "change_pct": 80,
               "direction": "rising",
               "precaution": ""
             },
@@ -155,17 +155,17 @@
             },
             {
               "name": "Industry / manufacturing",
-              "last_3_months": 26,
+              "last_3_months": 27,
               "previous_3_months": 26,
-              "change_pct": 0,
+              "change_pct": 4,
               "direction": "steady",
               "precaution": ""
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 24,
+              "last_3_months": 25,
               "previous_3_months": 37,
-              "change_pct": -35,
+              "change_pct": -32,
               "direction": "falling",
               "precaution": ""
             },
@@ -253,8 +253,8 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1346,
-        "previous_3_months": 1260,
+        "last_3_months": 1347,
+        "previous_3_months": 1258,
         "change_pct": 7
       }
     },

@@ -1,6 +1,87 @@
 {
   "incidents": [
     {
+      "found_at": "10 Dec 2026, 02:12 (Dhaka)",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "date": "09 Dec 2026",
+      "title": "Over 410,000 online scam content taken down since 2022, says Communications Ministry",
+      "source": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcWlDbVd6ZWdyekdVY09xMmFjRlZVQ1lzSzVHRFZLYjY1SXoyN1RhTV9RbmNtVnJ4eVU4dThRUDVWR0FtNWJxWm12VlVNT2Nkei0xYk1LVFdqLUdIdXVSd0lsYmFReVQ4Yng3MkE4eWw5MWtxWEpYMGFCVUxpT1VGY19pd1RWWl9qbUtkTzZ6UTVIWkZHOUtNRkh4LVNIdXU5RTRZeF9hS0hjS2tQNk5uZGFyRVNjRUE2VW1MTEJzU2E0aE83MkRsS0Zwbk4?oc=5",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcWlDbVd6ZWdyekdVY09xMmFjRlZVQ1lzSzVHRFZLYjY1SXoyN1RhTV9RbmNtVnJ4eVU4dThRUDVWR0FtNWJxWm12VlVNT2Nkei0xYk1LVFdqLUdIdXVSd0lsYmFReVQ4Yng3MkE4eWw5MWtxWEpYMGFCVUxpT1VGY19pd1RWWl9qbUtkTzZ6UTVIWkZHOUtNRkh4LVNIdXU5RTRZeF9hS0hjS2tQNk5uZGFyRVNjRUE2VW1MTEJzU2E0aE83MkRsS0Zwbk4?oc=5"
+      ],
+      "source_names": {
+        "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcWlDbVd6ZWdyekdVY09xMmFjRlZVQ1lzSzVHRFZLYjY1SXoyN1RhTV9RbmNtVnJ4eVU4dThRUDVWR0FtNWJxWm12VlVNT2Nkei0xYk1LVFdqLUdIdXVSd0lsYmFReVQ4Yng3MkE4eWw5MWtxWEpYMGFCVUxpT1VGY19pd1RWWl9qbUtkTzZ6UTVIWkZHOUtNRkh4LVNIdXU5RTRZeF9hS0hjS2tQNk5uZGFyRVNjRUE2VW1MTEJzU2E0aE83MkRsS0Zwbk4?oc=5": "The Star"
+      },
+      "link_ids": [
+        "1902ab40d50d"
+      ],
+      "source_count": 1,
+      "status": "Reported",
+      "lang": "en",
+      "country": "",
+      "attacker": "",
+      "target": "Communications Ministry",
+      "target_key": "Communications Ministry",
+      "group": "",
+      "group_key": "",
+      "impact": "Services down",
+      "impact_key": "down"
+    },
+    {
+      "found_at": "10 Dec 2026, 02:12 (Dhaka)",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "date": "10 Dec 2026",
+      "title": "Cyberattack halts big four bank’s customers from access",
+      "source": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBrLVlhcUlPZ0NXaVVic3ZnWXVpVWRGQ25sek5ieFhvTVdhMU10b1hiR2I0Qld3SHhhZmpieWs5Q0dnZk1WNXVRYVIyZ3R4Rkh4LVZBNUNNaFF0VXJlcTJ6ZFpEenVEVU9qQnBueFFXOA?oc=5",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMib0FVX3lxTFBrLVlhcUlPZ0NXaVVic3ZnWXVpVWRGQ25sek5ieFhvTVdhMU10b1hiR2I0Qld3SHhhZmpieWs5Q0dnZk1WNXVRYVIyZ3R4Rkh4LVZBNUNNaFF0VXJlcTJ6ZFpEenVEVU9qQnBueFFXOA?oc=5"
+      ],
+      "source_names": {
+        "https://news.google.com/rss/articles/CBMib0FVX3lxTFBrLVlhcUlPZ0NXaVVic3ZnWXVpVWRGQ25sek5ieFhvTVdhMU10b1hiR2I0Qld3SHhhZmpieWs5Q0dnZk1WNXVRYVIyZ3R4Rkh4LVZBNUNNaFF0VXJlcTJ6ZFpEenVEVU9qQnBueFFXOA?oc=5": "The New Daily"
+      },
+      "link_ids": [
+        "9ba24b594875"
+      ],
+      "source_count": 1,
+      "status": "Reported",
+      "lang": "en",
+      "country": "",
+      "attacker": "",
+      "target": "Bank",
+      "target_key": "Bank",
+      "group": "",
+      "group_key": "",
+      "impact": "Services halted",
+      "impact_key": ""
+    },
+    {
+      "found_at": "10 Dec 2026, 02:12 (Dhaka)",
+      "found_iso": "2026-12-09T20:12:49.770309+00:00",
+      "date": "09 Dec 2026",
+      "title": "Battery maker LG Energy Solution resumes operations at all plants after cyberattack",
+      "source": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcG9iWHJ6Y2oyaXB6ZnFwTm5SUWphcDRDenFSclZxd0RCWEdoeWtMVGxGVmlBMm5VVzBqYTczWkVpMkFTOXNaVUJsMXRZcS1fWXZiZnhsbXlJemNsQUctbGFOdkRQZHhzYVhpNmFuSjhEcHl1eUFxTzhzRWRKMVZPOUlibkJfVndrLU9PUFJtZF9WV2lNOGFQSUxwZVMtOHNhZmxLV0V2VzUzUDRwaUJqV2NxRk8yWkxFQUVuTWVDSnh4d1h3THdQSEJkSXJ5Z2t2dWc?oc=5",
+      "sources": [
+        "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcG9iWHJ6Y2oyaXB6ZnFwTm5SUWphcDRDenFSclZxd0RCWEdoeWtMVGxGVmlBMm5VVzBqYTczWkVpMkFTOXNaVUJsMXRZcS1fWXZiZnhsbXlJemNsQUctbGFOdkRQZHhzYVhpNmFuSjhEcHl1eUFxTzhzRWRKMVZPOUlibkJfVndrLU9PUFJtZF9WV2lNOGFQSUxwZVMtOHNhZmxLV0V2VzUzUDRwaUJqV2NxRk8yWkxFQUVuTWVDSnh4d1h3THdQSEJkSXJ5Z2t2dWc?oc=5"
+      ],
+      "source_names": {
+        "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcG9iWHJ6Y2oyaXB6ZnFwTm5SUWphcDRDenFSclZxd0RCWEdoeWtMVGxGVmlBMm5VVzBqYTczWkVpMkFTOXNaVUJsMXRZcS1fWXZiZnhsbXlJemNsQUctbGFOdkRQZHhzYVhpNmFuSjhEcHl1eUFxTzhzRWRKMVZPOUlibkJfVndrLU9PUFJtZF9WV2lNOGFQSUxwZVMtOHNhZmxLV0V2VzUzUDRwaUJqV2NxRk8yWkxFQUVuTWVDSnh4d1h3THdQSEJkSXJ5Z2t2dWc?oc=5": "marketscreener.com"
+      },
+      "link_ids": [
+        "0774f63e1d3b"
+      ],
+      "source_count": 1,
+      "status": "Reported",
+      "lang": "en",
+      "country": "",
+      "attacker": "",
+      "target": "LG Energy",
+      "target_key": "LG Energy",
+      "group": "",
+      "group_key": "",
+      "impact": "",
+      "impact_key": ""
+    },
+    {
       "found_at": "10 Dec 2026, 01:57 (Dhaka)",
       "found_iso": "2026-12-09T19:57:36.992626+00:00",
       "date": "30 Sep 2026",
@@ -3715,34 +3796,6 @@
     {
       "found_at": "10 Dec 2026, 01:57 (Dhaka)",
       "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "date": "29 Sep 2026",
-      "title": "Russian hackers Star Blizzard expand targeting, change up tactics to reach Ukraine and beyond",
-      "source": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNFIxRy1leEFmem9DZ0J1TXJtTGJuUHBTNEJPSlBtaHBmWGhmbjl3am1KZ3lFTldzS2VHOWl2WUYxVDRmLW5PdU1Wd00wT28yaEZKbHFNeDkxWjFJQ0cxelRLVS1qYUpqS2xSSUs0RjgtTVZyZDNzUFJ5RnE2NTdJSA?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNFIxRy1leEFmem9DZ0J1TXJtTGJuUHBTNEJPSlBtaHBmWGhmbjl3am1KZ3lFTldzS2VHOWl2WUYxVDRmLW5PdU1Wd00wT28yaEZKbHFNeDkxWjFJQ0cxelRLVS1qYUpqS2xSSUs0RjgtTVZyZDNzUFJ5RnE2NTdJSA?oc=5"
-      ],
-      "source_names": {
-        "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNFIxRy1leEFmem9DZ0J1TXJtTGJuUHBTNEJPSlBtaHBmWGhmbjl3am1KZ3lFTldzS2VHOWl2WUYxVDRmLW5PdU1Wd00wT28yaEZKbHFNeDkxWjFJQ0cxelRLVS1qYUpqS2xSSUs0RjgtTVZyZDNzUFJ5RnE2NTdJSA?oc=5": "CyberScoop"
-      },
-      "link_ids": [
-        "486b8fb02791"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "Ukraine",
-      "attacker": "Russia",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "backfill": true
-    },
-    {
-      "found_at": "10 Dec 2026, 01:57 (Dhaka)",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
       "date": "18 Sep 2026",
       "title": "Transparent Tribe Deploys New Rust Backdoor Using Private GitHub Repositories for C2",
       "source": "https://news.google.com/rss/articles/CBMifkFVX3lxTE44ZlNJQVZJUWx2VEZ6ZlFIZmJzUDI1TTdwTlpEY3I3Y2puRk5VRF9oT0pqNW05aWFHSzc3bjNVOTZQblM5aVk2anExWmdsUVZrdHcwWTFYWTgxRGZrTVpFRW9uSTFiVXZHblRVRXlNRDJPSjRPUkt0RnhTbGFaQQ?oc=5",
@@ -5090,34 +5143,6 @@
       "found_at": "10 Dec 2026, 01:57 (Dhaka)",
       "found_iso": "2026-12-09T19:57:36.992626+00:00",
       "date": "24 Sep 2026",
-      "title": "Protecting the 988 Crisis Lifeline from Cyberattacks that Could Disrupt Lifesaving Support",
-      "source": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNN3hBcDhqYV9PMk10UmlFY2dVMER3SDBpX18xSlZIaE44Y3NQQ0VzdFFTMlByb3puenNQSTJOeTh1Q1BoTnhnU3oxdUU1SUFBRTUtMndubEVSWHY2NEdDRWc4c1ZQRllzekxJQ1hnSzVoTDRPcG1CdnAtT2ZEMVdqZlJmWlhZcTJYZUw1VUdJWUNCSlVBNzA5VmpxdkVIMU93ZFA0?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMiowFBVV95cUxNN3hBcDhqYV9PMk10UmlFY2dVMER3SDBpX18xSlZIaE44Y3NQQ0VzdFFTMlByb3puenNQSTJOeTh1Q1BoTnhnU3oxdUU1SUFBRTUtMndubEVSWHY2NEdDRWc4c1ZQRllzekxJQ1hnSzVoTDRPcG1CdnAtT2ZEMVdqZlJmWlhZcTJYZUw1VUdJWUNCSlVBNzA5VmpxdkVIMU93ZFA0?oc=5"
-      ],
-      "source_names": {
-        "https://news.google.com/rss/articles/CBMiowFBVV95cUxNN3hBcDhqYV9PMk10UmlFY2dVMER3SDBpX18xSlZIaE44Y3NQQ0VzdFFTMlByb3puenNQSTJOeTh1Q1BoTnhnU3oxdUU1SUFBRTUtMndubEVSWHY2NEdDRWc4c1ZQRllzekxJQ1hnSzVoTDRPcG1CdnAtT2ZEMVdqZlJmWlhZcTJYZUw1VUdJWUNCSlVBNzA5VmpxdkVIMU93ZFA0?oc=5": "U.S. Government Accountability Office (.gov)"
-      },
-      "link_ids": [
-        "8c295baab72e"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "attacker": "",
-      "target": "",
-      "target_key": "",
-      "group": "",
-      "group_key": "",
-      "impact": "Services disrupted",
-      "impact_key": "",
-      "backfill": true
-    },
-    {
-      "found_at": "10 Dec 2026, 01:57 (Dhaka)",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "date": "24 Sep 2026",
       "title": "Fort Smith administrator says cyberattack entry point fixed, reveals new details about breach",
       "source": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQQkg3MTZEX09jWVE5QlhscG1oNFZob01GUHh5YURBT2NpUnB3U0IyTmFCNDAyRlBYTkVvRWswR1NrQVcybjNuY2dXdk9weVdyLWNVb2lnZ2laaUF3Ym9Ed2RqTVU0b2xEZHRUR3BkZmhHdjhMTUZnWDZ3bGxvVllSMndSNjlsempFY2plTVJ2Vm1JcWdkVUl3Mk9KWUNobUNWTXNhTlVJUkNxc2J1NzB2V2szOEpvUWxRYTdreE9xaUpMdy1nWHV2NjdTYkZ2OXZZd1A5X0xlRmFCVnM3TzFORFlUcl9sbE53ZnB0aExHcV9RZmszcFNIMjR6a2dtdUh6Z2tNa0ZR?oc=5",
       "sources": [
@@ -6363,19 +6388,22 @@
       "title": "Gold Star Mortgage faces lawsuit after alleged ransomware attack",
       "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWFYWFJTZEpoa2FKbFJyc3o0UVljbHNkRGh0QkUyb2pobjVRX09ONjJNTkJyRkZCWGlkTHVWOFE4cFBITkZUUDd3RUxoZHBLdkNHRzdLNk5nekZfT0RWMnh3ZTF4OGhRVEZoODBxTVY1RDJfUjZnY3NKZmhxSVFWc2gyakhjek90QUxIVEx4SWdIRzQ2LWpUQlZ5RTRMRi1Iek5GQ21HXzI2Zw?oc=5",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWFYWFJTZEpoa2FKbFJyc3o0UVljbHNkRGh0QkUyb2pobjVRX09ONjJNTkJyRkZCWGlkTHVWOFE4cFBITkZUUDd3RUxoZHBLdkNHRzdLNk5nekZfT0RWMnh3ZTF4OGhRVEZoODBxTVY1RDJfUjZnY3NKZmhxSVFWc2gyakhjek90QUxIVEx4SWdIRzQ2LWpUQlZ5RTRMRi1Iek5GQ21HXzI2Zw?oc=5"
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWFYWFJTZEpoa2FKbFJyc3o0UVljbHNkRGh0QkUyb2pobjVRX09ONjJNTkJyRkZCWGlkTHVWOFE4cFBITkZUUDd3RUxoZHBLdkNHRzdLNk5nekZfT0RWMnh3ZTF4OGhRVEZoODBxTVY1RDJfUjZnY3NKZmhxSVFWc2gyakhjek90QUxIVEx4SWdIRzQ2LWpUQlZ5RTRMRi1Iek5GQ21HXzI2Zw?oc=5",
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNFIxRy1leEFmem9DZ0J1TXJtTGJuUHBTNEJPSlBtaHBmWGhmbjl3am1KZ3lFTldzS2VHOWl2WUYxVDRmLW5PdU1Wd00wT28yaEZKbHFNeDkxWjFJQ0cxelRLVS1qYUpqS2xSSUs0RjgtTVZyZDNzUFJ5RnE2NTdJSA?oc=5"
       ],
       "source_names": {
-        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWFYWFJTZEpoa2FKbFJyc3o0UVljbHNkRGh0QkUyb2pobjVRX09ONjJNTkJyRkZCWGlkTHVWOFE4cFBITkZUUDd3RUxoZHBLdkNHRzdLNk5nekZfT0RWMnh3ZTF4OGhRVEZoODBxTVY1RDJfUjZnY3NKZmhxSVFWc2gyakhjek90QUxIVEx4SWdIRzQ2LWpUQlZ5RTRMRi1Iek5GQ21HXzI2Zw?oc=5": "National Mortgage News"
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWFYWFJTZEpoa2FKbFJyc3o0UVljbHNkRGh0QkUyb2pobjVRX09ONjJNTkJyRkZCWGlkTHVWOFE4cFBITkZUUDd3RUxoZHBLdkNHRzdLNk5nekZfT0RWMnh3ZTF4OGhRVEZoODBxTVY1RDJfUjZnY3NKZmhxSVFWc2gyakhjek90QUxIVEx4SWdIRzQ2LWpUQlZ5RTRMRi1Iek5GQ21HXzI2Zw?oc=5": "National Mortgage News",
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNFIxRy1leEFmem9DZ0J1TXJtTGJuUHBTNEJPSlBtaHBmWGhmbjl3am1KZ3lFTldzS2VHOWl2WUYxVDRmLW5PdU1Wd00wT28yaEZKbHFNeDkxWjFJQ0cxelRLVS1qYUpqS2xSSUs0RjgtTVZyZDNzUFJ5RnE2NTdJSA?oc=5": "CyberScoop"
       },
       "link_ids": [
+        "486b8fb02791",
         "7932d65dde78"
       ],
-      "source_count": 1,
-      "status": "Reported",
+      "source_count": 2,
+      "status": "Confirmed by 2 sources",
       "lang": "en",
-      "country": "",
-      "attacker": "",
+      "country": "Ukraine",
+      "attacker": "Russia",
       "target": "",
       "target_key": "",
       "group": "",
@@ -8695,16 +8723,19 @@
       "title": "Protecting mining’s digital backbone: OT cybersecurity in metals and minerals",
       "source": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaER4aHhRWmQ1dWFhd1NxQlBqRkxRMUxBQlU5LUY4cndKSnVLSXcxLUM2TVdQbGZucVVNd1NJVjRrejEzZ1FzY3NzT1V6VlI1bFNlT1lTNUx6NzhGUzBlSm1MYzM5LV9FVFRFODJfQ0otaUJXVTFtM0dCTDhrMXdKLTBUWGFLVzdpVmI3ekVaRlBKSmMxR0VOcnpsWVUzQm9SVE5Da2RYWWNTcF8zdEFyVWI4YVR0M1hFbW5xTEdiNzY?oc=5",
       "sources": [
-        "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaER4aHhRWmQ1dWFhd1NxQlBqRkxRMUxBQlU5LUY4cndKSnVLSXcxLUM2TVdQbGZucVVNd1NJVjRrejEzZ1FzY3NzT1V6VlI1bFNlT1lTNUx6NzhGUzBlSm1MYzM5LV9FVFRFODJfQ0otaUJXVTFtM0dCTDhrMXdKLTBUWGFLVzdpVmI3ekVaRlBKSmMxR0VOcnpsWVUzQm9SVE5Da2RYWWNTcF8zdEFyVWI4YVR0M1hFbW5xTEdiNzY?oc=5"
+        "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaER4aHhRWmQ1dWFhd1NxQlBqRkxRMUxBQlU5LUY4cndKSnVLSXcxLUM2TVdQbGZucVVNd1NJVjRrejEzZ1FzY3NzT1V6VlI1bFNlT1lTNUx6NzhGUzBlSm1MYzM5LV9FVFRFODJfQ0otaUJXVTFtM0dCTDhrMXdKLTBUWGFLVzdpVmI3ekVaRlBKSmMxR0VOcnpsWVUzQm9SVE5Da2RYWWNTcF8zdEFyVWI4YVR0M1hFbW5xTEdiNzY?oc=5",
+        "https://news.google.com/rss/articles/CBMiowFBVV95cUxNN3hBcDhqYV9PMk10UmlFY2dVMER3SDBpX18xSlZIaE44Y3NQQ0VzdFFTMlByb3puenNQSTJOeTh1Q1BoTnhnU3oxdUU1SUFBRTUtMndubEVSWHY2NEdDRWc4c1ZQRllzekxJQ1hnSzVoTDRPcG1CdnAtT2ZEMVdqZlJmWlhZcTJYZUw1VUdJWUNCSlVBNzA5VmpxdkVIMU93ZFA0?oc=5"
       ],
       "source_names": {
-        "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaER4aHhRWmQ1dWFhd1NxQlBqRkxRMUxBQlU5LUY4cndKSnVLSXcxLUM2TVdQbGZucVVNd1NJVjRrejEzZ1FzY3NzT1V6VlI1bFNlT1lTNUx6NzhGUzBlSm1MYzM5LV9FVFRFODJfQ0otaUJXVTFtM0dCTDhrMXdKLTBUWGFLVzdpVmI3ekVaRlBKSmMxR0VOcnpsWVUzQm9SVE5Da2RYWWNTcF8zdEFyVWI4YVR0M1hFbW5xTEdiNzY?oc=5": "EY"
+        "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaER4aHhRWmQ1dWFhd1NxQlBqRkxRMUxBQlU5LUY4cndKSnVLSXcxLUM2TVdQbGZucVVNd1NJVjRrejEzZ1FzY3NzT1V6VlI1bFNlT1lTNUx6NzhGUzBlSm1MYzM5LV9FVFRFODJfQ0otaUJXVTFtM0dCTDhrMXdKLTBUWGFLVzdpVmI3ekVaRlBKSmMxR0VOcnpsWVUzQm9SVE5Da2RYWWNTcF8zdEFyVWI4YVR0M1hFbW5xTEdiNzY?oc=5": "EY",
+        "https://news.google.com/rss/articles/CBMiowFBVV95cUxNN3hBcDhqYV9PMk10UmlFY2dVMER3SDBpX18xSlZIaE44Y3NQQ0VzdFFTMlByb3puenNQSTJOeTh1Q1BoTnhnU3oxdUU1SUFBRTUtMndubEVSWHY2NEdDRWc4c1ZQRllzekxJQ1hnSzVoTDRPcG1CdnAtT2ZEMVdqZlJmWlhZcTJYZUw1VUdJWUNCSlVBNzA5VmpxdkVIMU93ZFA0?oc=5": "U.S. Government Accountability Office (.gov)"
       },
       "link_ids": [
-        "3920da3a1f6a"
+        "3920da3a1f6a",
+        "8c295baab72e"
       ],
-      "source_count": 1,
-      "status": "Reported",
+      "source_count": 2,
+      "status": "Confirmed by 2 sources",
       "lang": "en",
       "country": "",
       "attacker": "",
@@ -8712,7 +8743,7 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Services disrupted",
       "impact_key": "",
       "backfill": true
     },
@@ -25053,34 +25084,6 @@
     {
       "found_at": "10 Dec 2026, 01:57 (Dhaka)",
       "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "date": "13 Nov 2026",
-      "title": "Quantum Systems has been hit by a cyberattack — what we know so far",
-      "source": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1yRml3V01GMHVUZVRSQXgzNUZEUlVhWVdYeDlkMEJtZnJnRWFpb3ZuUW14SENGR1RWejBjdVZOaFc0T1Q3aENUejRDeFk5QnVGZl9hamJyMjRfdm0tZWgyeDcyZm1MM2lpVXBDOGstcDdoMlVDQ25NT1ZmMXQ?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMifEFVX3lxTE1yRml3V01GMHVUZVRSQXgzNUZEUlVhWVdYeDlkMEJtZnJnRWFpb3ZuUW14SENGR1RWejBjdVZOaFc0T1Q3aENUejRDeFk5QnVGZl9hamJyMjRfdm0tZWgyeDcyZm1MM2lpVXBDOGstcDdoMlVDQ25NT1ZmMXQ?oc=5"
-      ],
-      "source_names": {
-        "https://news.google.com/rss/articles/CBMifEFVX3lxTE1yRml3V01GMHVUZVRSQXgzNUZEUlVhWVdYeDlkMEJtZnJnRWFpb3ZuUW14SENGR1RWejBjdVZOaFc0T1Q3aENUejRDeFk5QnVGZl9hamJyMjRfdm0tZWgyeDcyZm1MM2lpVXBDOGstcDdoMlVDQ25NT1ZmMXQ?oc=5": "UkrMedia News"
-      },
-      "link_ids": [
-        "bd65d6277193"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "",
-      "attacker": "",
-      "target": "Quantum Systems",
-      "target_key": "Quantum Systems",
-      "group": "",
-      "group_key": "",
-      "impact": "",
-      "impact_key": "",
-      "backfill": true
-    },
-    {
-      "found_at": "10 Dec 2026, 01:57 (Dhaka)",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
       "date": "03 Nov 2026",
       "title": "EU warns hacked refrigeration systems may signal large-scale AI cyberattack",
       "source": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1jcV95X1lralZmcE9HeDBieXg0dGVuODRVSk9HRjdxZUNjTEZiRHBOek80bFNvMlplMk9sWVpyZm1jcUlOeXVBMVhRR3lzal9XSEZwQg?oc=5",
@@ -25281,34 +25284,6 @@
       "group": "",
       "group_key": "",
       "impact": "",
-      "impact_key": "",
-      "backfill": true
-    },
-    {
-      "found_at": "10 Dec 2026, 01:57 (Dhaka)",
-      "found_iso": "2026-12-09T19:57:36.992626+00:00",
-      "date": "13 Nov 2026",
-      "title": "Cyberattack on Quantum Systems: Bundeswehr Halts Drones for Ukrainian Army",
-      "source": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQm1PM3V1RW1TcUVMZHMyVjJ6dmxjTHUwRm9fdHQ3bE5WMkdFMGY2eUp2bmRoM3pXV3dtQ3VXRlctN252NG44SnRmWEZSUjRLel93Qkp6bEFPQXQzYW1TdTlBeUxoYnQybmh1eWU1YS1yOTl5UHg1UlFQdmVQQmdpZ0JBWU5QZ0pKYTJueGliOXYtUGRwYVl5Wjk5cjF6T2ZSMlVLN2Nn?oc=5",
-      "sources": [
-        "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQm1PM3V1RW1TcUVMZHMyVjJ6dmxjTHUwRm9fdHQ3bE5WMkdFMGY2eUp2bmRoM3pXV3dtQ3VXRlctN252NG44SnRmWEZSUjRLel93Qkp6bEFPQXQzYW1TdTlBeUxoYnQybmh1eWU1YS1yOTl5UHg1UlFQdmVQQmdpZ0JBWU5QZ0pKYTJueGliOXYtUGRwYVl5Wjk5cjF6T2ZSMlVLN2Nn?oc=5"
-      ],
-      "source_names": {
-        "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQm1PM3V1RW1TcUVMZHMyVjJ6dmxjTHUwRm9fdHQ3bE5WMkdFMGY2eUp2bmRoM3pXV3dtQ3VXRlctN252NG44SnRmWEZSUjRLel93Qkp6bEFPQXQzYW1TdTlBeUxoYnQybmh1eWU1YS1yOTl5UHg1UlFQdmVQQmdpZ0JBWU5QZ0pKYTJueGliOXYtUGRwYVl5Wjk5cjF6T2ZSMlVLN2Nn?oc=5": "112.ua"
-      },
-      "link_ids": [
-        "24d8238ad868"
-      ],
-      "source_count": 1,
-      "status": "Reported",
-      "lang": "en",
-      "country": "Ukraine",
-      "attacker": "",
-      "target": "Ukrainian Army",
-      "target_key": "Ukrainian Army",
-      "group": "",
-      "group_key": "",
-      "impact": "Services halted",
       "impact_key": "",
       "backfill": true
     },
@@ -29708,16 +29683,22 @@
       "title": "Cyberattack on Quantum Systems: Hackers Attempted to Infect Updates for Drones Used by Ukraine in Particular",
       "source": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOWJid0pBMlVlZjh0VjdPSU0wR2t5LWdYelhwYnJUMDhpVkxUNEgxLWxFVU5tOFZBbWFkd2pnVVpCdWJ1WUtsRmJYdWtQZEt1SzlYYm94UkRONmNCTVVuQUkyQV9VeTRlMV9MZ3ZCOVpmN2RnRVU1Z1FlZ2c0RHZUdldneFNjeERRWjVFdlNHcWdPY3pGaUs0MGl1NS1yOWowa3Q0Umpsb0ZrZzR6YkNWZ1dUd3YwQnR6d0V2bWZRU1dDSlE4ZWU3b3JVd3pweGhUR1VNbXN3?oc=5",
       "sources": [
-        "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOWJid0pBMlVlZjh0VjdPSU0wR2t5LWdYelhwYnJUMDhpVkxUNEgxLWxFVU5tOFZBbWFkd2pnVVpCdWJ1WUtsRmJYdWtQZEt1SzlYYm94UkRONmNCTVVuQUkyQV9VeTRlMV9MZ3ZCOVpmN2RnRVU1Z1FlZ2c0RHZUdldneFNjeERRWjVFdlNHcWdPY3pGaUs0MGl1NS1yOWowa3Q0Umpsb0ZrZzR6YkNWZ1dUd3YwQnR6d0V2bWZRU1dDSlE4ZWU3b3JVd3pweGhUR1VNbXN3?oc=5"
+        "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOWJid0pBMlVlZjh0VjdPSU0wR2t5LWdYelhwYnJUMDhpVkxUNEgxLWxFVU5tOFZBbWFkd2pnVVpCdWJ1WUtsRmJYdWtQZEt1SzlYYm94UkRONmNCTVVuQUkyQV9VeTRlMV9MZ3ZCOVpmN2RnRVU1Z1FlZ2c0RHZUdldneFNjeERRWjVFdlNHcWdPY3pGaUs0MGl1NS1yOWowa3Q0Umpsb0ZrZzR6YkNWZ1dUd3YwQnR6d0V2bWZRU1dDSlE4ZWU3b3JVd3pweGhUR1VNbXN3?oc=5",
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQm1PM3V1RW1TcUVMZHMyVjJ6dmxjTHUwRm9fdHQ3bE5WMkdFMGY2eUp2bmRoM3pXV3dtQ3VXRlctN252NG44SnRmWEZSUjRLel93Qkp6bEFPQXQzYW1TdTlBeUxoYnQybmh1eWU1YS1yOTl5UHg1UlFQdmVQQmdpZ0JBWU5QZ0pKYTJueGliOXYtUGRwYVl5Wjk5cjF6T2ZSMlVLN2Nn?oc=5",
+        "https://news.google.com/rss/articles/CBMifEFVX3lxTE1yRml3V01GMHVUZVRSQXgzNUZEUlVhWVdYeDlkMEJtZnJnRWFpb3ZuUW14SENGR1RWejBjdVZOaFc0T1Q3aENUejRDeFk5QnVGZl9hamJyMjRfdm0tZWgyeDcyZm1MM2lpVXBDOGstcDdoMlVDQ25NT1ZmMXQ?oc=5"
       ],
       "source_names": {
-        "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOWJid0pBMlVlZjh0VjdPSU0wR2t5LWdYelhwYnJUMDhpVkxUNEgxLWxFVU5tOFZBbWFkd2pnVVpCdWJ1WUtsRmJYdWtQZEt1SzlYYm94UkRONmNCTVVuQUkyQV9VeTRlMV9MZ3ZCOVpmN2RnRVU1Z1FlZ2c0RHZUdldneFNjeERRWjVFdlNHcWdPY3pGaUs0MGl1NS1yOWowa3Q0Umpsb0ZrZzR6YkNWZ1dUd3YwQnR6d0V2bWZRU1dDSlE4ZWU3b3JVd3pweGhUR1VNbXN3?oc=5": "Мілітарний"
+        "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOWJid0pBMlVlZjh0VjdPSU0wR2t5LWdYelhwYnJUMDhpVkxUNEgxLWxFVU5tOFZBbWFkd2pnVVpCdWJ1WUtsRmJYdWtQZEt1SzlYYm94UkRONmNCTVVuQUkyQV9VeTRlMV9MZ3ZCOVpmN2RnRVU1Z1FlZ2c0RHZUdldneFNjeERRWjVFdlNHcWdPY3pGaUs0MGl1NS1yOWowa3Q0Umpsb0ZrZzR6YkNWZ1dUd3YwQnR6d0V2bWZRU1dDSlE4ZWU3b3JVd3pweGhUR1VNbXN3?oc=5": "Мілітарний",
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQm1PM3V1RW1TcUVMZHMyVjJ6dmxjTHUwRm9fdHQ3bE5WMkdFMGY2eUp2bmRoM3pXV3dtQ3VXRlctN252NG44SnRmWEZSUjRLel93Qkp6bEFPQXQzYW1TdTlBeUxoYnQybmh1eWU1YS1yOTl5UHg1UlFQdmVQQmdpZ0JBWU5QZ0pKYTJueGliOXYtUGRwYVl5Wjk5cjF6T2ZSMlVLN2Nn?oc=5": "112.ua",
+        "https://news.google.com/rss/articles/CBMifEFVX3lxTE1yRml3V01GMHVUZVRSQXgzNUZEUlVhWVdYeDlkMEJtZnJnRWFpb3ZuUW14SENGR1RWejBjdVZOaFc0T1Q3aENUejRDeFk5QnVGZl9hamJyMjRfdm0tZWgyeDcyZm1MM2lpVXBDOGstcDdoMlVDQ25NT1ZmMXQ?oc=5": "UkrMedia News"
       },
       "link_ids": [
-        "64b200f15d18"
+        "24d8238ad868",
+        "64b200f15d18",
+        "bd65d6277193"
       ],
-      "source_count": 1,
-      "status": "Reported",
+      "source_count": 3,
+      "status": "Confirmed by 3 sources",
       "lang": "en",
       "country": "Ukraine",
       "attacker": "",
@@ -29725,7 +29706,7 @@
       "target_key": "Quantum Systems",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Services halted",
       "impact_key": "",
       "backfill": true
     },
@@ -36869,13 +36850,15 @@
       "title": "Dynamatic Technologies Isolates IT Assets After Ransomware Attack",
       "source": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMkM5a1RYamRwSTRmWWlmTGZBRWFYTUVmYjN0TkoyRDRVeENoQVFLN2pfajJ5QU1jZDB0dHRickpCaHN0VkZPaGJrS21sSDJYdDFfcmJBTWprZnc5bFJIbUpQWHd6OE1xVFVHeVNCTTdoQU94NHU2anZKamxGUTFSUGNSZlJKWVhKWDllakdKOE01RTZxeEg1X2tfTUJZYjhVb19nNUl2UmR3cm1IMGc?oc=5",
       "sources": [
-        "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMkM5a1RYamRwSTRmWWlmTGZBRWFYTUVmYjN0TkoyRDRVeENoQVFLN2pfajJ5QU1jZDB0dHRickpCaHN0VkZPaGJrS21sSDJYdDFfcmJBTWprZnc5bFJIbUpQWHd6OE1xVFVHeVNCTTdoQU94NHU2anZKamxGUTFSUGNSZlJKWVhKWDllakdKOE01RTZxeEg1X2tfTUJZYjhVb19nNUl2UmR3cm1IMGc?oc=5"
+        "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMkM5a1RYamRwSTRmWWlmTGZBRWFYTUVmYjN0TkoyRDRVeENoQVFLN2pfajJ5QU1jZDB0dHRickpCaHN0VkZPaGJrS21sSDJYdDFfcmJBTWprZnc5bFJIbUpQWHd6OE1xVFVHeVNCTTdoQU94NHU2anZKamxGUTFSUGNSZlJKWVhKWDllakdKOE01RTZxeEg1X2tfTUJZYjhVb19nNUl2UmR3cm1IMGc?oc=5",
+        "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOQkVIQ1I3azY5Q3NyeGtybDlLbVotVkNfbHBOc0lWOGtGd0ROT1Mxalo2REFGRzdHM0lYOHkwd1RxcEpNOTlfeF9EMTVFcnZaVUxjZjNxQUM4cEozSUxCNmFEcDFEa0ZXREtnT3UyVWZHdmJReTR2aGtBOHZpODNXSjRFaDA5a19UOWh0cWlEc2tNdmppdy1VQXp4ZGYyTTUzOTU3R1c4ZzBzRmxSMmFKekJaemdGRG5JMGhHT0ttRTlzbFV5Y0pJVFRxQWRmQm5HcHZwS0FxVlNCSzRBTXdnMW5QaTEzVDJWd19ZNzBBX2w0VlpnajFv0gH8AUFVX3lxTFAxR3ItbmU0S3hTaWNzRDBrdHU5M0VfZV92TTRZbVBWdWw5bkR1akVtaFBIUlkxRFFlQXdfQ01ZNDhUb1pwdVM5SXdydlp4R1gtRmpueXhhXy1XVE13SU9QbmRtb1pRSHFaSjhGcU1tcVVRY2g2VERxLU5GUUVsdVNibm5tQXBndnIwam40aEl4OHpDRFZTSVZSNy1VbGdEOGwtQ2JUNy05a3IyZ3VTdllPblY3dG4ybnU3MU9sMVV1UXd1eVUyRVR6cU5oSW1jek0wNmg1elZ3aTdyN1lBMWxLMlBuaUNMUVhYSm8zYlUyWkFUcE0tVTRycnNEcw?oc=5"
       ],
       "link_ids": [
-        "b74183c1235b"
+        "b74183c1235b",
+        "c84535e5c5f7"
       ],
-      "source_count": 1,
-      "status": "Reported",
+      "source_count": 2,
+      "status": "Confirmed by 2 sources",
       "lang": "en",
       "country": "",
       "target": "Dynamatic Technologies",
@@ -36886,7 +36869,8 @@
       "impact_key": "ransomware",
       "attacker": "",
       "source_names": {
-        "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMkM5a1RYamRwSTRmWWlmTGZBRWFYTUVmYjN0TkoyRDRVeENoQVFLN2pfajJ5QU1jZDB0dHRickpCaHN0VkZPaGJrS21sSDJYdDFfcmJBTWprZnc5bFJIbUpQWHd6OE1xVFVHeVNCTTdoQU94NHU2anZKamxGUTFSUGNSZlJKWVhKWDllakdKOE01RTZxeEg1X2tfTUJZYjhVb19nNUl2UmR3cm1IMGc?oc=5": "Multibagg AI"
+        "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMkM5a1RYamRwSTRmWWlmTGZBRWFYTUVmYjN0TkoyRDRVeENoQVFLN2pfajJ5QU1jZDB0dHRickpCaHN0VkZPaGJrS21sSDJYdDFfcmJBTWprZnc5bFJIbUpQWHd6OE1xVFVHeVNCTTdoQU94NHU2anZKamxGUTFSUGNSZlJKWVhKWDllakdKOE01RTZxeEg1X2tfTUJZYjhVb19nNUl2UmR3cm1IMGc?oc=5": "Multibagg AI",
+        "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOQkVIQ1I3azY5Q3NyeGtybDlLbVotVkNfbHBOc0lWOGtGd0ROT1Mxalo2REFGRzdHM0lYOHkwd1RxcEpNOTlfeF9EMTVFcnZaVUxjZjNxQUM4cEozSUxCNmFEcDFEa0ZXREtnT3UyVWZHdmJReTR2aGtBOHZpODNXSjRFaDA5a19UOWh0cWlEc2tNdmppdy1VQXp4ZGYyTTUzOTU3R1c4ZzBzRmxSMmFKekJaemdGRG5JMGhHT0ttRTlzbFV5Y0pJVFRxQWRmQm5HcHZwS0FxVlNCSzRBTXdnMW5QaTEzVDJWd19ZNzBBX2w0VlpnajFv0gH8AUFVX3lxTFAxR3ItbmU0S3hTaWNzRDBrdHU5M0VfZV92TTRZbVBWdWw5bkR1akVtaFBIUlkxRFFlQXdfQ01ZNDhUb1pwdVM5SXdydlp4R1gtRmpueXhhXy1XVE13SU9QbmRtb1pRSHFaSjhGcU1tcVVRY2g2VERxLU5GUUVsdVNibm5tQXBndnIwam40aEl4OHpDRFZTSVZSNy1VbGdEOGwtQ2JUNy05a3IyZ3VTdllPblY3dG4ybnU3MU9sMVV1UXd1eVUyRVR6cU5oSW1jek0wNmg1elZ3aTdyN1lBMWxLMlBuaUNMUVhYSm8zYlUyWkFUcE0tVTRycnNEcw?oc=5": "ETLegalWorld"
       }
     },
     {
@@ -37735,20 +37719,22 @@
         "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQYjBCU2gxM2N1R1plZTlWRlFsdV9sTHR3STlHdi1nSUZkSkh1WW5PcUpJS2lQWExXZEZIaWhFRUlwUjR1bWlycVZqNnN0VklRZjhNVXVuRGxFTlg1cFEwR09Eb1diWVpXZURRbWMzdzB4NzI5Z2t1bjdYV19MYUh1bWlYeDI0MDFWN3NiYXUyclZNbjlDVWFYT3Brdl93dGQ2dVRZNUpGelUwa2ZwMkdrbDZKWmZyY0d6RmxDQTFBRlE?oc=5",
         "https://news.google.com/rss/articles/CBMitAFBVV95cUxObEE4ejNFUlU5YjlGTXpRd3NNbE5KTUZGOXdLdElLR3ZTSjM3RURCN3dvLW44SUtObFFKUE04Vm14MDljamNTT3BoQnRJanYzNEUxUXR3aTdKakdkRlY5bGVfLTR2RTRyRm5lNUdBdkYwd2wyYXpYODB4Z0J2QkFNbU8xVHZ2cXlHcWwzaThHY05EeDFlUEh5ZTFnLUFpbWt0WjBjOWFJWFhEVHhIZVR6bGVESWU?oc=5"
       ],
-      "source_count": 6,
-      "status": "Confirmed by 6 sources",
+      "source_count": 8,
+      "status": "Confirmed by 8 sources",
       "lang": "en",
       "country": "",
       "target": "Hargreaves Lansdown",
       "target_key": "Hargreaves Lansdown",
       "group": "",
       "group_key": "",
-      "impact": "",
-      "impact_key": "",
+      "impact": "Data exposed",
+      "impact_key": "breach",
       "link_ids": [
         "09f76b058043",
         "0ee1e88a2a0a",
+        "37a3d2b5143d",
         "3ce923b8f90c",
+        "a0c4ec61e3fd",
         "c1162c816168",
         "e2d2adc900aa",
         "ed3a32a022e3"
@@ -38292,8 +38278,8 @@
         "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSG1rdUg1ZGFvRU9uNkhVWFRPLVhTR1RkNENWRmZPN2doZHp6eHFta2xSQkduaVlseVRpSVRlbFk0Ymh5N0F1SXFCTlk3LUh2YWJpT2w0R2pqOWVUVzFUWUxkcHdyRHRRaHNxSVN1S1JMbWNJNjNYUVpmRFBiU0hMVdIBlAFBVV95cUxOUXR6R1l6Y25SQ09DM3Q0T192Tm9WVW1yS29PdzFpdDVJdnBTa2NuX0VqZVV2OEdtcHhjTVZsWG1BUDhvbjMtU2tySXd5R1dmVHhIRlRyZ2VKUGQwaV9FQlVZa04yUU9MR0U2NVNCQVhTdDhNa2tHbzRmNmh0TmVFOUtnVFZEdTZHcnlZcmJLN25GSlhE?oc=5",
         "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPM1VNVlFGZ1ZJeEY5RU50ajhqTFhWaUNCQVh1ZUJ1NGEyU2tBNGk1ZWVROUhwcWpYVTNMdVFpTTdhTFlHY2FienNSTlhnSXViVXZuZkgwWEZmM2lFemNSeFRBQ05tTHl4TS1QWUZKaXJZUHd5UWhLTUluYXNacG5PUFowaDhPMDFnUzJR0gGfAUFVX3lxTE9mb1hUaE9xOEZ2aFVObXZBZllSUGFPeWRsd3pyRnRLem9MY2tpRFhQUnF1LVQ5ZlY4QTlNd2JmOEtUcmNjSnMwQkEwQzhBckdkM2hqNDlaZmFQbEQ2cEQ1bWVxMk9FRHdwRGNkYlZFczZ3ZXFfTGRxWVNOSDQ4MHRSaFowUjBtY3RXREhRSTZzSnhnaktwa1BycXVoaDRtTQ?oc=5"
       ],
-      "source_count": 25,
-      "status": "Confirmed by 25 sources",
+      "source_count": 26,
+      "status": "Confirmed by 26 sources",
       "lang": "en",
       "country": "UK",
       "target": "",
@@ -38308,6 +38294,7 @@
         "0ecd1b1c01d0",
         "11b613b8ffcc",
         "2aad31d137cd",
+        "2b014cff9a93",
         "33e36d69112e",
         "37b6f6f1b697",
         "3dcb457d63e6",
@@ -38409,8 +38396,8 @@
         "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUUNxeTJ5VXdKaEtkMXBCRmZaWkwwMHVmNHlOTUVsSVp3bk9uY2ZGZlJXcHctWHhaRmMweHVtOG1BZkszM3lWWHp5UkctX1c0N2VaTHE1bXZkOUZOamF4RWU2TWw2NV9qeEhqTjRBeVRoZU0yTUg0al91aVZnOXZJUlJjODhFeDNSMk9ZRTg5OVQ3S2NHMzVLYnNzM1RnRnBWc25xWnVJV2FRMjM3YVZBRWVPUlZoaW85QmZLbjVhbU9LV3Fxb1BzbXZuUDN1YjhWSjQwUVdpUDlDcFVJYkRUdjhMbVdHRHJu0gHuAUFVX3lxTE5FaXViUGlJa1QwX3BqQmIzNC1xSGtaM2diMm56VEp1emYwaG1FckJSTlpkTXpZQkNaNlphSHVCeTFueDhtZDFVY3k2dnRVdGZIaWxPWG8teHhmYW4wbnp2TUtpSUtWY2s5dTdLdTVFVUJrbDBfcjVzUjJ6cTVzVGxPZFNMV1NqUVAydXlzOWxVRFV4S2xzVjJjeGliV2twSnhuTFY3UkN6OHNHQTI0cmp2dS1ObzUxSmxZNWFseHNNLUF5eWo4RzUtRk9DWWlfS0ZvUUF5RWMwZWdXajhkX1ExbkFmd3RDaGxiYUpjT1E?oc=5",
         "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOQ0Zia2k4MkZYQ3U2NGVTa05HV0ZCVlA5ZHMzSVZHc2xCRVVueVZkQ2xkdmpDcUNJeFd4ZnZUemFxMGoxQm15Yml2Zk9zbXlIa1Z6SjdlYlVzQ2RPa2oxNkhqbzVxeHFpQU44SHc2SnZUejUyVkVRdWZsdTYxdGstcy1rVkdwajRuNXM1aHF6ajZCWmxNQm5HR3VqbGRyeDg2Z2tIdnZwejZLRWx1QUlNR0RxOVJiWHVwcWZqSGxaUkx0QUlqc3VYOUZ1THZsczkxUkVn?oc=5"
       ],
-      "source_count": 3,
-      "status": "Confirmed by 3 sources",
+      "source_count": 4,
+      "status": "Confirmed by 4 sources",
       "lang": "en",
       "country": "UK",
       "target": "",
@@ -38422,6 +38409,7 @@
       "link_ids": [
         "31375b3bf999",
         "5c26dde9dc4c",
+        "b55be102bd25",
         "c1559a37856e"
       ],
       "attacker": "",
@@ -42937,6 +42925,7 @@
         "31756f6dd616",
         "445c14e82cbb",
         "617b334e3e4a",
+        "620a4b223a01",
         "67f23a00a165",
         "874915ca50af",
         "8a7fc2d683ba",
@@ -42944,8 +42933,8 @@
         "b2ae9932f0ff",
         "dad33df2bd4c"
       ],
-      "source_count": 10,
-      "status": "Confirmed by 10 sources",
+      "source_count": 11,
+      "status": "Confirmed by 11 sources",
       "attacker": "",
       "source_names": {
         "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQ192enlDY3NMYnpOWEFqakFLbmFrbld1d3ltNVc0WWZNSW5fcFFOTnpYQmx2cDBXbXRpWVNISEJGYzJrNTFaLWw0YUZibHVxUHpkMnBzeEg4ZEp3RWFWR0Nfa3ZlQ1ZYWnY4M1JrRFNsTi1oM3NLaTdMX3lSbnNBanNHckRmWUxyXzRUcXF5SHBPZWNSbVUyWHBQSGZteThQWW1TVmxGa0gyaUhMQTJzMWo4TVgwZTc5NVBqSTd6eFRiRDJYeXlZRWtfX3MyN2NHWjlNSUl0TXJYQdIB7gFBVV95cUxNVmFVM0pEdzh4ODd2T3JBQ2ZsRmhRZzJ5OGFQbHFhdzdFZUFyWVE4a3NybzRsR1ZRT2c3NEliWVpJWGo3YndySnFadWNFV3JwVmpacTE0blVwZXlLSzR6UmtFZENHbGc2cmc4Y1JPYm1ZY3d0U2oxSEstUUR3NFRtOVV3UHJBODFGdE5hYzE3UWxjUEwwakk1NW5SbllmT25QVVBsdHQ2Y1FfYXhCUF9rWWZ3MzhtRXEzeHBaeG1LVGt0Nk43bVM1a0NwUHBTVDFxV3pqYmZuelJyLWY1d0VMdks1dE9tWG9kaVlfLUVn?oc=5": "95.5 WSB",
@@ -43006,13 +42995,14 @@
       ],
       "link_ids": [
         "2e8a4f88731c",
+        "35beaa96e89e",
         "438fcb1a0ab2",
         "6771731057de",
         "bdc5356b55b5",
         "c20c427d680b"
       ],
-      "source_count": 5,
-      "status": "Confirmed by 5 sources",
+      "source_count": 6,
+      "status": "Confirmed by 6 sources",
       "attacker": "",
       "source_names": {
         "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQU5JREVyVWM1WXNSSkdKQ0t3U1dySzZIRFBWMFRlYXFvU09oVm9ySmRnMUdJcDhpVGIxWlR3VVlieHlrSTZUZ0dQbnVva3FzYXZiWG12UDVmS3dDM2FVRUF2dnZVMHhka2EzQ1JpYThOMlJ5blhDU2lmcjZVMWVTLTMxQ005aU9hNEhUcHhrR19ZMEIydzNJMDZLQTk5elJxbWdUOFdzbXVQb0ZKMERCZkVCc2tVNmhJ?oc=5": "BleepingComputer",
@@ -43794,6 +43784,7 @@
         "1d80839682cd",
         "262dc63d1706",
         "28c83e1257cd",
+        "3dfaebc3c721",
         "53933bc15e41",
         "6118f86d2186",
         "67f4a519cac2",
@@ -43808,6 +43799,7 @@
         "8e4f1bf168fa",
         "9400e67b73c5",
         "9903b9cca87e",
+        "9d2b94f86f0b",
         "a70aeaff0a0c",
         "ac1d5ae8f57e",
         "aedd4526d4ad",
@@ -43819,8 +43811,8 @@
         "ef5197aa9150",
         "fa5b0b38f9b2"
       ],
-      "source_count": 31,
-      "status": "Confirmed by 31 sources",
+      "source_count": 33,
+      "status": "Confirmed by 33 sources",
       "attacker": "",
       "source_names": {
         "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOYzhZNkE2dDhrQlM5OTM5SEprbEt3NDVFRFJ4ejhqa3pUSGJta2htRVh3bmVmLVh4MkdYZEFWM29pZGh5TkhvdDE2YWw5ZEZWQ2k4QXlpQk0teksxQnBQLUI3VHBKaGpTMGZCTmZwWDdManhaN1JqWkdFN1pDSHVxNzJzM1c5S3dValROOERoVW5uQkpMejRScV9IWmo5MDAzTENubTctZFRhZjZuc0RxUmZHdTlCcHNHSFlMNHpQcVlqYlI0ZkpTUGFuZjZUeGJlZ0hjeGlKbmNyNWPSAeABQVVfeXFMUE5fRVBZQmU4QVBMOWZleGYwY2hZNVNfdW83eDlWOU9KOWJQTUdJMjQ4QVFrNDFpRk5fdHhKdlg0aUEyT2J0cFBDTGtnU2pHMTgwQlhQZkN5LXNaWThFbHJMY1IwSXl4TUFybDV2SFd0cTBHUUxKSnhJQk8wWGZlVW1JN1QwbGJ1R3M1WWlSTjl0Y2NKZ212ZDU4TlB4cEl3Z2IwS0FxeTJCV3ZFSkxjV0t4NC0yQ3BRMFg2TmVGbTFILUdmS3NIbEI2aTBzaXVjQjZNcHNKMzhOaWo4c3I0aUc?oc=5": "ET CISO",
@@ -45625,6 +45617,7 @@
         "14d7585783de",
         "184a76ee6467",
         "19e5c5146742",
+        "21914c612c9c",
         "39c934ffdac5",
         "46268518928e",
         "4879e7bf3296",
@@ -45651,8 +45644,8 @@
         "e4950da998d7",
         "f142343fe417"
       ],
-      "source_count": 30,
-      "status": "Confirmed by 30 sources",
+      "source_count": 31,
+      "status": "Confirmed by 31 sources",
       "attacker": "",
       "source_names": {
         "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbVE0SkpxMkFzUG56N1RqZkNPa2Z4MHRlRi1BWG84RXlKbG1vSkp5ZlFBV1JwbWFaSjY0cHJ4dVBnTVNycUFmYkhrZFYzZWdqbXZrOU45ZDBVazRKR0xud1RuS1RqNURDUGU1VEhaMF9Wc0hwYmJEeHQza0N3dFNEek12Zk40T0ZvUTZmZjZqUVl1TG1kSG5QanhEQQ?oc=5": "NBC News",
