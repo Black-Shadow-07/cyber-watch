@@ -195,6 +195,15 @@ a{color:#cfe0ff;word-break:break-all}
 .dsh-list::-webkit-scrollbar-track{background:#2a4068;border-radius:4px}
 .dsh-list::-webkit-scrollbar-thumb{background:#5b7fb8;border-radius:4px}
 .dsh-list::-webkit-scrollbar-thumb:hover{background:#4a6aa5}
+.dsh-seg-group h5{margin:12px 0 6px;color:#ffc857;font-size:.9rem;border-bottom:1px solid var(--line);padding-bottom:4px}
+.dsh-seg-group h5:first-child{margin-top:0}
+.dsh-seg-row{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.dsh-seg-text b{display:block;font-size:.95rem}
+.dsh-seg-text span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.dsh-seg-bar{display:flex;align-items:center;gap:10px}
+.dsh-seg-bar i{display:block;height:18px;border-radius:4px;min-width:4px}
+.dsh-seg-bar em{font-style:normal;font-weight:700;font-size:.95rem;min-width:24px}
+@media(max-width:620px){.dsh-seg-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -892,12 +901,23 @@ function dshSection(key){
     const n = cleanTarget(i.target) || '(name not stated)';
     bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
   });
-  const segs = Object.entries(bySeg).sort((a, b) => b[1].total - a[1].total).slice(0, 12);
+  const segs = Object.entries(bySeg).sort((x, y) => y[1].total - x[1].total).slice(0, 12);
   const note = `Segments come from the named target and keywords in the title, so this is an estimate. Attacks outside these segments: ${unclassified}.`;
   if (!segs.length) return { title, body: '<div class="dsh-empty">No classified sector attacks in this period.</div>', note, canvas: null };
-  const table = '<table class="dsh-table"><tr><th>Sector</th><th>Segment</th><th>Attacks</th><th>Named targets</th></tr>' +
-    segs.map(([sub, v]) => `<tr><td>${esc(v.main)}</td><td>${esc(sub)}</td><td>${v.total}</td><td>${esc(Object.entries(v.names).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, c]) => n + ' (' + c + ')').join(', '))}</td></tr>`).join('') + '</table>';
-  return { title, body: dshCanvas('dshInd') + table, note, canvas: 'dshInd', cfg: { type: 'bar', data: { labels: segs.map(([sub, v]) => v.main + ' · ' + sub), datasets: [{ label: 'Attacks', data: segs.map(([, v]) => v.total), backgroundColor: segs.map(([, v]) => DSH_MAIN_COLORS[v.main] || '#5b7fb8') }] }, options: dshBarOptions(true) } };
+  // Bar length is relative to the largest count shown, so it always fills the row for the top segment.
+  const max = segs[0][1].total;
+  const groups = {};
+  segs.forEach(([sub, v]) => { (groups[v.main] = groups[v.main] || []).push([sub, v]); });
+  const body = Object.keys(groups).map(main => {
+    const color = DSH_MAIN_COLORS[main] || '#5b7fb8';
+    return `<div class="dsh-seg-group"><h5>${esc(main)}</h5>` + groups[main].map(([sub, v]) => {
+      const names = Object.entries(v.names).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, c]) => `${esc(n)} (${c})`).join(', ');
+      const pct = Math.max(4, Math.round(v.total / max * 100));
+      return `<div class="dsh-seg-row"><div class="dsh-seg-text"><b>${esc(sub)}</b><span>${names}</span></div>` +
+        `<div class="dsh-seg-bar"><i style="width:${pct}%;background:${color}"></i><em>${v.total}</em></div></div>`;
+    }).join('') + '</div>';
+  }).join('');
+  return { title, body, note, canvas: null };
 }
 
 function dshDraw(key){
