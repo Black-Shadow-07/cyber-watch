@@ -1,6 +1,51 @@
 {
   "advisories": [
     {
+      "id": "5c3ace6bdf90",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T19:28:11.171219+00:00",
+      "title": "National Cyber Security Centre warns of ‘critical’ Microsoft vulnerability",
+      "source": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaEh0Y3FBLTFIOHhPRXF1OVplWm55TEg1Mk5fYUF6WmJjcmpVVGQ4Z1RHNVVtUEN5Nlk4dENrdENzYUNMVzNvXzRnN1ZZR3dkbU5GMFpMdkhKcVJvUFlzQ29SallKOXYwc2dScjRoMXM3eWVGYVVvR0ttT3BCSkZaOTI5VHhsNW95czJCbERQVTk2dS1tSnRlQlRDaDU4QXRkTVV3OXhnMHdadGtxQjVqWS1rRUZERXZiSkkwaEtB?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "57bcd8083423",
+      "date": "10 Dec 2026",
+      "found_iso": "2026-12-09T19:28:11.171219+00:00",
+      "title": "Exploited Cisco Email, F5, and .NET RCE Flaws Hit Dec. 12 Federal Cutoff",
+      "source": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaTlENHVMbEZUbXcyWVZvYTFQNXlMUkx3N2hLbFAwdDBEUldzVlBtbENFR2dvalVSUFo5V2c0MWRLbEI5VXVONG0tbmVJeHRUWjlCcnU0UDZ5R20xMGtLU2FoNkFndGh0aVJldkk4aVVla0JRTkxCa29BUDNsMGRWcGhldDBJejlwbVVHSk1ubjNxQ2s?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "7c14fbb1bcfd",
+      "date": "10 Dec 2026",
+      "found_iso": "2026-12-09T19:28:11.171219+00:00",
+      "title": "Microsoft .NET Framework flaw actively exploited by hackers, UK issues urgent cybersecurity warning | World News",
+      "source": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOdmU2bDVRMzBoR3Z3Mkx3TlNuaVR6M0RrbnFsNUJoelNublpnMm5aQWt1Rno2d2dIOTFXUThlVVpLUmp4NDRLcU1uUkM0UWtlWUctbWRhSHBNSUJybHRSTzNUNUphRHU1QkxWR1NYeWpveDhVOHVUOWdVZGk3UEc2UGJFSTc0N0dyenRmUDdVaGd4bHpFOGc4NGQwaS1MMTJJeUkyTEE0aEpuU0k4dHNZUHJsVF9GQ0ZSZEtJVDJUOHRXNnNfMzVCbFZweVpNR20yQ3ozb0JrZXVBZ2ExcVdBczdUaUV0Ri1WX2lvOFJGa0U5QdIB9wFBVV95cUxPUG15Slp4WDFEaTQ1N2hHT3BfS2FhRmJGZ2Q3TG1mQU1UbUZ2V1FWOEZRX3p5clRpdklOaVlxZEIyQVYzbGp4X21lSEpYTi1vb1ZFOUZfZFY1UWJwVkJFbllZWFRxaUE3U0lZRkpGUlh5UDhLbklFUlRla2JIMHpZbWl6RG90NWZWbUFKdU5sMlpwYWZqUTdnMk5TWHBaR0l5NnR3eVhnSEo5TXBtYUJyQmNsYnA2Q0JfbXJZc0gxSURIcnB6UGxLY2RwSFlET1dRWDlYNjJxS05YdDR6MEVIam9qQmJyU24xYUpGNzJGSS1wMXdBQ3Fz?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "70472a9f8764",
+      "date": "09 Dec 2026",
+      "found_iso": "2026-12-09T19:28:11.171219+00:00",
+      "title": "Can AI Hack Your Bank Password? US Sounds Alarm Over Encryption Threat",
+      "source": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQX3ZKeHJrRXpVejhsWFQySWJ6eVIxOC16VE8zbjBmNENsNnVaVXdhRG5nYUlubGFIaG1DSHRjM1B2aGdoNXQ2X3k2S0I1R0pseGhMd1JNX2lPcGZjQjlSNUtNYnFQSFZwZE9mQ2t1U3BPSkhNYjBYYTl1Tld4TElvM3Zneko2anpuTmhvdDFiSEZIeHJPZFlHcnZyMGh0Ym81LTNSaWlmb25VcTN3YlhFRXNhLVhxLXU1RTlQblJCc1Q5Z3luMGVjcWZR?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "e7b7cf09f2f9",
+      "date": "10 Dec 2026",
+      "found_iso": "2026-12-09T19:28:11.171219+00:00",
+      "title": "Govt networks face multi-stage cyberattacks, CIRT warns",
+      "source": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNUJuWGdxQkdHdmt2a3JpSmU1dkd3ejhUbTdOb3p4c00takg3cFh2eWRfNlU2ekhrOU9UWlJ5bUxTZWtURG1zRFF1RTE3SDR4UlhSenR1eFVUVkNrWndWOTNzWmhvdnlsXzFTWGM2Y3dXUjlJZDB5YlhNeUdRRXJQdVdkRlhSd0Z3YXpVcXhIOHhnbE5wbDVFU2lUcEhNUdIBowFBVV95cUxQVnZ5ek1jODdONC1DcmNjZGo2Q2F2LVB6M1RSWFdmVUNRM3FtY3FvdzV2RUlPcVhMNEVxM00yYXBtWVBFX3FERlRNeDRBeG9TZWgwZWxFamRJRWpkbDJLMEpTM0I3RkdPZ3Bval9iMmdqbGhGZG5uRk1qRzBIa28wMW50andSZjBpMi1kek5abzI2WmY3QVk4ZGphcUtQb1pib2ZV?oc=5",
+      "issuer": "BGD e-GOV CIRT",
+      "bangladesh": false
+    },
+    {
       "id": "b07896eb07db",
       "date": "10 Dec 2026",
       "found_iso": "2026-12-09T18:52:50.836498+00:00",
