@@ -1,5 +1,6 @@
 """Link ids, source counting and merging reports of the same story into one card."""
 
+import functools
 import hashlib
 import re
 
@@ -28,16 +29,17 @@ def same_story(a, b):
     return common >= 2 and common / len(a | b) >= 0.35
 
 
+_PLACE_RE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, list(COUNTRIES) + list(DEMONYMS)), key=len, reverse=True)) + r")\b")
+
+
+@functools.lru_cache(maxsize=20000)
 def places_in(title):
-    """Countries a headline names (by name or nationality), as canonical names."""
+    """Countries a headline names (by name or nationality), as canonical names. One regex, cached per title."""
     out = set()
-    for w in COUNTRIES:
-        if re.search(r"\b" + re.escape(w) + r"\b", title):
-            out.add(CANON.get(w, w))
-    for w, c in DEMONYMS.items():
-        if re.search(r"\b" + re.escape(w) + r"\b", title):
-            out.add(CANON.get(c, c))
-    return out
+    for w in _PLACE_RE.findall(title):
+        c = DEMONYMS.get(w, w)
+        out.add(CANON.get(c, c))
+    return frozenset(out)
 
 
 def different_places(title_a, title_b):
