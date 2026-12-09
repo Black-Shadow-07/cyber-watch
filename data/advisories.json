@@ -1,6 +1,906 @@
 {
   "advisories": [
     {
+      "id": "a9d64d01fbb4",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "UAE Cyber Security Council warns against wiper malware threat",
+      "source": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNEdYUzlyMXh3T19na2R2bk5yaHJ5TENMTlBXd2FUMzBNejhWNTNDN20yN04wekxpX3JsSE81dC1scnJ3YzI5T1R4c0ZHcTlHaW9kZml1S2xzM1ZERUVaRHNvOC1WX2tvMUplSVdMLTFKVXJIS1VzUlUwWTVzY1F0cUZzWVZwNnE0SUpwMFBDRTBCQU4xTXZ1YWhOd01DSTDSAa8BQVVfeXFMT2V6dHcxNFM3ZHRIZl9tQWNSN1BBZE9RWDdwOGVYSUhGM0R4UlpKeWU1cmplSDUzNERhMjV1OXFacmV6UDhZaWYtZmxUVG9ocjQ5MnB2QzF5WEdmcTdCUHZoa0lzSWY3NXY3RVd1RE9VVkpiVENhRXJsT3JnUGZsa29WRFlIQ0NDNDhwX2JuelJYY2pudW9KN3FIbDhRZ3NwODJqZjF6YW9YdHh1OVpsTQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "bbd20e37d44f",
+      "date": "01 Apr 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Advisory on Axios Supply Chain Attack via Compromised npm Account",
+      "source": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5wMkJQcjJVSUkzUnRrRlh5WE1jTFNPczVFWGtvb1Y5QUVFcGotZHAyVlVCQjRIbnNMWmJpdU9ycDkydHZ6Y0EwQ3F0M3RsWmtpWm1WakJ4MG14YjlKUkN3SVZDVXFxRjBwSEdwcTNVZDgyTnEzU3BJ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "e865f350d28b",
+      "date": "05 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Feds Warn Against Lone Wolf Cyber Attacks Amid Iran Conflict",
+      "source": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWEV6bVRQS2VYZDBRRGpWaGNvdzFmcjJBV3h1cFVScEVuMTF5dzAwTXkwTkFiWEtmYXRCNWY5TUJiN3p4R0haZUxvNFdiV3hhSXlzTDBNbmVuR05oYU1VV0VVWXVTYVBtNUY2ck51TktobGdacmtReGF5VFZienhsaWFYR2FiVkRFQUFPWDFwdVJmeXVjOHBXVA?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "cff4dcd6d463",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "EY study: Cybersecurity leaders investing in AI and agentic defenses to combat escalating AI-enabled threats",
+      "source": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPWHQ4QWlrUDZZMjRwRHgxQm5NUDB4aWxYdXRlM1IxMzlabkdQLTdEVXIzakhibGtrYl9Dak1GMnVrOUtLenBiVDNncmFPeEVwRWpQWFBydVBEQnJxVW1rUjZaUHdCS0NNZndNY0RHMHNRWlh5WHJYWWNaT3loR284WUYyVUJYZlYtNDE3azEwaU1kemVkOWs3UllERG1xMTVUWTJjdFNpQmNlOFNjdDNKR0s2alJYVWJONjVQUFNQSmVPZGpfZklqbElTOW1qLVRPTVRRN1hpQQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "451306e1dec1",
+      "date": "09 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "India's cyber security agency has issued security alert for Google Chrome browser: Check if you are...",
+      "source": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOS0drMFlKcThxZ2RDaTliSGdvTW1sZjRSNFFtMXBPNUdjbGV6YllOWEZGRTIwN1l6Qm0zMnRTaG5PSlU2eVhTWlBzai1JTWQyOHduZC1neUJzWGFvU21QQlZteHAwTDctNDNUX05FcDREa25UMFk0S2JuU1NyaWRpMHIyb0dvYUhvdldvX0tuV1dnMTVsMTBJR2NPSzFzNkZPS0pZT1pIZHRsQkhNTDc2YVVodGE2YkRTQ0s4emlTRzI2ZkhUQ2owODNJTTEzNGtUdllKU1Q2TERiR2VTVXppRDhVV2E5NTUtMTViVnFTWXJGblJzRFdFWG9OcmZ5OEx5NHRjVmVLdDZweHZOUE9wVVpXZmZqUdIBmwJBVV95cUxPNklVcmwweFI5RnZuWVRrRE5nQThmcFlVcHZHSWF2X1FlenVHN2hrdERUUWtrUnRPcmljd1Nrc01HLThaNllOeFJFQXdZck1LRm9tbF8xNTN0RHZ4enhidXo3LXNqV0RqYW4wTlF1SGVweFN4UjQ3elE5aEZPS0llWlRwamlFOFNHeE91VFBxbnRjNzNval9ETXh4RVRzLVZ6dXo3R25uQlB6RmJKU3c3cHRwT2lSa0xzYVpMc1J2TGp6b3NqVXJ0YlJvUlY4SFNZOTVJSlJzcVNnbnhJU2g2YjFwVlFaX2d6SUE4b08xa1lhMnJ2VkZlbUo0QVV4Mk5CTmhyWERvWGtyOC0zaGxac0VEYlJUdkViaUln?oc=5",
+      "issuer": "Google",
+      "bangladesh": false
+    },
+    {
+      "id": "6798be510536",
+      "date": "30 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Cert-In warns of multiple vulnerabilities in Apple's products and services",
+      "source": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPSDVaSlJaMlFyR29JVmRWSWdWS3hxZHNKaHg3R29Ud0FuSEFqTUxmeHd0MHhvRDB2MWRMbFJDb2xOMlJfQk9oU3V4UTFuX0hBalRmMFRpZEZtamU5VnQxb2ZKbS13VWhpcjJweWNSa1RsNUZWYV9Uclk1eUNPSzByWGdfNUdPa3QwLUJzd2dnQXhYbjZqVVV0cTJDQUdxbmd2bzZUUVh1NU5mUDRObkJZNHJEeGo1UjRBUzY2Qk4yR0QzLXlaaHA4WFhVTGpocjVkTkHSAdcBQVVfeXFMTWl1SmNTc002T3JXd2Y3Sm94TldnUmFCT3pycGpwQ24tR2w2WHJBMnpYZ3NnNE5yLWxhWEdmZEVJOTNwdW43Y0c0cUdfOUJWd2dRM0Z2UHNidWZ0UnNhSEhWc3g5bWZ2SUtlOXh2d1BIV29JcFpXUFBUWG1wVG1LdUZ3cHI1NHVuRWotNW9OTkMwdkZFc2RNczVDNHBOSmFyeWF5TG5yWnBnYU9FMDVxcFozM2V4elFsMGI4TXJLV3pvRkxlS0NRMmRIVUtod2t5SjBBenB6MWs?oc=5",
+      "issuer": "CERT-In",
+      "bangladesh": false
+    },
+    {
+      "id": "5a6dabdfe776",
+      "date": "15 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Kuwait Warns Against Fake Links and Phishing Attempts",
+      "source": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPa0Z5WnhsR3B6c2NoOWExMGcybk8tQ2gyQTJpSWdhQVRwVHZTMDJmTTVjQnphQnpUdzB3TVQwaGJpOWJ6M3hERXZIaXlYV3R5SzNVaHBuTzlxWlpOZDlSYUl0bExTSVJaQ3hPQUhFZDNJQ1UxUFJGLVJiWHh6S1o1VzJpbDhlZTFycUNUNFN5NU1ISTc4WHc?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "b4e60016e102",
+      "date": "06 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Google threat analyst warns Iran may launch wave of cyberattacks",
+      "source": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVHpHTGQ1X2FVTGR4TGxkelNSQTh2cGFUOTZoV19aQ3ZXOHFQZGxfTEVrLXNYS2V1eWpjRWFZVk9IOVd0THBON01OMk1sVFdpWVprb1NtTGFWSWVxMm0wbFp0Q0R0WE5sWUtMUnI1TEhTTHdOU2t1cUF6dmYxMHJDVENubzhTSkJPTFlWY1Q0YVh4STVpaHp2S0NPMHpFeGotUWpDUnhaY2FnUjdtNGM3Zg?oc=5",
+      "issuer": "Google",
+      "bangladesh": false
+    },
+    {
+      "id": "a9a929a82be8",
+      "date": "10 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Authorities warn of INC Ransom impact on regional networks",
+      "source": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQmZuYXhURjUxLXVDb3JUcDJ2OGhIc1BSajBJTGw0SkJQWHVWQkJJQUJJYVM0eTdXeXRPVTZoQjVuOHNiRkt2VEFuUW5MbWxGYjFpS0tCMnp4UXZGdFc2X1d4VGxldWduMEI4R29mb2FscDVDY1RFcXJhNDVvRDVrV2N3YzY0OG1RUlNFUGpTTGgzV3A3NHZQSnFSZW8waWIzQzdCNGhZNWItc0xoeFZhUDZ5OC1Zbk41NmZvQ1d3?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "3ee0b8670711",
+      "date": "02 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Alert: NCSC advises UK organisations to take action following conflict in the Middle East",
+      "source": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOclp2OTdKYlV2NEFZOGlPV3VSUkNnWWpkelNWXzBxV1R5N1pxS1phZkQzdXd4R3NTMjhIOXdyZDVoa0ttNW1ZOGVYRzBNS0VaeXJxUkFvLTRlcjFsODdYZy1YQWRLSVlwTUhhRjZZcVBYVEtlNnYwWkFiVi05bV9zVHBWS0p1MG1jV3RpRVJvejREeEU0eTBaVVlqcjZwVl9YeUtabnNTYw?oc=5",
+      "issuer": "NCSC",
+      "bangladesh": false
+    },
+    {
+      "id": "a3a1fa9c80ce",
+      "date": "02 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Iran-linked hackers raise threat level against US, allies",
+      "source": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdkwxNkJtMXdIUUFja3IxYnFQZVFMRFkycmFzZVliMGpPVVM4NkVwSlQxaW54Mlo4eFA3RGZWc2tXRzB1emlHUGg5SHI0akJlVHBPVTBrS0FwQ29pV1dYWUpLVWJRYXhlWjJvcFJkWmE1QlhOSW0zdnU1Q1Bwbmxjc3hTTlJSdHZsblE?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "734e6667b2f3",
+      "date": "02 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "UK firms in Middle East face heightened threat from Iran hackers, agency warns",
+      "source": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdmYzdlF2ZWpmQ2FsdTZNOWtmSmhVWS1LR1FhUzhLQ2djWWZWOUpBSVFsM29xdlF1b3FuYzVrd3lfRXAya19HMFNxNzB3UDJSbUV5RHN0a2VFanliRnRGN04yUzZMZEVQMkVwam5FWFhwZ1c4eEVYa3JyUDI4UWlVSFpEbi1td2ctRkdkMVhkeU43ZmI0dzNlcWFvc1JVT21fSGwtdTFGTVQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "2bda9e1ad615",
+      "date": "02 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "NCSC Warns of Iranian Threat: Organisations Must Strengthen Cyber Defences Amid Middle-East War",
+      "source": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcUJQeDRhY3VvRlE1Q25jRWFwUGpPcUtSZ3o4V0tMR2d5QU5hLU9oeC1udENnWF9iQmo0QWpYTFRVSTIxQkRjTjEyOUh2Tl9QX2tyMXY2R3RmUGkzU3BablVPS2lHNXZqWnQ3eWdoT0o5cTFIWmZ3aGo1b2ZaMi1oSzhySi1NSkU3VU5nTWNHZnlVQU5Cak00?oc=5",
+      "issuer": "NCSC",
+      "bangladesh": false
+    },
+    {
+      "id": "9214a4f0bcd2",
+      "date": "31 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "NCSC warns of messaging app targeting",
+      "source": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA3Mjc0ek1XX0RVaWx0RDhDYnNIOVVBMTV0UGJBSFg0bXd1UTJWUWVlQldHekxwWVhQVjE4NkxKSEZlMUlGZllpb1AtZXNNV0syTzk0ZktRaklHWndXeVRpLTk1dkhPbExVNVQyaDBreXJJcnp4?oc=5",
+      "issuer": "NCSC",
+      "bangladesh": false
+    },
+    {
+      "id": "e8452a9b3229",
+      "date": "25 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI Issues Alert As Thousands Of Signal Accounts Confirmed Hacked",
+      "source": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcy02V0g3MjFOQVVSTDdlMkVRaVpGYmVUejJmaFo2MHhpNkYxYndvdEd4YWZ1bTBHMXI3TWZNYmVRYXZIRTJRUDVqeXI4WlM0bk5PRENGdk1GNFZrU0dxMF9nQTI5NlhQdUY5Q3lnQ3lKd0N6QmFIcmJTb3dFM2ZSV3E2VmZJemNBbjZQaFp1X3VuVkctaXNVRDhmckFkcEd0M1pRWTBhV21BZndGc1MzMkZQc3lVYXpmWFE3ZzJn?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "900a94af31ad",
+      "date": "30 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Critical Fortinet Forticlient EMS flaw now exploited in attacks",
+      "source": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVVAtV0JtUGt1NV9RN0pMNEpKeWRGNDFraFdUS3JuMFpXbTRCcTRFbTcyaUtaYVNzdWNZMUNlRXVUNDNOTm9hd0pDbV8wLWY5QnpqbXBnV0xhWnNRMlZNTWw2VmxSMzJlWHVkVEEtNEtaQXFCWlh3M2oyOEd0Q3VkRm0wbWlKcEhmRDBaM2pkZXhaOEw5UnVTT0E2WFFjZURwOFFpMHdVXzd4NHZBMGxQMdIBtgFBVV95cUxPQlc5ZUtESWRSSFdBU1ljb05oNzB4UzlBQjBQZTBaRmQxTG14QURwUzZLZE1PTmhBa0lXZi05a3FYaVhTeURhbXVyM3FUcWhRTUpMaEc1TmlxWG1KYTRybDhzRDduVWd4TXQzSnZyYURjckxNMnBWMXlROGZjU1VVV3piU2l5MjBmYlRtUGNSLXBnQUo3MmJPbElQa3FEcWlFLTNxRUFNaW5DdlBSNW1UNTZMaWtqdw?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "f6925c525376",
+      "date": "06 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA Flags Hikvision Camera & Rockwell Logix Flaws as",
+      "source": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5SMkE5ZE5FUlRIa1VwU0VsNDZJSmVhSkxZUTVLRERheHVybExtOTh0NVBMMEFCdzBsSWV0SlVjMkFSTW9XZThtRzZTWmlDWXJZLUdFQzM2cE1KcXNCNjVNT0ZjRzBJUHpBaUtCdTU1RQ?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "b9f4fd821b0d",
+      "date": "15 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Google Zero-Day Alert For 3.5 Billion Chrome Users—Attacks Underway",
+      "source": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeUxUNURFaEY3YmlvcWh4YXlBTUNFLXZhY19oZmRrbVlHOW5kUENxb0J3TFE1SWRGa3ZMeFVTS3pDcWdOZWVwcGNkdWZWRHVGclF6czFTaDVJOWJfTi1tRWc2SDRIRFpnYmZJWF9UTnlmc25DTnBSU05ia2phYUwyNUNueXBXU05qeGVXczRod05VTklmejNOWjRpV21qMG93NEtWRGN4Y0pnVm5lTXgtSEdwNTFkb0l5Wk1z?oc=5",
+      "issuer": "Google",
+      "bangladesh": false
+    },
+    {
+      "id": "996b2d5690df",
+      "date": "27 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA Flags Critical PTC Vulnerability That Had German Police Mobilized",
+      "source": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQc0c4OVktRk04V2RhYWVBMVp5Q1V1b3V3QzdlNzIya0hlYlNWNVI5eUZzTmk2cXc5TUh4TmNhTktxUTJycGUzckxnMGdrSTVCUFJGay1PZEFFOEhQSlAxcGhFYUl1eHZrNi1laXZGTVlEUk0wbC11S3lDbFZxSzVlMG9CQmJMYjh1NGRnV21VZXVwa19oaGZaeWZ5THZYM3JPM0HSAacBQVVfeXFMTUxwMWFmX01FWTV3M0ZhSEJXQ0F4NXk1QkdtLTZ2WFpRUVV5WGh2dnJDazlyQ255UU92TDVlX3otc0R1eWFGLU85VFhQbXRKTFQ0OWE1T1JhdEhPRFMtRnRnYVcwRnA2clZuTXc5eEpLU2haYkFURElsVl9wVkhqQXd5WlEzVVc1dWFNOUtJWXBRX3NOQUxoRFdfMVRlclg0WlhrU0lkbzQ?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "9f04ffbfe5be",
+      "date": "01 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Cyber Advisory: Increased Cyber Risk Amid U.S.–Israel–Iran Escalation",
+      "source": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPN0xHMlNTVnRJV2kyejIzUThGY2pwcDJUMFEyUDFIeV9GUnlTSWZFT21kN3VmRDNpXy1sODg4S09wNkt0dGh0clhMREJEQ0NrR2E2N2docUUxLXJaUkFOSmVRZHBTWk1kU0JJZHZ1S0F3V1I2dzRXSEo2aThaSVkwUWduN1NORk5FZnVmNTRBamN6UGJRNDFZVXFtRUMxMl9HcVlJ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "a10225f60e25",
+      "date": "06 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Trump’s CISA Nominee Sean Plankey Departs DHS Coast Guard Advisory Post Amid Senate Confirmation Limbo",
+      "source": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaGNrNHYwOEVUajBoakpZSlFnQ0hwQU5jcmRCQm1SNHIwRUdQWkpEbzVjRDFNSnlfMWFOZHhjYXRyN29iQmRBUGNISXROWWY0M1MzYjZZNmpPc3JuSUo3bTdmbUVLcGdRbWUtUUtya0xQN2pTSlY5TXBLSlpIMnhXQ281YjloLTVycURVZzRFeWxBU2M5LVFBTUZNV096S2RnQVN4YzRCYkNWdEF0SUxfWExRT0ptZHlmQnRPc0F6RG9WdGhyektXbEtB?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "edb4dafd82d8",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA urges organizations to harden endpoint security following Stryker attack",
+      "source": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcENOalN0S3diWXdjajU0dE5pQVJ6REZyY2t0NmxZYTBmOG91VlEzZXNqYWsyeUNPSHVQY3JJTjZBc3RrRHd4b2lFN3pjX2tiOThsaDJzLV9pTm9UanVoZHB2MGNlZXYwTm0yMHR1TTZjM0luWndRRDdYdkcxeWRjbDV3d0huMkF0YWctUkdSNUEtU25IUHhlOUhPN3VLcGRfU1VZLXp3TzM?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "8ab5ec8924ca",
+      "date": "05 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Cisco flags more SD-WAN flaws as actively exploited in attacks",
+      "source": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVXlSNjc5cWk3dHBzeExWcWNoRWdXVmg1T1djMURHS2ZkR3hWNU1COUtmel9OX3hHczNZRDU4MVhwM3haUk13RFcxdVhpNmtHQVVNVU50aS15MUs2dVZKQTlBM1N2NS1PN09OUWJkV1FCUGZCb2pXbE5vNmdpbC10d0l0WGtDWW1UR21rQ21CVTdZaHd3c05XNVNfQUUzZ2sxSUFSdmhSbjl3SjVwYzBF0gG0AUFVX3lxTE1PSndFR2tpQnFNUHpqSHdxajJodS1lTXRYY1d5eTlHcFU2TlFpTnQyUkgxX0c5c2M0SDdOOENJOE1nV2lNbVZwcjF6Q0FaUGh2RURGY05Ka3JFSmx1S0dleTdnZDVvTXl3dUpzLWF2OVdjcFotVU0tYUpEOWdoNV8zU2RQRXZ1clk5dlBMM1hTd1dIaXYwN1Y5bXRldURuMi1vYU41R252YzR6MklESTRMVWo3Tg?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "123613e42d45",
+      "date": "20 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Russian-linked hackers phishing Signal users, other apps to hijack accounts, FBI warns",
+      "source": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeFJSSXI1YmlNNlp4eHJFLXljTkVrWHdaTkUxMFZJamJoOC0wNE45MGN3NmNFQzFKNktlT0FyZEltY0RQcHduaGlWY0lWMnZ2SHgzbFJHODJQaVhSR2NJVEViODVqLUpFbmpwTXZxSTRxNW5HekFXQzRwMDRpdlVvVFEycktxWFBXT3U3WGFfaFVLS3N0NEFiTVFFc1hZMnFoUHhESFN1c2pwYmdmbUxHNmlBbmJnSEM3dGlF?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "94afeb4757cd",
+      "date": "09 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI warns of phishing attacks impersonating US city, county officials",
+      "source": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaW1pd2t6RVRXRlMtbGVNOXBHM2dxX3R1YW9CT1A0Y2plUDdjTWxHN0dRZzU5RmY2ejBfTkg2RFF1Zy16dDVrcnVUSlN4ZEtHd01HWEV4VWFtOThjREt0MThEQzdFb1lWbHpmVVQwcnhrOFNNQUNxNmJFZ3c2UUtwU2t5ektwVjZyWVNfMk5ROE9FRW5qcEhxU3BiaGE1MWtsX2JIa0tkcVZpT1MwYlo1R3dqZjV2UEXSAbwBQVVfeXFMT0ZxcWZZUHBmRDZaMHhqaUhLMmlJSFMyVE9pSUlDSEU0Q1oyUHZEWHdBbFFmUUFwODZqSkFWclVsQnM2NGNSMEFPbXc4N0drdTYzU1EtY1JkSGIyTlhTX0VqN2JoUEUxUjh3bFV2UFZfWXlIMmdXeVFCYlViNmw4TWVqT3JILVJmV2VuTkxEbGFmQkZsWUpQMjNVNGNzT25FTVNSVjlLVEEtMzJhQ3V4QzFVcEIwdXdMM01xS3Q?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "3894aceb1122",
+      "date": "30 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Critical Citrix NetScaler memory flaw actively exploited in attacks",
+      "source": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTFgxNDhXMzFhM21VY2ZLb3dhLWlFTGU2eDg1blJFdWc5X3R0akxET1JUcVNBd3R6dDF0NlAxbmZnSlhHUkd1Umh1X0ZZTVdtRFFaZDZpUHpnM1lLaUYybUZBNXlGdkVSdUNrT05WaHROcnN5MlpYdjVmNWxxd1pVd3F5azh6UmFxRm53R0NBbjQybjczZGs5ZE1sWVZBTUpWRHByU0NURVRZUWVRMFRjcHNwZTlIZ9IBuwFBVV95cUxQM1NxTERVX1RLOTNmVEhKWXpBMDNYR1dzX01oY0RpNndrR2pQR2RmZ2t4Z2RCY2Y3ZndJWFlyTmtubjRiSERqWnB1TVExb1AySnVVb3JPa3QyVjZKOUt0N3pjWjVJXy11dURlMXowTFNIdWVUcURyeXhMZnB4SXZTWDdtNU9BUGxCenBnVlR5RWljNVEwaVhhdGV0NF8zbU9rQnpSUUZBZGtnS0hseXplOWJSM01KVGdDdTM0?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "64381f931d7a",
+      "date": "04 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "VMware Aria Operations Vulnerability Exploited in the Wild",
+      "source": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNM3B0UDVLU29KazNFeTljb1RvVVB5RFNtckE3UEVyNUdCc0NYN3dPcFF4RWRqMERhUWJDNk1NWjNxNGsxN0UyRllwR01rbEt3Q2RFMFNISkhhZUxIMXdETHB3VGUtQ0ZGSGxONnhwVVVLZ2ZRdTZBUEhrSFdIMjJQTVZIOFM0ZlFhaWVXTGpSb3gyQQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "d262f86f9232",
+      "date": "03 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA flags VMware Aria Operations RCE flaw as exploited in attacks",
+      "source": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVW9qY2dVcktoZGtVelRNOHR3YjBoWlFyUTRaQUpyX0VmRkxJV3R6eXpCdjhVUzdoeDlQbEtlZlJ4UjBPblBqTWh3d1Z3bGctbFdMRlhFY21jeGFBbV9DOWszcTllbFdLRmt1Yk93UEhQYk01TllqS3RoUW5OV29Lb0FTODJSTEc4WXNOeU1ub1A0VVYyOGF5Z0NJRXRlbmpGOUw1c2gtcHdFT0NLX01KLXNMVWXSAboBQVVfeXFMTVNNbkNRQjBTY0ZIY1NVZ2htZkVBQ1huQ2s0dlJRS3FDcXA2S094aVhxYW0xallPQnZRSWVuQmtqM09IZjZaNjk0Q0VHd3NWVllfTjktQUUyYkotYzlLbzVsZmN2ZXJPeTZId1RWVGY1LW1mVFJJNmpfejR4ODgzdHdESVJMcldGaVA0c0lhSFdYdWdaVHBrZDBEbUlfaTdfbkZVdnFnM1kyVi1QVEFETGxlRjB5ZkQyODlB?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "d9631d378921",
+      "date": "30 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Hackers exploiting critical F5 BIG-IP flaw in attacks, patch now",
+      "source": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPaGxUOXBEMW1jV05PaHZHbWttOUt6MUZzMEpkTjhua2dMSkZOSUFhYW9SSVBBUlNVZTN6b2VXRUg5bTAxZnItelJDU2ZJXzVTbDZsQnFCVVlRYTN0S3I1WU5CaEthS19aRmtCTHZpNGJsdU93NWVEMUYzZDU4MVdVNldWZmNFTTRqWEJuVW1YY3ktV3B5emRYSFZMSll6YmlBeXhuelZMUFBIM2RHVGhfQldB0gG3AUFVX3lxTFBCOVh1bkJCcXBzX1pqX09IdF9vVmdaeFFEWjJSdnJsTl9CQnRSX0xfdTA1SnRDZFRKUzl6cUtKUmU5Q3dWUkZQd3FEaVRCbzhCbUhrMzl6amFxQXhOOC01cDlzc1pHX3lNRTRMREhoSGhvc0R0UWM4SWdDa1dkZzJOUmtwd3hydTBpTnpjTVhocmU1OFFZNkFaMC1IVVlkYWMtSDctM3FLOWlDY2pfbmlaVlNldkhJcw?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "e5402ba8cdec",
+      "date": "06 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Rockwell Vulnerability Allowing Remote ICS Hacking Exploited in Attacks",
+      "source": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOT3VXR1pZQnkxMEw2dlVoaDVoc045dmVic0p1ZV9PTXhUOUxIV2RNaHFfRElGczQzZDZxNC1NZlY5MlIxNlVHZkdMTnhzaGtPSHFGaDlnWVZNblNCbElmS25VSHdfczJETnBmckF2REEtcHFuRHVUbHh4eVozaHJKQ2dHMVM0elFIMkV1dkdKRGtCV2lYUExtVTJRMk4zaFR6YTZZ0gGoAUFVX3lxTE9pck1CNmRQV3VZNjNKMVRqb01CUkF3azM0eDVQdUpIY0I0T2RrRGM0TXNZLWI4NGowUy1QZ18zSXJSc3o2d09sV1V6alQ3cXhEVW1QUkFiZTlmbzA2ajM5clczaHFCbjlHZnlpdWRmZjlhXzZiQ19DdGpwVzdmdW1pVlRhOUFMRDV0bS1PRGc1OTlOSlR2ZkpFRmZYM3U1NjR3Y2xXWWpmbw?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "9cb893b1fea4",
+      "date": "04 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA Adds Actively Exploited VMware Aria Operations Flaw CVE-2026-22719 to KEV Catalog",
+      "source": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0wSWI0eVZsQ3ZJYnBWR21VcjlJenIzdktaTWZ5SkhicDBYRVVzLXhiLUgyT2dCZllxRU1sUTZJYmtBVldfU3p6T0o1aldzSllHUFEyN1BVanN6YW45S0E3MHQ2YlBVSVNDZ1lJV3UzbVQ0WldyeVJpcE02N1J0REk?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "5505b3b3038a",
+      "date": "10 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Recent Ivanti Endpoint Manager Flaw Exploited in Attacks",
+      "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZVNzTWY4LVFtdGttdGs4RVYta3RWQVItb1d5TjZ1ak5yM3BOcjJtcGZKMUVGNlVOajZPeWtNbU9Dc2Rmd0o3bmVLV3EzSlRCWkpRSVBYU1g2Z0c3a3pHaGlQYmxYaEFLZEZ2U1gwV0RRZlJuZmh0cHJZSkVqYXd6VmE2NERzOU5KLS13MUstVdIBlAFBVV95cUxNNDBCdExkWUFFVGF5WDF4dlVnZEg5cFJVRmU2UnNkTGZFdmtYSUx5NGFJNXFnb0tMRlZJWXhwTUJoTGY5dmlBR0RhaEwzNTc5VzVJWktfV0tLWlZpSmtUeVFHTjFJTVo4QWpSa2JDbmIzdjR3RjFycmUtQTd1OEJhTmUwdkN1Z2QxQXVNUXoxRTBTbXpQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "6fdbb3da2d85",
+      "date": "28 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA Adds CVE-2025-53521 to KEV After Active F5 BIG-IP APM Exploitation",
+      "source": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNU0xTMW9rcE9lbndvUTZ4S2ZHWnhBcVRsajJGMXc3VWo0cVR1XzRYdE5kU19MS29NN1hVOWhTcEY5WjNuVDNRdlZBSlJqTmNHMGpDRXhpdnRUZnNTaDQxaW9lNzFBZ09BT2swRjZDWFNXbFdmYmVybUNPZFRRdjE4cW1R?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "4ccf9075aa68",
+      "date": "10 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA: Recently patched Ivanti EPM flaw now actively exploited",
+      "source": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUUYxdHdOTDNfZm9BS3NqdkFkb3oyS0NnODY0U2F1LVg1Sm1ES21BbUhTeDFlcUFzdGRfTURUcl9VenVzY0llMWVSOC1LejdwUjY0cmxYOGhaRGR5M2xZYzdUajlRdXJVbHN2ZEVNLTRUbklmRUtveENLVHl5M0FZd1BBRDBidnVRTWRIXzE0YjRoYmNHUWpqRWpPU3BmeFhYSWRIakVrU1ZPWEln0gGyAUFVX3lxTE96THlxSFFlRXYzZUdTTHFnNjlZeGtETEZYak1XWjZ3TkZkRmd2T0oyVEJWUjQ3Wkpic3ZoeFdQTFFfN29ESVdxWFc5OThTYXdUWnVKeUtZTE1ZNjUzZjAxVUdzcnRIR01oQjNtYjJHMV9SSExwNjg1eTRBdHNEQUNPT01kYTYzNHhqUlZIUVFzUnhURUNwLTkxNGU2ZzVTX3I1bWY0LUY3cktOejlKcUxoNnc?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "fa1d5b4a4d6e",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA Warns of Zimbra Collaboration Suite Vulnerability Exploited in Attacks",
+      "source": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5sZlRNOEUxbF9wT0JjdUhIZmQtZU1SbV9kdUZfWmRISUZJWi1HSVJnbHVYbjFrdUo2aFI2a1ptc3VUczRRRElCRHBwV0plTHhmY2R5dmJsUTUwZHJkY0tvdlV6aHdraVhaX2xwLXlQcmdCYmtWQTljNg?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "c03b17690ec0",
+      "date": "09 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA Warns of macOS and iOS Vulnerabilities Exploited in Attacks",
+      "source": "https://news.google.com/rss/articles/CBMiekFVX3lxTE00ZzBHYnVqRURRTmhKeGVaU1c3MGo3anpIMTRxalZLLXpvdWcwODB2T3ZoZ1NqMjJPS2Y5Smc4aTNLUW45QjM1NERUcGFoV2JGbWx1aUVRNmYyWDVCcTNIWGpYS1dfdkpaUnFMYndlaXBIak0zVy1saG1B?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "a2c3ffeabffa",
+      "date": "21 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "WARNING❗️CISA Issues Emergency Directive For Critical Cisco Firewall Flaw Under Active Exploitation",
+      "source": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcWRycHZUVTJwR2owSzZGX1NGcy0xR182OVhRUFp2NUdlV0d4aGt4a3hoRWRLTjRCaHhiRGRoSldrekdIZ2FvM3phOXN2bVBCUUF4dEczQ2hZZldpRXpVX3pUUzZvTnlmNDZPNW5ub3p1d19fNl9yYTV2bzEyT1VxV3ZSelNZZ3ZUV2FXdQ?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "d29438a824f3",
+      "date": "27 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA and BSI warn orgs of critical PTC Windchill and FlexPLM flaw",
+      "source": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcUh0NmJYYU5kU2poejJwZng0bEJXeTIwaFUtTDc4TlRCRmk3SnF1VWljbVNFbWVmQXM2YWFZcEFPLXpBMmx5WHUyUDV1YjZ5LWFXeGY0MmRqcFNMcHROc1VsT0dKTDBKSkcxc0FkRmZ1czQ1NWJNMDVWS1ZyX3lZLVIwOW9HaWUtUWR3U29VQkxaR3Z6TUdfMVd0Zm12akZ4MW9Mbmg0eDAwWldSZkpZaUN1cW_SAboBQVVfeXFMT2g4LVhFUVM5ZmhnSktyUHVNdGw5cmxScUVNS2FJOHFBVXFEX2o4MEdhd1BXNGRDU296ZnNUZlMySTB6OUh0ZUlNN0syUzV1QnU2Y0xVd2Q0QVAtNkRocE1xZFdOeGhpbU1PWlpSWkVoSlRrRUxDTUdfYXVvMngyVjRpeTF1ZHA1bVQ4T0lwSkxpYlF4VXBKSXBBRndHWGRZZ0ZnYkZ5cFN2WVBnOE9jVFdXWmlJbFRxem5B?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "f8996c6dec78",
+      "date": "24 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "New iOS Security Update 21 Day Warning Issued By CISA",
+      "source": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMWZBX1B6TkV2cFZZVjBpZURlZ2NlTGpqTVFBQjdJMlFUMWFKQl9nd0dTU1FoWmZKZGxlYjlHSUx6MTU0ekppVXlhb0dPbVpjeTJCV05iRFRTYU9ZRGk5MXNraE1JR0dBT1BieFhJQ1JWUHdmYi1OVW0xQ20yRHF4cWZiVm1NLWZpa041b2pLVDYxbThKVlR4Y3NIcW1vR0hRRHFJaGI4T1p0S2pzMk5tN0FR?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "e436d9e1f4f5",
+      "date": "28 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA Warns of F5 BIG-IP Vulnerability Actively Exploited in Attacks",
+      "source": "https://news.google.com/rss/articles/CBMifkFVX3lxTFByLVRFYldpLXZFLVJrd0pMZHRwWFFmVXVjU1l6TF8wTUVYcm1iOVA5YjF5eFB1QUphT24tQk9VVHMwbUtobEx0Q1dCMHRiS1NvS2VUbkJxb21aWVlhcUVsNDd4MmJlc0lTcW5aS2tCSm5IejFoSVRfbUdFQkFYd9IBgwFBVV95cUxNT2ljdk1JaEJrWHp2azBxb1lrcGQ4eWlUd3pneDlzRkxiVkg3WGlpOVNoS3ZCYm8zNWxJbFN6cy1xcGJGUWIyY0dzbERQZGtxWE5jTHR1cno3a3Q3WnE1TXhVdWxWenB3SVF0ZS1ZWGVDSmY4Tk5QTUpRRXNuX0pKRXJJYw?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "af4a9489118e",
+      "date": "25 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA's acting chief warns shutdown is increasing cyber risks, causing resignations",
+      "source": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOclpmemh0WU5QU1ZBbGdjR1c5R0l6cVhxcHlWRUdwOWxhel9LMVJhX2RYVUR6b0s0OWkwU1JNMVVUYkZUeVM2VjFjU2VaV0JqRFFCUkJ2Wk5ZVU9kU1Rnd295WGdfTWFjUHZ2V2ZtaWduX1JDWWUzUl9FTDM5Nmg0VU8ydWJxZXZJSkdONzNPN2hGX0JqN0lHdUdvQVhqZ3NwMEZ3?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "22b438811615",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA warns of active exploitation of Microsoft SharePoint vulnerability (CVE-2026-20963)",
+      "source": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcnNRSWJJemNrQ2g3dFdNcS13Q2ZRQUJOVmFTclpRYjB3eGNtVTNiMnpSQzlkWjJUaGpMRW1waEJ5RFlxNTJXUVZuMHYwbXRmZTdmaE43czAxOWcwLXVTVGc0M3VSckwyUjVxanBuUWlRWm1MaVlVNjdKcDE2d0hHNmtmQ1FaZUlPekdLdUZRdW9kM0w5MElJbA?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "29b6f49763ee",
+      "date": "06 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA warns feds to patch iOS flaws exploited in crypto-theft attacks",
+      "source": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUnpkOEhvTHlTYnJ1QS1ncVI5LV9xaHlyQTdIRU9NNEgyd1JlMVA5d3Fkd3dVaUFkanU4R2pUc0R4X1ozVFhDNXR2SklERjlROEFrcHYzUEt2U0t3WU91dU1NdmlVbnRBUmk3LWkxbExOcGY4Zi0zWnUzdXhZb0V0VF9uTmZLcWNIMHNrWEpMRXJXMG5IWEtFdjQ4UjVqV216a3pMT3NpUTlhYmt2LWdLbV8zY2poQdIBuwFBVV95cUxOOTFwbnpNNW1hLWZIendyd1JKcU1jMXdtZ3ZQcTNWczhfUkFCaU1XWFdjSDg4SmRVRXRWNzE5Y29oaUYxSDN3cllxMHpVazBwZnFfWks1Q2M5LTVxMERoeUdpRmZUWDNySU9IVzNmWmVIR2lxLUtFTnF2VDQxb1dKSGpvUklXRzg3cUg2dHlYZDdDWExSdWFlMkxQM3VDWDZsTGhUcHVXbkk4X2pnaWtzaE13V3BLUGlWNFI0?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "8390b8f3e475",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA urges US orgs to secure Microsoft Intune systems after Stryker breach",
+      "source": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSjZESE00NURRdTlOSENQdEhQRkpaMS04NXg4MWpCYzV2ZkROSWxoSlNoZUttS3EyQ3l4YXJZeDVhUU9rQjMzSmdQUTZXd1BhSXhUZHczUTI3dUFaQ3RoeDRQQUpnMld1NGxQS2FxX2RxM0JTRkFVek00UXZ4ZFd0c3gzdVBqR0FyNlRoZGxZTEY5MkxFYjV6VUFFRlVmai1aLUtybkROWHJpc2t2cFc3QUZXMEZNMHpOQ2Rsem14VW16QknSAcgBQVVfeXFMT0tKZ09hNXE2dW1TbFR6X1Q0azhlWm56R0hlQnJVeEN6alU2T2ZBWU1HcnNudnJMa0pBUzhOTE04S0tPQ01mSTU2MHlfUVhMcU5OLWhnMFByTldDUUJMT0pDU2pRZEVObHNzNEFyeUlVc2dzRFpINDhhYWpuem83SWJ3RjV1MkwtVTZjS2JQNUctYnhOb0NYS3ppTTVfalRSNUQ2alNiRi1wb2MwY0VKeVRYdTJncHJmbFdnRGRjY29xY3NReG9kQjg?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "c26127cdeabb",
+      "date": "21 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI sends 'Russian warning' to Americans; says: Hackers linked to Russia are targeting you on ...",
+      "source": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPZDVXekhlbUYzMkhRUEREYU9hYzAtb0o4dm9FUmN6ZjQ5X0RVNHkxYUNTZTQ1QUhhT015cDhaQ0dya1U5T1hxS0hxYnFJbTE4R2daWXk5TjRRZ2VIRGZMczFMbDJxVUZ5QnlwZlBGaDZVOVdPaFNJb2g2dm1xSGFrQklVYzJwZ2hkYmJ0UlR0OS03VkZldE5ub0JoWmIzbWliZUV2VHZGQkFZNF9lUGNvVjA5YzZrUk9jVk5hc1U1MGNPNWMxeUhBZmExLUJIVzJiYVQxSE03YkIwanlWclp0U08wbGdYQTU2X09FQ2N0T21FVXprNGZuY0pROUE1SUZPcllJ0gGIAkFVX3lxTFBPTURnRlVBejhjcWNNbUFHZjNZZ0NHUDJJS2NDU1dScmpad19Tb2tRcGRwdV9YRW00NHNRdld0MUpfdGg0RDg1WUQxdURuUE82SkNVa0MtQzZxZkx0MG51bG52bGIzUUQ3dDU1dTlMVF9vallfZ3pUWUIzNWx5YV8xOGI5MndjTzU2NURNLWJkZzYtSkpRcnRrYmlhSkZyUXVlZUI4SzlfSHFzcDFnT1RNLU5nVmNQenRSeWtGUTVtQXFmc19CN1VkVEdZZENyY256OUFIN3B4MFBhVjhNODJid1RkaWRzRzZDOHpCUzhUWHVFLWpXQ2FYWnlPR3VSMnVkY2xYclhxWA?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "8ea44ac20cfd",
+      "date": "23 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI warns that criminals may use your home internet connection as proxy; how IP addresses are 'hacked' an",
+      "source": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQMkhWd3ZqRU9Od01aQ2RUUHNwNml4QjJFeTV6WGVzY2QyS2VPLUtBMGhSQTNCMHNoVG91ZFNMU19FZ1EydEJsNDNHeklpbTMyb1VFV3djNDRPTDJfNldyZ1pzb1NMV0NVT3R6ZmdnUElOa2R1QVFfdUhBU21nZlFoSWZTQkZtSE96Zk5hUTFBdWlabVVwZG11RkhvaUx3Y2NSTV9XUzE3UzRZOFJHTHpjem9rbmV2eGh3Wi02M2k1Q05GZXVVNVpLVzQtQXotN2o1dG9MQTdJQzZuR1FGdEZEN0k0TjFMc3puTFRyclF0bnpNaTNFdXQ1Rk51RzNwWkJuc0pmR1NTNFBITTIya2JwUFI5TTlhNDBXd21KZWlSZGvSAaYCQVVfeXFMUGZ5ei1aUDhpTGRuWjl0R1RhSEF2T0N0R1Nid3RwN0VMODk4T216OXJwQkhQUGNaMXI2MERqSlIwRTIzNGw1OU5kVmU5bmloZjc4T05tTkhzWW5DTjZSU2RTTV9jY09YTGdoZnF1aWZNWXIwUmtCMVZIQWl4NWY5SmhJWU1RWVFtU1RsakpEaDNwYnk4ZkhZalI4VGRiZjMxWUROR05ILThVWVJ3bEJaQXFxTUFFS3pRRnc1alNUeEJUaE5UVWppN01FNVE5amNWQ2twMjQxb1UySFlfa0lkb21RU3JhV29EejBrazdzeXpTNTEyazZGb0pHWHVJWDBlQ0ZJa1BQT0Vkb0dhMXhSY2FoVlBkSkNwMVZIeUdGUjVHWGRFSmx3?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "36d8072c790d",
+      "date": "24 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Experts warn of a ‘loud and aggressive’ extortion wave following Trivy hack",
+      "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVXlvYm5CRWZpTDZ4X2JNTmhJamk3VlFTZlpwTXNYeVdVN191NFJwMVpTRjhzeWw2RDJ1MF9KWkdIaVdTSUhSdWJDWW1sTnV6ck1VUmltandZOWIyVnJQbDdaMW5TWUxoT3Q0bWswSl9lYTZILXVuNDNJYzRSdVRVQVBVcUQyb2tZN3Rv?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "c92e44e7d409",
+      "date": "23 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI warns of Handala hackers using Telegram in malware attacks",
+      "source": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNzhadF9Jby00VWgzVms3dGZIZkx2RDNfT3ZUVUIwdUtaSzlQRGRpNkREZlpxNHdhQXBPaDA4UXR5S01iaEwxUi05QXVaZWFOQmoyZTV6WFpXSHliZkM2NDhJdVZ4cDJfbVk1NmVQQXZiaUpPQ3lDUEdONVlJbnpjWVZDN1FyczEtLUY0aDJtalRiS3pqQWwtVmhnMFVQUFZFQWFBSlV3MTRtZDBJc3JF0gG0AUFVX3lxTE5IWDFzclNLX1NkN3JCb2ZRN2pJdzM5UjZPMVpSUzJmSDVFZHhFQXNaZzQ4bnkteDBnNDl0Q2VnSTNsQi1IQjBwTnhrdXhwUjBPVUhjSjZiWC1NbzRxZzBibVBLcjZvblF2UERqMTdFX2p4VUNpSDNuaHZIY0hqWUtndjhvNFZxaFlaYWN6QmlZai1kTTExcXVYMlRjZlZQZWN5T2V2R1RZdG1kNFZUemlNanU1Sw?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "6f41cee80993",
+      "date": "16 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI warns hackers may be using your home internet without you knowing",
+      "source": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcHdISXl6bmdob3pHb0lwbGVQTHVhNDhUdFoxVWxscjFvM2xHWWpiVVNvQjJjTVFSTUFCMkUyUEthUEg1MnZRVWIxNWtiYTNPVDdSMW5xdWw2UzU3cExjY1dzNktadVZpWHpWRTNOZVpTTExCSEVsdE5jcHVWLUhaLVZiYU9RbUw0dGZld09NVjdCcDdGM3pjZUZ4clJYM2JQWkVlOFNn?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "57643abb5abe",
+      "date": "31 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI Issues Urgent Warning: Cybercriminals Are Targeting Musicians",
+      "source": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOOXNoc2d4Q2tuM0d3d3JzaV8xMVAza1Ixa0RZVmhzYzU0SWducEw5Q1RzU3VHT1JZSm1NMXAwdG5LQVRJcER1aU03XzItTEx3WTVnekQ5aDcyU3lOUGJGZ2xxcWtJWXBMX3JWVHFldmVhdFNNR1U3My01Q0VrMUI0eklxdmgzSExLc3d2NjdFczFHVzQ?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "190c5dc907bf",
+      "date": "24 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI Warns Iranian Hackers Using Telegram In Dangerous Malware Attacks",
+      "source": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPX0NQQUFQYnpNbG5zTWhHbWFnMFV0S1lISUx4UjlEUmhCTVlyblhia2ZlamlYWGtyTE5FRFNlUDNQV0hNeUktZ2VfR25mZ3pyWVdZNVU1T3hkUkczWXRsX0tHX1NFU19KLTd4LVZZUW41LXNQUkFpNU5NZHd5TDdfeTVPT1B6WlVxTUlYYS1iaHl5NEhsS0ItOW1lUHplR1hWOGFJZUN0bVJfVERjSXdn0gG3AUFVX3lxTE1vNFFuUU9rM05BTnYyR0JndmdpSTlaRlhyZ0xOOXhFeWdHUkpQakVNZ3FaZWV0bFJjVmg1OUc3aEw3a2RJS2xkYllhOXhpd2pfMzdKT1dybUx3aHUzd1VVT3Z3M1RfZlNmTlVpbnkwWjNvUFo5S3lXb184aVczaExuOElNYjhlRE1QWERqN05Bb3p3R2xkRjFvRTZxLTRZTk5jNzNiTUVkdV8xbGREeGVKMmZWSnZiOA?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "d9e7f2a13c68",
+      "date": "24 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI Nashville warns of cybercriminals targeting the music industry",
+      "source": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTlZNa3J4X1d3aHZMVEdDcklYNXUzcXNZdm0xVEpWLVVWRE0weGRiOFUwalZrTWxPUTBKNmtpWVBfTHNsZDF1UUZGdy1BRzdjVTBzNGYtM1JyZEZ5TGtBbXRGa1pOSmZBTVFBeWUzS1hMNFJNc1UxWkZEODBpN0hLZ1F4alhKUFozY2pNa0p3REkzOWFLUG1iLTV1ZThhUnUwb0E?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "d251fec36040",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI, CISA warn on Microsoft Intune risks after Iran-linked cyberattack on Stryker",
+      "source": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9BZjNxTDF1RGtYWGhkc25xT1lQUlphWFVaOGR5WDlrVHpVSmVIbVhvendnYm9OeWYxOGdDVGhYVUZzcEE0UU9nX0VmYXk0SVdHZUd6SG41WV9HbmZVMW8taUtkWnF2b1dtMUdzUWQtZ2RhbWJsYVlZTnNCVQ?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "8fb3222511de",
+      "date": "23 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Alert warns of cyber actors using Telegram messaging app to push malware",
+      "source": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOVdiTFVtTlUxcnZIc2VaVzAtZ1RYaXhxMS1mUVdUWm9ZLVdOTXpKSFZqNVItTUNVWUdhZkNWank5dWRjQnJ0dWczMVI4NXlEWHdOTjJQUk9JZU9ZNjFfWlBfanpCSF95VURXOW1jV25SeGstRkdOQ1lvaHh2T25sRU1Sb21Ia21XMXJCc0xiMlJNQWFPaWNhUmMzOGlnNjlZXzRpbE1iYUJvTWg2YkRCYg?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "17208e2cd158",
+      "date": "29 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI Issues Dangerous Streaming Hack Warning For Hundreds Of Millions",
+      "source": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdzdEb21lMk5PTFN6M1BTZ1BJZUZzanJFOFRHczFmZXNRUGt2c3g5Tng0TENIWWMzM0VORUFtcGNpMmZtTG8yVUg1cDExWldtaWdjbk4zRzdTSllCYWxpaklaS24zblZfcW9MUW10ei1XdWp1dG0wWFNVQjQxY25DVXFkd2hNWWlHMHREZnhCT19scjBVVndtYk40RQ?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "e7a052c61684",
+      "date": "24 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI, CISA warn of Russian hackers hijacking Signal and WhatsApp accounts",
+      "source": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdjVhSmdFOHUxTWx5QXQzeXp3NFQ1SkZXYUF0Z3d6TGpkTFVzZmhvM0hpNWlvUXRKcFhZSmlxTXZoWGgtOTdvVEVBcjNXaVRweEttZE5WRmx6ZUNZa0huSDY3TDlCM3dDWTBxaDYybVhGd1VMblRud0VWaE5YMUJRUGljRVJUMzdKZ1EteWJwRTNLYWJyOXk1NEpmTHZpalkwNmNMbTJlLWUxRGZtSE9LTnQ0VXozSE81TGc?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "c88c3a7afecc",
+      "date": "30 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI Nashville Warns About Criminal & Cybercriminal Activity Targeting The Music Industry",
+      "source": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQYk03UUJVWklicGptLVkxaV9ZOXpJaF9yQlctYmt6NDI4cFFMekNjZ0UwZnhRVEtVNE9rN0d5ellIVnBKdjFjbTcxbDlQbDFpakxKSU9CcE1GTGNHTlBubVdLeDJ3MVROVUMybGFHbmNuYWFqc251cHBLeExTMUpPVW9jc1R3SGx0MGcxdHl1QVNGYmpRNEdsc29ma2d3M0NZVXN1SFhtZVB6bVg3QUpMRDZ0VWstdDQ?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "236ae3b13f89",
+      "date": "20 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI warns Russian hackers targeting Americans on Signal; thousands of accounts compromised",
+      "source": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPLXdUREw5TWRNcE1icVpNclBBTmt5aTNjYmc1anpQS2dxQ19iMExHVFNWQ0JGa0ZURndVTk4tMEpZUkU1MTRERV82Y0VrOVIzZFhQVmU3dTFyZUhDeUxRNWlIb1NwenFGZUNfWGhfRm5oVWhFeWFZVEdNWXFpd1kxNDM0LUNKOTU3enRpZ3RKRHB6VjJCSEJYVUxzQWhfbklweUR0ekJkRm91MlJURVRSSXpCNU1uMVnSAbwBQVVfeXFMTmRTcDJnbW1vQjMtbEIxUVMwc1pxQ29WSXNJcnMtbzZNY3RicW5MWmdpZkJBNFRhMXRGZ3BBd0hvSVdJV2F5QU54cVF3Z21YekJCc01qeGZvVkJVbWFmckNfMzhJZWNWVGRxQ0pTODR6VVpZenhmdkFMcXBaWDhsckkzRDhZMmxvUXpzQnlQelN4V3NtYzRfcE0xNE1JdmNsVjM5LXZmNkpxY3RuczRVQjhGa3ltZW1jQ2FwYVc?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "4c67c263d0f8",
+      "date": "20 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Russian-linked hackers phishing Signal users, other apps to hijack accounts, FBI warns",
+      "source": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPam1BemtoVV9ZQWFXZC1ISkxWRzYxYjZodWtfY09oUkxsR3Z2aXdYVlI1MjdqOTBoSEIxbmFkODRNOXJlZ1R5Vk4zdUZISnlCeDJtMkN5eU50NDJQUHIzRXhYNktnTERrbDdpaDR4WlN6OWNDZ2FRc0xScldzMXZMSHlRaW1OSmxfOGwxRmdDN3R5ajdPYm5UV05nT19lT2FnZjZkWW5ORzAwSGhxTTlDV0VsRW1udzI1?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "3418afd2e575",
+      "date": "16 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI Warns AVrecon Malware Compromised 369,000 Routers Worldwide in Proxy Network Scheme",
+      "source": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPcm1wMEotMWI1c25uaWNfS2xILWFtazJJUldoNzdoaHpuOVA3S2R2enZuRTNIRlAzSVpPMkEyVmhyOUlab01CYURXSEthaWx4bGx3Nm1xMGFNMDNzcFQzaVFuRmtlVVdkV2xkbkFUTFAxT1lURlBaRkJYRUJUQlVmblMxaVdYeHhBVy1wOTNvdGg4dHNFb2hwcjdKZkFFcHk2MFpFbldEblBzOVdkTWc3cFBlZWp6RXRWNEhOaW0wY3lyOS1MZmdhSkQ3OF90S2ltMmlDWkxlV1ZJa2hzUEE?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "66cb84eff73e",
+      "date": "30 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI warns Iran-linked cyber campaign uses Telegram bots to control compromised systems, scale attacks",
+      "source": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPRVZJb2h5Umh1UTlXMFlFQzkzZWljWHpXdmlEVjZPbjlYUF95Mk5WVk9TU3F0b1RUNTlDU2hDd3A4RTNEaUFmSjlnbUNfbWsxcmNzRGVjUlNhNWpQR3pMdFQ4ejRIYjlQRWRyLVd0Q2pibktUczlyMm9tb0RRYWFteWlPUzNMeGNkX0t0MEVFUExpX2FveFdXZ045RGdfdmVxcWtNWFdVSk5UazFselpKWVBwS2gyYWRjTU50b0RUclA4LW5LT2V2MWc1cGlGMjBkV0ZXZG4zV1kwUlB5?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "d39877f9f109",
+      "date": "31 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Bangladesh Bank issues uniform cyber security framework for financial sector - en.bd-pratidin.com",
+      "source": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSRmU1U1dSV0dhb1BtYnNNcFZJT0Q1MGJISUJ2WGtCY0xadHNqUDhnN1B3NFBjSXQtZGE5V0xhcmdKdm5YM0NvbzZ6TnFxWXljbmVNU05vaHk1NEZDdUQwcw?oc=5",
+      "issuer": "Bangladesh Bank",
+      "bangladesh": true
+    },
+    {
+      "id": "fa3f518cc730",
+      "date": "07 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Why Cybersecurity Threats Are Growing",
+      "source": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1uaEZJX2tlbzlkTjAwNEhza1NmcVc4bW5feXE5YlhZeU5sY0hSRjBFRTgxMmNSY25SZi1vbFNPZmtyd19pNkJmVGk2eWNJZC1FUnNaSXR6ZnhBS1VyWklvVWRkeEdZOS1VWjlV?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "d216283e6c88",
+      "date": "09 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Russia-backed hackers breach Signal, WhatsApp accounts of officials, journalists, Netherlands warns",
+      "source": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVjV6emZQMVEtN1Ffd1E5U1BUVFBDVjFaSVRCcllHQzdvUGFLbmdObjdmVHZSYUsxVjBiMm9PYmZ6LVdwWnU2eFJkVDdZb21iR2VhZnRKMzVfWWQ2X2RkNVZqSXZEWWVjbmJFNWw3UW4zOW9PaFFjWTFUdHFZcEtPZkE4TTlWQ29nc0NDUHpPTmFBRzBDOURwQ1h2aDhOOTJQYzhBRWtIVWhCa29sUHNMZ21CSkRFNHVqYTBxQjFDT3Vidw?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "8b1177ac92b4",
+      "date": "18 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Amazon threat intelligence teams identify Interlock ransomware campaign targeting enterprise firewalls",
+      "source": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNdDY4ZUZqZ3p0dkNQUkRDVG95MkpYNHRLV19CX2V4NVlDS3pwMmloQjFhTVRTbTF2VmlFRnZXSGtEb2V1enlNamUyWWtCTzlkWFlKX3J4UnhoRkNPOEFVblM0WEczUkV3dmhKSlZZQVA4NlhLZ0ctZ3AtYjNDdWxmZzVvaXZSVDVRZndGQ1VjdW9aT1ZNRFFRaU5ZZ0kzcWUtRG5OOUpIUHhZY3hoVko1R0pHU3lycTYtNFVNZ2NxUHE2Ry1kNklsUGFEQm5WcEppMEpuLXNIWTQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "03ee9a572823",
+      "date": "27 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Waterfall Threat Report 2026 finds ransomware slowdown masks deeper shift toward nation-state attacks on critical infrastructure",
+      "source": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNUk1SVEdNMmdnZ2h5MURPMmlVVUZwbWhOTkJmSzZLbThNMzNPaHIyZXFqQVpENlVOR0ZsRFJqWl9lMXRVYXJLZ0VRQTVGOWRqVVhnMDlYbTBUUjNETEx5STNVN09yVXJrT01WdzJ1ZUdxYWVrRFBBQUlGaFk0THFROVdRMzh2SkhmWDFCTkRBN0Y0cW1hTk80dm5LZVNpRG96WlB2bFU2NjBpZllRa3JvNGZtVUJhZGEtampXaVVZNDY4aEJ5WHBtSVNySEV5bEpRcHRERWNrcmY2aFVDUUVyWXI5VkNpRURnNkV4VnlhOGRNdGVXaS1R?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "4316eed457ae",
+      "date": "05 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "How a Pharmacy Cyberattack is a Warning Sign for Healthcare’s Cybersecurity Vulnerabilities",
+      "source": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObW5jZTNLckpuV3BLZENuNlZEaG55SUMzUzZfUmdDV0VHRTVwV2x0NFJCQzVZSUJrc3NuTVBJV1RtZVEtZnBXREJEZnBQUk5sb20zUU5sWC1CQnBaZHowVERiRnVBUVh5MEU3Q21Jc012cFl4VC1yVFAwY1VXZ2lTUzRJQWx5UjMwYmNyTHBDTXM0Z1VFcGd6R2czSGNKV2lfdW1idW9hY3JvcjNzWFNZcXdvamVjaVVBTjIwRQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "05c6a76eafeb",
+      "date": "17 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Stryker cyberattack contained, but experts warn repair costs could soar",
+      "source": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUnpRZW5WMmNvMGVCQmxzOUZPUE5zWDIwMTNNak43ZURtMXY4MS1pZDloQl84ZGEwOGxsai0xSDF5M1M1VlhSZXZJY3VqNWEza2hwSGh0eFZwSUQyTzB2RzkyRHp1TFJlcW9STXY4c0hWYkk0STJycHg4THRfdDhreDNpcXFET0U4TXlSZ2JLSmlhS3VlMUdGUHZEX2trR1Yz?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "be996f67f3cc",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Five cybersecurity questions hospitals should ask medtech vendors",
+      "source": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQd3FvOUNyYk1HRjZIbmdnZEJrMi1kRmxHc2VGTXNiWHA3SVdzVUlZSFZJZGZMbHNCS081QnVpVkJERmtZclJYZENnSURwSlFxUnZJRVdJRk9IY05hYW1IMDZoOUZ2ZHluTkVfNUgtRjlpZlUtSzlqOEY4end6VE0yNWVGd3BqeXRlQ1p2WWt4anpXXzFVaGI1V2VhbmxKSlhDSU5fNjJ3SnhYTzZTNVY4ZFlEUW4?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "7683bc3650d9",
+      "date": "18 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Apple warns iPhone users to update software after mass hacking campaigns",
+      "source": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObzM2dktvLXFzZ1FZenA0ZzI1NmtTYjAtRmhzcTRjTEtZZVlsdWZLMGpmcGdxUTltdFpoX1R6eUpTWVlJRGV0Q200M29rZGNSTXk2bTlTNGNvWEVvSjY3Z0U5dUZvMzRnM3lTdDctTF91YjR1OU53SlZpcVRYY24yVjFwMDBSRUM0bTZiNUx6ZEsxRGhkbEFxTmptMW9DbEFGUWtV?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "ad8589309ef2",
+      "date": "09 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Signal and WhatsApp users face sweeping Russian phishing push, Dutch agencies warn",
+      "source": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTDRaTlQ1OUx1N1lFNWlhdUNRUDdvRlM0eWR1eXN6UG9kX2ZFTWRKc1R6M01LWE5uRkxCNVl5Y2Q4R2lzUGtKSWZodEgxdW5YSjRMQWwxa19VQWF6blNKdVFFMTdTdmdsSk16Wi1iOERYZjNWZ1BMZ2FLb1ZBc01UMUVpQk5ZZ2RVUmtyQjhaWGljTDBKYjlaM2Y4Z2wyY3ZvS1dRR3JLanlKeVVo?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "cda2e265b9cc",
+      "date": "01 Apr 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Hackers Sent Fake Government Cyber Alerts to Install Malware",
+      "source": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5TSlhBUVowTGoyUmpoWUxBS2VLcmZGT29oZURJU2JxWFN3a29heVRqWlhtSXZCYjc4OW81SmhkdElOeWx3Y05uWGlMd1V6UFR1VWtYZHVpcks1WDUtcFo4WHppUV96VXI2eHA0QklNX05kYWZwMkJGSVN5Yw?oc=5",
+      "issuer": "Government",
+      "bangladesh": false
+    },
+    {
+      "id": "36dc41eaf11f",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Millions of iPhones Could Be Vulnerable to New Spyware, Researchers Warn",
+      "source": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYUdTS0h5N1RKdGpNUU12N19SVEFVWlRTSDgtQzEwNGF3eDlTMjNwOTA5d2U0MmltbE1CWHNmX1F2eFlEaEl0QjhUU2Z3VGJDRUtpU2tmdlFFYmU0eU9QbTFTYmwzWDM0QnRnbTBlQXdSMTlyRFFJdEFXNlFpVWR5M0FucFk3VGZ5NzFxeHFqX1o?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "5322f22655d5",
+      "date": "07 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Cyber threat: IBCC suspends certificate verification",
+      "source": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQXc2eXU5YlBoQVJ0MF9sY1JoZTVSX0lDeTVlWDJTX0hHVDBheVFWMFIzamllY2djcEhuUkpLMzA1amZ4RWt3TlIyMGNQTm1tU25VRlpCNkE5aVhUZk1kVEpIZUxyeWF5SGVyeThNWEk3Y1pYUDhJZHFzaFZCUTNFSFpVUUVhbk5GX1JVNFAtUTlvd9IBmgFBVV95cUxQUHpuOEpsdWZsSmFMOEhOTmpXLXBQajZvcmJwWUNtbFRhajBkenZFRlhZTVozNVlIdmd2Vl9rdEF0azZORDA2SVZKU3I3UnVKNDFkc0l2azZsRmRMcWo5WUhyWkdfSGN4ZXVpV0VjUENYam1CdFZsVTJFZU1CanBaYUtQcVhqazIzeDF5UWtBQVhqTmthNlduZ2ln?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "cdd094bc1082",
+      "date": "11 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Portugal warns of foreign state-backed hackers attack",
+      "source": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1JWmw1THFqSUlBc3dUZXVZLW9YSXhoN0kzZjJMMDM0eFhTMjhDUFI4b0lIY29LREtneUhzZURHTGpxcTIzNlRZcGwtaUpZc04tNElTSmpDOHVoNEplc3Z3?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "e112a0b56fb8",
+      "date": "30 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Critical Fortinet FortiClient EMS Vulnerability Under Active Exploitation In Remote Code Execution Attacks",
+      "source": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcmNOMnhDS1NtRXlkQXU5bTdFSEU5cjJSV2lHb3FxUElnSHdPNW9rX0tRel90eGt6QnlSTmlUTUVZa0RUN2tvTmpkYkNiM1Z5WUF6NlJFekMyYXMzUWZLVkJobnh5ZEpqUldiSDAweVBJMUphUTNMY1lFMkE4ZGFzbWdrS0tMb2hGdmxhNw?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "f93d2bd06726",
+      "date": "12 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Apple Updates Legacy iOS Versions to Patch Coruna Exploits",
+      "source": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNT0ZZaGJpYkl0dGY4ZFM2NXBxbTFzdjJaR2ktU0Jpa3plWkoyWTdVeUtRcm5CbDhiMW9mM0V2WFV2Y3g1TzB5M01iRGhKWG5aRC0zR1hOWUpSVEpBUkN0MWJGeDdxalpKMjU2Sk90VmdvRy1nVHhodFM3VjJ3OVdNWXM1RFJHQl9hQmI2VnA3Ync?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "def8962b36c5",
+      "date": "31 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CrewAI Vulnerabilities Expose Devices to Hacking",
+      "source": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVjdFYlV4Q1U1dXAwNDJRNXNNMl9oRWpkRGZFUjJBSk5qUFN2NUFLTDNBcFp6OXo4NDltemo2b3BUbW5GbjA5d1A2ZHB4Qkc4akU4WFlUYU9hNmdRc2RMV1RrWlJNd2tNclY3U0k5WjAzQ1IxQXdnRkJpdlFBLWVQaV9yQWg?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "181e247460e2",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Russian APT Exploits Zimbra Vulnerability Against Ukraine",
+      "source": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUW90QnFWc0dyUWctaUJMYmd0S0FJbnBqd2RjVTJGZUdKbmJQQWN4UXVGR09sUHloSUg5QkhrQklLREpvZnZQV2FPZVBvaUtXS0ltNWN3NWo1dDZOZWVneHZiRGpPOXlIYjJCclFrTXFVYW0tUy1MZ1hzaUNidVVZT1I3VE5uNzg3MHkxWmNhVlY?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "1f325e5baa2a",
+      "date": "03 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Pro-Iran ‘hacktivists’ could target Canadian organizations, cybersecurity experts warn",
+      "source": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMjFVaENHcXBZSnBpS01HQmhxczVrVlY4OUVEa0ZLUzk2WVFjOU5PVl9zbGYxd0FXa3dQTTRfbG43Vm9KUnRMT0YtZGw3Z3JkQmotWXJmR0xaLU0xcTVwNlhrRmtqREpqWFAzRVc1WVE3eGR6RF9HcUJtb0VHc1hMRU4xSkpOYTRMZnV0aVRLdlVJSEQ4S2NiemdMbHV5YU94MHRPbHRaN0t1enRwY0dnSGk3XzJlUlE5TDZtQmdOUzRnME5jUWR3?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "3600afb8a3d8",
+      "date": "12 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Russian hackers targeting Canada’s governments, businesses and military, cyber spy agency warns",
+      "source": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQnJFY2tNY19jZkM0SnlfRHp0T01HS3l5RkZ5blNpYU1BVVFQUDRvOS1Qa1MwQ1AwNXdhclBBelpWR3JaQjNqMzlWTGhTd25oejZCOS1JV0h1c094ZS1KbWZpT3pfcG02R3I4QlVJbTQtMGg1am9Kc2I3dU5tQ1lFNGNjZE0wWlFOc1drNG10aHB3THF5LURCVTVZQWxoUW5iMmwxWjk0VFlLZFNDcVUwSEVYei1QNC0wVUtoQQ?oc=5",
+      "issuer": "Government",
+      "bangladesh": false
+    },
+    {
+      "id": "595b672d9f63",
+      "date": "24 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Russian hackers targeting US officials on messaging apps, warns FBI",
+      "source": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNzh4NG9aTEVmd09zbkNPdGlOYWltbGZuU3g2RkV5WDBGdkgzLVdkSm5IV3pqNjlSU3lMM2VsUDZySmhsc3lSSElNZmxQTVFnME00azZlb09UZi1KVl81ZDFHZkE3S0VqblFDV1BySUxLQ2FhOTlxempzYTVPcXNEWk8ydl90VkZDQ0g5cTJmaF9JZ3FDRmtMNmZCY2R3OVBLajRfOFllTTk4eU0?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "fa4e97079425",
+      "date": "23 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Russian hackers target Signal users in phishing campaign, FBI and CISA warn",
+      "source": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTnZnYWFVNF9mWlM5OElGWUc5VHhyX0V2UXRvRlFtSVRsQWFpUTJhVWt2LVhyY1lNeTBTQVNaMWNSWEpZektCeW91b3V6Y2c0TUpwUTdjVlhnSmRHdURtTS1fZlF4ZmxqR01qa3MxTGlqOHUwYkprVldieHZrQ3NiekUtbjEtTHJfczJ2bndOWEpuS2s?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "d908f5e74747",
+      "date": "20 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI, CISA issue PSA on Russian intelligence campaign to target messaging apps",
+      "source": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPSlpFNW53bWtaTjRjSW5QaW9wbjVEbWZrbnJtNG9OLXpfcTZnT1d0WXlMS1I5VUlnR05uN0JaNlZycjhnRVgwVFJ1cXdTajNqY3VESTJTQW9CajNWLThYaENfQVBsUXVlYjdFdVBBNGN4RFNJWXhORnp2NXNZVUVEVGdYY21RX1kwR2VMQ05vc19CR1Bic1RLTGgtMS1FOTJSQlE?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "69f36ade3050",
+      "date": "10 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Signal issues scam warning to users after hackers target officials",
+      "source": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0zQzNGcEhhcmgyd1pGYXRfQ3VnM1JxXzE2ZVo2aHoxTE1XVEM0TG9xTllIS0I2V1NLWjRqMGFhUU1mRjZjdjJiV25WUDI3c3dKVmhodTY5TjhsZw?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "555b7e40c7bd",
+      "date": "21 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "FBI Warns Russian Hackers Target Signal, WhatsApp in Mass Phishing Attacks",
+      "source": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRDNRczZEcjZseUFYdGI0T3VsSGx0cnRiTzVfZk9JaFY1WU1VaUoxQTMzSXBTcWNnZWlfZEhkdzdOdVpsWVVmVVFOejJFck94RWtROEp2Zy1qYWhuYmQwUmNvR0tQNkx1QzRWa2hXdmRQWWlZanBqYTNNRXJ6d2UtdGZYN3A?oc=5",
+      "issuer": "FBI",
+      "bangladesh": false
+    },
+    {
+      "id": "8682a84cc10f",
+      "date": "31 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Iranian hackers target US critical infrastructure through ransomware proxies, KELA warns",
+      "source": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQkkwaU5vZ0RnVERLNUVHMXYzQ2ZvZDNQWWNialNPMlUyeS02ZkIwbE9FdHg2amFRdFlILTd0S1FjUUpFMlcyWTRmYmpyY3RuVDlQSG1zdi1WTGNfQ3BiMlAyYjBIVktocmhLNDVtY0NZMFI4bGdRWlNqUTIwWE52UEFiTWNQZjVyZXJSNXpPamJ2bEtaeTdKclNfSmZfcWxWSmk5d0VqNTRsVWVJRUlHYno4dFZ3Y0FlTkxGSV85SzMtbmJN?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "c4e0603b97c9",
+      "date": "09 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Russian government hackers targeting Signal and WhatsApp users, Dutch spies warn",
+      "source": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOXZoQzhUYmV1VTIzdFFtU0NhY3dnTnE5Y2Y5Ny12TVY2Mmx4X3ZUX3p4Z2ZOZjNuNFA4czZOREJuUnJucF9QLVFfUDh4X045RHVKR05BOWRxc1BoVXRDeV9XaVJCajFBc2FWWnFTbFZhY1NUaUYxSDRCdmtBTEVIeGJkV0NGaTlyb0gxR01ocUxqUmJEV1RraHVJZ2VYbl90T3BobUVzazFVTnNrVFdsWEZXQnA?oc=5",
+      "issuer": "Government",
+      "bangladesh": false
+    },
+    {
+      "id": "5d30fe23cae9",
+      "date": "02 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Missile attacks and cyber hacks: Dual threats of modern warfare",
+      "source": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOaGNkTjFhY25zVm8xQ1daNjlVQmhnbFB4SlZ0azJMRHB5aFFIVW83MDEzdkQ3Qm1ra0V0bWVGUGYzblFWMHlXMk9xWWdlQjBTeFRyT1ZSMXBmVUplQml6RlFpV2pDUnJjMFR0RGpxY0lpZzNpc0tLY0MxN2t0RTN0RzVSVkZjVGZkaW1hRGdzWUN0eU4wbjRkNHZHWGZuOUZWd2pJZGhuRFV4bDdqdkFJX25sWXg0MVpoTXhVNFN6U2QyamFyM2xKZFFQZ0V6VVd6VlZHYk82dnFmUjNJZEJEd2JNWUZlQWlR?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "1bf4fd2e6327",
+      "date": "10 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Iran’s threats on U.S. soil: sleeper cells, lone wolves, cyberattacks and eerie numbers code",
+      "source": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTWJ4WDZSX25tTDZBQl9wUFVnZEJWalVvdVR5YThXd2o1YkhOTGVTSjVmT0UzeHNvdDRRNl9oVGsxRW01ckRWMm96RmJtVWlRUjJyMG95dks3aHgwMHNGVkNfMGtkbnVoVkEwdkxXLURBMFBTNUpCU2gwNS01SWtUT0g3N1RFeDJYbDhBU0dDUWpTSW9xdnBRRTdxdncyU3VFWkdUREh1dDlJS3hqbmF2X1BBNU9zZw?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "b0ad2ff5a154",
+      "date": "02 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "US Issues Lone-Wolf and Cyberattack Alert Amid Operation Epic Fury Strikes on Iran",
+      "source": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWDZWZDZKZno2R0tDSUxxdHIxX2ViaXV1TVNEMFY3Z3EwR2ZXTzlqazNMa1J4UmdlUVhCVnBfX0RBTk5SSWx0N1dma0h3ZHRmUjBPemxJcktfV3FSSW5OMGZBYVNNX29hU0YydzVnVHM3REU3OVh5Y0Z4aVZnblg5TlR3dHZNR3d1RW81ZVpWeU55SlVwc21Xa3dpZXVsVVpYcEZDOTJZUkxEajd1bUx2aGo4Wm1tdkE?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "9b7c6210efdd",
+      "date": "02 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Iran doesn’t need sci-fi AI to pose a serious cyber threat",
+      "source": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRXI5b1pBbDd1bkxhLUdrS1AwdVdSWTg1UGlPWG96MzdyRWE4Q3pwSno0Tmlza1YwUm10LW5OWHhvZTlVTHR6eFc0b3MwV3Z5cG9MVVZ1OTkyR3NFTmdsamVhcmlNYWFfZ1JpTVhTZkY4YWdFbUlzdTlXMGx6dkJDSDZtTUVLRVBwcjBUWg?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "66d428eca92f",
+      "date": "02 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Expect Iran to Launch Cyber-Attacks Globally, Warns Google Head of Threat Intel",
+      "source": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRFA3dzd4ZWJrQi1vRWZaT05FM3o5ZGVSRVFOeXRnMGZBMGdRVU9uM3hNNVV3Q1p4bzFkWmM4WktpS2UzRjJsNGhRQkhvamFzdk5OVW05R2E3aV9LRlVhYlNxYkw5SURiSjA2LUV1OVVhMVRkQmk1WkRiZElyY1EyczN3?oc=5",
+      "issuer": "Google",
+      "bangladesh": false
+    },
+    {
+      "id": "14837cd2e2d0",
+      "date": "12 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Australian hospitals on alert after Iranian hackers attack Stryker",
+      "source": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQYjhxRk5yWmR0UFdVMC1YdGVyYVM2U195bHNMY1l2Szg3SnVPN25hZXVlWmpkNUkteE42Ny1KVTFUSlFkOGdXaGJHcGhGLTE0MUVQSTVvSnc2c3VSZ21PVncwdld1VHlkQmtTNVV1c0t6TllkZkpINjB3UjBoZjlJWkc4N3k0WE9JaHl3eQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "ff8cb61e505e",
+      "date": "02 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Mapping Iran’s hacking threats",
+      "source": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBHandDSlBjRFZpcThCbTIyS0dVcEFCaG9yRHRoU1M4UjNzRkJWMWtvQW1mbGxObmVkNThjd00yemVsZGhKcGRaeEYwbTRZMkRQV0UyVDFiNVRoblE0Q2FHVmwxSE5QODNf?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "1e56b7285b27",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "CISA urges companies to secure Microsoft Intune systems after hackers mass-wipe Stryker devices",
+      "source": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQelcwX040djlSYURiU3RsQnBOQkRQYy1HYThWbVN6NENUcjRmLUp1WFI2TkhKRUFfaEQyOXlhdGNZOUNuQXppdGpPVnV1OHJMUE5XMXc4ek1BSjdHMzZZYWhDUUVMOFhzS1ViZUVIVGdLbXZ5QzNCdGFGNkRpNEk2T1pRaEhsd01PSzZlOGlJbFdRejRBV0tmODBMc0Y0ZWdwRVBnSTJNY19lWXFRWWllcWZzcmtpVFl1Z0E3XzBVS0xzOVVMdENXclln?oc=5",
+      "issuer": "CISA",
+      "bangladesh": false
+    },
+    {
+      "id": "e318e76013de",
+      "date": "25 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Ohio auditor warns cyber scams and attacks are rising across the state",
+      "source": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNZXU3YkRCVDExUGtDWFJOdHlNVUtuVHFQLWtGRGdZbEwwcnBld1ZydUthNTlVS01WYlQxRE9rRlEzbVdrTXBEYTItOGMxLVY3U01DMGYtT1VrWlNtMl9La2ZyRktSV2U4MHRseGdlN2kzNHJyM3NVSDNwWVBDQ21KN3hJMmJVaTloZWtzc1VHQXMxbnRqdnRmNkx4OFBQek9rdHFtZlhnd1VRanI0WndaU3VnQUZRQmJhUGpsRTFYMmJ0Y3k4Um1hekNmMzE0ZmJOdjRKMXRMeVUwNGo0eHh4SUk0c2Y1Ny1ybE9fN0pvaVNWT25XYmN2bVh0Wm5NRWh5ckZkYWtwUGdCSkxUS3RQSFpQSEZDcDlGNEhKcFN4dFNoOFdkOEJGVURwcFI4SjY0Y2pGUQ?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "9f4d97499662",
+      "date": "03 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "The lead U.S. cyber agency is stretched thin as Iran hacking threat escalates",
+      "source": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5hUUhuTGQ4OXU5VWpMNG1JXzVib3hkRHd6aFIzZ2tXQ3pQcEJHVV9FT0p6Q1JYalowMGctNFJRelhLZVJNWVNBWjBxS1Q3VDRldWhqckxuTjV1VWVjMDQtVUFubFdoS3FwanlJYlpwdGpIYnJYWm40T2N6MNIBgAFBVV95cUxNMktES0lKZGUtNjMwMEVFZlJhemJyaGoyZGJ1V0pfWmI3bjdVR29rclZKdi1qVkNjRF92UldKcTd1SldJQ01xdDhMSjhIaGpSZDVTOUVOenpRWm1GN1hIMjE4QUdyaHJoeWVWektnaFZ6SE9Ka0RLbjhYZEEtV0dkUA?oc=5",
+      "issuer": "Other",
+      "bangladesh": false
+    },
+    {
+      "id": "515956b5f970",
+      "date": "19 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "US agency asks companies to secure Microsoft tool after Stryker cyberattack",
+      "source": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOem13ZkxQZFZ2a2ZmQU9EcGQ2dGowb3BwNXYxSEFla09fUUJ0YWR6emhIbUx2LWVJcnJXcGViR1pXREJ4a281SVdhSEVudXFESWxkb3ItLXZQLVVqcWFISUhIeVVGWk04dFdkRl80TFVMMWsybS1wbGFmSE5WYlIxVzZwc0dxVkp2SU1HRkJQUXdSMFhGRnZDdWdOaHNRUWVRNTIzNWFBSHVmS2Uxa3RoaF8xYzVtX2lm?oc=5",
+      "issuer": "Microsoft",
+      "bangladesh": false
+    },
+    {
+      "id": "7a3d06d4a97c",
+      "date": "12 Mar 2026",
+      "found_iso": "2026-12-09T19:56:03.768757+00:00",
+      "title": "Finland’s National Security Overview 2026 flags Russian and Chinese cyber espionage targeting government, critical infrastructure",
+      "source": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNV2k2cXhYUk1jODh0TDVFOG1rYmp5Y191aVVsLTNTUU9wWFhOSmRwOE9BMzM4dlBWWFJ1b1RnclJIdWZvVDBsLVByemR3dHk4b3FiQmtEcHllSXNydWlTY3NxMXBXVURPSXBuOWFVSHdvenhiLVVNaWlSTW1HelNtTEVlSlZ5Y0t1WnZsX3pqZWcyNVhmVTU0MWl0amtqZ1ZjdE9hYzFlVGcwNDZkWFRoMnhFMXk2OTJ6S1YxTk5oMVpKT0dybUhSUWZoc19KMUdQclNUbFVVNDdmV2p2UGk2NmM0bTFNR3lpNGg0bGtkX244bDFlNkE?oc=5",
+      "issuer": "Government",
+      "bangladesh": false
+    },
+    {
       "id": "5c3ace6bdf90",
       "date": "09 Dec 2026",
       "found_iso": "2026-12-09T19:28:11.171219+00:00",
