@@ -155,6 +155,37 @@ a{color:#cfe0ff;word-break:break-all}
 .dsh-table{width:100%;font-size:.9rem;margin-top:10px}
 .dsh-table th,.dsh-table td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
 @media(max-width:620px){.dsh-grid{grid-template-columns:1fr}.dsh-notify{order:-1}.dsh-box{height:240px}}
+/* Dashboard threat level, dropdown bell and brand-coloured scrollbar */
+.dsh-threat{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;background:var(--card)}
+.dsh-threat-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.dsh-threat-label{font-size:.8rem;letter-spacing:.12em;color:var(--muted)}
+.dsh-threat-name{font-size:1.4rem;font-weight:800}
+.dsh-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.dsh-steps span{height:10px;border-radius:4px;background:#3d5582;opacity:.45}
+.dsh-steps span.on{opacity:1}
+.dsh-steps span.s1.on{background:#3ddc97}
+.dsh-steps span.s2.on{background:#5b7fb8}
+.dsh-steps span.s3.on{background:#ffb36b}
+.dsh-steps span.s4.on{background:#ff5d6c}
+.dsh-threat-meta{color:var(--muted);font-size:.9rem;margin-top:4px}
+.dsh-threat.lvl3 .dsh-threat-name{color:#ffb36b}
+.dsh-threat.lvl4{border-color:#ff5d6c;background:#4a2437;animation:dshPulse 1.6s ease-in-out infinite}
+.dsh-threat.lvl4 .dsh-threat-name{color:#ff8a96}
+@keyframes dshPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,93,108,0)}50%{box-shadow:0 0 0 6px rgba(255,93,108,.35)}}
+@media (prefers-reduced-motion:reduce){.dsh-threat.lvl4{animation:none}}
+.dsh-notify summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:600}
+.dsh-notify summary::-webkit-details-marker{display:none}
+.dsh-notify summary .sum-title{flex:1}
+.dsh-notify[open] summary{margin-bottom:8px}
+.dsh-bell{position:relative;background:transparent;border:0;font-size:1.3rem;color:#ffc857;padding:2px 6px;cursor:pointer;box-shadow:none}
+.dsh-chev{font-size:1.2rem;line-height:1;color:#eef3fb;background:var(--accent);border-radius:6px;padding:6px 9px;transition:transform .2s}
+.dsh-notify[open] .dsh-chev{transform:rotate(180deg)}
+.dsh-older{margin-top:8px;width:100%;background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none}
+.dsh-list{scrollbar-width:thin;scrollbar-color:#5b7fb8 #2a4068}
+.dsh-list::-webkit-scrollbar{width:8px}
+.dsh-list::-webkit-scrollbar-track{background:#2a4068;border-radius:4px}
+.dsh-list::-webkit-scrollbar-thumb{background:#5b7fb8;border-radius:4px}
+.dsh-list::-webkit-scrollbar-thumb:hover{background:#4a6aa5}
 </style>
 </head>
 <body>
@@ -680,6 +711,7 @@ function renderReport(){
 // ---------- Dashboard (Report > Dashboard): Bangladesh, India, Myanmar only (country bar: all countries) ----------
 if (window.Chart) Chart.defaults.color = '#b4c3dc';
 const DSH_COUNTRIES = ['Bangladesh', 'India', 'Myanmar'];
+const DSH_DAY_MS = 864e5;
 const DSH_WEEK_MS = 7 * 864e5;
 const DSH_COLORS = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a'];
 const DSH_INDUSTRIES = [
@@ -692,14 +724,22 @@ const DSH_INDUSTRIES = [
   ['Education', /university|school|college|education/i],
   ['Retail & E-commerce', /retail|e-?commerce|shopify|online store/i]
 ];
+const DSH_SERIOUS_SECTORS = ['Government & Public Sector', 'Defense & Military', 'Banking & Fintech'];
+const DSH_LEVELS = ['LOW', 'GUARDED', 'ELEVATED', 'RED ALERT'];
 const dsh = { pie: 'weekly', timeline: 'weekly', country: 'weekly', ind: 'weekly' };
 const dshCharts = {};
-let dshNotifyOpen = true;
+let dshNotifyOpen = false;
+let dshShowOlder = false;
 
 function dshIndustry(i){
   const t = [i.title, i.impact, i.target, i.group].filter(Boolean).join(' ');
   for (const [name, re] of DSH_INDUSTRIES) if (re.test(t)) return name;
   return null;
+}
+// "Serious" = ransomware, data breach or leak, or a government, defence or banking target
+function dshIsSerious(i){
+  const t = [i.title, i.impact, i.target, i.group].filter(Boolean).join(' ');
+  return kindOf(i) === 'Ransomware' || /\b(breach|breached|leak|leaked|stolen|exposed|wiper|wiped)\b/i.test(t) || DSH_SERIOUS_SECTORS.includes(dshIndustry(i));
 }
 function dshInPeriod(i, mode){
   const t = whenOf(i);
@@ -745,6 +785,37 @@ function dshToggle(sec){
     `<button data-m="${m}" class="${dsh[sec] === m ? 'on' : ''}">${m === 'weekly' ? 'Weekly' : 'Monthly'}</button>`).join('') + '</span>';
 }
 function dshCanvas(id){ return `<div class="dsh-box"><canvas id="${id}"></canvas></div>`; }
+function dshTop(pairs){ return pairs.length ? pairs[0][0] : 'None'; }
+function dshTally(values){
+  const c = {};
+  values.forEach(v => { if (v) c[v] = (c[v] || 0) + 1; });
+  return Object.entries(c).sort((a, b) => b[1] - a[1]);
+}
+
+// Threat level from the last 24 hours of the three countries' serious incidents
+function dshThreatHtml(threeCountry){
+  const now = Date.now();
+  const day = threeCountry.filter(i => { const t = whenOf(i); return t && now - t <= DSH_DAY_MS; });
+  const serious = day.filter(dshIsSerious);
+  const level = serious.length >= 5 ? 4 : serious.length >= 2 ? 3 : serious.length === 1 ? 2 : 1;
+  const sector = dshTop(dshTally(day.map(dshIndustry)));
+  const country = dshTop(dshTally(day.map(i => i.country)));
+  const latest = serious[0];
+  const latestText = latest ? `${esc(latest.title || '')} (${esc(latest.date || latest.found_at || '')})` : 'None in the last 24 hours';
+  return `<section class="dsh-threat lvl${level}">
+  <div class="dsh-threat-head"><span class="dsh-threat-label">THREAT LEVEL</span><span class="dsh-threat-name">${DSH_LEVELS[level - 1]}</span></div>
+  <div class="dsh-steps">${[1, 2, 3, 4].map(n => `<span class="s${n}${n <= level ? ' on' : ''}"></span>`).join('')}</div>
+  <div class="dsh-threat-meta">Serious incidents, last 24 hours: ${serious.length} · Most targeted sector: ${esc(sector)} · Most affected country: ${esc(country)}</div>
+  <div class="dsh-threat-meta">Latest serious: ${latestText}</div>
+  <p class="dsh-note">Estimate from collected news for Bangladesh, India and Myanmar. Not an official warning.</p>
+</section>`;
+}
+
+function dshRow(i, unread){
+  const url = /^https?:\/\//.test(i.source || '') ? i.source : '';
+  const title = esc(i.title || '(no title)');
+  return `<li class="${unread ? 'new' : ''}"><div class="t">${esc(i.date || i.found_at || '')} · ${esc(i.country)}</div>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${title}</a>` : title}</li>`;
+}
 
 function renderDashboard(){
   reportBarOn('dashboard');
@@ -752,6 +823,15 @@ function renderDashboard(){
   Object.keys(dshCharts).forEach(k => { dshCharts[k].destroy(); delete dshCharts[k]; });
   const todo = [];
   const threeCountry = all.filter(i => DSH_COUNTRIES.includes(i.country));
+
+  // Notifications: bell badge = unread for these three countries (same unread rule as the site bell)
+  const unreadSet = new Set(bellNew().filter(i => DSH_COUNTRIES.includes(i.country)));
+  const unread = unreadSet.size;
+  const nowMs = Date.now();
+  const recent = threeCountry.filter(i => { const t = whenOf(i); return t && nowMs - t <= 3 * DSH_DAY_MS; }).slice(0, 50);
+  const older = threeCountry.filter(i => { const t = whenOf(i); return t && nowMs - t > 3 * DSH_DAY_MS && nowMs - t <= 7 * DSH_DAY_MS; });
+  let rows = recent.length ? recent.map(i => dshRow(i, unreadSet.has(i))).join('') : '<li>No incidents for these countries in the last 3 days.</li>';
+  if (dshShowOlder) rows += older.length ? older.map(i => dshRow(i, unreadSet.has(i))).join('') : '<li>No older incidents in the last 7 days.</li>';
 
   // 1. Country pie: the three countries only
   const pieItems = threeCountry.filter(i => dshInPeriod(i, dsh.pie));
@@ -765,18 +845,7 @@ function renderDashboard(){
         tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed} (${(ctx.parsed / pieTotal * 100).toFixed(1)}%)` } } } } } });
   }
 
-  // 2. Notifications: newest items for the three countries, new = last 24 hours
-  const dayAgo = Date.now() - 864e5;
-  const latest = threeCountry.slice(0, 25);
-  const newCount = threeCountry.filter(i => whenOf(i) > dayAgo).length;
-  const notifyRows = latest.length ? latest.map(i => {
-    const t = whenOf(i);
-    const url = /^https?:\/\//.test(i.source || '') ? i.source : '';
-    const title = esc(i.title || '(no title)');
-    return `<li class="${t > dayAgo ? 'new' : ''}"><div class="t">${esc(i.date || i.found_at || '')} · ${esc(i.country)}</div>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${title}</a>` : title}</li>`;
-  }).join('') : '<li>No incidents for these countries yet.</li>';
-
-  // 3. Timeline: attacks per week (last 8) or per month (last 12), three countries
+  // 2. Timeline: attacks per week (last 8) or per month (last 12), three countries
   const tlMode = dsh.timeline;
   const tl = dshBuckets(tlMode);
   const tlCounts = tl.map(b => threeCountry.filter(b.test).length);
@@ -786,18 +855,16 @@ function renderDashboard(){
     todo.push({ key: 'timeline', id: 'dshTimeline', cfg: { type: 'bar', data: { labels: tl.map(b => b.label), datasets: [{ label: 'Attacks', data: tlCounts, backgroundColor: tlCounts.map((_, n) => n === tlCounts.length - 1 ? '#5b7fb8' : '#3a5a8c') }] }, options: dshBarOptions(false) } });
   }
 
-  // 4. Country bars: all countries in the period, highest first
+  // 3. Country bars: all countries in the period, highest first
   const cItems = all.filter(i => (i.country || '').trim() && dshInPeriod(i, dsh.country));
-  const cTally = {};
-  cItems.forEach(i => { cTally[i.country] = (cTally[i.country] || 0) + 1; });
-  const cTop = Object.entries(cTally).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const cTop = dshTally(cItems.map(i => i.country)).slice(0, 10);
   let cBody = '<div class="dsh-empty">No attacks with a country in this period.</div>';
   if (cTop.length){
     cBody = dshCanvas('dshCountry');
     todo.push({ key: 'country', id: 'dshCountry', cfg: { type: 'bar', data: { labels: cTop.map(c => c[0]), datasets: [{ label: 'Attacks', data: cTop.map(c => c[1]), backgroundColor: cTop.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(false) } });
   }
 
-  // 5. Top 5 industries with the countries where they are hit most
+  // 4. Top 5 industries with the countries where they are hit most
   const indItems = threeCountry.filter(i => dshInPeriod(i, dsh.ind));
   const byInd = {};
   indItems.forEach(i => {
@@ -818,15 +885,17 @@ function renderDashboard(){
   document.getElementById('reports').innerHTML = `
 <section class="report rpt dsh" id="dashboard">
 <h3>Dashboard — Bangladesh, India, Myanmar</h3>
+${dshThreatHtml(threeCountry)}
 <div class="dsh-grid">
+  <details class="dsh-card dsh-notify" id="dshNotify" ${dshNotifyOpen ? 'open' : ''}>
+    <summary><span class="sum-title">Notifications</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
+    <ul class="dsh-list">${rows}</ul>
+    <button type="button" class="dsh-older">${dshShowOlder ? 'Hide older' : 'Show older (up to 7 days)'}</button>
+  </details>
   <section class="dsh-card">
     <h4><span>Attacks by country · ${esc(dshPeriodLabel(dsh.pie))}</span>${dshToggle('pie')}</h4>
     ${pieBody}
   </section>
-  <details class="dsh-card dsh-notify" id="dshNotify" ${dshNotifyOpen ? 'open' : ''}>
-    <summary>Notifications · ${newCount} new in the last 24 hours</summary>
-    <ul class="dsh-list">${notifyRows}</ul>
-  </details>
   <section class="dsh-card dsh-full">
     <h4><span>Attack timeline · ${tlMode === 'monthly' ? 'last 12 months' : 'last 8 weeks'}</span>${dshToggle('timeline')}</h4>
     ${tlBody}
@@ -852,13 +921,22 @@ function reportBarOn(mode){
 }
 
 document.getElementById('reports').addEventListener('click', e => {
+  if (e.target.closest('.dsh-older')) { dshShowOlder = !dshShowOlder; renderDashboard(); return; }
   const b = e.target.closest('.dsh-tog button');
   if (!b) return;
   dsh[b.closest('.dsh-tog').dataset.sec] = b.dataset.m;
   renderDashboard();
 });
+// Opening the notifications dropdown marks them read, the same way the site bell does
 document.getElementById('reports').addEventListener('toggle', e => {
-  if (e.target && e.target.id === 'dshNotify') dshNotifyOpen = e.target.open;
+  if (!e.target || e.target.id !== 'dshNotify') return;
+  dshNotifyOpen = e.target.open;
+  if (e.target.open){
+    bellSetSeen(runs.length ? runs[runs.length - 1] : Date.now());
+    updateBell();
+    const badge = e.target.querySelector('.dsh-bell .bell-badge');
+    if (badge) badge.classList.add('hidden');
+  }
 }, true);
 
 // ---- Country Watch: per-country Analysis and Prediction, built from the stored cards ----
