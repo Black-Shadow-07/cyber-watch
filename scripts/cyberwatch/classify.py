@@ -106,7 +106,7 @@ NOT_NEWS_RE = re.compile(
     r"\bmost \w+ (?:victims|companies|firms|organi[sz]ations|businesses)\b|\bmore than half\b|\bstudy\b|\bleader in\b|"
     r"\bforrester\b|\bgartner\b|\bmagic quadrant\b|\blandscape\b|\bopportunit\w*|\bdefen[cs]e framework\b|\bseason\b|"
     r"\bthe big one\b|\bcould cripple\b|\bnow spreading\b|\bdetection tools?\b|\bdon'?t get\b|\bnominee\b|"
-    r"\bchief of staff\b|\bnow (?:cto|ceo|ciso)\b|\bteetering\b|\bstrengthens\b|\bin-depth analysis\b", re.I)
+    r"\bchief of staff\b|\bnow (?:cto|ceo|ciso)\b|\bteetering\b|\bstrengthens\b", re.I)
 
 
 # Software flaws and patches: a warning, unless the headline also reports a breach of a named victim.
