@@ -145,8 +145,14 @@ a{color:#cfe0ff;word-break:break-all}
 .dsh-box{position:relative;height:260px}
 .dsh-note{color:var(--muted);font-size:.85rem;margin:6px 0 0}
 .dsh-empty{color:var(--muted);text-align:center;padding:60px 0}
-.dsh-list{margin:0;padding:0;list-style:none;max-height:260px;overflow:auto}
-.dsh-list li{border-bottom:1px solid var(--line);padding:7px 0;font-size:.9rem}
+.dsh-list{max-height:320px;overflow:auto;padding-right:4px}
+.dsh-list h4{margin:10px 0 6px;font-size:13px;color:#ffc857;border-bottom:1px solid var(--line);padding-bottom:4px}
+.dsh-list h4:first-child{margin-top:0}
+.dsh-list .bn-item{font-size:13px;padding:5px 0;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.5}
+.dsh-list .bn-item b{font-weight:700}
+.dsh-list .bn-empty{font-size:13px;color:var(--muted)}
+.dsh-list .bn-link{display:block;text-decoration:none;cursor:pointer}
+.dsh-list .rc0{color:#7fd1ff}.dsh-list .rc1{color:#ffc857}.dsh-list .rc2{color:#ff8fa3}.dsh-list .rc3{color:#9ee6a0}.dsh-list .rc4{color:#c9a7ff}
 .dsh-list li.new{background:rgba(91,127,184,.25)}
 .dsh-list .t{color:var(--muted);font-size:.8rem}
 .dsh-list a{color:var(--ink);text-decoration:none}
@@ -854,14 +860,15 @@ function renderDashboard(){
   const threeCountry = all.filter(i => DSH_COUNTRIES.includes(i.country));
   const desktop = window.matchMedia('(min-width:621px)').matches;
 
-  // Notifications: bell badge = unread for these three countries (same unread rule as the site bell)
-  const unreadSet = new Set(bellNew().filter(i => DSH_COUNTRIES.includes(i.country)));
+  // Notifications: all countries, last 7 days, same colours and layout as the site bell
+  const unreadSet = new Set(bellNew());
   const unread = unreadSet.size;
-  const nowMs = Date.now();
-  const recent = threeCountry.filter(i => { const t = whenOf(i); return t && nowMs - t <= 3 * DSH_DAY_MS; }).slice(0, 50);
-  const older = threeCountry.filter(i => { const t = whenOf(i); return t && nowMs - t > 3 * DSH_DAY_MS && nowMs - t <= 7 * DSH_DAY_MS; });
-  let rows = recent.length ? recent.map(i => dshRow(i, unreadSet.has(i))).join('') : '<li>No incidents for these countries in the last 3 days.</li>';
-  if (dshShowOlder) rows += older.length ? older.map(i => dshRow(i, unreadSet.has(i))).join('') : '<li>No older incidents in the last 7 days.</li>';
+  const weekAgo = Date.now() - 7 * DSH_WEEK_MS;
+  const feed = all.filter(i => foundMs(i) >= weekAgo).sort((x, y) => foundMs(y) - foundMs(x));
+  const bdFeed = feed.filter(bellIsBD);
+  const feedHtml = feed.length ? feed.slice(0, 100).map(bellLine).join('') : '<div class="bn-empty">No news in the last 7 days.</div>';
+  const bdHtml = bdFeed.length ? bdFeed.slice(0, 10).map(bellLine).join('') : '<div class="bn-empty">Nothing recent about Bangladesh.</div>';
+  const notifyBody = `<h4>Latest (last 7 days)</h4>${feedHtml}<h4>Bangladesh</h4>${bdHtml}<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${unread}</b></span></div>`;
 
   // 1. Country pie: the three countries only
   const pieItems = threeCountry.filter(i => dshInPeriod(i, dsh.pie));
@@ -925,9 +932,8 @@ ${dshThreatHtml(threeCountry)}
     ${pieBody}
   </section>
   <details class="dsh-card dsh-notify" id="dshNotify" ${(desktop || dshNotifyOpen) ? 'open' : ''}>
-    <summary><span class="sum-title">Notifications</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
-    <ul class="dsh-list">${rows}</ul>
-    <button type="button" class="dsh-older">${dshShowOlder ? 'Hide older' : 'Show older (up to 7 days)'}</button>
+    <summary><span class="sum-title">Notifications · last 7 days</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
+    <div class="dsh-list">${notifyBody}</div>
   </details>
   <section class="dsh-card dsh-full">
     <h4><span>Attack timeline · ${tlMode === 'monthly' ? 'last 12 months' : 'last 8 weeks'}</span>${dshToggle('timeline')}</h4>
@@ -954,7 +960,6 @@ function reportBarOn(mode){
 }
 
 document.getElementById('reports').addEventListener('click', e => {
-  if (e.target.closest('.dsh-older')) { dshShowOlder = !dshShowOlder; renderDashboard(); return; }
   const b = e.target.closest('.dsh-tog button');
   if (!b) return;
   dsh[b.closest('.dsh-tog').dataset.sec] = b.dataset.m;
