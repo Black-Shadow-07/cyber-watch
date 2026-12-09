@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-10T00:22:58+06:00",
+  "generated_at": "2026-12-10T00:52:19+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 567
+    "reports": 503
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 567,
-      "events": 541,
+      "reports": 503,
+      "events": 478,
       "months": [
         "2026-01",
         "2026-02",
@@ -27,17 +27,17 @@
       ],
       "monthly_events": [
         9,
-        13,
+        12,
         22,
-        11,
+        9,
         14,
         13,
-        44,
-        33,
+        41,
+        31,
         10,
         0,
-        39,
-        333
+        36,
+        281
       ],
       "status": "coverage_low",
       "trends": [],
@@ -45,40 +45,22 @@
     },
     "bangladesh": {
       "label": "Bangladesh",
-      "reports": 2,
-      "events": 2,
+      "reports": 1,
+      "events": 1,
       "months": [
-        "2026-02",
-        "2026-03",
-        "2026-04",
-        "2026-05",
-        "2026-06",
-        "2026-07",
-        "2026-08",
-        "2026-09",
-        "2026-10",
         "2026-11"
       ],
       "monthly_events": [
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         1
       ],
       "status": "not_enough_data",
       "trends": [],
-      "note": "Only 2 separate events. A trend needs at least 20."
+      "note": "Only 1 month(s) of data. A trend needs at least 3 months."
     },
     "india": {
       "label": "India",
-      "reports": 8,
-      "events": 8,
+      "reports": 7,
+      "events": 7,
       "months": [
         "2026-04",
         "2026-05",
@@ -99,11 +81,11 @@
         1,
         0,
         0,
-        3
+        2
       ],
       "status": "not_enough_data",
       "trends": [],
-      "note": "Only 8 separate events. A trend needs at least 20."
+      "note": "Only 7 separate events. A trend needs at least 20."
     },
     "myanmar": {
       "label": "Myanmar",
