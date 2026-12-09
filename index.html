@@ -204,6 +204,14 @@ a{color:#cfe0ff;word-break:break-all}
 .dsh-seg-bar i{display:block;height:18px;border-radius:4px;min-width:4px}
 .dsh-seg-bar em{font-style:normal;font-weight:700;font-size:.95rem;min-width:24px}
 @media(max-width:620px){.dsh-seg-row{grid-template-columns:1fr}}
+.fmt-back{position:fixed;inset:0;background:rgba(10,18,33,.6);z-index:950}
+.fmt-menu{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(92vw,420px);background:#2a4068;border:1px solid #5b7fb8;border-radius:14px;padding:16px;z-index:960;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.fmt-title{color:#eef3fb;font-weight:700;margin:0 0 12px;font-size:15px;text-align:center}
+.fmt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}
+.fmt-btn{background:#5b7fb8;color:#eef3fb;border:1px solid #5b7fb8;padding:10px 8px;border-radius:8px;font-weight:600}
+.fmt-btn:hover{background:#4a6aa5;border-color:#4a6aa5}
+.fmt-btn:disabled{opacity:.7;cursor:default}
+.fmt-cancel{display:block;margin:12px auto 0;background:transparent;border:0;color:#b4c3dc;padding:6px 10px;box-shadow:none}
 </style>
 </head>
 <body>
@@ -259,11 +267,14 @@ a{color:#cfe0ff;word-break:break-all}
 <div class="note noshot" id="predictNote"></div>
 
 <button id="selFloat" class="sel-float noshot">Copy Selected (0)</button>
+<div id="fmtBack" class="fmt-back hidden"></div>
+<div id="fmtMenu" class="fmt-menu hidden" role="dialog" aria-label="Copy as"><div class="fmt-title" id="fmtTitle"></div><div class="fmt-opts" id="fmtOpts"></div><button class="fmt-cancel" id="fmtCancel">Cancel</button></div>
 <div class="disclaimer" id="disclaimer">This is an automated summary. Check every incident against its source. "Claimed" means a claim by a hacker group or a single source, not yet verified.</div>
 
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAGE = 8;
@@ -609,6 +620,8 @@ function renderAll(){
   document.getElementById('reports').innerHTML = (page.length ? html : nothing()) + pagerHtml(items.length, size);
   updateSelFloat();
   pageCopyText = page.length ? page.map(textOf).join('\n\n') : 'Nothing found';
+  pageItems = page;
+  viewItems = items;
   return items.length ? items.map(textOf).join('\n\n') : 'Nothing found';
 }
 
@@ -1179,17 +1192,8 @@ document.getElementById('btnLive').addEventListener('click', async () => {
   render();
 });
 
-document.getElementById('copyPage').addEventListener('click', async () => {
-  const btn = document.getElementById('copyPage');
-  try { await navigator.clipboard.writeText(pageCopyText); btn.textContent = 'Copied ✓'; }
-  catch (e) { btn.textContent = 'Copy failed — select the text manually'; }
-});
-
-document.getElementById('copyText').addEventListener('click', async () => {
-  const btn = document.getElementById('copyText');
-  try { await navigator.clipboard.writeText(copyText); btn.textContent = 'Copied ✓'; }
-  catch (e) { btn.textContent = 'Copy failed — select the text manually'; }
-});
+document.getElementById('copyPage').addEventListener('click', () => openFmtMenu(pageItems, 'This page'));
+document.getElementById('copyText').addEventListener('click', () => openFmtMenu(viewItems, 'All news'));
 
 async function load(){
   const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
@@ -1363,20 +1367,143 @@ document.getElementById('reports').addEventListener('change', (e) => {
   updateSelFloat();
 });
 document.getElementById('selFloat').addEventListener('click', () => {
-  const checked = document.querySelectorAll('.sel-cb:checked');
-  if (!checked.length) return;
-  const texts = [];
-  checked.forEach(cb => {
+  const picked = [];
+  document.querySelectorAll('.sel-cb:checked').forEach(cb => {
     const idx = parseInt(cb.dataset.sel, 10);
-    if (!isNaN(idx) && all[idx]) texts.push(textOf(all[idx]));
+    if (!isNaN(idx) && all[idx]) picked.push(all[idx]);
   });
-  navigator.clipboard.writeText(texts.join('\n\n')).then(() => {
-    const btn = document.getElementById('selFloat');
-    const orig = btn.textContent;
-    btn.textContent = '✓ Copied!';
-    setTimeout(() => { btn.textContent = orig; }, 1500);
-  });
+  openFmtMenu(picked, 'Selected');
 });
+
+// ---------- Copy menu: Text, PDF, DOC always; Image and Share only up to 10 cards ----------
+const IMG_MAX = 10;
+const TEXT_SEP = '\n\n────────────\n\n';
+let pageItems = [];   // cards on the current page (Weekly, Monthly, Show all)
+let viewItems = [];   // all cards in the current paged view
+function openFmtMenu(list, title){
+  if (!list || !list.length) return;
+  const n = list.length;
+  document.getElementById('fmtTitle').textContent = `${title}: ${n} news`;
+  const btns = [['text','Text'], ['pdf','PDF'], ['doc','DOC']];
+  if (n <= IMG_MAX) btns.push(['image','Image'], ['share','Share']);
+  const opts = document.getElementById('fmtOpts');
+  opts.innerHTML = btns.map(([k, l]) => `<button class="fmt-btn" data-fmt="${k}">${l}</button>`).join('');
+  opts.querySelectorAll('.fmt-btn').forEach(b => b.addEventListener('click', () => runFmt(b.dataset.fmt, list, b)));
+  document.getElementById('fmtMenu').classList.remove('hidden');
+  document.getElementById('fmtBack').classList.remove('hidden');
+}
+function closeFmtMenu(){
+  document.getElementById('fmtMenu').classList.add('hidden');
+  document.getElementById('fmtBack').classList.add('hidden');
+}
+document.getElementById('fmtBack').addEventListener('click', closeFmtMenu);
+document.getElementById('fmtCancel').addEventListener('click', closeFmtMenu);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFmtMenu(); });
+
+function downloadBlob(blob, name){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+async function runFmt(kind, list, btn){
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Working…';
+  const base = 'cyber-watch-' + new Date().toISOString().slice(0, 10);
+  try {
+    if (kind === 'text'){
+      await navigator.clipboard.writeText(list.map(textOf).join(TEXT_SEP));
+    } else if (kind === 'pdf'){
+      downloadBlob(buildPdf(list), base + '.pdf');
+    } else if (kind === 'doc'){
+      downloadBlob(buildDoc(list), base + '.doc');
+    } else if (kind === 'image'){
+      const png = await buildCombinedPng(list);
+      try { await navigator.clipboard.write([new ClipboardItem({'image/png': png})]); }
+      catch (e) { downloadBlob(png, base + '.png'); }
+    } else if (kind === 'share'){
+      const png = await buildCombinedPng(list);
+      const file = new File([png], base + '.png', {type:'image/png'});
+      if (navigator.canShare && navigator.canShare({files:[file]})) {
+        await navigator.share({files:[file], title:'Cyber Watch', text:'Cyber Watch'});
+      } else {
+        downloadBlob(png, file.name);
+      }
+    }
+    btn.textContent = 'Done ✓';
+    setTimeout(closeFmtMenu, 900);
+  } catch (err) {
+    if (err && err.name === 'AbortError') { closeFmtMenu(); return; }
+    btn.textContent = 'Failed, try again';
+    setTimeout(() => { btn.textContent = label; }, 1800);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// One PNG with the cards one under another, a clear gap between them, on the site background.
+async function buildCombinedPng(list){
+  if (list.length > IMG_MAX) throw new Error('too many cards for one image');
+  const host = document.createElement('div');
+  const width = Math.min(document.getElementById('reports').clientWidth || 900, 900);
+  host.style.cssText = `position:fixed;left:-20000px;top:0;width:${width}px;background:#1f3354;`;
+  document.body.appendChild(host);
+  try {
+    list.forEach(i => { const c = document.createElement('div'); c.className = 'cell'; c.innerHTML = cardInner(i); host.appendChild(c); });
+    const shots = [];
+    for (const c of host.children) shots.push(await html2canvas(c, {backgroundColor:'#1f3354', scale:2}));
+    const PAD = 48, GAP = 64; // 24px and 32px at 2x scale
+    const W = Math.max(...shots.map(c => c.width)) + PAD * 2;
+    const H = shots.reduce((s, c) => s + c.height, 0) + GAP * (shots.length - 1) + PAD * 2;
+    const out = document.createElement('canvas');
+    out.width = W; out.height = H;
+    const ctx = out.getContext('2d');
+    ctx.fillStyle = '#1f3354'; ctx.fillRect(0, 0, W, H);
+    let y = PAD;
+    shots.forEach(c => { ctx.drawImage(c, PAD, y); y += c.height + GAP; });
+    return await new Promise((res, rej) => out.toBlob(b => b ? res(b) : rej(new Error('png')), 'image/png'));
+  } finally {
+    host.remove();
+  }
+}
+
+// Word file: HTML saved with the .doc extension opens in Word and stays editable.
+function buildDoc(list){
+  const body = list.map((i, idx) => {
+    const rows = textOf(i).replace(/\*/g, '').split('\n')
+      .map(l => `<p style="margin:0 0 4pt;font-family:Arial;font-size:10pt">${esc(l)}</p>`).join('');
+    const sep = idx < list.length - 1 ? '<p style="margin:24pt 0;border-top:1pt solid #5b7fb8"></p>' : '';
+    return rows + sep;
+  }).join('');
+  const html = '<html><head><meta charset="utf-8"><title>Cyber Watch</title></head><body>' + body + '</body></html>';
+  return new Blob(['\ufeff', html], {type:'application/msword'});
+}
+
+// PDF: cards one under another with a gap; a new page starts when the next line does not fit.
+function buildPdf(list){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:'pt', format:'a4'});
+  const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+  const M = 40, LH = 14, GAP = 32;
+  let y = M;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(20, 30, 50);
+  list.forEach((i, idx) => {
+    textOf(i).replace(/\*/g, '').split('\n').forEach(l => {
+      doc.splitTextToSize(l || ' ', W - M * 2).forEach(part => {
+        if (y > H - M) { doc.addPage(); y = M; }
+        doc.text(part, M, y); y += LH;
+      });
+    });
+    if (idx < list.length - 1){
+      y += 8;
+      if (y > H - M) { doc.addPage(); y = M; }
+      doc.setDrawColor(91, 127, 184); doc.setLineWidth(0.8);
+      doc.line(M, y, W - M, y);
+      y += GAP;
+    }
+  });
+  return doc.output('blob');
+}
 
 load()
   .then(() => render())
