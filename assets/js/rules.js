@@ -13,6 +13,7 @@ const GOV_TARGET = /ministry|department|army|navy|air force|armed forces|defen[c
 
 const DSH_COUNTRIES = ['Bangladesh', 'India', 'Myanmar'];
 
+const DSH_PIE_COLORS = ['#9ee6a0', '#7fd1ff', '#ffc857'];  // Bangladesh, India, Myanmar
 const DSH_COLORS = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a'];
 
 const DSH_SEGMENTS = [

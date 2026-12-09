@@ -243,21 +243,31 @@ function dshSection(key){
     const items = three.filter(i => dshWithin(i, dsh.pie));
     const counts = DSH_COUNTRIES.map(c => items.filter(i => i.country === c).length);
     const total = counts.reduce((a, b) => a + b, 0);
-    const title = 'Attacks by country · ' + dshPeriodLabel(dsh.pie);
-    if (!total) return { title, body: '<div class="dsh-ring" role="img" aria-label="No attacks yet"><span>No attacks yet for Bangladesh, India or Myanmar</span></div>', canvas: null };
-    return { title, body: dshCanvas('dshPie'), canvas: 'dshPie', cfg: { type: 'pie', data: { labels: DSH_COUNTRIES, datasets: [{ data: counts, backgroundColor: ['#9ee6a0', '#7fd1ff', '#ffc857'], borderColor: '#2a4068', borderWidth: 2 }] },
+    const title = 'Attacks on Bangladesh, India, Myanmar · ' + dshPeriodLabel(dsh.pie);
+    // With no attack the ring is still split into the three country colours, each labelled with its count (0),
+    // so the chart always shows which countries it covers.
+    const shown = total ? counts : DSH_COUNTRIES.map(() => 1);
+    const labels = DSH_COUNTRIES.map((c, n) => `${c}: ${counts[n]}`);
+    const note = total ? '' : 'No attack reported for these three countries in this period.';
+    return { title, body: dshCanvas('dshPie'), note, canvas: 'dshPie', cfg: { type: 'pie', data: { labels, datasets: [{ data: shown, backgroundColor: DSH_PIE_COLORS, borderColor: '#2a4068', borderWidth: 2 }] },
       options: { maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#eef3fb' } },
-        tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed} (${(ctx.parsed / total * 100).toFixed(1)}%)` } } } } } };
+        tooltip: { callbacks: { label: ctx => total ? `${DSH_COUNTRIES[ctx.dataIndex]}: ${counts[ctx.dataIndex]} (${(counts[ctx.dataIndex] / total * 100).toFixed(1)}%)` : `${DSH_COUNTRIES[ctx.dataIndex]}: 0` } } } } } };
   }
   if (key === 'timeline'){
     const b = dshBuckets(dsh.timeline);
-    // Months older than the live 90 days come from the archive, so the 12-month view uses the year pool.
-    const pool = dsh.timeline === 'monthly' ? dshYearPool().filter(i => DSH_COUNTRIES.includes(i.country)) : three;
+    // All countries. Months older than the live 90 days come from the archive, so the 12-month view uses the year pool.
+    const pool = dsh.timeline === 'monthly' ? dshYearPool() : base;
     const counts = b.map(x => pool.filter(x.test).length);
     const tl = dsh.timeline === 'monthly' ? (dshPeriod === 'live' ? 'last 12 months' : dshPeriod.slice(0, 4) + ' by month') : (dshPeriod === 'live' ? 'last 8 weeks' : dshMonthName(dshPeriod) + ' by week');
-    const title = 'Attack timeline · <span class="dc-month">' + tl + '</span>';
+    const title = 'Attack timeline · all countries · <span class="dc-month">' + tl + '</span>';
     if (!counts.some(Boolean)) return { title, body: '<div class="dsh-empty">No attacks in this range.</div>', canvas: null };
-    return { title, body: dshCanvas('dshTimeline'), canvas: 'dshTimeline', cfg: { type: 'bar', data: { labels: b.map(x => x.label), datasets: [{ label: 'Attacks', data: counts, backgroundColor: counts.map((_, n) => n === counts.length - 1 ? '#5b7fb8' : '#3a5a8c') }] }, options: dshBarOptions(false) } };
+    // Each month (or week) has its own colour, on the bar and on its name below the bar.
+    const colours = counts.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]);
+    const opts = dshBarOptions(false);
+    opts.scales.x.ticks.color = ctx => colours[ctx.index] || '#b4c3dc';
+    opts.scales.x.ticks.font = { weight: '700' };
+    const note = 'Every collected attack worldwide, by publish date. The pie and threat level show Bangladesh, India and Myanmar only.';
+    return { title, body: dshCanvas('dshTimeline'), note, canvas: 'dshTimeline', cfg: { type: 'bar', data: { labels: b.map(x => x.label), datasets: [{ label: 'Attacks', data: counts, backgroundColor: colours }] }, options: opts } };
   }
   if (key === 'country'){
     const items = base.filter(i => (i.country || '').trim() && dshWithin(i, dsh.country));
