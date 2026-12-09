@@ -309,7 +309,7 @@ function dshDraw(key){
 }
 
 function renderDashboard(){
-  reportBarOn('dashboard');
+  predictBarOn('dashboard');
   rptText = '';
   const threeCountry = all.filter(i => DSH_COUNTRIES.includes(i.country));
   const desktop = window.matchMedia('(min-width:621px)').matches;
@@ -362,8 +362,8 @@ function dshPickerHtml(){
 }
 function dshDrawAll(){ ['pie', 'timeline', 'country', 'ind', 'status'].forEach(dshDraw); }
 
-function reportBarOn(mode){
-  document.querySelectorAll('#reportBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+function predictBarOn(mode){
+  document.querySelectorAll('#predictBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
 }
 
 document.getElementById('reports').addEventListener('click', e => {

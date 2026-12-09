@@ -17,13 +17,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems breached",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "50be512968e4"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -42,13 +43,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Data exposed",
       "impact_key": "exposed",
       "backfill": true,
       "link_ids": [
         "110c228faf3d"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -68,14 +70,15 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Services down",
       "impact_key": "down",
       "backfill": true,
       "link_ids": [
         "2cec0c750511",
         "7b3c486ce323"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -100,7 +103,8 @@
       "link_ids": [
         "6720c1608186"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -125,7 +129,8 @@
       "link_ids": [
         "b14b8d3848ed"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -145,14 +150,15 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Services disruptions",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "055f8ee36651",
         "a1b8179c1f65"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -171,13 +177,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "1.8 Million Individuals affected",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "e3835fb40103"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -196,13 +203,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems breached",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "61c1ec08adfa"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -221,13 +229,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Data leaked",
       "impact_key": "leak",
       "backfill": true,
       "link_ids": [
         "84d2b5a72bd5"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -246,13 +255,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems breached",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "58dff04fa506"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -272,14 +282,15 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Services disruptive; Systems hit by ransomware",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "37bd9d0652b9",
         "b06949880896"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -299,14 +310,15 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems hit by ransomware",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "30f348072856",
         "cf266aad3730"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -325,13 +337,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems hit by ransomware",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "de792e4e79e6"
       ],
-      "attacker": "Iran"
+      "attacker": "Iran",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -350,13 +363,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems hit by ransomware",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "9fc7cd30e62a"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     }
   ]
 }

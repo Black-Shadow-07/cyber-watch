@@ -69,8 +69,28 @@ GN_QUERIES = [
 ]
 
 
+def month_windows(spec):
+    """"2026-01..2026-09" or "2026-03" -> ["month:2026-01", ...]: one search window per calendar month."""
+    m = re.fullmatch(r"\s*(\d{4})-(\d{2})(?:\s*\.\.\s*(\d{4})-(\d{2}))?\s*", spec or "")
+    if not m:
+        return []
+    y, mo = int(m.group(1)), int(m.group(2))
+    y2, mo2 = (int(m.group(3)), int(m.group(4))) if m.group(3) else (y, mo)
+    out = []
+    while (y, mo) <= (y2, mo2):
+        out.append(f"month:{y}-{mo:02d}")
+        y, mo = (y + 1, 1) if mo == 12 else (y, mo + 1)
+    return out
+
+
 def gn_url(query, window, hl="en-US", gl="US", ceid="US:en"):
-    q = f"{query} when:{window}"
+    """Google News search. window is "2d" (last 2 days) or "month:2026-03" (that calendar month only)."""
+    if window.startswith("month:"):
+        y, mo = map(int, window[6:].split("-"))
+        nxt = f"{y + 1}-01-01" if mo == 12 else f"{y}-{mo + 1:02d}-01"
+        q = f"{query} after:{y}-{mo:02d}-01 before:{nxt}"
+    else:
+        q = f"{query} when:{window}"
     return "https://news.google.com/rss/search?" + urllib.parse.urlencode(
         {"q": q, "hl": hl, "gl": gl, "ceid": ceid})
 
@@ -110,3 +130,16 @@ def normal_date(pub, fallback):
         return d.astimezone(dt.timezone(dt.timedelta(hours=6))).strftime("%d %b %Y")
     except Exception:
         return fallback
+
+
+# Readable names of the RSS sites; other sites show their address without "www.".
+SITE_NAMES = {"bleepingcomputer.com": "BleepingComputer", "feeds.feedburner.com": "The Hacker News",
+              "thehackernews.com": "The Hacker News", "dig.watch": "Dig.watch", "therecord.media": "The Record",
+              "securityweek.com": "SecurityWeek", "hackread.com": "Hackread", "cyberscoop.com": "CyberScoop",
+              "darkreading.com": "Dark Reading", "krebsonsecurity.com": "Krebs on Security",
+              "cybersecuritydive.com": "Cybersecurity Dive", "nytimes.com": "The New York Times"}
+
+
+def publisher_of(link):
+    host = urllib.parse.urlparse(link or "").netloc.lower().removeprefix("www.")
+    return SITE_NAMES.get(host, host if host and host != "news.google.com" else "")

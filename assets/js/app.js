@@ -5,15 +5,19 @@ function render(){
   setActive();
   document.getElementById('searchBar').classList.toggle('hidden', !['weekly', 'monthly', 'all'].includes(view));
   const isPredict = view === 'predict';
+  const isAnalysis = isPredict && predictMode === 'analysis';
   const isCountry = view === 'country';
   document.getElementById('stats').classList.toggle('hidden', isPredict || isCountry);
   document.getElementById('statsLabel').classList.toggle('hidden', isPredict || isCountry);
   document.getElementById('foot').classList.toggle('hidden', isPredict || isCountry || view === 'daily' || view === 'report');
   document.getElementById('predictNote').textContent = '';
-  // On Predictive analysis the disclaimer and "Last checked" line are hidden.
-  document.getElementById('disclaimer').classList.toggle('hidden', isPredict);
-  document.getElementById('status').classList.toggle('hidden', isPredict);
-  if (isPredict){
+  // On Analysis the disclaimer and "Last update" line are hidden (as before); Dashboard and Warnings keep them.
+  document.getElementById('disclaimer').classList.toggle('hidden', isAnalysis);
+  document.getElementById('status').classList.toggle('hidden', isAnalysis);
+  if (isPredict && predictMode === 'dashboard') { renderDashboard(); return; }
+  if (isPredict && predictMode === 'warnings') { renderWarnings(); return; }
+  if (isAnalysis){
+    predictBarOn('analysis');
     document.getElementById('reports').innerHTML = '';
     const ps = predictions && predictions.sections || {};
     const names = [['overall', 'Overall'], ['bangladesh', 'Bangladesh'], ['india', 'India'], ['myanmar', 'Myanmar']];
@@ -79,7 +83,11 @@ document.getElementById('reports').addEventListener('click', async e => {
   } catch (err) { shr.textContent = 'Share failed'; }
 });
 
-document.getElementById('btnPredict').addEventListener('click', () => go('predict'));
+document.getElementById('btnPredict').addEventListener('click', () => { predictMode = 'dashboard'; go('predict'); });
+document.getElementById('predictBar').addEventListener('click', e => {
+  const sub = e.target.closest('.rpt-sub');
+  if (sub) { predictMode = sub.dataset.m; curPage = 1; render(); }
+});
 document.getElementById('btnLatest').addEventListener('click', () => { dailyMode = 'latest'; render(); });
 document.getElementById('btnLive').addEventListener('click', async () => {
   const btn = document.getElementById('btnLive');

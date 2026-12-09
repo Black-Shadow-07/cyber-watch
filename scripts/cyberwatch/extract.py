@@ -215,6 +215,46 @@ def attacker_country(text):
     return ""
 
 
+# Short "what happened" phrases read from the headline when the feed gives no real summary.
+_AMOUNT = r"\d[\d,.]*\s*(?:million|billion|thousand|lakh|crore|[mkb]n?|m|k)?\b"
+_WHO = (r"(?:customers?|users?|people|patients?|records?|accounts?|members?|employees?|staff|students?|files?|"
+        r"individuals?|clients?|citizens?|voters?|subscribers?|passengers?|households?|personal accounts?|"
+        r"email addresses|emails|documents?|pages|merchants?|holders?|policyholders?|workers?|children)")
+IMPACT_RULES = [
+    (re.compile(r"(" + _AMOUNT + r"\s*(?:\w+\s){0,2}" + _WHO + r")", re.I), "{} affected"),
+    (re.compile(r"(\d[\d,.]*\s*(?:gb|tb|mb))\b", re.I), "{} of data taken"),
+    (re.compile(r"((?:us)?\$\s?\d[\d,.]*\s*(?:million|billion|m|bn)?)\s*(?:ransom|in (?:bitcoin|crypto))", re.I), "Ransom demand {}"),
+    (re.compile(r"\b(?:data|records|information|details)\s+(?:was |were |has been )?(stolen|leaked|exposed|compromised|accessed|published|sold|for sale)\b", re.I), "Data {}"),
+    (re.compile(r"\b(stole|steal|leak(?:ed|s)?|expos(?:ed|es)|publish(?:ed|es)?|dump(?:ed|s)?)\b", re.I), "Data {}"),
+    (re.compile(r"\b(offline|outage|down|disrupt\w*|halt\w*|shut\w* down|shuts?|paused|suspend\w*|cancel\w*|closed|knocked out|crippled|paralys\w*)\b", re.I), "Services {}"),
+    (re.compile(r"\b(encrypt\w*|ransomware)\b", re.I), "Systems hit by ransomware"),
+    (re.compile(r"\b(defac\w*)\b", re.I), "Website defaced"),
+    (re.compile(r"\b(ddos)\b", re.I), "Website flooded (DDoS)"),
+    (re.compile(r"\b(hacked|breach(?:ed|es)?|intrusion|compromised)\b", re.I), "Systems breached"),
+]
+_WORDS = {"stole": "stolen", "steal": "stolen", "leak": "leaked", "leaks": "leaked", "exposes": "exposed", "publishes": "published",
+          "publish": "published", "dump": "dumped", "dumps": "dumped", "shuts": "shut down", "down": "down", "halts": "halted",
+          "disrupts": "disrupted", "disrupt": "disrupted", "suspends": "suspended", "cancels": "cancelled"}
+
+
+def impact_line(title):
+    """A short impact summary from the headline, e.g. "5.7 million users affected; Data leaked". "" when nothing is said."""
+    parts = []
+    for rx, fmt in IMPACT_RULES:
+        m = rx.search(title)
+        if not m:
+            continue
+        val = m.group(1).strip()
+        val = re.sub(r"^shut\w* down$", "shut down", val.lower()) if fmt.startswith("Services") else val
+        val = _WORDS.get(val.lower(), val.lower() if fmt.startswith(("Data", "Services")) else val)
+        text = fmt.format(val) if "{}" in fmt else fmt
+        if text.split()[0] not in {p.split()[0] for p in parts} and not (text == "Systems breached" and parts):
+            parts.append(text)
+        if len(parts) == 3:
+            break
+    return "; ".join(parts)
+
+
 def extract_fields(item):
     summary = real_summary(item["title"], item["summary"])
     # Money amounts such as "US$80 million" must not be read as the country "US".
@@ -229,6 +269,6 @@ def extract_fields(item):
         "target_key": target,
         "group": group,
         "group_key": group,
-        "impact": summary[:300],
+        "impact": summary[:300] or impact_line(item["title"]),
         "impact_key": impact_word(text),
     }

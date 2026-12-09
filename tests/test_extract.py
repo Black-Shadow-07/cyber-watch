@@ -19,6 +19,13 @@ CASES = [
 ]
 
 
+IMPACT = [
+    ("Woolworths data breach exposes 10.3 million customers", "10.3 million customers affected; Data exposed"),
+    ("Kenya's eCitizen portal suffers DDoS attack", "Website flooded (DDoS)"),
+    ("Nestlé Investigates Data Breach After Hackers Demand $8 Million in Bitcoin", "Ransom demand $8 Million"),
+]
+
+
 def run():
     bad = 0
     for title, summary, country, attacker, group in CASES:
@@ -27,10 +34,15 @@ def run():
         if got != (country, attacker, group):
             bad += 1
             print(f"FAIL {title[:60]}: got {got}, want {(country, attacker, group)}")
-        if summary and f["impact"]:
+        if f["impact"].lower().startswith(title.lower()[:30]):
             bad += 1
             print(f"FAIL impact should not repeat the headline: {title[:60]}")
-    print(f"extract: {len(CASES) - bad}/{len(CASES)} passed")
+    for title, want in IMPACT:
+        got = extract_fields({"title": title, "summary": ""})["impact"]
+        if got != want:
+            bad += 1
+            print(f"FAIL impact for {title[:50]}: got {got!r}, want {want!r}")
+    print(f"extract: {len(CASES) + len(IMPACT) - bad}/{len(CASES) + len(IMPACT)} passed")
     return bad == 0
 
 

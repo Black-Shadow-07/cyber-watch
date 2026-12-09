@@ -132,22 +132,26 @@ def section(items, label):
     months = calendar_months(sorted(per_month))
     out = {'label': label, 'reports': len(items), 'events': len(events), 'months': months,
            'monthly_events': [per_month.get(m, 0) for m in months], 'status': 'ok', 'trends': [], 'note': ''}
-    if len(months) < MIN_MONTHS_FOR_TREND:
-        out['status'] = 'not_enough_data'
-        out['note'] = f'Only {len(months)} month(s) of data. A trend needs at least {MIN_MONTHS_FOR_TREND} months.'
+    if not events:
+        out['status'] = 'no_data'
+        out['confidence'] = 'None'
+        out['note'] = 'No reported incidents yet.'
         return out
-    if len(events) < MIN_EVENTS_FOR_TREND:
-        out['status'] = 'not_enough_data'
-        out['note'] = f'Only {len(events)} separate events. A trend needs at least {MIN_EVENTS_FOR_TREND}.'
-        return out
-    # Coverage check: the news we collected must be spread evenly over the months used.
-    # If one month has far more or far fewer events, a 'rise' would only reflect how much was collected.
+    # Trends are always shown; how far to trust them is stated as a confidence level.
     last6 = [per_month.get(m, 0) for m in months[-6:]]
-    if len(last6) < 6 or min(last6) < MIN_EVENTS_PER_MONTH or min(last6) / max(last6) < MIN_COVERAGE_RATIO:
-        out['status'] = 'coverage_low'
-        out['note'] = 'Collection is not even across the last 6 months yet, so no trend is shown.'
-        return out
-    recent = months[-3:]; before = months[-6:-3] if len(months) >= 6 else months[:-3]
+    even = len(last6) == 6 and min(last6) >= MIN_EVENTS_PER_MONTH and min(last6) / max(last6) >= MIN_COVERAGE_RATIO
+    if even:
+        out['confidence'] = 'High'
+        reason = 'news was collected evenly over the last 6 months'
+    elif len(months) >= MIN_MONTHS_FOR_TREND and len(events) >= MIN_EVENTS_FOR_TREND:
+        out['confidence'] = 'Medium'
+        reason = (f'{len(events)} events over {len(months)} months, but collection is uneven '
+                  f'(fewest {min(last6)}, most {max(last6)} in a month), so part of a rise or fall may only reflect collection')
+    else:
+        out['confidence'] = 'Low'
+        reason = f'only {len(events)} event(s) over {len(months)} month(s); treat this as an early sign, not a trend'
+    out['confidence_reason'] = reason
+    recent = months[-3:]; before = months[-6:-3]
     rc = sum(per_month.get(m, 0) for m in recent)
     bc = sum(per_month.get(m, 0) for m in before) or 1
     change = round((rc - bc) / bc * 100)
@@ -175,7 +179,7 @@ def section(items, label):
                          'precaution': PRECAUTIONS.get(name, '') if label2 == 'Attack type' else ''})
         rows.sort(key=lambda x: (-x['last_3_months'], x['name']))
         out['trends'].append({'group': label2, 'rows': rows[:8]})
-    out['note'] = 'Based on past reported news only. This is a trend, not a certain forecast.'
+    out['note'] = f"Confidence: {out['confidence']} ({reason}). Based on past reported news only; not a certain forecast."
     return out
 
 def main():

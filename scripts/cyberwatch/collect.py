@@ -2,10 +2,12 @@
 
 import datetime as dt
 import os
+import time
 import re
 import sys
 
 from .places import BD_NAME_RE, MM_NAME_RE
+from .sources import month_windows, publisher_of
 from .sources import ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MM_QUERIES, fetch, gn_url, normal_date, parse_items
 from .classify import WARN_RE, advisory_issuer, classify_headline, is_attack
 from .extract import extract_fields
@@ -24,16 +26,25 @@ def main():
         seen.setdefault(lid, today)
 
     window = os.environ.get("BACKFILL_WINDOW", "2d")
-    is_backfill = window_days(window) > 3  # a long search window means older news is being filled in
-    feeds = [(u, "en", u.split("/")[2]) for u in FEEDS]
-    feeds += [(gn_url(q, window), "en", "GN " + q) for q in GN_QUERIES]
-    bd_feeds = {gn_url(q, window) for q in BD_QUERIES}
-    feeds += [(gn_url(q, window), "en", "GN " + q) for q in BD_QUERIES]
-    mm_feeds = {gn_url(q, window) for q in MM_QUERIES}
-    feeds += [(gn_url(q, window), "en", "GN " + q) for q in MM_QUERIES]
-    adv_feeds = {gn_url(q, window) for q in ADVISORY_QUERIES} | set(ADVISORY_FEEDS)
-    feeds += [(gn_url(q, window), "en", "ADV " + q) for q in ADVISORY_QUERIES]
-    feeds += [(u, "en", "ADV " + u.split("/")[2]) for u in ADVISORY_FEEDS]
+    # BACKFILL_MONTHS ("2026-01..2026-09") searches each calendar month separately, which finds far more older
+    # news than one long window (Google News returns at most about 100 items per search).
+    windows = month_windows(os.environ.get("BACKFILL_MONTHS", ""))
+    is_backfill = bool(windows) or window_days(window) > 3  # older news is being filled in
+    windows = windows or [window]
+    label_of = (lambda q, w: f"{q} [{w[6:]}]") if is_backfill and windows[0].startswith("month:") else (lambda q, w: q)
+    feeds = [] if windows[0].startswith("month:") else [(u, "en", u.split("/")[2]) for u in FEEDS]
+    bd_feeds, mm_feeds, adv_feeds = set(), set(), set(ADVISORY_FEEDS)
+    for w in windows:
+        feeds += [(gn_url(q, w), "en", "GN " + label_of(q, w)) for q in GN_QUERIES]
+        bd_feeds |= {gn_url(q, w) for q in BD_QUERIES}
+        feeds += [(gn_url(q, w), "en", "GN " + label_of(q, w)) for q in BD_QUERIES]
+        mm_feeds |= {gn_url(q, w) for q in MM_QUERIES}
+        feeds += [(gn_url(q, w), "en", "GN " + label_of(q, w)) for q in MM_QUERIES]
+        adv_feeds |= {gn_url(q, w) for q in ADVISORY_QUERIES}
+        feeds += [(gn_url(q, w), "en", "ADV " + label_of(q, w)) for q in ADVISORY_QUERIES]
+    if not windows[0].startswith("month:"):
+        feeds += [(u, "en", "ADV " + u.split("/")[2]) for u in ADVISORY_FEEDS]
+    pause = 1.0 if len(feeds) > 80 else 0  # be gentle with Google News during a long backfill
     # Filter v2 decides. The old filter's verdict is still recorded where the two disagree, for review.
     shadow = store.get("filter_shadow") or {"since": today, "would_add": [], "would_drop": []}
     shadow.pop("advisories", None)
@@ -45,12 +56,18 @@ def main():
     new = []
     stats = {}
     for feed, lang, label in feeds:
+        if pause:
+            time.sleep(pause)
         st = {"items": 0, "new": 0, "error": ""}
         try:
             for item in parse_items(fetch(feed)):
                 st["items"] += 1
                 # Google News titles end with " - Publisher"; drop that part for matching and storage.
-                item["title"] = re.sub(r"\s+-\s+[^-]{2,60}$", "", item["title"]) if "news.google.com" in feed else item["title"]
+                # Google News titles end with " - Publisher": keep the publisher's name, drop it from the title.
+                pub_m = re.search(r"\s+-\s+([^-]{2,60})$", item["title"]) if "news.google.com" in feed else None
+                item["publisher"] = pub_m.group(1).strip() if pub_m else publisher_of(item["link"])
+                if pub_m:
+                    item["title"] = item["title"][:pub_m.start()]
                 k = item["link"] or item["title"]
                 if not k or link_id(k) in seen:
                     continue
@@ -108,7 +125,7 @@ def main():
                 break
         seen[link_id(item["_k"])] = today
         if card is not None:
-            add_link(card, item["link"])
+            add_link(card, item["link"], item.get("publisher", ""))
             continue
         fields = extract_fields(item)
         rec = {
@@ -118,6 +135,7 @@ def main():
             "title": item["title"],
             "source": item["link"],
             "sources": [item["link"]] if item["link"] else [],
+            "source_names": {item["link"]: item["publisher"]} if item["link"] and item.get("publisher") else {},
             "link_ids": [link_id(item["link"])] if item["link"] else [],
             "source_count": 1,
             "status": "Reported",

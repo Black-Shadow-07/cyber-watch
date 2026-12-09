@@ -10,6 +10,10 @@ on:
         description: "How far back to search, e.g. 2d or 20d (use 20d once for the backfill)"
         required: false
         default: "2d"
+      months:
+        description: "Backfill by calendar month instead, e.g. 2026-03 or 2026-01..2026-09 (leave empty normally)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -36,6 +40,7 @@ jobs:
       - name: Collect new incidents
         env:
           BACKFILL_WINDOW: ${{ github.event.inputs.window || '2d' }}
+          BACKFILL_MONTHS: ${{ github.event.inputs.months || '' }}
         run: python scripts/collect.py
 
       - name: Update predictions
@@ -46,6 +51,7 @@ jobs:
       - name: Commit changes
         env:
           BACKFILL_WINDOW: ${{ github.event.inputs.window || '2d' }}
+          BACKFILL_MONTHS: ${{ github.event.inputs.months || '' }}
         run: |
           git config user.name "cyber-watch-bot"
           git config user.email "actions@users.noreply.github.com"

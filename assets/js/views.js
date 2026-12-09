@@ -137,6 +137,8 @@ function setActive(){
   document.getElementById(map[view]).classList.add('on');
   document.getElementById('dailyBar').classList.toggle('hidden', view !== 'daily');
   document.getElementById('reportBar').classList.toggle('hidden', view !== 'report');
+  document.getElementById('predictBar').classList.toggle('hidden', view !== 'predict');
+  document.querySelectorAll('#predictBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === predictMode));
   document.getElementById('countryBar').classList.toggle('hidden', view !== 'country');
   document.querySelectorAll('#countryBar .sub-btn').forEach(b => b.classList.toggle('on', b.dataset.sub === cwSub));
   document.getElementById('btnLatest').classList.toggle('on', dailyMode === 'latest');

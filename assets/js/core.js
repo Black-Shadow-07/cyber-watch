@@ -118,12 +118,14 @@ function cardInner(i){
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
 ${i.attacker ? `<tr><th>Attacker (claimed)</th><td><span class="k k-actor">${esc(i.attacker)}</span></td></tr>` : ''}
 <tr><th>Loss / impact</th><td>${markMulti(i.impact, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact']]) || NC}</td></tr>
-<tr><th>Source</th><td>${srcList(i).length ? srcList(i).map((u, k) => `<div style="margin:0 0 10px">${k + 1}. <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(srcLabel(u))}</a></div>`).join('') : '—'}</td></tr>
+<tr><th>Source</th><td>${srcList(i).length ? srcList(i).map((u, k) => `<div style="margin:0 0 10px">${k + 1}. <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(srcLabel(u, i))}</a></div>`).join('') : '—'}</td></tr>
 </table>
 </section>`;
 }
 // Short label for a source link; the full address stays in the href.
-function srcLabel(u){
+function srcLabel(u, i){
+  const name = i && i.source_names && i.source_names[u];
+  if (name) return name;
   try {
     const h = new URL(u).hostname.replace(/^www\./, '');
     return h === 'news.google.com' ? 'Google News' : h;

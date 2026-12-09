@@ -23,7 +23,8 @@
       "link_ids": [
         "0cea1d193c05"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -48,7 +49,8 @@
       "link_ids": [
         "43b399d66a77"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -67,13 +69,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems breached",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "31bab6fa200a"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -92,13 +95,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems breached",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "5ba8bb2530e7"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -117,13 +121,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems breached",
       "impact_key": "breach",
       "backfill": true,
       "link_ids": [
         "ec0bc4ad6a70"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -143,14 +148,15 @@
       "target_key": "Clinics Closed After University",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Services canceled; Systems hit by ransomware",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "13bd42bc2cfc",
         "f796683d25b4"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -169,13 +175,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Services shut down; Systems hit by ransomware",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "e544158f9955"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -194,13 +201,14 @@
       "target_key": "Local Government Payment Systems",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Services disrupted",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "94166991c30d"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -219,13 +227,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems hit by ransomware",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "502feab606ed"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -244,13 +253,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems hit by ransomware",
       "impact_key": "ransomware",
       "backfill": true,
       "link_ids": [
         "a1daf474a64a"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -270,14 +280,15 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Services shut down; Systems hit by ransomware",
       "impact_key": "down",
       "backfill": true,
       "link_ids": [
         "7dab9fc31efa",
         "df358a9159b9"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     },
     {
       "found_at": "09 Dec 2026, 22:44 (Dhaka)",
@@ -296,13 +307,14 @@
       "target_key": "",
       "group": "",
       "group_key": "",
-      "impact": "",
+      "impact": "Systems breached",
       "impact_key": "",
       "backfill": true,
       "link_ids": [
         "96fed4f71c0d"
       ],
-      "attacker": ""
+      "attacker": "",
+      "source_names": {}
     }
   ]
 }

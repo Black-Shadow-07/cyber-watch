@@ -2,7 +2,8 @@
 // Part of the Cyber Watch site; files are plain scripts loaded in order by index.html.
 
 // ---------- Report (Weekly Summary / Monthly Summary) ----------
-let reportMode = 'weekly';   // weekly | monthly
+let reportMode = 'weekly';   // Report: weekly | monthly
+let predictMode = 'dashboard'; // Predictive Analysis: dashboard | analysis | warnings (Dashboard opens first)
 let rptText = '';            // plain text of the report currently on screen
 
 function kindOf(i){
@@ -52,28 +53,43 @@ function advLine(a){
   const title = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>` : esc(a.title);
   return `<li><span class="rc0">${esc(a.date || '')}</span> · <span class="rc1">${esc(a.issuer || 'Other')}</span> · ${title}</li>`;
 }
+// Filters shown above the list; each keeps only the warnings it names.
+const WARN_FILTERS = [
+  ['all', 'All', () => true],
+  ['bd', 'Bangladesh', a => a.bangladesh],
+  ['us', 'FBI / CISA', a => ['FBI', 'CISA', 'NSA'].includes(a.issuer)],
+  ['in', 'CERT-In', a => a.issuer === 'CERT-In'],
+  ['other', 'Others', a => !a.bangladesh && !['FBI', 'CISA', 'NSA', 'CERT-In'].includes(a.issuer)]
+];
+const WARN_PAGE = 10;
+let warnFilter = 'all';
 function renderWarnings(){
-  reportBarOn('warnings');
+  predictBarOn('warnings');
   document.getElementById('stats').classList.add('hidden');
   document.getElementById('statsLabel').classList.add('hidden');
-  const bd = advisories.filter(a => a.bangladesh);
-  const rest = advisories.filter(a => !a.bangladesh);
-  rptText = ['*Cyber Watch — Warnings*', ...advisories.map(a => `- ${a.date} | ${a.issuer} | ${a.title}${a.source ? ' | ' + a.source : ''}`)].join('\n');
+  const test = (WARN_FILTERS.find(f => f[0] === warnFilter) || WARN_FILTERS[0])[2];
+  // Bangladesh warnings first, then the rest, newest first inside each.
+  const list = [...advisories.filter(a => a.bangladesh), ...advisories.filter(a => !a.bangladesh)].filter(test);
+  const page = pageSlice(list, WARN_PAGE);
+  const chips = WARN_FILTERS.map(([k, label, f]) => `<button class="wf${k === warnFilter ? ' on' : ''}" data-wf="${k}">${label} (${advisories.filter(f).length})</button>`).join('');
+  rptText = ['*Cyber Watch — Warnings*', ...list.map(a => `- ${a.date} | ${a.issuer} | ${a.title}${a.source ? ' | ' + a.source : ''}`)].join('\n');
   document.getElementById('reports').innerHTML = `
 <section class="report rpt" id="rptBox">
 <h3>Warnings and advisories</h3>
 <p class="dsh-note" style="margin:0 0 10px">Warnings from authorities such as FBI, CISA, NCSC, CERT-In and BGD e-GOV CIRT. They are not counted as incidents.</p>
-<h4 class="cw-h">Bangladesh</h4>
-<ol>${bd.length ? bd.map(advLine).join('') : '<li>No warning for Bangladesh yet.</li>'}</ol>
-<h4 class="cw-h">All countries (${rest.length})</h4>
-<ol>${rest.length ? rest.slice(0, 60).map(advLine).join('') : '<li>No warnings yet.</li>'}</ol>
+<div class="warn-filters">${chips}</div>
+<ol class="warn-list" start="${(curPage - 1) * WARN_PAGE + 1}">${page.length ? page.map(advLine).join('') : '<li>No warnings in this filter yet.</li>'}</ol>
 </section>
+${pagerHtml(list.length, WARN_PAGE)}
 <div class="foot card-foot"><button class="rpt-text">Text</button></div>`;
 }
+document.getElementById('reports').addEventListener('click', e => {
+  const b = e.target.closest('.wf');
+  if (!b) return;
+  warnFilter = b.dataset.wf; curPage = 1; render();
+});
 
 function renderReport(){
-  if (reportMode === 'dashboard') { renderDashboard(); return; }
-  if (reportMode === 'warnings') { renderWarnings(); return; }
   const now = Date.now();
   const today = dhakaYMD(now);
   let items, period, title;

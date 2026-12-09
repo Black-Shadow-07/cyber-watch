@@ -67,15 +67,19 @@ def card_ids(card):
 MANUAL_STATUS = {"Claimed", "Verified"}
 
 
-def set_sources(card, links, ids):
+def set_sources(card, links, ids, names=None):
+    """Up to 3 shown links, every counted link id, the count, the status, and the publisher of each shown link."""
     card["sources"] = links[:3]
+    known = dict(card.get("source_names") or {})
+    known.update(names or {})
+    card["source_names"] = {l: known[l] for l in card["sources"] if known.get(l)}
     card["link_ids"] = sorted(ids)
     card["source_count"] = max(1, len(ids))
     if card.get("status") not in MANUAL_STATUS:
         card["status"] = f"Confirmed by {card['source_count']} sources" if card["source_count"] >= 2 else "Reported"
 
 
-def add_link(card, link):
+def add_link(card, link, name=""):
     """Attach one more source report to an existing card (one incident, up to 3 links shown).
 
     Returns True when the report was new for this card. A link already counted changes nothing.
@@ -87,7 +91,7 @@ def add_link(card, link):
     if lid in ids:
         return False
     ids.add(lid)
-    set_sources(card, card_links(card) + [link], ids)
+    set_sources(card, card_links(card) + [link], ids, {link: name} if name else None)
     return True
 
 
@@ -103,7 +107,7 @@ def merge_card(keep, other):
     for l in card_links(other):
         if l and l not in links:
             links.append(l)
-    set_sources(keep, links, card_ids(keep) | card_ids(other))
+    set_sources(keep, links, card_ids(keep) | card_ids(other), other.get("source_names"))
 
 
 # Large vendors, agencies and security researchers appear in many unrelated headlines at once,

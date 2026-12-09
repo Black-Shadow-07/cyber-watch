@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T01:30:34+06:00",
+  "generated_at": "2026-12-10T01:46:23+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
@@ -39,9 +39,216 @@
         37,
         333
       ],
-      "status": "coverage_low",
-      "trends": [],
-      "note": "Collection is not even across the last 6 months yet, so no trend is shown."
+      "status": "ok",
+      "trends": [
+        {
+          "group": "Attack type",
+          "rows": [
+            {
+              "name": "Data leak / breach",
+              "last_3_months": 149,
+              "previous_3_months": 31,
+              "change_pct": 381,
+              "direction": "rising",
+              "precaution": "Use a unique password for each account and turn on two-step login."
+            },
+            {
+              "name": "Service disruption",
+              "last_3_months": 45,
+              "previous_3_months": 8,
+              "change_pct": 462,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "AI-assisted attack",
+              "last_3_months": 43,
+              "previous_3_months": 10,
+              "change_pct": 330,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Ransomware",
+              "last_3_months": 27,
+              "previous_3_months": 15,
+              "change_pct": 80,
+              "direction": "rising",
+              "precaution": "Keep offline backups and apply system updates on time."
+            },
+            {
+              "name": "Espionage",
+              "last_3_months": 12,
+              "previous_3_months": 1,
+              "change_pct": 1100,
+              "direction": "rising",
+              "precaution": "Limit access to sensitive files and log every access."
+            },
+            {
+              "name": "Malware",
+              "last_3_months": 8,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": "Install updates and avoid unknown attachments and links."
+            },
+            {
+              "name": "Defacement",
+              "last_3_months": 2,
+              "previous_3_months": 2,
+              "change_pct": 0,
+              "direction": "steady",
+              "precaution": "Check website changes and restrict admin access."
+            },
+            {
+              "name": "Intrusion / account takeover",
+              "last_3_months": 2,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": ""
+            }
+          ]
+        },
+        {
+          "group": "Sector",
+          "rows": [
+            {
+              "name": "Government / military",
+              "last_3_months": 144,
+              "previous_3_months": 15,
+              "change_pct": 860,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Banking / finance",
+              "last_3_months": 33,
+              "previous_3_months": 5,
+              "change_pct": 560,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Industry / manufacturing",
+              "last_3_months": 21,
+              "previous_3_months": 1,
+              "change_pct": 2000,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Healthcare",
+              "last_3_months": 19,
+              "previous_3_months": 8,
+              "change_pct": 138,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Education",
+              "last_3_months": 14,
+              "previous_3_months": 2,
+              "change_pct": 600,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Retail / e-commerce",
+              "last_3_months": 10,
+              "previous_3_months": 1,
+              "change_pct": 900,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Energy & utilities",
+              "last_3_months": 7,
+              "previous_3_months": 2,
+              "change_pct": 250,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Transport & logistics",
+              "last_3_months": 5,
+              "previous_3_months": 5,
+              "change_pct": 0,
+              "direction": "steady",
+              "precaution": ""
+            }
+          ]
+        },
+        {
+          "group": "Data type",
+          "rows": [
+            {
+              "name": "Personal information",
+              "last_3_months": 34,
+              "previous_3_months": 4,
+              "change_pct": 750,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Payment / card / financial data",
+              "last_3_months": 25,
+              "previous_3_months": 2,
+              "change_pct": 1150,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Documents & internal files",
+              "last_3_months": 15,
+              "previous_3_months": 2,
+              "change_pct": 650,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Login credentials",
+              "last_3_months": 10,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Medical records",
+              "last_3_months": 7,
+              "previous_3_months": 6,
+              "change_pct": 17,
+              "direction": "steady",
+              "precaution": ""
+            },
+            {
+              "name": "Email addresses",
+              "last_3_months": 5,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Source code & system data",
+              "last_3_months": 4,
+              "previous_3_months": 1,
+              "change_pct": 300,
+              "direction": "rising",
+              "precaution": ""
+            }
+          ]
+        }
+      ],
+      "note": "Confidence: Medium (532 events over 12 months, but collection is uneven (fewest 0, most 333 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "confidence": "Medium",
+      "confidence_reason": "532 events over 12 months, but collection is uneven (fewest 0, most 333 in a month), so part of a rise or fall may only reflect collection",
+      "trend_events": {
+        "last_3_months": 370,
+        "previous_3_months": 83,
+        "change_pct": 346
+      }
     },
     "bangladesh": {
       "label": "Bangladesh",
@@ -53,9 +260,47 @@
       "monthly_events": [
         1
       ],
-      "status": "not_enough_data",
-      "trends": [],
-      "note": "Only 1 month(s) of data. A trend needs at least 3 months."
+      "status": "ok",
+      "trends": [
+        {
+          "group": "Attack type",
+          "rows": [
+            {
+              "name": "Espionage",
+              "last_3_months": 1,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": "Limit access to sensitive files and log every access."
+            }
+          ]
+        },
+        {
+          "group": "Sector",
+          "rows": [
+            {
+              "name": "Government / military",
+              "last_3_months": 1,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": ""
+            }
+          ]
+        },
+        {
+          "group": "Data type",
+          "rows": []
+        }
+      ],
+      "note": "Confidence: Low (only 1 event(s) over 1 month(s); treat this as an early sign, not a trend). Based on past reported news only; not a certain forecast.",
+      "confidence": "Low",
+      "confidence_reason": "only 1 event(s) over 1 month(s); treat this as an early sign, not a trend",
+      "trend_events": {
+        "last_3_months": 1,
+        "previous_3_months": 1,
+        "change_pct": 0
+      }
     },
     "india": {
       "label": "India",
@@ -69,9 +314,47 @@
         1,
         1
       ],
-      "status": "not_enough_data",
-      "trends": [],
-      "note": "Only 2 month(s) of data. A trend needs at least 3 months."
+      "status": "ok",
+      "trends": [
+        {
+          "group": "Attack type",
+          "rows": [
+            {
+              "name": "Ransomware",
+              "last_3_months": 1,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": "Keep offline backups and apply system updates on time."
+            }
+          ]
+        },
+        {
+          "group": "Sector",
+          "rows": [
+            {
+              "name": "Energy & utilities",
+              "last_3_months": 1,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": ""
+            }
+          ]
+        },
+        {
+          "group": "Data type",
+          "rows": []
+        }
+      ],
+      "note": "Confidence: Low (only 2 event(s) over 2 month(s); treat this as an early sign, not a trend). Based on past reported news only; not a certain forecast.",
+      "confidence": "Low",
+      "confidence_reason": "only 2 event(s) over 2 month(s); treat this as an early sign, not a trend",
+      "trend_events": {
+        "last_3_months": 2,
+        "previous_3_months": 1,
+        "change_pct": 100
+      }
     },
     "myanmar": {
       "label": "Myanmar",
@@ -79,9 +362,10 @@
       "events": 0,
       "months": [],
       "monthly_events": [],
-      "status": "not_enough_data",
+      "status": "no_data",
       "trends": [],
-      "note": "Only 0 month(s) of data. A trend needs at least 3 months."
+      "note": "No reported incidents yet.",
+      "confidence": "None"
     }
   }
 }

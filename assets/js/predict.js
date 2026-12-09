@@ -4,14 +4,15 @@
 // One section of predictions.json as cards. Colours differ per card so each warning stands out.
 function predictBlockHtml(sec){
   if (!sec) return '<p class="pr-basis">Prediction is not available yet.</p>';
-  const basis = sec.status === 'ok'
-    ? `Based on ${sec.reports} reports (${sec.events} separate events), ${sec.months[0] || ''} to ${sec.months[sec.months.length - 1] || ''}. Compared: last 3 months with the 3 before.`
-    : `Based on ${sec.reports} reports (${sec.events} separate events), ${sec.months.length ? sec.months[0] + ' to ' + sec.months[sec.months.length - 1] : 'no dated items yet'}.`;
+  const range = sec.months.length ? `${sec.months[0]} to ${sec.months[sec.months.length - 1]}` : 'no dated items yet';
+  const basis = `Based on ${sec.reports} reports (${sec.events} separate events), ${range}. Compared: last 3 months with the 3 before.`;
+  const conf = sec.confidence && sec.confidence !== 'None'
+    ? `<span class="pr-conf pr-conf-${esc(sec.confidence.toLowerCase())}">Confidence: ${esc(sec.confidence)}</span>` : '';
   const max = Math.max(1, ...sec.monthly_events);
   const months = sec.months.length ? `<div class="pr-months">${sec.months.map((m, k) =>
     `<div style="height:${Math.round(sec.monthly_events[k] / max * 100)}%"><span>${sec.monthly_events[k]}</span><small>${esc(m.slice(5))}</small></div>`).join('')}</div>` : '';
   let body = '';
-  if (sec.status !== 'ok'){
+  if (sec.status !== 'ok' || !sec.trends || !sec.trends.length){
     body = months;
   } else {
     let k = 0;
@@ -31,5 +32,5 @@ function predictBlockHtml(sec){
     }).join('');
     body = months + body;
   }
-  return `<div class="pr-sec"><p class="pr-basis">${esc(basis)}</p>${body}<p class="cw-note">${esc(sec.note)}</p></div>`;
+  return `<div class="pr-sec"><p class="pr-basis">${conf}${esc(basis)}</p>${body}<p class="cw-note">${esc(sec.note)}</p></div>`;
 }
