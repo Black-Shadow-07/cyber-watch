@@ -163,7 +163,7 @@ a{color:#cfe0ff;word-break:break-all}
 @media(max-width:620px){.dsh-grid{grid-template-columns:1fr}.dsh-notify{order:-1}.dsh-box{height:240px}}
 /* Dashboard threat level, dropdown bell and brand-coloured scrollbar */
 .dsh-ring{height:260px;display:flex;align-items:center;justify-content:center}
-.dsh-ring span{width:220px;height:220px;border-radius:50%;background:rgba(91,127,184,.35);display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;font-size:.9rem;padding:24px;line-height:1.5}
+.dsh-ring span{width:220px;height:220px;border-radius:50%;background:var(--label);display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;font-size:.9rem;padding:24px;line-height:1.5}
 @media (min-width:621px){.dsh-notify summary{pointer-events:none}.dsh-chev{display:none}}
 .dsh-threat{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;background:var(--card)}
 .dsh-threat-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
@@ -852,11 +852,66 @@ function dshRow(i, unread){
   return `<li class="${unread ? 'new' : ''}"><div class="t">${esc(i.date || i.found_at || '')} · ${esc(i.country)}</div>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${title}</a>` : title}</li>`;
 }
 
+// Each chart section is built and drawn on its own, so its toggle only changes that section.
+function dshSection(key){
+  const three = all.filter(i => DSH_COUNTRIES.includes(i.country));
+  if (key === 'pie'){
+    const items = three.filter(i => dshInPeriod(i, dsh.pie));
+    const counts = DSH_COUNTRIES.map(c => items.filter(i => i.country === c).length);
+    const total = counts.reduce((a, b) => a + b, 0);
+    const title = 'Attacks by country · ' + dshPeriodLabel(dsh.pie);
+    if (!total) return { title, body: '<div class="dsh-ring" role="img" aria-label="No attacks yet"><span>No attacks yet for Bangladesh, India or Myanmar</span></div>', canvas: null };
+    return { title, body: dshCanvas('dshPie'), canvas: 'dshPie', cfg: { type: 'pie', data: { labels: DSH_COUNTRIES, datasets: [{ data: counts, backgroundColor: ['#9ee6a0', '#7fd1ff', '#ffc857'], borderColor: '#2a4068', borderWidth: 2 }] },
+      options: { maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#eef3fb' } },
+        tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed} (${(ctx.parsed / total * 100).toFixed(1)}%)` } } } } } };
+  }
+  if (key === 'timeline'){
+    const b = dshBuckets(dsh.timeline);
+    const counts = b.map(x => three.filter(x.test).length);
+    const title = 'Attack timeline · ' + (dsh.timeline === 'monthly' ? 'last 12 months' : 'last 8 weeks');
+    if (!counts.some(Boolean)) return { title, body: '<div class="dsh-empty">No attacks in this range.</div>', canvas: null };
+    return { title, body: dshCanvas('dshTimeline'), canvas: 'dshTimeline', cfg: { type: 'bar', data: { labels: b.map(x => x.label), datasets: [{ label: 'Attacks', data: counts, backgroundColor: counts.map((_, n) => n === counts.length - 1 ? '#5b7fb8' : '#3a5a8c') }] }, options: dshBarOptions(false) } };
+  }
+  if (key === 'country'){
+    const items = all.filter(i => (i.country || '').trim() && dshInPeriod(i, dsh.country));
+    const top = dshTally(items.map(i => i.country)).slice(0, 10);
+    const title = 'Attacks by country · ' + dshPeriodLabel(dsh.country);
+    const note = 'All countries, highest first. Other sections show Bangladesh, India and Myanmar only.';
+    if (!top.length) return { title, body: '<div class="dsh-empty">No attacks with a country in this period.</div>', note, canvas: null };
+    return { title, body: dshCanvas('dshCountry'), note, canvas: 'dshCountry', cfg: { type: 'bar', data: { labels: top.map(c => c[0]), datasets: [{ label: 'Attacks', data: top.map(c => c[1]), backgroundColor: top.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(false) } };
+  }
+  // ind: sector and segment, three countries
+  const title = 'Attacks by sector and segment · ' + dshPeriodLabel(dsh.ind);
+  const bySeg = {};
+  let unclassified = 0;
+  three.filter(i => dshInPeriod(i, dsh.ind)).forEach(i => {
+    const s = dshSegment(i);
+    if (!s){ unclassified++; return; }
+    bySeg[s.sub] = bySeg[s.sub] || { main: s.main, total: 0, names: {} };
+    bySeg[s.sub].total++;
+    const n = cleanTarget(i.target) || '(name not stated)';
+    bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
+  });
+  const segs = Object.entries(bySeg).sort((a, b) => b[1].total - a[1].total).slice(0, 12);
+  const note = `Segments come from the named target and keywords in the title, so this is an estimate. Attacks outside these segments: ${unclassified}.`;
+  if (!segs.length) return { title, body: '<div class="dsh-empty">No classified sector attacks in this period.</div>', note, canvas: null };
+  const table = '<table class="dsh-table"><tr><th>Sector</th><th>Segment</th><th>Attacks</th><th>Named targets</th></tr>' +
+    segs.map(([sub, v]) => `<tr><td>${esc(v.main)}</td><td>${esc(sub)}</td><td>${v.total}</td><td>${esc(Object.entries(v.names).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, c]) => n + ' (' + c + ')').join(', '))}</td></tr>`).join('') + '</table>';
+  return { title, body: dshCanvas('dshInd') + table, note, canvas: 'dshInd', cfg: { type: 'bar', data: { labels: segs.map(([sub, v]) => v.main + ' · ' + sub), datasets: [{ label: 'Attacks', data: segs.map(([, v]) => v.total), backgroundColor: segs.map(([, v]) => DSH_MAIN_COLORS[v.main] || '#5b7fb8') }] }, options: dshBarOptions(true) } };
+}
+
+function dshDraw(key){
+  const el = document.getElementById('dsh-' + key);
+  if (!el) return;
+  const s = dshSection(key);
+  if (dshCharts[key]) { dshCharts[key].destroy(); delete dshCharts[key]; }
+  el.innerHTML = `<h4><span>${esc(s.title)}</span>${dshToggle(key)}</h4>${s.body}${s.note ? `<p class="dsh-note">${esc(s.note)}</p>` : ''}`;
+  if (s.canvas) dshCharts[key] = new Chart(document.getElementById(s.canvas), s.cfg);
+}
+
 function renderDashboard(){
   reportBarOn('dashboard');
   rptText = '';
-  Object.keys(dshCharts).forEach(k => { dshCharts[k].destroy(); delete dshCharts[k]; });
-  const todo = [];
   const threeCountry = all.filter(i => DSH_COUNTRIES.includes(i.country));
   const desktop = window.matchMedia('(min-width:621px)').matches;
 
@@ -870,89 +925,25 @@ function renderDashboard(){
   const bdHtml = bdFeed.length ? bdFeed.slice(0, 10).map(bellLine).join('') : '<div class="bn-empty">Nothing recent about Bangladesh.</div>';
   const notifyBody = `<h4>Latest (last 7 days)</h4>${feedHtml}<h4>Bangladesh</h4>${bdHtml}<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${unread}</b></span></div>`;
 
-  // 1. Country pie: the three countries only
-  const pieItems = threeCountry.filter(i => dshInPeriod(i, dsh.pie));
-  const pieCounts = DSH_COUNTRIES.map(c => pieItems.filter(i => i.country === c).length);
-  const pieTotal = pieCounts.reduce((a, b) => a + b, 0);
-  let pieBody = '<div class="dsh-ring" role="img" aria-label="No attacks yet"><span>No attacks yet for Bangladesh, India or Myanmar</span></div>';
-  if (pieTotal){
-    pieBody = dshCanvas('dshPie');
-    todo.push({ key: 'pie', id: 'dshPie', cfg: { type: 'pie', data: { labels: DSH_COUNTRIES, datasets: [{ data: pieCounts, backgroundColor: ['#9ee6a0', '#7fd1ff', '#ffc857'], borderColor: '#2a4068', borderWidth: 2 }] },
-      options: { maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#eef3fb' } },
-        tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed} (${(ctx.parsed / pieTotal * 100).toFixed(1)}%)` } } } } } });
-  }
-
-  // 2. Timeline: attacks per week (last 8) or per month (last 12), three countries
-  const tlMode = dsh.timeline;
-  const tl = dshBuckets(tlMode);
-  const tlCounts = tl.map(b => threeCountry.filter(b.test).length);
-  let tlBody = '<div class="dsh-empty">No attacks in this range.</div>';
-  if (tlCounts.some(Boolean)){
-    tlBody = dshCanvas('dshTimeline');
-    todo.push({ key: 'timeline', id: 'dshTimeline', cfg: { type: 'bar', data: { labels: tl.map(b => b.label), datasets: [{ label: 'Attacks', data: tlCounts, backgroundColor: tlCounts.map((_, n) => n === tlCounts.length - 1 ? '#5b7fb8' : '#3a5a8c') }] }, options: dshBarOptions(false) } });
-  }
-
-  // 3. Country bars: all countries in the period, highest first
-  const cItems = all.filter(i => (i.country || '').trim() && dshInPeriod(i, dsh.country));
-  const cTop = dshTally(cItems.map(i => i.country)).slice(0, 10);
-  let cBody = '<div class="dsh-empty">No attacks with a country in this period.</div>';
-  if (cTop.length){
-    cBody = dshCanvas('dshCountry');
-    todo.push({ key: 'country', id: 'dshCountry', cfg: { type: 'bar', data: { labels: cTop.map(c => c[0]), datasets: [{ label: 'Attacks', data: cTop.map(c => c[1]), backgroundColor: cTop.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(false) } });
-  }
-
-  // 4. Attacks by sector and segment, with the named targets in each segment
-  const segItems = threeCountry.filter(i => dshInPeriod(i, dsh.ind));
-  const bySeg = {};
-  let unclassified = 0;
-  segItems.forEach(i => {
-    const s = dshSegment(i);
-    if (!s){ unclassified++; return; }
-    bySeg[s.sub] = bySeg[s.sub] || { main: s.main, total: 0, names: {} };
-    bySeg[s.sub].total++;
-    const n = cleanTarget(i.target) || '(name not stated)';
-    bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
-  });
-  const segTop = Object.entries(bySeg).sort((a, b) => b[1].total - a[1].total).slice(0, 12);
-  let indBody = '<div class="dsh-empty">No classified sector attacks in this period.</div>';
-  if (segTop.length){
-    indBody = dshCanvas('dshInd') + '<table class="dsh-table"><tr><th>Sector</th><th>Segment</th><th>Attacks</th><th>Named targets</th></tr>' +
-      segTop.map(([sub, v]) => `<tr><td>${esc(v.main)}</td><td>${esc(sub)}</td><td>${v.total}</td><td>${esc(Object.entries(v.names).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, c]) => n + ' (' + c + ')').join(', '))}</td></tr>`).join('') + '</table>';
-    todo.push({ key: 'ind', id: 'dshInd', cfg: { type: 'bar', data: { labels: segTop.map(t => t[0]), datasets: [{ label: 'Attacks', data: segTop.map(t => t[1].total), backgroundColor: segTop.map(t => DSH_MAIN_COLORS[t[1].main] || '#5b7fb8') }] }, options: dshBarOptions(true) } });
-  }
-  dshUnclassified = unclassified;
-
+  const scrollY = window.scrollY;
+  Object.keys(dshCharts).forEach(k => { dshCharts[k].destroy(); delete dshCharts[k]; });
   document.getElementById('reports').innerHTML = `
 <section class="report rpt dsh" id="dashboard">
 <h3>Dashboard — Bangladesh, India, Myanmar</h3>
 ${dshThreatHtml(threeCountry)}
 <div class="dsh-grid">
-  <section class="dsh-card">
-    <h4><span>Attacks by country · ${esc(dshPeriodLabel(dsh.pie))}</span>${dshToggle('pie')}</h4>
-    ${pieBody}
-  </section>
+  <section class="dsh-card" id="dsh-pie"></section>
   <details class="dsh-card dsh-notify" id="dshNotify" ${(desktop || dshNotifyOpen) ? 'open' : ''}>
     <summary><span class="sum-title">Notifications · last 7 days</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
     <div class="dsh-list">${notifyBody}</div>
   </details>
-  <section class="dsh-card dsh-full">
-    <h4><span>Attack timeline · ${tlMode === 'monthly' ? 'last 12 months' : 'last 8 weeks'}</span>${dshToggle('timeline')}</h4>
-    ${tlBody}
-  </section>
-  <section class="dsh-card dsh-full">
-    <h4><span>Attacks by country · ${esc(dshPeriodLabel(dsh.country))}</span>${dshToggle('country')}</h4>
-    ${cBody}
-    <p class="dsh-note">All countries, highest first. Other sections show Bangladesh, India and Myanmar only.</p>
-  </section>
-  <section class="dsh-card dsh-full">
-    <h4><span>Attacks by sector and segment · ${esc(dshPeriodLabel(dsh.ind))}</span>${dshToggle('ind')}</h4>
-    ${indBody}
-    <p class="dsh-note">Segments come from the named target and keywords in the title, so this is an estimate. Attacks outside these segments: ${dshUnclassified}.</p>
-  </section>
+  <section class="dsh-card dsh-full" id="dsh-timeline"></section>
+  <section class="dsh-card dsh-full" id="dsh-country"></section>
+  <section class="dsh-card dsh-full" id="dsh-ind"></section>
 </div>
 </section>`;
-
-  todo.forEach(c => { dshCharts[c.key] = new Chart(document.getElementById(c.id), c.cfg); });
+  ['pie', 'timeline', 'country', 'ind'].forEach(dshDraw);
+  window.scrollTo(0, scrollY);
 }
 
 function reportBarOn(mode){
@@ -962,8 +953,9 @@ function reportBarOn(mode){
 document.getElementById('reports').addEventListener('click', e => {
   const b = e.target.closest('.dsh-tog button');
   if (!b) return;
-  dsh[b.closest('.dsh-tog').dataset.sec] = b.dataset.m;
-  renderDashboard();
+  const sec = b.closest('.dsh-tog').dataset.sec;
+  dsh[sec] = b.dataset.m;
+  dshDraw(sec);
 });
 // Opening the notifications dropdown marks them read, the same way the site bell does
 document.getElementById('reports').addEventListener('toggle', e => {
