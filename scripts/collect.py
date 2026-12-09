@@ -62,7 +62,7 @@ MM_NAME_RE = re.compile(r"\b(Myanmar|Burma|Burmese|Yangon|Naypyidaw|Nay Pyi Taw|
 # counted as incidents; the headline classifier decides whether they are an advisory.
 ADVISORY_QUERIES = ["FBI warns cyber", "CISA warns", "CISA advisory", "NCSC warns cyber", "CERT-In advisory",
                     "BGD e-GOV CIRT", "Bangladesh cyber security advisory", "cyber security alert government"]
-ADVISORY_FEEDS = ["https://www.cirt.gov.bd/feed/"]
+ADVISORY_FEEDS = []  # cirt.gov.bd has no RSS feed (404 on 10 Dec 2026); it is searched through Google News
 
 GN_QUERIES = [
     "government cyberattack",
@@ -327,7 +327,17 @@ NOT_NEWS_RE = re.compile(
     r"\bpenetration test\w*|\bmicrofilm\b|\bfoil\w* (?:over )?[\d,]+\b|\battempts since\b|\blimit what they share\b|"
     r"\bdata breaches (?:are|become|mount|grow)\b|\bdata breaches as\b|\bbeyond data breaches\b|\bgrow costlier\b|"
     r"\bcreates? new risks?\b|\bgaps in\b|\bprotocols\b|\b(?:breach|data breach) wave\b|\bwave of data breaches\b|"
-    r"\bsurges? (?:fourfold|\d)|\brise \d+%|\brise in\b|\bfell in\b|\bnew ['‘]?norm['’]?\b", re.I)
+    r"\bsurges? (?:fourfold|\d)|\brise \d+%|\brise in\b|\bfell in\b|\bnew ['‘]?norm['’]?\b|"
+    # policy, products, business news, research about attackers' tools, round-ups and market moves
+    r"\blaunch(?:es|ed)? (?:a |its |new |national |\w+ \d)|\bunveils?\b|\b(?:cyber|action|security|\d+-point) plan\b|"
+    r"\bnew powers\b|\bsanctions?\b|\bempanel\w*|\bceos? say|\brumou?rs?\b|\bmarket panic\b|\btask ?force\b|"
+    r"\bweighs?\b|\bnew agency\b|\bwho runs\b|\bthe year of\b|\btracking cyber\w*|\bhits? record\b|"
+    r"\bidentif(?:ies|ied) growing\b|\bright to\b|\bfreedom of expression\b|\black basic\b|\bare being targeted\b|"
+    r"\boutpace\b|\bcan (?:steal|encrypt|disable|read)\b|\bdismantles? (?:a |the )?botnet|\btakedown\b|\bsuspects? .{0,30}\bran\b|"
+    r"\bcaught in hacks\b|\bmore .{0,25}\b(?:firms|companies) targeted\b|\bgitex\b|\bcustom tool\b|\bfor as little as\b|"
+    r"\bsecurity concerns\b|\bbitcoin drops?\b|\bcrypto market\b|\bweakening\b", re.I)
+# Software flaws and patches: a warning, unless the headline also reports a breach of a named victim.
+VULN_RE = re.compile(r"\b(?:flaws?|vulnerabilit\w*|zero-?days?|cve-\d|patch\w*|kev\b|exploited (?:list|vulnerabilities))\b", re.I)
 # Softer signs of a general piece. They drop a headline only when it names no specific attack.
 SOFT_NOT_NEWS_RE = re.compile(
     r"\bhow to\b|\bwhat (?:is|are|we found|can|to do)\b|\bwhat you (?:need|should)\b|\bexplain(?:ed|er|s)?\b|"
@@ -347,7 +357,8 @@ AUTHORITY_RE = re.compile(
     r"ministry|regulator|central bank|bangladesh bank|btrc|ncsa|dhs|secret service|white house|microsoft|google)\b", re.I)
 WARN_RE = re.compile(
     r"\b(?:warns?|warning|warned|alerts?|advisory|advisories|urges?|urged|cautions?|flags?|issues?|"
-    r"adds? .{0,70}catalog|patch(?:ing)? (?:now|immediately)|publishes|fingerprints|spots|threats?|asks?|tighten\w*)\b", re.I)
+    r"adds? .{0,70}catalog|patch(?:ing)? (?:now|immediately)|publishes|fingerprints|spots|threats?|asks?|tighten\w*|"
+    r"sounds? (?:another |an? )?alarm|logs|orders?)\b", re.I)
 
 
 # A named attack that already happened (keeps "X warns after its networks were hacked" as an incident).
@@ -391,6 +402,8 @@ def classify_headline(title):
             r"\b(?:hacked|breached|confirms?|ransomware attack on|cyber ?attack on)\b|"
             r"\b(?:after|following) (?:a |the )?(?:[\w-]+ ){0,3}(?:cyber\w*|ransomware|hack\w*|data breach)", t, re.I)):
         return ""
+    if VULN_RE.search(t) and not re.search(r"\bbreach\w*|\bstole|\bstolen|\bleak\w*|\bdata of\b|\bcustomers?\b|\bhacked\b", t, re.I):
+        return "advisory"
     warns = bool(WARN_RE.search(t))
     if warns:
         m = SPECIFIC_RE.search(t)
