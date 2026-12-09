@@ -54,6 +54,12 @@ header p{margin:4px 0 0;color:#dce8f8}
 .dsh-ctrl label{display:flex;gap:6px;align-items:center}
 .dsh-ctrl select{background:#2a4068;color:#eef3fb;border:1px solid #3d5582;border-radius:6px;padding:5px 8px;font:inherit}
 .dsh-ctrl input{accent-color:#5b7fb8;width:16px;height:16px}
+.st-wrap{display:grid;grid-template-columns:minmax(220px,1fr) 1fr;gap:16px;align-items:center}
+.st-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.st-tile{border:2px solid;border-radius:10px;padding:12px;background:#243b5f;display:flex;flex-direction:column;gap:4px}
+.st-tile b{font-size:30px;line-height:1}
+.st-tile span{font-size:13px;font-weight:600}
+@media (max-width:620px){.st-wrap{grid-template-columns:1fr}}
 .collected{color:var(--muted);font-size:.85rem;margin-left:12px}
 .grp-head{margin:20px 0 10px;padding:6px 0;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}
 .grp-head span{color:var(--muted);font-weight:400}
@@ -795,7 +801,8 @@ const DSH_SEGMENTS = [
 const DSH_MAIN_COLORS = { 'Government': '#ff8fa3', 'Public Sector': '#ffc857', 'Banking': '#7fd1ff', 'Commercial': '#9ee6a0', 'Tech & Telecom': '#c9a7ff' };
 const DSH_SERIOUS_SECTORS = ['Government', 'Banking'];
 const DSH_LEVELS = ['LOW', 'GUARDED', 'ELEVATED', 'RED ALERT'];
-const dsh = { pie: 'weekly', timeline: 'weekly', country: 'weekly', ind: 'weekly' };
+const dsh = { pie: 'weekly', timeline: 'weekly', country: 'weekly', ind: 'weekly', status: 'monthly' };
+const DSH_STATUS_COLORS = { Confirmed: '#9ee6a0', Claimed: '#ff8fa3', Reported: '#7fd1ff', Total: '#ffc857' };
 const dshCharts = {};
 let dshNotifyOpen = false;
 let dshShowOlder = false;
@@ -925,6 +932,14 @@ function dshBarOptions(horizontal){
   };
 }
 function dshToggle(sec){
+  if (sec === 'status'){
+    const modes = dshPeriod === 'live' ? ['weekly', 'monthly', 'yearly'] : ['monthly', 'yearly'];
+    const colour = { weekly: '#6fd3c4', monthly: '#ffc857', yearly: '#c9a7ff' };
+    return `<span class="dsh-tog" data-sec="status">` + modes.map(m => {
+      const on = dsh.status === m || (m === 'monthly' && dshPeriod !== 'live' && dsh.status === 'weekly'), c = colour[m];
+      return `<button data-m="${m}" class="${on ? 'on' : ''}" style="border-color:${c};color:${on ? '#1f3354' : c};background:${on ? c : 'transparent'}">${m[0].toUpperCase() + m.slice(1)}</button>`;
+    }).join('') + '</span>';
+  }
   if (dshPeriod !== 'live' && sec !== 'timeline') return '';
   return `<span class="dsh-tog" data-sec="${sec}">` + ['weekly', 'monthly'].map(m =>
     `<button data-m="${m}" class="${dsh[sec] === m ? 'on' : ''}">${m === 'weekly' ? 'Weekly' : 'Monthly'}</button>`).join('') + '</span>';
@@ -962,6 +977,34 @@ function dshRow(i, unread){
   return `<li class="${unread ? 'new' : ''}"><div class="t">${esc(i.date || i.found_at || '')} · ${esc(i.country)}</div>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${title}</a>` : title}</li>`;
 }
 
+// All news for the year: live data plus every loaded archive month, with the backfill switch applied.
+function dshYearPool(){
+  const live = all.filter(i => dshBackfillOn || !i.backfill);
+  const seen = new Set(), out = [];
+  [...live, ...Object.values(dshArchive).flat()].forEach(i => {
+    if (!dshBackfillOn && i.backfill) return;
+    const k = (i.source || '') + '|' + (i.title || '');
+    if (seen.has(k)) return;
+    seen.add(k); out.push(i);
+  });
+  return out;
+}
+function dshStatusKind(i){
+  const s = i.status || '';
+  if (s === 'Claimed') return 'Claimed';
+  if (s.startsWith('Confirmed')) return 'Confirmed';
+  return 'Reported';
+}
+function dshStatusInPeriod(i, mode){
+  const t = whenOf(i);
+  if (!t) return false;
+  const now = Date.now();
+  if (mode === 'weekly') return weekKey(t) === weekKey(now);
+  if (mode === 'monthly') return monthKey(t) === (dshPeriod !== 'live' ? dshPeriod : monthKey(now));
+  const yr = dshPeriod !== 'live' ? dshPeriod.slice(0, 4) : dhakaYMD(now).slice(0, 4);
+  return dhakaYMD(t).slice(0, 4) === yr;
+}
+
 // Each chart section is built and drawn on its own, so its toggle only changes that section.
 function dshSection(key){
   const base = dshBase();
@@ -991,6 +1034,24 @@ function dshSection(key){
     const note = 'All countries, highest first. Other sections show Bangladesh, India and Myanmar only.';
     if (!top.length) return { title, body: '<div class="dsh-empty">No attacks with a country in this period.</div>', note, canvas: null };
     return { title, body: dshCanvas('dshCountry'), note, canvas: 'dshCountry', cfg: { type: 'bar', data: { labels: top.map(c => c[0]), datasets: [{ label: 'Attacks', data: top.map(c => c[1]), backgroundColor: top.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(false) } };
+  }
+  if (key === 'status'){
+    const mode = (dshPeriod !== 'live' && dsh.status === 'weekly') ? 'monthly' : dsh.status;
+    const items = dshYearPool().filter(i => dshStatusInPeriod(i, mode));
+    const c = { Confirmed: 0, Claimed: 0, Reported: 0 };
+    items.forEach(i => { c[dshStatusKind(i)]++; });
+    const total = items.length;
+    const yr = dshPeriod !== 'live' ? dshPeriod.slice(0, 4) : dhakaYMD(Date.now()).slice(0, 4);
+    const label = mode === 'weekly' ? dshPeriodLabel('weekly') : mode === 'monthly' ? dshPeriodLabel('monthly') : `<span class="dc-month">${yr}</span>`;
+    const title = 'Verification status · ' + label;
+    if (!total) return { title, body: '<div class="dsh-empty">No news in this period.</div>', canvas: null };
+    const col = DSH_STATUS_COLORS;
+    const tiles = ['Confirmed', 'Claimed', 'Reported'].map(k =>
+      `<div class="st-tile" style="border-color:${col[k]}"><span style="color:${col[k]}">${k}</span><b style="color:${col[k]}">${c[k]}</b></div>`).join('') +
+      `<div class="st-tile" style="border-color:${col.Total}"><span style="color:${col.Total}">Total</span><b style="color:${col.Total}">${total}</b></div>`;
+    return { title, body: `<div class="st-wrap">${dshCanvas('dshStatus')}<div class="st-tiles">${tiles}</div></div>`, canvas: 'dshStatus',
+      cfg: { type: 'doughnut', data: { labels: ['Confirmed', 'Claimed', 'Reported'], datasets: [{ data: [c.Confirmed, c.Claimed, c.Reported], backgroundColor: [col.Confirmed, col.Claimed, col.Reported], borderColor: '#2a4068', borderWidth: 3 }] },
+        options: { maintainAspectRatio: false, cutout: '55%', plugins: { legend: { position: 'bottom', labels: { color: '#eef3fb' } } } } } };
   }
   // ind: sector and segment, three countries
   const title = 'Attacks by sector and segment · ' + dshPeriodLabel(dsh.ind);
@@ -1065,9 +1126,12 @@ ${dshPickerHtml()}
   <section class="dsh-card dsh-full" id="dsh-timeline"></section>
   <section class="dsh-card dsh-full" id="dsh-country"></section>
   <section class="dsh-card dsh-full" id="dsh-ind"></section>
+  <section class="dsh-card dsh-full" id="dsh-status"></section>
 </div>
 </section>`;
-  ['pie', 'timeline', 'country', 'ind'].forEach(dshDraw);
+  ['pie', 'timeline', 'country', 'ind', 'status'].forEach(dshDraw);
+  // The yearly status count needs the whole current year, so load it once and redraw that section
+  dshLoadYear(dhakaYMD(Date.now()).slice(0, 7)).then(() => dshDraw('status'));
   window.scrollTo(0, scrollY);
 }
 
@@ -1081,7 +1145,7 @@ function dshPickerHtml(){
   return `<div class="dsh-ctrl"><label>Period <select id="dshPeriod">${opts.join('')}</select></label>` +
     `<label><input type="checkbox" id="dshBackfill"${dshBackfillOn ? ' checked' : ''}> Include backfill items</label></div>`;
 }
-function dshDrawAll(){ ['pie', 'timeline', 'country', 'ind'].forEach(dshDraw); }
+function dshDrawAll(){ ['pie', 'timeline', 'country', 'ind', 'status'].forEach(dshDraw); }
 
 function reportBarOn(mode){
   document.querySelectorAll('#reportBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
