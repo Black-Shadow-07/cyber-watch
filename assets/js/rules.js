@@ -55,6 +55,15 @@ const DSH_SERIOUS_SECTORS = ['Government', 'Banking'];
 
 const DSH_LEVELS = ['LOW', 'GUARDED', 'ELEVATED', 'RED ALERT'];
 
+// Threat level rules: today's serious incidents (last 24 h) against the usual daily count (median of the last 30 days).
+const DSH_THREAT = {
+  baseDays: 30,     // days used for the usual count
+  minDays: 14,      // days with any news needed in those 30 before a level is shown
+  redMult: 3, redMin: 5,       // RED ALERT: at least 3x usual and at least 5
+  elevMult: 2, elevMin: 2,     // ELEVATED: at least 2x usual and at least 2
+  guardMin: 1                  // GUARDED: at least 1; otherwise LOW
+};
+
 const DSH_STATUS_COLORS = { Confirmed: '#9ee6a0', Claimed: '#ffc857', Reported: '#7fd1ff', Total: '#c9a7ff' };
 
 const PR_COLOURS = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffa86b', '#6fd3c4', '#f2a6e0'];

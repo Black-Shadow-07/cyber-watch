@@ -227,20 +227,53 @@ function bdAlertHtml(){
   ${rows.length ? `<ul>${rows.join('')}</ul>` : ''}</section>`;
 }
 
-// Threat level from the last 24 hours of the three countries' serious incidents
+// Day key in Dhaka time, e.g. 2026-12-10
+function dshDayKey(t){ return new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }); }
+
+// Threat level: serious incidents of the last 24 hours against the usual daily count (median of the last 30 days, today excluded).
 function dshThreatHtml(threeCountry){
   const now = Date.now();
+  const R = DSH_THREAT;
   const day = threeCountry.filter(i => { const t = foundMs(i) || whenOf(i); return t && now - t <= DSH_DAY_MS; });
   const serious = day.filter(dshIsSerious);
-  const level = serious.length >= 5 ? 4 : serious.length >= 2 ? 3 : serious.length === 1 ? 2 : 1;
+  const today = serious.length;
+
+  // Usual count: serious incidents per Dhaka day over the last 30 days; days with no news count as 0.
+  const pastKeys = [];
+  for (let d = 1; d <= R.baseDays; d++) pastKeys.push(dshDayKey(now - d * DSH_DAY_MS));
+  const seriousBy = {}, newsDays = new Set();
+  threeCountry.forEach(i => {
+    const t = foundMs(i) || whenOf(i);
+    if (!t) return;
+    const k = dshDayKey(t);
+    newsDays.add(k);
+    if (dshIsSerious(i)) seriousBy[k] = (seriousBy[k] || 0) + 1;
+  });
+  const historyDays = pastKeys.filter(k => newsDays.has(k)).length;
+  const counts = pastKeys.map(k => seriousBy[k] || 0).sort((a, b) => a - b);
+  const mid = counts.length / 2;
+  const usual = counts.length % 2 ? counts[Math.floor(mid)] : (counts[mid - 1] + counts[mid]) / 2;
+
+  const enough = historyDays >= R.minDays;
+  let level = 0; // 0 = not enough history yet
+  if (enough) {
+    if (today >= Math.max(R.redMin, R.redMult * usual)) level = 4;
+    else if (today >= Math.max(R.elevMin, R.elevMult * usual)) level = 3;
+    else if (today >= R.guardMin) level = 2;
+    else level = 1;
+  }
+  const name = enough ? DSH_LEVELS[level - 1] : 'Not enough history yet';
   const sector = dshTop(dshTally(day.map(dshIndustry)));
   const country = dshTop(dshTally(day.map(i => i.country)));
   const latest = serious[0];
   const latestText = latest ? `${esc(latest.title || '')} (<span class="dc-date">${esc(latest.date || latest.found_at || '')}</span>)` : 'None in the last 24 hours';
+  const basis = enough
+    ? `Serious incidents, last 24 hours: <span class="dc-num">${today}</span> · Usual per day (30-day median): <span class="dc-num">${usual}</span>`
+    : `Need news on at least ${R.minDays} of the last ${R.baseDays} days before a level is shown. So far: <span class="dc-num">${historyDays}</span> days. Serious incidents, last 24 hours: <span class="dc-num">${today}</span>`;
   return `<section class="dsh-threat lvl${level}">
-  <div class="dsh-threat-head"><span class="dsh-threat-label">THREAT LEVEL</span><span class="dsh-threat-name">${DSH_LEVELS[level - 1]}</span></div>
+  <div class="dsh-threat-head"><span class="dsh-threat-label">THREAT LEVEL</span><span class="dsh-threat-name">${name}</span></div>
   <div class="dsh-steps">${[1, 2, 3, 4].map(n => `<span class="s${n}${n <= level ? ' on' : ''}"></span>`).join('')}</div>
-  <div class="dsh-threat-meta">Serious incidents, last 24 hours: <span class="dc-num">${serious.length}</span> · Most targeted sector: <span class="dc-sector">${esc(sector)}</span> · Most affected country: <span class="dc-country">${esc(country)}</span></div>
+  <div class="dsh-threat-meta">${basis} · Most targeted sector: <span class="dc-sector">${esc(sector)}</span> · Most affected country: <span class="dc-country">${esc(country)}</span></div>
   <div class="dsh-threat-meta">Latest serious: ${latestText}</div>
   <p class="dsh-note">Estimate from collected news for Bangladesh, India and Myanmar. Not an official warning.</p>
 </section>`;
