@@ -9,8 +9,9 @@ function predictBlockHtml(sec){
   const conf = sec.confidence && sec.confidence !== 'None'
     ? `<span class="pr-conf pr-conf-${esc(sec.confidence.toLowerCase())}">Confidence: ${esc(sec.confidence)}</span>` : '';
   const max = Math.max(1, ...sec.monthly_events);
-  const months = sec.months.length ? `<div class="pr-months">${sec.months.map((m, k) =>
-    `<div style="height:${Math.round(sec.monthly_events[k] / max * 100)}%"><span>${sec.monthly_events[k]}</span><small>${esc(m.slice(5))}</small></div>`).join('')}</div>` : '';
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const months = sec.months.length ? `<div class="pr-months" style="margin-bottom:20px">${sec.months.map((m, k) =>
+    `<div style="height:${Math.round(sec.monthly_events[k] / max * 100)}%"><span>${sec.monthly_events[k]}</span><small>${esc(MON[Number(m.slice(5)) - 1] || m.slice(5))}</small></div>`).join('')}</div>` : '';
   let body = '';
   if (sec.status !== 'ok' || !sec.trends || !sec.trends.length){
     body = months;
