@@ -140,17 +140,50 @@ function dshBuckets(p, m){
   }
   return out;
 }
+// Each axis label and each axis number takes its own palette colour, so neighbours never match.
+const dshTickCol = ctx => DSH_COLORS[ctx.index % DSH_COLORS.length];
 function dshBarOptions(horizontal){
   return {
     maintainAspectRatio: false,
     indexAxis: horizontal ? 'y' : 'x',
     plugins: { legend: { display: false } },
     scales: {
-      x: { beginAtZero: true, ticks: { color: '#b4c3dc', precision: 0 }, grid: { color: '#3d5582' } },
-      y: { beginAtZero: true, ticks: { color: '#eef3fb', precision: 0 }, grid: { color: '#3d5582' } }
+      x: { beginAtZero: true, ticks: { color: dshTickCol, precision: 0, font: { weight: '600' } }, grid: { color: '#3d5582' } },
+      y: { beginAtZero: true, ticks: { color: dshTickCol, precision: 0, font: { weight: '600' } }, grid: { color: '#3d5582' } }
     }
   };
 }
+// Legend text takes the colour of its own slice or segment.
+function dshLegend(colours){
+  return { position: 'right', labels: { color: '#eef3fb', generateLabels: chart => Chart.defaults.plugins.legend.labels.generateLabels(chart).map((l, i) => ({ ...l, fontColor: colours[i % colours.length] })) } };
+}
+// Attackers chart: "Country: " or "Organisation or group: " in one colour, the name in another, each row different.
+const dshSplitLabels = {
+  id: 'dshSplitLabels',
+  afterDraw(chart){
+    const { ctx, scales: { y }, chartArea } = chart;
+    const labels = chart.data.labels || [];
+    ctx.save();
+    ctx.font = '600 12px ' + Chart.defaults.font.family;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    labels.forEach((lab, i) => {
+      const m = /^(.*?: )(.*)$/.exec(lab);
+      const prefix = m ? m[1] : '', name = m ? m[2] : lab;
+      const yy = y.getPixelForValue(i);
+      const nameCol = DSH_COLORS[i % DSH_COLORS.length], prefixCol = DSH_COLORS[(i + 4) % DSH_COLORS.length];
+      const nameW = ctx.measureText(name).width;
+      const xRight = chartArea.left - 8;
+      ctx.fillStyle = nameCol;
+      ctx.fillText(name, xRight - nameW, yy);
+      if (prefix){
+        ctx.fillStyle = prefixCol;
+        ctx.fillText(prefix, xRight - nameW - ctx.measureText(prefix).width, yy);
+      }
+    });
+    ctx.restore();
+  }
+};
 const dshSec = {};         // each section's own choice: 'auto' (follows the top period) or a value of dshSecSel
 const dshSecLoading = {};  // true while one section loads its archive months
 // The period one section shows: 'week' (default, this week), 'month' (this month), or a past month 'YYYY-MM'.
@@ -322,7 +355,7 @@ function dshSection(key){
     const labels = DSH_COUNTRIES.map((c, n) => `${c}: ${counts[n]}`);
     const note = total ? '' : 'No attack reported for these three countries in this period.';
     return { title, body: dshCanvas('dshPie'), note, canvas: 'dshPie', cfg: { type: 'pie', data: { labels, datasets: [{ data: shown, backgroundColor: DSH_COUNTRIES.map((c, n) => c === 'Bangladesh' ? DSH_BD_COLOR : DSH_PIE_COLORS[n]), borderColor: '#2a4068', borderWidth: 2 }] },
-      options: { maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#eef3fb' } },
+      options: { maintainAspectRatio: false, plugins: { legend: dshLegend(DSH_COUNTRIES.map((c, n) => c === 'Bangladesh' ? DSH_BD_COLOR : DSH_PIE_COLORS[n])),
         tooltip: { callbacks: { label: ctx => total ? `${DSH_COUNTRIES[ctx.dataIndex]}: ${counts[ctx.dataIndex]} (${(counts[ctx.dataIndex] / total * 100).toFixed(1)}%)` : `${DSH_COUNTRIES[ctx.dataIndex]}: 0` } } } } } };
   }
   if (key === 'timeline'){
@@ -371,7 +404,7 @@ function dshSection(key){
       unnamed++;
     });
     const named = ctyItems + orgItems;
-    const title = 'Attackers (claimed): countries and organisations · ' + dshPeriodLabel(P, M);
+    const title = 'Attackers <span style="color:#ffb36b">(claimed)</span>: countries and organisations · ' + dshPeriodLabel(P, M);
     const note = `Attacker named in the news: <span class="dc-num">${named}</span> of <span class="dc-num">${items.length}</span> items (countries <span class="dc-num">${ctyItems}</span>, organisations or groups <span class="dc-num">${orgItems}</span>). Hidden, meaning the news does not name the attacker: <span class="dc-num">${unnamed}</span>. Claimed by the news, not verified.`;
     if (!items.length) return { title, body: '<div class="dsh-empty">No news in this period.</div>', note, canvas: null };
     const rows = [
@@ -382,7 +415,8 @@ function dshSection(key){
     if (unnamed) rows.push(['Hidden (not named in the news)', unnamed, '#7f8ca3']);
     const opts = dshBarOptions(false);
     opts.indexAxis = 'y';
-    return { title, body: dshCanvas('dshAttackers'), note, canvas: 'dshAttackers', cfg: { type: 'bar', data: { labels: rows.map(r => r[0]), datasets: [{ label: 'Items', data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[2]) }] }, options: opts } };
+    opts.scales.y.ticks = { color: 'transparent', font: { size: 12, weight: '600' } };
+    return { title, body: dshCanvas('dshAttackers'), note, canvas: 'dshAttackers', cfg: { type: 'bar', plugins: [dshSplitLabels], data: { labels: rows.map(r => r[0]), datasets: [{ label: 'Items', data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[2]) }] }, options: opts } };
   }
   if (key === 'status'){
     const mode = (P !== 'live' && M === 'weekly') ? 'monthly' : M;
@@ -412,7 +446,7 @@ function dshSection(key){
       `<div class="st-tile" style="border-color:${col.Total}"><span style="color:${col.Total}">Total</span><b style="color:${col.Total}">${total}</b></div>`;
     return { title, body: `<div class="st-wrap">${dshCanvas('dshStatus')}<div class="st-tiles">${tiles}</div></div>`, canvas: 'dshStatus',
       cfg: { type: 'doughnut', data: { labels: ['Confirmed', 'Claimed', 'Reported'], datasets: [{ data: [c.Confirmed, c.Claimed, c.Reported], backgroundColor: [col.Confirmed, col.Claimed, col.Reported], borderColor: '#2a4068', borderWidth: 3 }] },
-        options: { maintainAspectRatio: false, cutout: '55%', plugins: { legend: { position: 'bottom', labels: { color: '#eef3fb' } } } } } };
+        options: { maintainAspectRatio: false, cutout: '55%', plugins: { legend: { position: 'bottom', labels: { color: '#eef3fb', generateLabels: chart => Chart.defaults.plugins.legend.labels.generateLabels(chart).map((l, i) => ({ ...l, fontColor: [col.Confirmed, col.Claimed, col.Reported][i] })) } } } } } };
   }
   // ind: sector, segment and the organisations hit, all countries (the three-country filter left it empty
   // whenever Bangladesh, India and Myanmar had no attack in the period)
