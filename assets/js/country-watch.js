@@ -78,7 +78,7 @@ function countryWatchHtml(key){
       <li>Attacker groups: ${groups.length ? groups.slice(0, 3).map((g, k) => '<span class="rc' + (k % 8) + '">' + esc(g[0]) + ' (' + g[1] + ')</span>').join(', ') : 'Not confirmed'}</li>
       <li>Target types: ${types.length ? types.map((t, k) => '<span class="rc' + (k % 8) + '">' + esc(t[0]) + ' (' + t[1] + ')</span> — <span class="rc' + ((k + 4) % 8) + '">' + CW_MOTIVE[t[0]] + '</span>').join('; ') : 'Not confirmed'}</li>
     </ul>
-    <h4>Recent attacks (${sorted.length})</h4>
+    <h4>Recent attacks (${numSpan(sorted.length, 0)})</h4>
     <ul>${rows.length ? rows.join('') : '<li>No attacks yet.</li>'}</ul>${pagerHtml(sorted.length, size)}`;
   const recent = cwTally(typed.filter(i => cwAgeDays(i) <= 30).map(i => cwTargetType(i.target)));
   const before = cwTally(typed.filter(i => cwAgeDays(i) > 30 && cwAgeDays(i) <= 60).map(i => cwTargetType(i.target)));

@@ -5,13 +5,15 @@
 function predictBlockHtml(sec){
   if (!sec) return '<p class="pr-basis">Prediction is not available yet.</p>';
   const range = sec.months.length ? `${sec.months[0]} to ${sec.months[sec.months.length - 1]}` : 'no dated items yet';
-  const basis = `Based on ${sec.reports} reports (${sec.events} separate events), ${range}. Compared: last 3 months with the 3 before.`;
+  let c = 0;
+  const nc = v => numSpan(v, c++);
+  const basis = `Based on ${nc(sec.reports)} reports (${nc(sec.events)} separate events), ${esc(range)}. Compared: last 3 months with the 3 before.`;
   const conf = sec.confidence && sec.confidence !== 'None'
     ? `<span class="pr-conf pr-conf-${esc(sec.confidence.toLowerCase())}">Confidence: ${esc(sec.confidence)}</span>` : '';
   const max = Math.max(1, ...sec.monthly_events);
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const months = sec.months.length ? `<div class="pr-months" style="margin-bottom:20px">${sec.months.map((m, k) =>
-    `<div style="height:${Math.round(sec.monthly_events[k] / max * 100)}%"><span>${sec.monthly_events[k]}</span><small>${esc(MON[Number(m.slice(5)) - 1] || m.slice(5))}</small></div>`).join('')}</div>` : '';
+    `<div style="height:${Math.round(sec.monthly_events[k] / max * 100)}%"><span>${nc(sec.monthly_events[k])}</span><small>${esc(MON[Number(m.slice(5)) - 1] || m.slice(5))}</small></div>`).join('')}</div>` : '';
   let body = '';
   if (sec.status !== 'ok' || !sec.trends || !sec.trends.length){
     body = months;
@@ -25,7 +27,7 @@ function predictBlockHtml(sec){
         return `<div class="pr-card" style="--c:${c}">
           <div class="pr-top"><span class="pr-name">${esc(r.name)}</span><span class="pr-badge">${PR_BADGE[r.direction]} · ${esc(pct)}</span></div>
           <div class="pr-bar"><i style="width:${w}%"></i></div>
-          <p class="pr-line">${r.last_3_months} events in the last 3 months (before: ${r.previous_3_months})</p>
+          <p class="pr-line">${nc(r.last_3_months)} events in the last 3 months (before: ${nc(r.previous_3_months)})</p>
           ${r.precaution ? `<p class="pr-act">Precaution: ${esc(r.precaution)}</p>` : ''}
         </div>`;
       }).join('');
@@ -33,5 +35,5 @@ function predictBlockHtml(sec){
     }).join('');
     body = months + body;
   }
-  return `<div class="pr-sec"><p class="pr-basis">${conf}${esc(basis)}</p>${body}<p class="cw-note">${esc(sec.note)}</p></div>`;
+  return `<div class="pr-sec"><p class="pr-basis">${conf}${basis}</p>${body}<p class="cw-note">${esc(sec.note)}</p></div>`;
 }

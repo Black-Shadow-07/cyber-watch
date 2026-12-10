@@ -453,6 +453,7 @@ function dshDraw(key){
   if (dshLoading || dshSecLoading[key]){ el.innerHTML = `<h4><span>Loading archive…</span>${dshSecSel(key)}</h4>`; return; }
   const s = dshSection(key);
   el.innerHTML = `<h4><span>${s.title}</span>${dshSecSel(key)}</h4>${s.body}${s.note ? `<p class="dsh-note">${s.note}</p>` : ''}`;
+  colourNums(el);
   if (s.canvas) dshCharts[key] = new Chart(document.getElementById(s.canvas), s.cfg);
 }
 
@@ -531,6 +532,7 @@ ${dshPickerHtml()}
   ['pie', 'timeline', 'country', 'ind', 'attackers', 'status'].forEach(dshDraw);
   // Yearly status and the 12-month timeline use the small archive index; redraw them once it has arrived.
   dshLoadIndex().then(() => { dshDraw('status'); dshDraw('timeline'); });
+  colourNums(document.getElementById('reports'));
   window.scrollTo(0, scrollY);
 }
 

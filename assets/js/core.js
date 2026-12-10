@@ -20,6 +20,13 @@ function pagerHtml(total, size){
   b += `<button class="pg-nav" data-dir="1" aria-label="Next page"${curPage >= pages ? ' disabled' : ''}>&#8250;</button>`;
   return `<div class="pager">${b}</div>`;
 }
+// Numbers in the site are coloured from this list in turn, so neighbouring numbers never share a colour.
+const NUM_PAL = ['#ff7b7b', '#7bd4ff', '#ffd166', '#9ef01a', '#c77dff', '#ff9f1c', '#4cc9f0', '#f72585'];
+function numSpan(v, c){ return `<span class="dc-num" style="color:${NUM_PAL[c % NUM_PAL.length]}">${v}</span>`; }
+function colourNums(root){
+  if (!root) return;
+  root.querySelectorAll('.dc-num').forEach((el, i) => { el.style.color = NUM_PAL[i % NUM_PAL.length]; });
+}
 function pageSlice(items, size){
   const pages = Math.max(1, Math.ceil(items.length / size));
   if (curPage > pages) curPage = pages;
@@ -174,6 +181,8 @@ function periodOfItems(items){
 function statsFor(items, period){
   document.getElementById('sTotal').textContent = items.length;
   document.getElementById('sAttacks').textContent = items.filter(i => statusClass(i.status) === 'verified').length;
+  document.getElementById('sTotal').style.color = NUM_PAL[1];
+  document.getElementById('sAttacks').style.color = NUM_PAL[2];
   // The time range shows on the line above the boxes.
   // Month names and the dash get their own colours.
   const styled = esc(period || '').replace(/([A-Za-z]{3})/g, '<span class="pm">$1</span>').replace('–', '<span class="pd">–</span>');
