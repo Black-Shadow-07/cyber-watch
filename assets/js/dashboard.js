@@ -363,12 +363,14 @@ function dshSection(key){
     });
     const named = ctyItems + orgItems;
     const title = 'Attackers (claimed): countries and organisations · ' + dshPeriodLabel(P, M);
-    const note = `News that names an attacker: <span class="dc-num">${named}</span> of <span class="dc-num">${items.length}</span> items (countries <span class="dc-num">${ctyItems}</span>, organisations or groups <span class="dc-num">${orgItems}</span>, not named <span class="dc-num">${unnamed}</span>). Claimed by the news, not verified. Only the named part is shown.`;
-    if (!named) return { title, body: '<div class="dsh-empty">No attacker named in this period.</div>', note, canvas: null };
+    const note = `Attacker named in the news: <span class="dc-num">${named}</span> of <span class="dc-num">${items.length}</span> items (countries <span class="dc-num">${ctyItems}</span>, organisations or groups <span class="dc-num">${orgItems}</span>). Hidden, meaning the news does not name the attacker: <span class="dc-num">${unnamed}</span>. Claimed by the news, not verified.`;
+    if (!items.length) return { title, body: '<div class="dsh-empty">No news in this period.</div>', note, canvas: null };
     const rows = [
       ...Object.entries(cty).map(([n, c]) => ['Country: ' + n, c, '#7fd1ff']),
       ...Object.entries(org).map(([n, c]) => ['Organisation or group: ' + n, c, '#ffc857'])
     ].sort((x, y) => y[1] - x[1]).slice(0, 12);
+    // Items with no named attacker are always shown as "Hidden", so the chart total matches the news count.
+    if (unnamed) rows.push(['Hidden (not named in the news)', unnamed, '#7f8ca3']);
     const opts = dshBarOptions(false);
     opts.indexAxis = 'y';
     return { title, body: dshCanvas('dshAttackers'), note, canvas: 'dshAttackers', cfg: { type: 'bar', data: { labels: rows.map(r => r[0]), datasets: [{ label: 'Items', data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[2]) }] }, options: opts } };
