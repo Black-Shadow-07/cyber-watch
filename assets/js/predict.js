@@ -7,10 +7,10 @@ const PR_ARROW = {rising: '▲', falling: '▼', steady: '►'};
 // One section of predictions.json as cards. Colours differ per card so each warning stands out.
 function predictBlockHtml(sec){
   if (!sec) return '<p class="pr-basis">Prediction is not available yet.</p>';
-  const range = sec.months.length ? `${sec.months[0]} to ${sec.months[sec.months.length - 1]}` : 'no dated items yet';
   let c = 0;
   const nc = v => numSpan(v, c++);
-  const basis = `Based on ${nc(sec.reports)} reports (${nc(sec.events)} separate events), ${esc(range)}. Compared: last 3 months with the 3 before.`;
+  const range = sec.months.length ? `${nc(sec.months[0])} to ${nc(sec.months[sec.months.length - 1])}` : 'no dated items yet';
+  const basis = `Based on ${nc(sec.reports)} reports (${nc(sec.events)} separate events), ${range}. Compared: last ${nc(3)} months with the ${nc(3)} before.`;
   const conf = sec.confidence && sec.confidence !== 'None'
     ? `<span class="pr-conf pr-conf-${esc(sec.confidence.toLowerCase())}">Confidence: ${esc(sec.confidence)}</span>` : '';
   const max = Math.max(1, ...sec.monthly_events);
@@ -30,7 +30,7 @@ function predictBlockHtml(sec){
         return `<div class="pr-card" style="--c:${c}">
           <div class="pr-top"><span class="pr-name">${esc(r.name)}</span><span class="pr-badge pr-dir-${esc(r.direction)}"><b class="pr-word">${PR_ARROW[r.direction] || ''} ${PR_BADGE[r.direction]}</b> <span class="pr-pct">${esc(pct)}</span></span></div>
           <div class="pr-bar"><i style="width:${w}%"></i></div>
-          <p class="pr-line"><b class="pr-n">${r.last_3_months}</b> events in the last 3 months (before: <b class="pr-n">${r.previous_3_months}</b>)</p>
+          <p class="pr-line"><b>${nc(r.last_3_months)}</b> events in the last ${nc(3)} months (before: <b>${nc(r.previous_3_months)}</b>)</p>
           ${r.precaution ? `<p class="pr-act">Precaution: ${esc(r.precaution)}</p>` : ''}
         </div>`;
       }).join('');
