@@ -262,6 +262,7 @@ a{color:#cfe0ff;word-break:break-all}
 .pr-badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;padding:3px 10px;border-radius:999px;border:1px solid var(--c,var(--accent));background:var(--card)}
 .pr-word{font-weight:700}
 .pr-pct{font-weight:600;color:#7bd4ff}
+.pr-3{color:#ffb36b;font-weight:inherit}
 .pr-dir-rising .pr-word{color:#ff7b7b}
 .pr-dir-falling .pr-word{color:#7dff9a}
 .pr-dir-steady .pr-word{color:#ffd166}
