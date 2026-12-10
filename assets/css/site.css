@@ -226,8 +226,13 @@ a{color:#cfe0ff;word-break:break-all}
 .fmt-back{position:fixed;inset:0;background:rgba(10,18,33,.6);z-index:950}
 .fmt-menu{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(92vw,420px);background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:16px;z-index:960;box-shadow:0 8px 28px rgba(0,0,0,.45)}
 .fmt-title{color:var(--ink);font-weight:700;margin:0 0 12px;font-size:15px;text-align:center}
-.fmt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}
-.fmt-btn{background:var(--accent);color:var(--ink);border:1px solid var(--accent);padding:10px 8px;border-radius:8px;font-weight:600}
+/* Buttons fill each row, so no empty slot is left: 3 on top, the last 2 wider below. */
+.fmt-opts{display:flex;flex-wrap:wrap;gap:10px}
+.fmt-btn{flex:1 1 0;min-width:90px;background:var(--accent);color:var(--ink);border:1px solid var(--accent);padding:10px 8px;border-radius:8px;font-weight:600}
+.rpt-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rpt-actions .rpt-act{flex:1 1 0;min-width:90px;background:var(--accent);color:var(--ink);border:1px solid var(--accent);padding:10px 8px;border-radius:8px;font-weight:600}
+.rpt-actions .rpt-act:hover{background:var(--hover);border-color:var(--hover)}
+.rpt-actions .rpt-act:disabled{opacity:.7;cursor:default}
 .fmt-btn:hover{background:var(--hover);border-color:var(--hover)}
 .fmt-btn:disabled{opacity:.7;cursor:default}
 .fmt-cancel{display:block;margin:12px auto 0;background:transparent;border:0;color:var(--muted);padding:6px 10px;box-shadow:none}

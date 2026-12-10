@@ -1,10 +1,11 @@
-// Report view: Weekly and Monthly summaries and the Warnings list.
+// Report view: Daily, Weekly and Monthly summaries and the Warnings list.
 // Part of the Cyber Watch site; files are plain scripts loaded in order by index.html.
 
-// ---------- Report (Weekly Summary / Monthly Summary) ----------
-let reportMode = 'weekly';   // Report: weekly | monthly
+// ---------- Report (Daily / Weekly / Monthly Summary) ----------
+let reportMode = 'daily';    // Report: daily | weekly | monthly
 let predictMode = 'dashboard'; // Predictive Analysis: dashboard | analysis | warnings (Dashboard opens first)
 let rptText = '';            // plain text of the report currently on screen
+let rptItems = [];           // cards of the report block on screen (its Text, PDF, DOC, Image, Share buttons use them)
 
 function kindOf(i){
   const t = ((i.title || '') + ' ' + (i.impact || '') + ' ' + (i.impact_key || '')).toLowerCase();
@@ -29,12 +30,13 @@ function reportLines(items, mode){
   const kinds = topN(items.map(kindOf), 3);
   const groups = topN(items.map(i => i.group).filter(g => g && !/^not confirmed$/i.test(g)), 5);
   const top = kinds.length ? kinds[0] : null;
-  if (mode === 'weekly'){
+  if (mode === 'weekly' || mode === 'daily'){
+    const when = mode === 'daily' ? 'on this day' : 'this week';
     return [
-      `Total incidents this week: ${total}`,
+      `Total incidents ${when}: ${total}`,
       `Types of attack: ${listOf(kinds)}`,
       `Groups active: ${listOf(groups)}`,
-      top ? `Overall: this week ${total} incidents were reported. Most were ${top[0].toLowerCase()} (${top[1]} of ${total}).` : 'Overall: no incidents this week yet.'
+      top ? `Overall: ${when} ${total} incidents were reported. Most were ${top[0].toLowerCase()} (${top[1]} of ${total}).` : `Overall: no incidents ${when} yet.`
     ];
   }
   const targets = topN(items.map(i => cleanTarget(i.target)).filter(t => GOV_TARGET.test(t)), 5);
@@ -89,11 +91,22 @@ document.getElementById('reports').addEventListener('click', e => {
   warnFilter = b.dataset.wf; curPage = 1; render();
 });
 
+// Daily report = one full Dhaka day. It switches at 12:00 Dhaka, so before noon the day before
+// yesterday is shown; after noon yesterday. The day is fixed, so its numbers do not change through the day.
+function dailyDay(now){
+  const dhakaHour = new Date(now + 6 * 3600e3).getUTCHours();
+  return dhakaYMD(dhakaHour >= 12 ? now - 864e5 : now - 1728e5);
+}
 function renderReport(){
   const now = Date.now();
   const today = dhakaYMD(now);
   let items, period, title;
-  if (reportMode === 'weekly'){
+  if (reportMode === 'daily'){
+    const day = dailyDay(now);
+    items = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === day);
+    period = fmtYMD(day);
+    title = 'Daily Summary';
+  } else if (reportMode === 'weekly'){
     const wk = weekKey(now);
     items = all.filter(i => whenOf(i) && weekKey(whenOf(i)) === wk);
     period = `${fmtYMD(wk)} – ${fmtYMD(today)}`;
@@ -125,10 +138,25 @@ function renderReport(){
   };
   const bodyLines = items.length ? lines.map(l => `<li>${fmtLine(l)}</li>`).join('') : '<li>No incidents in this period yet.</li>';
   document.querySelectorAll('#reportBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === reportMode));
+  // Below the summary: the report itself, with the same share buttons as the card menu.
+  // Image and Share appear only when the period holds up to 10 incidents (IMG_MAX in copy.js).
+  rptItems = items;
+  const acts = [['text', 'Text'], ['pdf', 'PDF'], ['doc', 'DOC']];
+  if (items.length && items.length <= IMG_MAX) acts.push(['image', 'Image'], ['share', 'Share']);
   document.getElementById('reports').innerHTML = `
 <section class="report rpt" id="rptBox">
 <h3>${esc(title)} — ${esc(period)}</h3>
 <ol>${bodyLines}</ol>
 </section>
-<div class="foot card-foot"><button class="rpt-text">Text</button><button class="rpt-share">Share</button></div>`;
+<div class="foot card-foot"><button class="rpt-text">Text</button><button class="rpt-share">Share</button></div>
+<section class="report rpt" id="rptList">
+<h3>${esc(title.replace(' Summary', ''))} report — ${esc(period)}</h3>
+${items.length ? items.map(i => `<div class="cell">${cardInner(i)}</div>`).join('') : nothing()}
+</section>
+${items.length ? `<div class="foot card-foot rpt-actions">${acts.map(([k, l]) => `<button class="rpt-act" data-fmt="${k}">${l}</button>`).join('')}</div>` : ''}`;
 }
+document.getElementById('reports').addEventListener('click', e => {
+  const b = e.target.closest('.rpt-act');
+  if (!b) return;
+  runFmt(b.dataset.fmt, rptItems, b);
+});
