@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-10T13:28:47+06:00",
+  "generated_at": "2026-12-10T15:52:49+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 4709
+    "reports": 4729
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 4709,
-      "events": 4709,
+      "reports": 4729,
+      "events": 4729,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        447
+        467
       ],
       "status": "ok",
       "trends": [
@@ -46,17 +46,17 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 600,
+              "last_3_months": 607,
               "previous_3_months": 484,
-              "change_pct": 24,
-              "direction": "steady",
+              "change_pct": 25,
+              "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 156,
+              "last_3_months": 160,
               "previous_3_months": 132,
-              "change_pct": 18,
+              "change_pct": 21,
               "direction": "steady",
               "precaution": ""
             },
@@ -70,9 +70,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 147,
+              "last_3_months": 149,
               "previous_3_months": 72,
-              "change_pct": 104,
+              "change_pct": 107,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,33 +115,33 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 372,
+              "last_3_months": 374,
               "previous_3_months": 225,
-              "change_pct": 65,
+              "change_pct": 66,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 101,
+              "last_3_months": 103,
               "previous_3_months": 51,
-              "change_pct": 98,
+              "change_pct": 102,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 69,
+              "last_3_months": 71,
               "previous_3_months": 9,
-              "change_pct": 667,
+              "change_pct": 689,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Healthcare",
-              "last_3_months": 65,
+              "last_3_months": 66,
               "previous_3_months": 105,
-              "change_pct": -38,
+              "change_pct": -37,
               "direction": "falling",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 89,
+              "last_3_months": 90,
               "previous_3_months": 58,
-              "change_pct": 53,
+              "change_pct": 55,
               "direction": "rising",
               "precaution": ""
             },
@@ -208,9 +208,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 24,
+              "last_3_months": 25,
               "previous_3_months": 56,
-              "change_pct": -57,
+              "change_pct": -55,
               "direction": "falling",
               "precaution": ""
             },
@@ -223,18 +223,18 @@
               "precaution": ""
             },
             {
-              "name": "Email addresses",
-              "last_3_months": 15,
-              "previous_3_months": 10,
-              "change_pct": 50,
+              "name": "Source code & system data",
+              "last_3_months": 16,
+              "previous_3_months": 12,
+              "change_pct": 33,
               "direction": "rising",
               "precaution": ""
             },
             {
-              "name": "Source code & system data",
+              "name": "Email addresses",
               "last_3_months": 15,
-              "previous_3_months": 12,
-              "change_pct": 25,
+              "previous_3_months": 10,
+              "change_pct": 50,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1441,
+        "last_3_months": 1461,
         "previous_3_months": 1258,
-        "change_pct": 15
+        "change_pct": 16
       }
     },
     "bangladesh": {
