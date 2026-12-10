@@ -159,6 +159,10 @@ a{color:#cfe0ff;word-break:break-all}
 .dsh-full{grid-column:1/-1}
 .dsh-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
 .dsh-card h4{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:1rem}
+.dsh-bd{border:2px solid #ff4d6d;box-shadow:0 0 18px rgba(255,77,109,.28)}
+.dsh-bd h4::before{content:"Bangladesh";order:-1;background:#ff4d6d;color:#fff;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;letter-spacing:.02em}
+.dsh-pager{margin:8px 0}
+.dsh-pg-btn,.dsh-pg-nav{min-width:34px;padding:4px 8px}
 .dsh-sec-sel{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit;font-size:.85rem;max-width:100%}
 .dsh-box{position:relative;height:260px}
 .dsh-note{color:var(--muted);font-size:.85rem;margin:6px 0 0}

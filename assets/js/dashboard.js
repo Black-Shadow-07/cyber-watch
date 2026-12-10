@@ -5,6 +5,10 @@
 if (window.Chart) Chart.defaults.color = '#b4c3dc';
 const DSH_DAY_MS = 864e5;
 const DSH_WEEK_MS = 7 * 864e5;
+const DSH_NOTE_MS = 3 * 864e5;   // notifications: rolling last 3 days, measured from now
+const DSH_NOTE_PAGE = 10;        // notifications per page
+const DSH_BD_COLOR = '#ff4d6d';  // Bangladesh highlight colour (pie slice, country bar, card border)
+let dshNotePage = 1;
 const dsh = { pie: 'weekly', timeline: 'weekly', country: 'weekly', ind: 'weekly', status: 'monthly' };
 const dshCharts = {};
 let dshNotifyOpen = false;
@@ -283,7 +287,7 @@ function dshSection(key){
     const shown = total ? counts : DSH_COUNTRIES.map(() => 1);
     const labels = DSH_COUNTRIES.map((c, n) => `${c}: ${counts[n]}`);
     const note = total ? '' : 'No attack reported for these three countries in this period.';
-    return { title, body: dshCanvas('dshPie'), note, canvas: 'dshPie', cfg: { type: 'pie', data: { labels, datasets: [{ data: shown, backgroundColor: DSH_PIE_COLORS, borderColor: '#2a4068', borderWidth: 2 }] },
+    return { title, body: dshCanvas('dshPie'), note, canvas: 'dshPie', cfg: { type: 'pie', data: { labels, datasets: [{ data: shown, backgroundColor: DSH_COUNTRIES.map((c, n) => c === 'Bangladesh' ? DSH_BD_COLOR : DSH_PIE_COLORS[n]), borderColor: '#2a4068', borderWidth: 2 }] },
       options: { maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#eef3fb' } },
         tooltip: { callbacks: { label: ctx => total ? `${DSH_COUNTRIES[ctx.dataIndex]}: ${counts[ctx.dataIndex]} (${(counts[ctx.dataIndex] / total * 100).toFixed(1)}%)` : `${DSH_COUNTRIES[ctx.dataIndex]}: 0` } } } } } };
   }
@@ -309,7 +313,7 @@ function dshSection(key){
     const title = 'Attacks by country · ' + dshPeriodLabel(P, M);
     const note = 'All countries, highest first. Other sections show Bangladesh, India and Myanmar only.';
     if (!top.length) return { title, body: '<div class="dsh-empty">No attacks with a country in this period.</div>', note, canvas: null };
-    return { title, body: dshCanvas('dshCountry'), note, canvas: 'dshCountry', cfg: { type: 'bar', data: { labels: top.map(c => c[0]), datasets: [{ label: 'Attacks', data: top.map(c => c[1]), backgroundColor: top.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(false) } };
+    return { title, body: dshCanvas('dshCountry'), note, canvas: 'dshCountry', cfg: { type: 'bar', data: { labels: top.map(c => c[0]), datasets: [{ label: 'Attacks', data: top.map(c => c[1]), backgroundColor: top.map((c, n) => c[0] === 'Bangladesh' ? DSH_BD_COLOR : DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(false) } };
   }
   if (key === 'status'){
     const mode = (P !== 'live' && M === 'weekly') ? 'monthly' : M;
@@ -383,21 +387,56 @@ function dshDraw(key){
   if (s.canvas) dshCharts[key] = new Chart(document.getElementById(s.canvas), s.cfg);
 }
 
+// Notifications: all countries, rolling last 3 days, newest first, 10 per page.
+// Backfill items follow the "Include backfill items" switch. The Bangladesh list is fixed above the pager.
+function dshNoteItems(){
+  const from = Date.now() - DSH_NOTE_MS;
+  return all.filter(i => (dshBackfillOn || !i.backfill) && foundMs(i) >= from).sort((x, y) => foundMs(y) - foundMs(x));
+}
+function dshNotePager(pages){
+  if (pages <= 1) return '';
+  const block = Math.floor((dshNotePage - 1) / 5), from = block * 5 + 1, to = Math.min(pages, from + 4);
+  let b = `<button class="dsh-pg-nav" data-dir="-1" aria-label="Previous page"${dshNotePage <= 1 ? ' disabled' : ''}>&#8249;</button>`;
+  for (let i = from; i <= to; i++) b += `<button class="dsh-pg-btn${i === dshNotePage ? ' on' : ''}" data-p="${i}">${i}</button>`;
+  b += `<button class="dsh-pg-nav" data-dir="1" aria-label="Next page"${dshNotePage >= pages ? ' disabled' : ''}>&#8250;</button>`;
+  return `<div class="pager dsh-pager">${b}</div>`;
+}
+function dshNotifyBody(){
+  const items = dshNoteItems();
+  const pages = Math.max(1, Math.ceil(items.length / DSH_NOTE_PAGE));
+  dshNotePage = Math.min(Math.max(1, dshNotePage), pages);
+  const page = items.slice((dshNotePage - 1) * DSH_NOTE_PAGE, dshNotePage * DSH_NOTE_PAGE);
+  const bd = items.filter(bellIsBD).slice(0, 10);
+  const latest = page.length ? page.map(bellLine).join('') : '<div class="bn-empty">No news in the last 3 days.</div>';
+  const bdHtml = bd.length ? bd.map(bellLine).join('') : '<div class="bn-empty">Nothing recent about Bangladesh.</div>';
+  return `<h4>Latest (last 3 days) · ${items.length} total</h4><div id="dshNoteList">${latest}</div>${dshNotePager(pages)}` +
+    `<h4>Bangladesh</h4>${bdHtml}<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${bellNew().length}</b></span></div>`;
+}
+// Refreshes only the notification list (called after each data reload and on page clicks).
+function dshRefreshNotify(){
+  const el = document.getElementById('dshNotifyBody');
+  if (!el) return;
+  el.innerHTML = dshNotifyBody();
+  const badge = document.querySelector('#dshNotify .bell-badge');
+  const n = bellNew().length;
+  if (badge){ badge.textContent = n > 99 ? '99+' : n; badge.classList.toggle('hidden', !n); }
+}
+document.getElementById('reports').addEventListener('click', e => {
+  const nav = e.target.closest('.dsh-pg-nav'), pg = e.target.closest('.dsh-pg-btn');
+  if (!nav && !pg) return;
+  dshNotePage = nav ? dshNotePage + Number(nav.dataset.dir) : Number(pg.dataset.p);
+  dshRefreshNotify();
+  const list = document.getElementById('dshNotifyBody');
+  if (list) list.scrollTop = 0;
+});
+
 function renderDashboard(){
   predictBarOn('dashboard');
   rptText = '';
   const threeCountry = all.filter(i => DSH_COUNTRIES.includes(i.country));
   const desktop = window.matchMedia('(min-width:621px)').matches;
 
-  // Notifications: all countries, last 7 days, same colours and layout as the site bell
-  const unreadSet = new Set(bellNew());
-  const unread = unreadSet.size;
-  const weekAgo = Date.now() - DSH_WEEK_MS;
-  const feed = all.filter(i => foundMs(i) >= weekAgo).sort((x, y) => foundMs(y) - foundMs(x));
-  const bdFeed = feed.filter(bellIsBD);
-  const feedHtml = feed.length ? feed.slice(0, 100).map(bellLine).join('') + (feed.length > 100 ? `<div class="bn-empty">Showing the latest 100 of ${feed.length}.</div>` : '') : '<div class="bn-empty">No news in the last 7 days.</div>';
-  const bdHtml = bdFeed.length ? bdFeed.slice(0, 10).map(bellLine).join('') : '<div class="bn-empty">Nothing recent about Bangladesh.</div>';
-  const notifyBody = `<h4>Latest (last 7 days)</h4>${feedHtml}<h4>Bangladesh</h4>${bdHtml}<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${unread}</b></span></div>`;
+  const unread = bellNew().length;
 
   const scrollY = window.scrollY;
   Object.keys(dshCharts).forEach(k => { dshCharts[k].destroy(); delete dshCharts[k]; });
@@ -408,13 +447,13 @@ ${bdAlertHtml()}
 ${dshThreatHtml(threeCountry)}
 ${dshPickerHtml()}
 <div class="dsh-grid">
-  <section class="dsh-card" id="dsh-pie"></section>
+  <section class="dsh-card dsh-bd" id="dsh-pie"></section>
   <details class="dsh-card dsh-notify" id="dshNotify" ${(desktop || dshNotifyOpen) ? 'open' : ''}>
-    <summary><span class="sum-title">Notifications · last 7 days</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
-    <div class="dsh-list">${notifyBody}</div>
+    <summary><span class="sum-title">Notifications · last 3 days</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
+    <div class="dsh-list" id="dshNotifyBody">${dshNotifyBody()}</div>
   </details>
   <section class="dsh-card dsh-full" id="dsh-timeline"></section>
-  <section class="dsh-card dsh-full" id="dsh-country"></section>
+  <section class="dsh-card dsh-full dsh-bd" id="dsh-country"></section>
   <section class="dsh-card dsh-full" id="dsh-ind"></section>
   <section class="dsh-card dsh-full" id="dsh-status"></section>
 </div>
@@ -456,7 +495,7 @@ document.getElementById('reports').addEventListener('change', async e => {
     dshDraw(key);
     return;
   }
-  if (t.id === 'dshBackfill'){ dshBackfillOn = t.checked; dshDrawAll(); return; }
+  if (t.id === 'dshBackfill'){ dshBackfillOn = t.checked; dshDrawAll(); dshRefreshNotify(); return; }
   if (t.id !== 'dshPeriod') return;
   const ym = t.value;
   dshPeriod = ym;

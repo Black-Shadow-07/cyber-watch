@@ -94,6 +94,7 @@ function renderBellPanel(){
 setInterval(async () => {
   try { await load(); } catch (e) { return; }
   updateBell();
+  if (typeof dshRefreshNotify === 'function') dshRefreshNotify();
   const panel = document.getElementById('bellPanel');
   if (!panel.classList.contains('hidden')) {
     panel.innerHTML = renderBellPanel();   // shows the new items
