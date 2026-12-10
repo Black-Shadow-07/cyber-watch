@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-11T01:01:00+06:00",
+  "generated_at": "2026-12-11T02:23:19+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 4867
+    "reports": 4890
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 4867,
-      "events": 4867,
+      "reports": 4890,
+      "events": 4890,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        605
+        628
       ],
       "status": "ok",
       "trends": [
@@ -46,33 +46,33 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 658,
+              "last_3_months": 671,
               "previous_3_months": 484,
-              "change_pct": 36,
+              "change_pct": 39,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 182,
+              "last_3_months": 185,
               "previous_3_months": 132,
-              "change_pct": 38,
+              "change_pct": 40,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 159,
+              "last_3_months": 160,
               "previous_3_months": 72,
-              "change_pct": 121,
+              "change_pct": 122,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 157,
+              "last_3_months": 159,
               "previous_3_months": 188,
-              "change_pct": -16,
+              "change_pct": -15,
               "direction": "steady",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 395,
+              "last_3_months": 399,
               "previous_3_months": 225,
-              "change_pct": 76,
+              "change_pct": 77,
               "direction": "rising",
               "precaution": ""
             },
@@ -155,9 +155,9 @@
             },
             {
               "name": "Industry / manufacturing",
-              "last_3_months": 34,
+              "last_3_months": 35,
               "previous_3_months": 26,
-              "change_pct": 31,
+              "change_pct": 35,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 99,
+              "last_3_months": 101,
               "previous_3_months": 58,
-              "change_pct": 71,
+              "change_pct": 74,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1599,
+        "last_3_months": 1622,
         "previous_3_months": 1258,
-        "change_pct": 27
+        "change_pct": 29
       }
     },
     "bangladesh": {
