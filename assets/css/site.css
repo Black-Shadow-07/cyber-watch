@@ -262,8 +262,8 @@ a{color:#cfe0ff;word-break:break-all}
 .pr-badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;padding:3px 10px;border-radius:999px;border:1px solid var(--c,var(--accent));background:var(--card)}
 .pr-word{font-weight:700}
 .pr-pct{font-weight:600;color:#7bd4ff}
-.pr-dir-rising .pr-word{color:#7dff9a}
-.pr-dir-falling .pr-word{color:#ff7b7b}
+.pr-dir-rising .pr-word{color:#ff7b7b}
+.pr-dir-falling .pr-word{color:#7dff9a}
 .pr-dir-steady .pr-word{color:#ffd166}
 .pr-dir-rising{animation:pr-rise 1.8s ease-in-out infinite;box-shadow:0 0 0 0 rgba(125,255,154,.35)}
 .pr-dir-falling{animation:pr-fall 1.8s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,123,123,.35)}
