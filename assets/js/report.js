@@ -74,7 +74,9 @@ function renderWarnings(){
   const list = [...advisories.filter(a => a.bangladesh), ...advisories.filter(a => !a.bangladesh)].filter(test);
   const size = pageSize();
   const page = pageSlice(list, size);
-  const chips = WARN_FILTERS.map(([k, label, f]) => `<button class="wf${k === warnFilter ? ' on' : ''}" data-wf="${k}">${label} (${advisories.filter(f).length})</button>`).join('');
+  // Each chip: its name and its count take different colours, and no neighbour shares one.
+  const WF_PAL = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a', '#ff9fcf', '#8fb8ff'];
+  const chips = WARN_FILTERS.map(([k, label, f], i) => `<button class="wf${k === warnFilter ? ' on' : ''}" data-wf="${k}"><span style="color:${WF_PAL[(2 * i) % 10]}">${label}</span> (<span style="color:${WF_PAL[(2 * i + 1) % 10]}">${advisories.filter(f).length}</span>)</button>`).join('');
   rptText = ['*Cyber Watch — Warnings*', ...list.map(a => `- ${a.date} | ${a.issuer} | ${a.title}${a.source ? ' | ' + a.source : ''}`)].join('\n');
   document.getElementById('reports').innerHTML = `
 <section class="report rpt" id="rptBox">
