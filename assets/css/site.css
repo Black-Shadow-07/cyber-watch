@@ -60,7 +60,8 @@ header p{margin:4px 0 0;color:#dce8f8}
 .dsh-ctrl label{display:flex;gap:6px;align-items:center}
 .dsh-ctrl select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;font-weight:700}
 .dsh-ctrl input{accent-color:var(--accent);width:16px;height:16px}
-#dshPeriod{border-color:#ff6b6b;box-shadow:0 0 0 1px rgba(255,107,107,.55),0 0 12px -2px rgba(255,107,107,.5)}
+#dshPeriod{border:1px solid rgba(127,209,255,.7);box-shadow:0 0 8px -3px rgba(127,209,255,.45)}
+.dsh-ctrl > label:first-child b{color:#7fd1ff}
 .st-wrap{display:grid;grid-template-columns:minmax(220px,1fr) 1fr;gap:16px;align-items:center}
 .st-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .st-tile{border:2px solid;border-radius:10px;padding:12px;background:#243b5f;display:flex;flex-direction:column;gap:4px}
