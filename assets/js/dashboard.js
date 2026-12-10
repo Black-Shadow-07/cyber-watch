@@ -388,7 +388,7 @@ function dshSection(key){
     if (!top.length && !hiddenCountry) return { title, body: '<div class="dsh-empty">No attacks in this period.</div>', note, canvas: null };
     const labels = top.map(c => c[0]), data = top.map(c => c[1]);
     const colours = top.map((c, n) => c[0] === 'Bangladesh' ? DSH_BD_COLOR : DSH_COLORS[n % DSH_COLORS.length]);
-    if (hiddenCountry){ labels.push('Hidden'); data.push(hiddenCountry); colours.push('#7384E7'); }
+    if (hiddenCountry){ labels.push(['Others', 'Country']); data.push(hiddenCountry); colours.push('#7384E7'); }
     return { title, body: dshCanvas('dshCountry'), note, canvas: 'dshCountry', cfg: { type: 'bar', data: { labels, datasets: [{ label: 'Attacks', data, backgroundColor: colours }] }, options: dshBarOptions(false) } };
   }
   if (key === 'attackers'){
@@ -522,7 +522,7 @@ function dshNotifyBody(){
   const bd = items.filter(bellIsBD).slice(0, 10);
   const latest = page.length ? page.map(bellLine).join('') : '<div class="bn-empty">No news in the last ${numSpan(3, 2)} days.</div>';
   const bdHtml = bd.length ? bd.map(bellLine).join('') : '<div class="bn-empty">Nothing recent about Bangladesh.</div>';
-  return `<h4>Latest (last ${numSpan(3, 3)} days) · ${items.length} total</h4><div id="dshNoteList">${latest}</div>${dshNotePager(pages)}` +
+  return `<h4><span>Latest (last ${numSpan(3, 3)} days) · ${items.length} total</span></h4><div id="dshNoteList">${latest}</div>${dshNotePager(pages)}` +
     `<h4>Bangladesh</h4>${bdHtml}<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${bellNew().length}</b></span></div>`;
 }
 // Refreshes only the notification list (called after each data reload and on page clicks).
