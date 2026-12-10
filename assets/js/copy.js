@@ -40,7 +40,8 @@ function openFmtMenu(list, title){
   if (n <= IMG_MAX) btns.push(['image','Image'], ['share','Share']);
   const opts = document.getElementById('fmtOpts');
   opts.innerHTML = btns.map(([k, l]) => `<button class="fmt-btn" data-fmt="${k}">${l}</button>`).join('');
-  opts.querySelectorAll('.fmt-btn').forEach(b => b.addEventListener('click', () => runFmt(b.dataset.fmt, list, b)));
+  const meta = {title: 'Cyber Watch — ' + title, sub: '', count: n};
+  opts.querySelectorAll('.fmt-btn').forEach(b => b.addEventListener('click', () => runFmt(b.dataset.fmt, list, b, meta)));
   document.getElementById('fmtMenu').classList.remove('hidden');
   document.getElementById('fmtBack').classList.remove('hidden');
 }
@@ -58,7 +59,8 @@ function downloadBlob(blob, name){
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-async function runFmt(kind, list, btn){
+async function runFmt(kind, list, btn, meta){
+  meta = meta || {title: 'Cyber Watch — News', sub: '', count: list.length};
   const label = btn.textContent;
   btn.disabled = true; btn.textContent = 'Working…';
   const base = 'cyber-watch-' + new Date().toISOString().slice(0, 10);
@@ -66,9 +68,9 @@ async function runFmt(kind, list, btn){
     if (kind === 'text'){
       await navigator.clipboard.writeText(list.map(textOf).join(TEXT_SEP));
     } else if (kind === 'pdf'){
-      downloadBlob(buildPdf(list), base + '.pdf');
+      downloadBlob(buildPdf(list, meta), base + '.pdf');
     } else if (kind === 'doc'){
-      downloadBlob(buildDoc(list), base + '.doc');
+      downloadBlob(buildDoc(list, meta), base + '.doc');
     } else if (kind === 'image'){
       const png = await buildCombinedPng(list);
       try { await navigator.clipboard.write([new ClipboardItem({'image/png': png})]); }
@@ -119,40 +121,71 @@ async function buildCombinedPng(list){
   }
 }
 
+// Header and footer shared by every PDF and Word file.
+const FOOT_LINES = ['For Internal Use Only. Unauthorized use or disclosure is prohibited.', 'All rights reserved. © 2026 ACG.'];
+function stampNow(){
+  return new Date().toLocaleString('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) + ' (Dhaka)';
+}
+function metaSub(meta){
+  return [meta.sub, `${meta.count} news`, 'Generated ' + stampNow()].filter(Boolean).join('  ·  ');
+}
+
 // Word file: HTML saved with the .doc extension opens in Word and stays editable.
-function buildDoc(list){
+// Header and footer use Word's own header and footer parts; each news item is followed by three blank lines and a rule.
+function buildDoc(list, meta){
+  const F = 'font-family:Arial;';
+  const head = `<div style="mso-element:header" id="h1"><p style="${F}font-size:13pt;font-weight:bold;margin:0">${esc(meta.title)}</p><p style="${F}font-size:8pt;color:#666666;margin:0">${esc(metaSub(meta))}</p></div>`;
+  const foot = `<div style="mso-element:footer" id="f1">${FOOT_LINES.map(l => `<p style="${F}font-size:8pt;color:#666666;margin:0;text-align:center">${esc(l)}</p>`).join('')}<p style="${F}font-size:8pt;color:#666666;margin:0;text-align:center">Page <span style="mso-field-code:' PAGE '">1</span></p></div>`;
+  const SPACE = `<p style="${F}font-size:10pt;margin:0">&nbsp;</p>`;
   const body = list.map((i, idx) => {
     const rows = textOf(i).replace(/\*/g, '').split('\n')
-      .map(l => `<p style="margin:0 0 4pt;font-family:Arial;font-size:10pt">${esc(l)}</p>`).join('');
-    const sep = idx < list.length - 1 ? '<p style="margin:24pt 0;border-top:1pt solid #5b7fb8"></p>' : '';
+      .map(l => `<p style="margin:0 0 4pt;${F}font-size:10pt">${esc(l)}</p>`).join('');
+    const sep = idx < list.length - 1
+      ? SPACE + SPACE + '<p style="border-top:1pt solid #5b7fb8;margin:0;font-size:2pt">&nbsp;</p>' + SPACE + SPACE
+      : '';
     return rows + sep;
   }).join('');
-  const html = '<html><head><meta charset="utf-8"><title>Cyber Watch</title></head><body>' + body + '</body></html>';
+  const html = '<html><head><meta charset="utf-8"><title>Cyber Watch</title></head><body>' + head + foot + body + '</body></html>';
   return new Blob(['\ufeff', html], {type:'application/msword'});
 }
 
 // PDF: cards one under another with a gap; a new page starts when the next line does not fit.
-function buildPdf(list){
+// Every page gets the same header (title, period, count, time) and footer (notice, page number).
+function buildPdf(list, meta){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({unit:'pt', format:'a4'});
   const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
-  const M = 40, LH = 14, GAP = 32;
-  let y = M;
+  const M = 40, LH = 14, GAP = 32, TOP = 92, BOTTOM = 84;
+  let y = TOP;
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(20, 30, 50);
   list.forEach((i, idx) => {
     textOf(i).replace(/\*/g, '').split('\n').forEach(l => {
       doc.splitTextToSize(l || ' ', W - M * 2).forEach(part => {
-        if (y > H - M) { doc.addPage(); y = M; }
+        if (y > H - BOTTOM) { doc.addPage(); y = TOP; }
         doc.text(part, M, y); y += LH;
       });
     });
     if (idx < list.length - 1){
       y += 8;
-      if (y > H - M) { doc.addPage(); y = M; }
+      if (y > H - BOTTOM) { doc.addPage(); y = TOP; }
       doc.setDrawColor(91, 127, 184); doc.setLineWidth(0.8);
       doc.line(M, y, W - M, y);
       y += GAP;
     }
   });
+  const total = doc.getNumberOfPages();
+  for (let p = 1; p <= total; p++){
+    doc.setPage(p);
+    doc.setTextColor(20, 30, 50); doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
+    doc.text(meta.title, M, 40);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(102, 102, 102);
+    doc.text(metaSub(meta), M, 54);
+    doc.setDrawColor(91, 127, 184); doc.setLineWidth(0.8);
+    doc.line(M, 62, W - M, 62);
+    doc.line(M, H - 64, W - M, H - 64);
+    doc.text(FOOT_LINES[0], W / 2, H - 50, {align:'center'});
+    doc.text(FOOT_LINES[1], W / 2, H - 40, {align:'center'});
+    doc.text(`Page ${p} of ${total}`, W - M, H - 28, {align:'right'});
+  }
   return doc.output('blob');
 }

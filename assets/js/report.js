@@ -5,7 +5,8 @@
 let reportMode = 'daily';    // Report: daily | weekly | monthly
 let predictMode = 'dashboard'; // Predictive Analysis: dashboard | analysis | warnings (Dashboard opens first)
 let rptText = '';            // plain text of the report currently on screen
-let rptItems = [];           // cards of the report block on screen (its Text, PDF, DOC, Image, Share buttons use them)
+let rptItems = [];
+let rptMeta = {};            // header details of that report (title, period, count) for its PDF and Word files           // cards of the report block on screen (its Text, PDF, DOC, Image, Share buttons use them)
 
 function kindOf(i){
   const t = ((i.title || '') + ' ' + (i.impact || '') + ' ' + (i.impact_key || '')).toLowerCase();
@@ -141,6 +142,7 @@ function renderReport(){
   // Below the summary: the report itself, with the same share buttons as the card menu.
   // Image and Share appear only when the period holds up to 10 incidents (IMG_MAX in copy.js).
   rptItems = items;
+  rptMeta = {title: `${title.replace(' Summary', '')} Report`, sub: period, count: items.length};
   const acts = [['text', 'Text'], ['pdf', 'PDF'], ['doc', 'DOC']];
   if (items.length && items.length <= IMG_MAX) acts.push(['image', 'Image'], ['share', 'Share']);
   document.getElementById('reports').innerHTML = `
@@ -158,5 +160,5 @@ ${items.length ? `<div class="foot card-foot rpt-actions">${acts.map(([k, l]) =>
 document.getElementById('reports').addEventListener('click', e => {
   const b = e.target.closest('.rpt-act');
   if (!b) return;
-  runFmt(b.dataset.fmt, rptItems, b);
+  runFmt(b.dataset.fmt, rptItems, b, rptMeta);
 });
