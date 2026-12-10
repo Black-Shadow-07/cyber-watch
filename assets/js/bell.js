@@ -95,6 +95,11 @@ setInterval(async () => {
   try { await load(); } catch (e) { return; }
   updateBell();
   if (typeof dshRefreshNotify === 'function') dshRefreshNotify();
+  // On the Dashboard, redraw everything so the dates (end of today) and the counts move on by themselves.
+  // Each section keeps its own choice. Skipped while a dropdown is open, so it does not close under the reader.
+  if (typeof view !== 'undefined' && view === 'predict' && predictMode === 'dashboard' && document.activeElement?.tagName !== 'SELECT'){
+    renderDashboard();
+  }
   const panel = document.getElementById('bellPanel');
   if (!panel.classList.contains('hidden')) {
     panel.innerHTML = renderBellPanel();   // shows the new items
