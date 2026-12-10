@@ -13,6 +13,9 @@ const GOV_TARGET = /ministry|department|army|navy|air force|armed forces|defen[c
 
 const DSH_COUNTRIES = ['Bangladesh', 'India', 'Myanmar'];
 
+// Attacker values that are countries. Any other named attacker or group is shown as an organisation or group.
+const DSH_ATTACKER_COUNTRIES = ['China', 'Russia', 'Iran', 'North Korea', 'South Korea', 'Ukraine', 'Belarus', 'Pakistan', 'India', 'Bangladesh', 'Myanmar', 'United States', 'US', 'UK', 'Israel', 'Vietnam', 'Turkey', 'Nigeria', 'Brazil', 'Romania', 'Indonesia', 'Saudi Arabia', 'Syria', 'Egypt', 'Germany', 'France', 'Japan', 'Australia', 'Canada', 'Netherlands', 'Poland', 'Singapore', 'Taiwan', 'Thailand', 'Malaysia', 'Philippines', 'Sri Lanka', 'Nepal', 'Kenya', 'Ghana', 'Iraq', 'Yemen', 'Cambodia', 'Hong Kong'];
+
 const DSH_PIE_COLORS = ['#9ee6a0', '#7fd1ff', '#ffc857'];  // Bangladesh, India, Myanmar
 const DSH_COLORS = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a'];
 

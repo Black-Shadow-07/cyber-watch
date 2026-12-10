@@ -344,10 +344,34 @@ function dshSection(key){
   if (key === 'country'){
     const items = base.filter(i => (i.country || '').trim() && dshWithin(i, P, M));
     const top = dshTally(items.map(i => i.country)).slice(0, 10);
-    const title = 'Attacks by country · ' + dshPeriodLabel(P, M);
-    const note = 'All countries, highest first. Other sections show Bangladesh, India and Myanmar only.';
+    const title = 'Attacked countries · ' + dshPeriodLabel(P, M);
+    const note = 'Countries where the attacks hit (the victims), all countries, highest first. Other sections show Bangladesh, India and Myanmar only.';
     if (!top.length) return { title, body: '<div class="dsh-empty">No attacks with a country in this period.</div>', note, canvas: null };
     return { title, body: dshCanvas('dshCountry'), note, canvas: 'dshCountry', cfg: { type: 'bar', data: { labels: top.map(c => c[0]), datasets: [{ label: 'Attacks', data: top.map(c => c[1]), backgroundColor: top.map((c, n) => c[0] === 'Bangladesh' ? DSH_BD_COLOR : DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(false) } };
+  }
+  if (key === 'attackers'){
+    // Who is named as the attacker (claimed by the news): a country, or an organisation or hacker group.
+    const items = base.filter(i => dshWithin(i, P, M));
+    const cty = {}, org = {};
+    let ctyItems = 0, orgItems = 0, unnamed = 0;
+    items.forEach(i => {
+      const a = (i.attacker || '').trim(), g = (i.group || '').trim();
+      if (a && DSH_ATTACKER_COUNTRIES.includes(a)){ cty[a] = (cty[a] || 0) + 1; ctyItems++; return; }
+      const name = a || g;
+      if (name){ org[name] = (org[name] || 0) + 1; orgItems++; return; }
+      unnamed++;
+    });
+    const named = ctyItems + orgItems;
+    const title = 'Attackers (claimed): countries and organisations · ' + dshPeriodLabel(P, M);
+    const note = `News that names an attacker: <span class="dc-num">${named}</span> of <span class="dc-num">${items.length}</span> items (countries <span class="dc-num">${ctyItems}</span>, organisations or groups <span class="dc-num">${orgItems}</span>, not named <span class="dc-num">${unnamed}</span>). Claimed by the news, not verified. Only the named part is shown.`;
+    if (!named) return { title, body: '<div class="dsh-empty">No attacker named in this period.</div>', note, canvas: null };
+    const rows = [
+      ...Object.entries(cty).map(([n, c]) => ['Country: ' + n, c, '#7fd1ff']),
+      ...Object.entries(org).map(([n, c]) => ['Organisation or group: ' + n, c, '#ffc857'])
+    ].sort((x, y) => y[1] - x[1]).slice(0, 12);
+    const opts = dshBarOptions(false);
+    opts.indexAxis = 'y';
+    return { title, body: dshCanvas('dshAttackers'), note, canvas: 'dshAttackers', cfg: { type: 'bar', data: { labels: rows.map(r => r[0]), datasets: [{ label: 'Items', data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[2]) }] }, options: opts } };
   }
   if (key === 'status'){
     const mode = (P !== 'live' && M === 'weekly') ? 'monthly' : M;
@@ -489,10 +513,11 @@ ${dshPickerHtml()}
   <section class="dsh-card dsh-full" id="dsh-timeline"></section>
   <section class="dsh-card dsh-full dsh-bd" id="dsh-country"></section>
   <section class="dsh-card dsh-full" id="dsh-ind"></section>
+  <section class="dsh-card dsh-full" id="dsh-attackers"></section>
   <section class="dsh-card dsh-full" id="dsh-status"></section>
 </div>
 </section>`;
-  ['pie', 'timeline', 'country', 'ind', 'status'].forEach(dshDraw);
+  ['pie', 'timeline', 'country', 'ind', 'attackers', 'status'].forEach(dshDraw);
   // Yearly status and the 12-month timeline use the small archive index; redraw them once it has arrived.
   dshLoadIndex().then(() => { dshDraw('status'); dshDraw('timeline'); });
   window.scrollTo(0, scrollY);
@@ -508,7 +533,7 @@ function dshPickerHtml(){
   return `<div class="dsh-ctrl"><label>Period <select id="dshPeriod">${opts.join('')}</select></label>` +
     `<label><input type="checkbox" id="dshBackfill"${dshBackfillOn ? ' checked' : ''}> Include backfill items</label></div>`;
 }
-function dshDrawAll(){ ['pie', 'timeline', 'country', 'ind', 'status'].forEach(dshDraw); }
+function dshDrawAll(){ ['pie', 'timeline', 'country', 'ind', 'attackers', 'status'].forEach(dshDraw); }
 
 function predictBarOn(mode){
   document.querySelectorAll('#predictBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
