@@ -355,7 +355,7 @@ function dshSection(key){
     if (!top.length && !hiddenCountry) return { title, body: '<div class="dsh-empty">No attacks in this period.</div>', note, canvas: null };
     const labels = top.map(c => c[0]), data = top.map(c => c[1]);
     const colours = top.map((c, n) => c[0] === 'Bangladesh' ? DSH_BD_COLOR : DSH_COLORS[n % DSH_COLORS.length]);
-    if (hiddenCountry){ labels.push('Hidden'); data.push(hiddenCountry); colours.push('#e6edf7'); }
+    if (hiddenCountry){ labels.push('Hidden'); data.push(hiddenCountry); colours.push('#7384E7'); }
     return { title, body: dshCanvas('dshCountry'), note, canvas: 'dshCountry', cfg: { type: 'bar', data: { labels, datasets: [{ label: 'Attacks', data, backgroundColor: colours }] }, options: dshBarOptions(false) } };
   }
   if (key === 'attackers'){
