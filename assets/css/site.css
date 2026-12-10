@@ -164,6 +164,11 @@ a{color:#cfe0ff;word-break:break-all}
 .dsh-pager{margin:8px 0}
 .dsh-pg-btn,.dsh-pg-nav{min-width:34px;padding:4px 8px}
 .dsh-sec-sel{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit;font-size:.85rem;max-width:100%}
+.dsh-sec-ctrl{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:100%}
+.dsh-seg{display:inline-flex;gap:6px}
+.dsh-seg[hidden]{display:none}
+.dsh-sec-btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.dsh-sec-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .dsh-box{position:relative;height:260px}
 .dsh-note{color:var(--muted);font-size:.85rem;margin:6px 0 0}
 .dsh-empty{color:var(--muted);text-align:center;padding:60px 0}

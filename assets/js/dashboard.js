@@ -153,14 +153,12 @@ function dshBarOptions(horizontal){
 }
 const dshSec = {};         // each section's own choice: 'auto' (follows the top period) or a value of dshSecSel
 const dshSecLoading = {};  // true while one section loads its archive months
-// The period one section shows: its own choice, or the top period when it is 'auto'.
+// The period one section shows: 'week' (default, this week), 'month' (this month), or a past month 'YYYY-MM'.
 function dshEffective(key){
-  const v = dshSec[key] || 'auto';
-  if (v === 'auto') return { p: dshPeriod, m: dsh[key] };
-  if (v === 'live-weekly') return { p: 'live', m: 'weekly' };
-  if (v === 'live-monthly') return { p: 'live', m: 'monthly' };
-  if (isYear(v)) return { p: v, m: 'yearly' };
-  return { p: v, m: dsh[key] };
+  const v = dshSec[key] || 'week';
+  if (v === 'week') return { p: 'live', m: 'weekly' };
+  if (v === 'month') return { p: 'live', m: 'monthly' };
+  return { p: v, m: 'weekly' };
 }
 // Loads the archive months one period needs: one month, or every month of a year that has news.
 async function dshEnsure(p){
@@ -169,18 +167,20 @@ async function dshEnsure(p){
   const months = isMonth(p) ? [p] : Object.keys(archiveIndex).filter(k => k.startsWith(p + '-'));
   await Promise.all(months.map(dshLoadMonth));
 }
-// Period picker shown in each section's title.
+// Each section's own controls: This week and This month together (hidden while a past month is shown),
+// and a past-month dropdown below them. The first dropdown option brings This week back.
 function dshSecSel(key){
-  const cur = dshSec[key] || 'auto';
+  const cur = dshSec[key] || 'week';
   const today = dhakaYMD(Date.now()), year = today.slice(0, 4), curM = Number(today.slice(5, 7));
+  const btn = (v, l) => `<button type="button" class="dsh-sec-btn${cur === v ? ' on' : ''}" data-sec="${key}" data-v="${v}">${l}</button>`;
   const opt = (v, l) => `<option value="${v}"${cur === v ? ' selected' : ''}>${l}</option>`;
-  let o = opt('auto', 'Same as top') + opt('live-weekly', 'This week') + opt('live-monthly', 'This month');
-  for (let m = 1; m <= curM; m++){
+  let o = opt('week', 'This week (current)');
+  for (let m = 1; m < curM; m++){
     const ym = `${year}-${String(m).padStart(2, '0')}`;
     o += opt(ym, dshMonthName(ym));
   }
-  o += opt(year, `${year} (whole year)`);
-  return `<select class="dsh-sec-sel" data-sec="${key}" aria-label="Period">${o}</select>`;
+  return `<span class="dsh-sec-ctrl"><span class="dsh-seg"${isMonth(cur) ? ' hidden' : ''}>${btn('week', 'This week')}${btn('month', 'This month')}</span>` +
+    `<select class="dsh-sec-sel" data-sec="${key}" aria-label="Pick a past month">${o}</select></span>`;
 }
 function dshCanvas(id){ return `<div class="dsh-box"><canvas id="${id}"></canvas></div>`; }
 function dshTop(pairs){ return pairs.length ? pairs[0][0] : 'None'; }
@@ -330,8 +330,13 @@ function dshSection(key){
     const b = dshBuckets(P, M);
     // All countries. Months older than the live 90 days come from the archive, so the 12-month view uses the year pool.
     const counts = byMonth ? b.map(x => dshMonthCount(x.key)) : b.map(x => base.filter(x.test).length);
-    const tl = P === 'live' ? (byMonth ? 'last 12 months' : 'last 8 weeks') : (byMonth ? P.slice(0, 4) + ' by month' : dshMonthName(P) + ' by week');
-    const title = 'Attack timeline · all countries · <span class="dc-month">' + tl + '</span>';
+    // Date range shown on the title: 8 weeks or 12 months up to today, or the chosen past month.
+    const nowMs = Date.now();
+    let range;
+    if (P !== 'live') range = dshPeriodLabel(P, 'weekly');
+    else if (byMonth){ const [yy, mm] = monthKey(nowMs).split('-').map(Number); range = dshRangeLabel(new Date(Date.UTC(yy, mm - 12, 1)).toISOString().slice(0, 10), dhakaYMD(nowMs)); }
+    else range = dshRangeLabel(weekKey(nowMs - 7 * 7 * DSH_DAY_MS), dhakaYMD(nowMs));
+    const title = 'Attack timeline · all countries · ' + range;
     if (!counts.some(Boolean)) return { title, body: '<div class="dsh-empty">No attacks in this range.</div>', canvas: null };
     // Each month (or week) has its own colour, on the bar and on its name below the bar.
     const colours = counts.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]);
@@ -343,11 +348,15 @@ function dshSection(key){
   }
   if (key === 'country'){
     const items = base.filter(i => (i.country || '').trim() && dshWithin(i, P, M));
+    const hiddenCountry = base.filter(i => !(i.country || '').trim() && dshWithin(i, P, M)).length;
     const top = dshTally(items.map(i => i.country)).slice(0, 10);
     const title = 'Attacked countries · ' + dshPeriodLabel(P, M);
-    const note = 'Countries where the attacks hit (the victims), all countries, highest first. Other sections show Bangladesh, India and Myanmar only.';
-    if (!top.length) return { title, body: '<div class="dsh-empty">No attacks with a country in this period.</div>', note, canvas: null };
-    return { title, body: dshCanvas('dshCountry'), note, canvas: 'dshCountry', cfg: { type: 'bar', data: { labels: top.map(c => c[0]), datasets: [{ label: 'Attacks', data: top.map(c => c[1]), backgroundColor: top.map((c, n) => c[0] === 'Bangladesh' ? DSH_BD_COLOR : DSH_COLORS[n % DSH_COLORS.length]) }] }, options: dshBarOptions(false) } };
+    const note = `Countries where the attacks hit (the victims), all countries, highest first. Hidden, meaning the news does not state the country: <span class="dc-num">${hiddenCountry}</span>. Other sections show Bangladesh, India and Myanmar only.`;
+    if (!top.length && !hiddenCountry) return { title, body: '<div class="dsh-empty">No attacks in this period.</div>', note, canvas: null };
+    const labels = top.map(c => c[0]), data = top.map(c => c[1]);
+    const colours = top.map((c, n) => c[0] === 'Bangladesh' ? DSH_BD_COLOR : DSH_COLORS[n % DSH_COLORS.length]);
+    if (hiddenCountry){ labels.push('Hidden (country not stated)'); data.push(hiddenCountry); colours.push('#7f8ca3'); }
+    return { title, body: dshCanvas('dshCountry'), note, canvas: 'dshCountry', cfg: { type: 'bar', data: { labels, datasets: [{ label: 'Attacks', data, backgroundColor: colours }] }, options: dshBarOptions(false) } };
   }
   if (key === 'attackers'){
     // Who is named as the attacker (claimed by the news): a country, or an organisation or hacker group.
@@ -415,11 +424,11 @@ function dshSection(key){
     if (!s){ unclassified++; return; }
     bySeg[s.sub] = bySeg[s.sub] || { main: s.main, total: 0, names: {} };
     bySeg[s.sub].total++;
-    const n = cleanTarget(i.target) || orgFromTitle(i.title) || '(name not stated)';
+    const n = cleanTarget(i.target) || orgFromTitle(i.title) || 'Hidden';
     bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
   });
   const segs = Object.entries(bySeg).sort((x, y) => y[1].total - x[1].total).slice(0, 16);
-  const note = `Sector and organisation come from the named target and words in the headline, so this is an estimate. Attacks with no sector named: <span class="dc-num">${unclassified}</span>. The other sections show Bangladesh, India and Myanmar only.`;
+  const note = `Sector and organisation come from the named target and words in the headline, so this is an estimate. Hidden, meaning no sector can be named from the news: <span class="dc-num">${unclassified}</span>. The other sections show Bangladesh, India and Myanmar only.`;
   if (!segs.length) return { title, body: '<div class="dsh-empty">No classified sector attacks in this period.</div>', note, canvas: null };
   // Bar length is relative to the largest count shown, so it always fills the row for the top segment.
   const max = segs[0][1].total;
@@ -541,6 +550,13 @@ function predictBarOn(mode){
   document.querySelectorAll('#predictBar .rpt-sub').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
 }
 
+// This week / This month buttons: change only their own section (no archive needed).
+document.getElementById('reports').addEventListener('click', e => {
+  const b = e.target.closest('.dsh-sec-btn');
+  if (!b) return;
+  dshSec[b.dataset.sec] = b.dataset.v;
+  dshDraw(b.dataset.sec);
+});
 // Each section has its own period; changing it redraws only that section, and loads only its months.
 document.getElementById('reports').addEventListener('change', async e => {
   const t = e.target;
@@ -560,6 +576,8 @@ document.getElementById('reports').addEventListener('change', async e => {
   if (t.id !== 'dshPeriod') return;
   const ym = t.value;
   dshPeriod = ym;
+  // The top period sets every section at once; each section can then be changed on its own.
+  ['pie', 'timeline', 'country', 'ind', 'attackers', 'status'].forEach(k => { dshSec[k] = isMonth(ym) ? ym : 'week'; });
   if (ym === 'live'){ dshLoading = false; dshDrawAll(); return; }
   dshLoading = true;
   dshDrawAll();
