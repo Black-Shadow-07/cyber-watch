@@ -93,7 +93,11 @@ def add_link(card, link, name=""):
     if lid in ids:
         return False
     ids.add(lid)
-    set_sources(card, card_links(card) + [link], ids, {link: name} if name else None)
+    links = card_links(card) + [link]
+    # The publisher's own link goes first, ahead of a Google News link, so the card opens on the original report.
+    if "news.google.com" not in link and links[0] and "news.google.com" in links[0]:
+        links = [link] + [l for l in links if l != link]
+    set_sources(card, links, ids, {link: name} if name else None)
     return True
 
 

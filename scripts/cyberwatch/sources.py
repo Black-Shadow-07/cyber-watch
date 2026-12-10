@@ -117,6 +117,7 @@ def parse_items(xml_bytes):
             "link": (item.findtext("link") or "").strip(),
             "summary": clean(item.findtext("description")),
             "pub": (item.findtext("pubDate") or "").strip(),
+            "body": next((clean(c.text) for c in item if c.tag.endswith("}encoded") and c.text), ""),
         }
 
 

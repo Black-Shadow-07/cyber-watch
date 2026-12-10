@@ -90,13 +90,17 @@ function markMulti(text, groups){
   groups.forEach(([keys, cls]) => keys.filter(Boolean).forEach(k => { const lk = k.toLowerCase(); if (!map.has(lk)) map.set(lk, cls); }));
   const list = [...map.keys()].sort((a, b) => b.length - a.length);
   if (!list.length) return esc(t);
-  const re = new RegExp('\\b(?:' + list.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi');
+  const re = new RegExp('(?<![A-Za-z0-9])(?:' + list.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-z0-9])', 'gi');
   let out = '', last = 0, m;
   while ((m = re.exec(t))) {
     out += esc(t.slice(last, m.index)) + `<span class="k ${map.get(m[0].toLowerCase())}">${esc(m[0])}</span>`;
     last = m.index + m[0].length;
   }
   return out + esc(t.slice(last));
+}
+// Numbers of a new card (data v2) get one colour each, in turn. Older cards have no list, so nothing changes for them.
+function numGroups(i){
+  return (Array.isArray(i.numbers) ? i.numbers : []).map((n, k) => [[n], `k-num${k % NUM_PAL.length}`]);
 }
 const NC = '<span class="nc">Not confirmed</span>';
 // Up to 3 source links per incident, one per line. Older items have a single "source".
@@ -119,12 +123,12 @@ function cardInner(i){
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
 <tr><th>Date</th><td>${i.date ? esc(i.date) : '<span class="nc">Date not confirmed</span>'}${i.backfill ? `<span class="collected">Added by backfill${i.found_iso ? ' on ' + esc(fmtYMD(dhakaYMD(Date.parse(i.found_iso)))) : ''}</span>` : (i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '')}</td></tr>
-<tr><th>Headline</th><td>${markMulti(i.title, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact']])}</td></tr>
+<tr><th>Headline</th><td>${markMulti(i.title, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact'], ...numGroups(i)])}</td></tr>
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
 ${i.attacker ? `<tr><th>Attacker (claimed)</th><td><span class="k k-actor">${esc(i.attacker)}</span></td></tr>` : ''}
-<tr><th>Loss / impact</th><td>${markMulti(i.impact, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact']]) || NC}</td></tr>
+<tr><th>Loss / impact</th><td>${markMulti(i.impact, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact'], ...numGroups(i)]) || NC}</td></tr>
 <tr><th>Source</th><td>${srcList(i).length ? srcList(i).map((u, k) => `<div style="margin:0 0 10px">${k + 1}. <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(srcLabel(u, i))}</a></div>`).join('') : '—'}</td></tr>
 </table>
 </section>`;

@@ -11,9 +11,15 @@ from .sources import month_windows, publisher_of
 from .sources import ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MM_QUERIES, fetch, gn_url, normal_date, parse_items
 from .classify import WARN_RE, advisory_issuer, classify_headline, is_attack
 from .extract import extract_fields
+from .article import fetch_article
+from .reading import article_fields, full_fields
 from .merge import add_link, collapse, different_places, distinct_tokens, link_id, same_story
 from .dates import publish_date
 from .store import KEEP_SEEN_DAYS, archive_old, known_ids, load_seen, load_store, save_store, window_days
+
+
+# Full articles read per run. A new card that is not read keeps its headline-based fields.
+MAX_ARTICLE_READS = 60
 
 
 def main():
@@ -113,6 +119,7 @@ def main():
     store["incidents"] = collapse(store["incidents"])
 
     fresh = []
+    reads = 0  # full articles read this run; the rest of the new cards use headline fields
     for item in new:
         # Look in this run's new cards first, then in the newest stored cards.
         t = item["title"].lower()
@@ -142,6 +149,32 @@ def main():
             "lang": item.get("lang", "en"),
             **fields,
         }
+        rec["v"] = 2
+        # Full text: the feed's own body first (no extra request), then the article page for the rest.
+        text, desc, read, note = "", "", "headline", ""
+        if len(item.get("body", "")) > 200:
+            text, read = item["body"], "feed"
+        elif reads < MAX_ARTICLE_READS:
+            reads += 1
+            art = fetch_article(item["link"])
+            if art["ok"]:
+                text, desc, read = art["text"], art["desc"], "article"
+            else:
+                note = art["reason"]
+        else:
+            note = "not read: run limit reached"
+        if text:
+            rec.update(article_fields(item["title"], text, desc))
+            for k, v in full_fields(item["title"], text, desc).items():
+                if v and not rec.get(k):  # the headline wins; the article fills what is empty
+                    rec[k] = v
+                    if k == "target":
+                        rec["target_key"] = v
+                    if k == "group":
+                        rec["group_key"] = v
+        rec["read"] = read
+        if note:
+            rec["read_note"] = note
         if is_backfill:
             rec["backfill"] = True
         fresh.append(rec)
