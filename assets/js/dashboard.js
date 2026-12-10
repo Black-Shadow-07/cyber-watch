@@ -436,12 +436,14 @@ function dshSection(key){
   segs.forEach(([sub, v]) => { (groups[v.main] = groups[v.main] || []).push([sub, v]); });
   // Every bar gets its own colour from the number palette, and its total uses the same colour.
   // Keywords and their counts take other palette colours, so neighbouring words differ.
+  // Softer, lighter pastel shades for this section only, so the bars and numbers are easier on the eye on the dark background.
+  const SEC_PAL = ['#ffb3b3', '#b3e5ff', '#ffe6a7', '#d4f7a1', '#e0c3ff', '#ffd1a6', '#a8e8f7', '#ffb8d9'];
   let rowN = 0;
   const body = Object.keys(groups).map(main => {
     return `<div class="dsh-seg-group"><h5><span class="dc-sector">${esc(main)}</span></h5>` + groups[main].map(([sub, v]) => {
-      const color = NUM_PAL[rowN % NUM_PAL.length];
+      const color = SEC_PAL[rowN % SEC_PAL.length];
       const names = Object.entries(v.names).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, c], j) => {
-        const k = NUM_PAL[(rowN + j + 3) % NUM_PAL.length];
+        const k = SEC_PAL[(rowN + j + 3) % SEC_PAL.length];
         return `<span class="dc-target" style="color:${k}">${esc(n)}</span> (<span class="sg-n" style="color:${k}">${c}</span>)`;
       }).join(', ');
       rowN++;
