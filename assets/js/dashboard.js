@@ -550,8 +550,8 @@ function dshPickerHtml(){
     const ym = `${year}-${String(m).padStart(2, '0')}`;
     opts.push(`<option value="${ym}"${dshPeriod === ym ? ' selected' : ''}${m > curM ? ' disabled' : ''}>${dshMonthName(ym)}</option>`);
   }
-  return `<div class="dsh-ctrl"><label>Period <select id="dshPeriod">${opts.join('')}</select></label>` +
-    `<label><input type="checkbox" id="dshBackfill"${dshBackfillOn ? ' checked' : ''}> Include backfill items</label></div>`;
+  return `<div class="dsh-ctrl"><label>Duration <select id="dshPeriod">${opts.join('')}</select></label>` +
+    `<label><input type="checkbox" id="dshBackfill"${dshBackfillOn ? ' checked' : ''}> <b>Include backfill items</b></label></div>`;
 }
 function dshDrawAll(){ ['pie', 'timeline', 'country', 'ind', 'attackers', 'status'].forEach(dshDraw); }
 
