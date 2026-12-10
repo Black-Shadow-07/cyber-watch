@@ -34,9 +34,9 @@ function render(){
   else if (view === 'report') renderReport();
   else renderAll();
   // Weekly, Monthly and Show all: two copy buttons (this page / all news). Daily keeps one.
-  const paged = view === 'weekly' || view === 'monthly' || view === 'all';
+  const paged = view === 'weekly' || view === 'monthly' || view === 'all' || (view === 'daily' && dailyMode === 'live');
   document.getElementById('copyPage').classList.toggle('hidden', !paged);
-  document.getElementById('searchBar').classList.toggle('hidden', !paged);
+  document.getElementById('searchBar').classList.toggle('hidden', !(view === 'weekly' || view === 'monthly' || view === 'all'));
   document.getElementById('copyText').textContent = paged ? 'Copy all news' : 'Copy text';
 }
 
@@ -98,6 +98,7 @@ document.getElementById('btnLive').addEventListener('click', async () => {
   liveEnd = Date.now();
   liveStart = liveEnd - 60 * 60 * 1000; // 1 hour before the click
   dailyMode = 'live';
+  curPage = 1; numBlock = 0;
   render();
 });
 

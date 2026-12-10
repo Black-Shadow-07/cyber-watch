@@ -66,12 +66,21 @@ function renderDaily(){
     const period = `${fmtDhakaTime(liveStart)} – ${fmtDhakaTime(liveEnd)}`;
     statsFor(liveItems, period);
     const emptyLive = 'No news found between ' + fmtDhakaTime(liveStart) + ' and ' + fmtDhakaTime(liveEnd);
-    document.getElementById('reports').innerHTML = dailyItems.length ? dailyItems.map(cardWithCopy).join('') : `<div class="nothing">${emptyLive}</div>`;
+    // Live list: page by page (8 on a computer, 5 on a phone). The copy buttons below act on the whole list.
+    const size = pageSize();
+    const page = pageSlice(liveItems, size);
+    const from = (curPage - 1) * size;
+    pageItems = page;
+    viewItems = liveItems;
+    document.getElementById('reports').innerHTML = dailyItems.length
+      ? page.map((i, n) => cardWithCopy(i, from + n)).join('') + pagerHtml(liveItems.length, size)
+      : `<div class="nothing">${emptyLive}</div>`;
     return;
   }
   // Latest: the 3 newest incidents, whatever their date. Total boxes show all of today's incidents.
   const todays = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today);
   dailyItems = all.slice(0, 3);
+  viewItems = dailyItems; pageItems = dailyItems;  // the Copy text button acts on these
   statsFor(todays, fmtYMD(today));
   document.getElementById('reports').innerHTML = dailyItems.length ? dailyItems.map(cardWithCopy).join('') : nothing();
 }
