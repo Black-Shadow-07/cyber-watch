@@ -159,9 +159,7 @@ a{color:#cfe0ff;word-break:break-all}
 .dsh-full{grid-column:1/-1}
 .dsh-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
 .dsh-card h4{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:1rem}
-.dsh-tog{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.dsh-tog button{background:transparent;color:var(--muted);border:0;border-radius:0;padding:5px 12px;font-size:.85rem;box-shadow:none}
-.dsh-tog button.on{background:var(--active);color:var(--ink)}
+.dsh-sec-sel{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit;font-size:.85rem;max-width:100%}
 .dsh-box{position:relative;height:260px}
 .dsh-note{color:var(--muted);font-size:.85rem;margin:6px 0 0}
 .dsh-empty{color:var(--muted);text-align:center;padding:60px 0}

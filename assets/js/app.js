@@ -55,7 +55,7 @@ document.getElementById('countryBar').addEventListener('click', e => {
 document.getElementById('btnReport').addEventListener('click', () => go('report'));
 document.getElementById('reportBar').addEventListener('click', e => {
   const sub = e.target.closest('.rpt-sub');
-  if (sub) { reportMode = sub.dataset.m; render(); }
+  if (sub) { reportMode = sub.dataset.m; curPage = 1; numBlock = 0; render(); }
 });
 document.getElementById('reports').addEventListener('click', async e => {
   const txt = e.target.closest('.rpt-text');

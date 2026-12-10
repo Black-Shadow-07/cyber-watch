@@ -142,6 +142,8 @@ function renderReport(){
   // Below the summary: the report itself, with the same share buttons as the card menu.
   // Image and Share appear only when the period holds up to 10 incidents (IMG_MAX in copy.js).
   rptItems = items;
+  // Cards are shown one page at a time (same pager as the Daily view); the buttons below use all of them.
+  const page = pageSlice(items, pageSize());
   rptMeta = {title: `${title.replace(' Summary', '')} Report`, sub: period, count: items.length};
   const acts = [['text', 'Text'], ['pdf', 'PDF'], ['doc', 'DOC']];
   if (items.length && items.length <= IMG_MAX) acts.push(['image', 'Image'], ['share', 'Share']);
@@ -153,8 +155,9 @@ function renderReport(){
 <div class="foot card-foot"><button class="rpt-text">Text</button><button class="rpt-share">Share</button></div>
 <section class="report rpt" id="rptList">
 <h3>${esc(title.replace(' Summary', ''))} report — ${esc(period)}</h3>
-${items.length ? items.map(i => `<div class="cell">${cardInner(i)}</div>`).join('') : nothing()}
+${items.length ? page.map(i => `<div class="cell">${cardInner(i)}</div>`).join('') : nothing()}
 </section>
+${pagerHtml(items.length, pageSize())}
 ${items.length ? `<div class="foot card-foot rpt-actions">${acts.map(([k, l]) => `<button class="rpt-act" data-fmt="${k}">${l}</button>`).join('')}</div>` : ''}`;
 }
 document.getElementById('reports').addEventListener('click', e => {
