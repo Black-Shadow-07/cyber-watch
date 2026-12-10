@@ -50,7 +50,7 @@ document.getElementById('btnAll').addEventListener('click', () => go('all'));
 document.getElementById('btnCountry').addEventListener('click', () => go('country'));
 document.getElementById('countryBar').addEventListener('click', e => {
   const b = e.target.closest('.sub-btn'); if (!b) return;
-  cwSub = b.dataset.sub; render();
+  cwSub = b.dataset.sub; curPage = 1; numBlock = 0; render();
 });
 document.getElementById('btnReport').addEventListener('click', () => go('report'));
 document.getElementById('reportBar').addEventListener('click', e => {

@@ -58,7 +58,9 @@ function countryWatchHtml(key){
   const groups = cwTally(list.map(i => i.group));
   const typed = list.filter(i => i.target);
   const types = cwTally(typed.map(i => cwTargetType(i.target)));
-  const rows = list.slice().sort((a, b) => cwAgeDays(a) - cwAgeDays(b)).slice(0, 20).map(i => {
+  const sorted = list.slice().sort((a, b) => cwAgeDays(a) - cwAgeDays(b));
+  const size = pageSize();
+  const rows = pageSlice(sorted, size).map(i => {
     const d = i.date || (i.found_iso || '').slice(0, 10);
     const place = cwPlace(name, i);
     // Each part of the line has its own colour; neighbouring parts never share one.
@@ -76,8 +78,8 @@ function countryWatchHtml(key){
       <li>Attacker groups: ${groups.length ? groups.slice(0, 3).map((g, k) => '<span class="rc' + (k % 8) + '">' + esc(g[0]) + ' (' + g[1] + ')</span>').join(', ') : 'Not confirmed'}</li>
       <li>Target types: ${types.length ? types.map((t, k) => '<span class="rc' + (k % 8) + '">' + esc(t[0]) + ' (' + t[1] + ')</span> — <span class="rc' + ((k + 4) % 8) + '">' + CW_MOTIVE[t[0]] + '</span>').join('; ') : 'Not confirmed'}</li>
     </ul>
-    <h4>Recent attacks (latest 20)</h4>
-    <ul>${rows.length ? rows.join('') : '<li>No attacks yet.</li>'}</ul>`;
+    <h4>Recent attacks (${sorted.length})</h4>
+    <ul>${rows.length ? rows.join('') : '<li>No attacks yet.</li>'}</ul>${pagerHtml(sorted.length, size)}`;
   const recent = cwTally(typed.filter(i => cwAgeDays(i) <= 30).map(i => cwTargetType(i.target)));
   const before = cwTally(typed.filter(i => cwAgeDays(i) > 30 && cwAgeDays(i) <= 60).map(i => cwTargetType(i.target)));
   const prevMap = Object.fromEntries(before);

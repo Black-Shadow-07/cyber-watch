@@ -64,7 +64,6 @@ const WARN_FILTERS = [
   ['in', 'CERT-In', a => a.issuer === 'CERT-In'],
   ['other', 'Others', a => !a.bangladesh && !['FBI', 'CISA', 'NSA', 'CERT-In'].includes(a.issuer)]
 ];
-const WARN_PAGE = 10;
 let warnFilter = 'all';
 function renderWarnings(){
   predictBarOn('warnings');
@@ -73,7 +72,8 @@ function renderWarnings(){
   const test = (WARN_FILTERS.find(f => f[0] === warnFilter) || WARN_FILTERS[0])[2];
   // Bangladesh warnings first, then the rest, newest first inside each.
   const list = [...advisories.filter(a => a.bangladesh), ...advisories.filter(a => !a.bangladesh)].filter(test);
-  const page = pageSlice(list, WARN_PAGE);
+  const size = pageSize();
+  const page = pageSlice(list, size);
   const chips = WARN_FILTERS.map(([k, label, f]) => `<button class="wf${k === warnFilter ? ' on' : ''}" data-wf="${k}">${label} (${advisories.filter(f).length})</button>`).join('');
   rptText = ['*Cyber Watch — Warnings*', ...list.map(a => `- ${a.date} | ${a.issuer} | ${a.title}${a.source ? ' | ' + a.source : ''}`)].join('\n');
   document.getElementById('reports').innerHTML = `
@@ -81,9 +81,9 @@ function renderWarnings(){
 <h3>Warnings and advisories</h3>
 <p class="dsh-note" style="margin:0 0 10px">Warnings from authorities such as FBI, CISA, NCSC, CERT-In and BGD e-GOV CIRT. They are not counted as incidents.</p>
 <div class="warn-filters">${chips}</div>
-<ol class="warn-list" start="${(curPage - 1) * WARN_PAGE + 1}">${page.length ? page.map(advLine).join('') : '<li>No warnings in this filter yet.</li>'}</ol>
+<ol class="warn-list" start="${(curPage - 1) * size + 1}">${page.length ? page.map(advLine).join('') : '<li>No warnings in this filter yet.</li>'}</ol>
 </section>
-${pagerHtml(list.length, WARN_PAGE)}
+${pagerHtml(list.length, size)}
 <div class="foot card-foot"><button class="rpt-text">Text</button></div>`;
 }
 document.getElementById('reports').addEventListener('click', e => {

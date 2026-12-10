@@ -123,12 +123,12 @@ async function buildCombinedPng(list){
 
 // Header and footer shared by every PDF and Word file.
 const NOTICE_INTERNAL = 'For Internal Use Only. Unauthorized use or disclosure is prohibited.';
-const REPORT_TITLE = 'ACG - Cyber Watch';
+const REPORT_TITLE = 'Cyber Watch';
 const REPORT_SUB = 'New Cyber Attacks Around the World';
 // The copyright year follows the current year in Dhaka, so it changes by itself on 1 January.
 function noticeRights(){
   const year = new Intl.DateTimeFormat('en', {timeZone:'Asia/Dhaka', year:'numeric'}).format(new Date());
-  return `All rights reserved. © ${year} ACG.`;
+  return `All rights reserved. © ${year}.`;
 }
 function stampNow(){
   return new Date().toLocaleString('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) + ' (Dhaka)';
