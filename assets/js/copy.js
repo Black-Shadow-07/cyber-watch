@@ -70,7 +70,7 @@ async function runFmt(kind, list, btn, meta){
     } else if (kind === 'pdf'){
       downloadBlob(buildPdf(list, meta), base + '.pdf');
     } else if (kind === 'doc'){
-      downloadBlob(buildDoc(list, meta), base + '.doc');
+      downloadBlob(await buildDoc(list, meta), base + '.docx');
     } else if (kind === 'image'){
       const png = await buildCombinedPng(list);
       try { await navigator.clipboard.write([new ClipboardItem({'image/png': png})]); }
@@ -122,7 +122,14 @@ async function buildCombinedPng(list){
 }
 
 // Header and footer shared by every PDF and Word file.
-const FOOT_LINES = ['For Internal Use Only. Unauthorized use or disclosure is prohibited.', 'All rights reserved. © 2026 ACG.'];
+const NOTICE_INTERNAL = 'For Internal Use Only. Unauthorized use or disclosure is prohibited.';
+const REPORT_TITLE = 'ACG - Cyber Watch';
+const REPORT_SUB = 'New Cyber Attacks Around the World';
+// The copyright year follows the current year in Dhaka, so it changes by itself on 1 January.
+function noticeRights(){
+  const year = new Intl.DateTimeFormat('en', {timeZone:'Asia/Dhaka', year:'numeric'}).format(new Date());
+  return `All rights reserved. © ${year} ACG.`;
+}
 function stampNow(){
   return new Date().toLocaleString('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) + ' (Dhaka)';
 }
@@ -130,23 +137,59 @@ function metaSub(meta){
   return [meta.sub, `${meta.count} news`, 'Generated ' + stampNow()].filter(Boolean).join('  ·  ');
 }
 
-// Word file: HTML saved with the .doc extension opens in Word and stays editable.
-// Header and footer use Word's own header and footer parts; each news item is followed by three blank lines and a rule.
-function buildDoc(list, meta){
-  const F = 'font-family:Arial;';
-  const head = `<div style="mso-element:header" id="h1"><p style="${F}font-size:13pt;font-weight:bold;margin:0">${esc(meta.title)}</p><p style="${F}font-size:8pt;color:#666666;margin:0">${esc(metaSub(meta))}</p></div>`;
-  const foot = `<div style="mso-element:footer" id="f1">${FOOT_LINES.map(l => `<p style="${F}font-size:8pt;color:#666666;margin:0;text-align:center">${esc(l)}</p>`).join('')}<p style="${F}font-size:8pt;color:#666666;margin:0;text-align:center">Page <span style="mso-field-code:' PAGE '">1</span></p></div>`;
-  const SPACE = `<p style="${F}font-size:10pt;margin:0">&nbsp;</p>`;
-  const body = list.map((i, idx) => {
-    const rows = textOf(i).replace(/\*/g, '').split('\n')
-      .map(l => `<p style="margin:0 0 4pt;${F}font-size:10pt">${esc(l)}</p>`).join('');
-    const sep = idx < list.length - 1
-      ? SPACE + SPACE + '<p style="border-top:1pt solid #5b7fb8;margin:0;font-size:2pt">&nbsp;</p>' + SPACE + SPACE
-      : '';
-    return rows + sep;
-  }).join('');
-  const html = '<html><head><meta charset="utf-8"><title>Cyber Watch</title></head><body>' + head + foot + body + '</body></html>';
-  return new Blob(['\ufeff', html], {type:'application/msword'});
+// Word file: a real .docx (built with the docx library), so the header, footer and page numbers are Word's own parts.
+// Header: count and time. Footer: internal-use notice, page number, then the copyright line at the very bottom.
+// Each news item is followed by a rule with blank space above and below it.
+async function buildDoc(list, meta){
+  const d = window.docx;
+  const F = 'Arial';
+  const line = (text, opts = {}) => new d.Paragraph({
+    alignment: opts.align || d.AlignmentType.LEFT,
+    spacing: { before: 0, after: opts.after ?? 0 },
+    children: [new d.TextRun({ text, font: F, size: opts.size || 18, color: opts.color || '141E32', bold: !!opts.bold })],
+  });
+  const center = d.AlignmentType.CENTER;
+  const header = new d.Header({ children: [
+    new d.Paragraph({ alignment: center, spacing: { after: 40 },
+      children: [new d.TextRun({ text: REPORT_TITLE, font: F, size: 26, bold: true, color: '141E32' })] }),
+    new d.Paragraph({ alignment: center, spacing: { after: 40 },
+      children: [new d.TextRun({ text: REPORT_SUB, font: F, size: 20, color: '141E32' })] }),
+    new d.Paragraph({ alignment: center, spacing: { after: 120 },
+      border: { bottom: { style: d.BorderStyle.SINGLE, size: 6, color: '5B7FB8', space: 4 } },
+      children: [new d.TextRun({ text: metaSub(meta), font: F, size: 16, color: '666666' })] }),
+  ] });
+  const footer = new d.Footer({ children: [
+    line(NOTICE_INTERNAL, { align: center, size: 20, color: '141E32', after: 40 }),
+    new d.Paragraph({ alignment: center, spacing: { after: 40 },
+      children: [new d.TextRun({ children: ['Page ', d.PageNumber.CURRENT, ' of ', d.PageNumber.TOTAL_PAGES], font: F, size: 18, color: '666666' })] }),
+    line(noticeRights(), { align: center, size: 20, color: '141E32' }),
+  ] });
+  const body = [];
+  list.forEach((i, idx) => {
+    textOf(i).replace(/\*/g, '').split('\n').forEach(l => body.push(new d.Paragraph({
+      spacing: { after: 80 },
+      children: [new d.TextRun({ text: l, font: F, size: 20, color: '141E32' })],
+    })));
+    if (idx < list.length - 1){
+      body.push(new d.Paragraph({
+        spacing: { before: 480, after: 480 },
+        border: { bottom: { style: d.BorderStyle.SINGLE, size: 8, color: '5B7FB8', space: 1 } },
+        children: [],
+      }));
+    }
+  });
+  const doc = new d.Document({
+    sections: [{
+      properties: { page: {
+        size: { width: 11906, height: 16838 },
+        margin: { top: 2400, bottom: 2100, left: 1134, right: 1134, header: 600, footer: 500 },
+      } },
+      headers: { default: header },
+      footers: { default: footer },
+      children: body,
+    }],
+  });
+  return await d.Packer.toBlob(doc);
 }
 
 // PDF: cards one under another with a gap; a new page starts when the next line does not fit.
@@ -155,7 +198,7 @@ function buildPdf(list, meta){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({unit:'pt', format:'a4'});
   const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
-  const M = 40, LH = 14, GAP = 32, TOP = 92, BOTTOM = 84;
+  const M = 40, LH = 14, GAP = 32, TOP = 122, BOTTOM = 142;
   let y = TOP;
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(20, 30, 50);
   list.forEach((i, idx) => {
@@ -176,16 +219,23 @@ function buildPdf(list, meta){
   const total = doc.getNumberOfPages();
   for (let p = 1; p <= total; p++){
     doc.setPage(p);
+    // Header (centered): title, subtitle, then the count and time line; a rule below it.
     doc.setTextColor(20, 30, 50); doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
-    doc.text(meta.title, M, 40);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(102, 102, 102);
-    doc.text(metaSub(meta), M, 54);
+    doc.text(REPORT_TITLE, W / 2, 34, {align:'center'});
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+    doc.text(REPORT_SUB, W / 2, 50, {align:'center'});
+    doc.setFontSize(8); doc.setTextColor(102, 102, 102);
+    doc.text(metaSub(meta), W / 2, 64, {align:'center'});
     doc.setDrawColor(91, 127, 184); doc.setLineWidth(0.8);
-    doc.line(M, 62, W - M, 62);
-    doc.line(M, H - 64, W - M, H - 64);
-    doc.text(FOOT_LINES[0], W / 2, H - 50, {align:'center'});
-    doc.text(FOOT_LINES[1], W / 2, H - 40, {align:'center'});
-    doc.text(`Page ${p} of ${total}`, W - M, H - 28, {align:'right'});
+    doc.line(M, 74, W - M, 74);
+    // Footer (centered): internal notice, page number, copyright at the very bottom; a rule above it.
+    doc.line(M, H - 100, W - M, H - 100);
+    doc.setTextColor(20, 30, 50); doc.setFontSize(10);
+    doc.text(NOTICE_INTERNAL, W / 2, H - 84, {align:'center'});
+    doc.setFontSize(9); doc.setTextColor(102, 102, 102);
+    doc.text(`Page ${p} of ${total}`, W / 2, H - 68, {align:'center'});
+    doc.setFontSize(10); doc.setTextColor(20, 30, 50);
+    doc.text(noticeRights(), W / 2, H - 30, {align:'center'});
   }
   return doc.output('blob');
 }
