@@ -273,7 +273,7 @@ function dshThreatHtml(threeCountry){
   return `<section class="dsh-threat lvl${level}">
   <div class="dsh-threat-head"><span class="dsh-threat-label">THREAT LEVEL</span><span class="dsh-threat-name">${name}</span></div>
   <div class="dsh-steps">${[1, 2, 3, 4].map(n => `<span class="s${n}${n <= level ? ' on' : ''}"></span>`).join('')}</div>
-  <div class="dsh-threat-meta">${basis} · Most targeted sector: <span class="dc-sector">${esc(sector)}</span> · Most affected country: <span class="dc-country">${esc(country)}</span></div>
+  <div class="dsh-threat-meta">${basis} · Most targeted sector: <span class="dc-sector">${esc(sector)}</span></div>
   <div class="dsh-threat-meta">Latest serious: ${latestText}</div>
   <p class="dsh-note">Estimate from collected news for Bangladesh, India and Myanmar. Not an official warning.</p>
 </section>`;
@@ -351,7 +351,7 @@ function dshSection(key){
     const hiddenCountry = base.filter(i => !(i.country || '').trim() && dshWithin(i, P, M)).length;
     const top = dshTally(items.map(i => i.country)).slice(0, 10);
     const title = 'Attacked countries · ' + dshPeriodLabel(P, M);
-    const note = `Countries where the attacks hit (the victims), all countries, highest first. Hidden, meaning the news does not state the country: <span class="dc-num">${hiddenCountry}</span>. Other sections show Bangladesh, India and Myanmar only.`;
+    const note = `Countries where the attacks hit (the victims), all countries, highest first. Hidden, meaning the news does not state the country: <span class="dc-num">${hiddenCountry}</span>.`;
     if (!top.length && !hiddenCountry) return { title, body: '<div class="dsh-empty">No attacks in this period.</div>', note, canvas: null };
     const labels = top.map(c => c[0]), data = top.map(c => c[1]);
     const colours = top.map((c, n) => c[0] === 'Bangladesh' ? DSH_BD_COLOR : DSH_COLORS[n % DSH_COLORS.length]);
@@ -428,7 +428,7 @@ function dshSection(key){
     bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
   });
   const segs = Object.entries(bySeg).sort((x, y) => y[1].total - x[1].total).slice(0, 16);
-  const note = `Sector and organisation come from the named target and words in the headline, so this is an estimate. Hidden, meaning no sector can be named from the news: <span class="dc-num">${unclassified}</span>. The other sections show Bangladesh, India and Myanmar only.`;
+  const note = `Sector and organisation come from the named target and words in the headline, so this is an estimate. Hidden, meaning no sector can be named from the news: <span class="dc-num">${unclassified}</span>.`;
   if (!segs.length) return { title, body: '<div class="dsh-empty">No classified sector attacks in this period.</div>', note, canvas: null };
   // Bar length is relative to the largest count shown, so it always fills the row for the top segment.
   const max = segs[0][1].total;
@@ -516,13 +516,13 @@ ${bdAlertHtml()}
 ${dshThreatHtml(threeCountry)}
 ${dshPickerHtml()}
 <div class="dsh-grid">
-  <section class="dsh-card dsh-bd" id="dsh-pie"></section>
+  <section class="dsh-card" id="dsh-pie"></section>
   <details class="dsh-card dsh-notify" id="dshNotify" ${(desktop || dshNotifyOpen) ? 'open' : ''}>
     <summary><span class="sum-title">Notifications · last 3 days</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
     <div class="dsh-list" id="dshNotifyBody">${dshNotifyBody()}</div>
   </details>
   <section class="dsh-card dsh-full" id="dsh-timeline"></section>
-  <section class="dsh-card dsh-full dsh-bd" id="dsh-country"></section>
+  <section class="dsh-card dsh-full" id="dsh-country"></section>
   <section class="dsh-card dsh-full" id="dsh-ind"></section>
   <section class="dsh-card dsh-full" id="dsh-attackers"></section>
   <section class="dsh-card dsh-full" id="dsh-status"></section>
