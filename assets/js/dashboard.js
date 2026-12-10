@@ -122,7 +122,8 @@ function dshBuckets(p, m){
       const k = weekKey(Date.UTC(y, mo - 1, d, 12));
       if (!weeks.includes(k)) weeks.push(k);
     }
-    return weeks.map(key => ({ label: 'Week of ' + fmtYMD(key), test: i => weekKey(whenOf(i)) === key }));
+    // A week that crosses into the next month counts only the items dated in this month.
+    return weeks.map(key => ({ label: 'Week of ' + fmtYMD(key), test: i => weekKey(whenOf(i)) === key && monthKey(whenOf(i)) === p }));
   }
   if (m === 'monthly'){
     const d = new Date(now);
