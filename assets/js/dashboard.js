@@ -412,7 +412,7 @@ function dshSection(key){
       ...Object.entries(org).map(([n, c]) => ['Organisation or group: ' + n, c, '#ffc857'])
     ].sort((x, y) => y[1] - x[1]).slice(0, 12);
     // Items with no named attacker are always shown as "Hidden", so the chart total matches the news count.
-    if (unnamed) rows.push(['Hidden (not named in the news)', unnamed, '#7f8ca3']);
+    if (unnamed) rows.push(['Hidden (not named in the news)', unnamed, '#7ba7bd']);
     const opts = dshBarOptions(false);
     opts.indexAxis = 'y';
     opts.scales.y.ticks = { color: 'transparent', font: { size: 12, weight: '600' } };
