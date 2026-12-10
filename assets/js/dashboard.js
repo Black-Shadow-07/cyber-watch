@@ -434,13 +434,20 @@ function dshSection(key){
   const max = segs[0][1].total;
   const groups = {};
   segs.forEach(([sub, v]) => { (groups[v.main] = groups[v.main] || []).push([sub, v]); });
+  // Every bar gets its own colour from the number palette, and its total uses the same colour.
+  // Keywords and their counts take other palette colours, so neighbouring words differ.
+  let rowN = 0;
   const body = Object.keys(groups).map(main => {
-    const color = DSH_MAIN_COLORS[main] || '#5b7fb8';
     return `<div class="dsh-seg-group"><h5><span class="dc-sector">${esc(main)}</span></h5>` + groups[main].map(([sub, v]) => {
-      const names = Object.entries(v.names).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, c]) => `<span class="dc-target">${esc(n)}</span> (<span class="dc-num">${c}</span>)`).join(', ');
+      const color = NUM_PAL[rowN % NUM_PAL.length];
+      const names = Object.entries(v.names).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, c], j) => {
+        const k = NUM_PAL[(rowN + j + 3) % NUM_PAL.length];
+        return `<span class="dc-target" style="color:${k}">${esc(n)}</span> (<span class="sg-n" style="color:${k}">${c}</span>)`;
+      }).join(', ');
+      rowN++;
       const pct = Math.max(4, Math.round(v.total / max * 100));
       return `<div class="dsh-seg-row"><div class="dsh-seg-text"><b class="dc-kw">${esc(sub)}</b><span>${names}</span></div>` +
-        `<div class="dsh-seg-bar"><i style="width:${pct}%;background:${color}"></i><em class="dc-num">${v.total}</em></div></div>`;
+        `<div class="dsh-seg-bar"><i style="width:${pct}%;background:${color}"></i><em class="sg-n" style="color:${color}">${v.total}</em></div></div>`;
     }).join('') + '</div>';
   }).join('');
   return { title, body, note, canvas: null };
