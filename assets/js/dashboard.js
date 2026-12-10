@@ -520,9 +520,9 @@ function dshNotifyBody(){
   dshNotePage = Math.min(Math.max(1, dshNotePage), pages);
   const page = items.slice((dshNotePage - 1) * DSH_NOTE_PAGE, dshNotePage * DSH_NOTE_PAGE);
   const bd = items.filter(bellIsBD).slice(0, 10);
-  const latest = page.length ? page.map(bellLine).join('') : '<div class="bn-empty">No news in the last 3 days.</div>';
+  const latest = page.length ? page.map(bellLine).join('') : '<div class="bn-empty">No news in the last ${numSpan(3, 2)} days.</div>';
   const bdHtml = bd.length ? bd.map(bellLine).join('') : '<div class="bn-empty">Nothing recent about Bangladesh.</div>';
-  return `<h4>Latest (last 3 days) · ${items.length} total</h4><div id="dshNoteList">${latest}</div>${dshNotePager(pages)}` +
+  return `<h4>Latest (last ${numSpan(3, 3)} days) · ${items.length} total</h4><div id="dshNoteList">${latest}</div>${dshNotePager(pages)}` +
     `<h4>Bangladesh</h4>${bdHtml}<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${bellNew().length}</b></span></div>`;
 }
 // Refreshes only the notification list (called after each data reload and on page clicks).
@@ -562,7 +562,7 @@ ${dshPickerHtml()}
 <div class="dsh-grid">
   <section class="dsh-card" id="dsh-pie"></section>
   <details class="dsh-card dsh-notify" id="dshNotify" ${(desktop || dshNotifyOpen) ? 'open' : ''}>
-    <summary><span class="sum-title">Notifications · last 3 days</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
+    <summary><span class="sum-title">Notifications · last ${numSpan(3, 1)} days</span><button type="button" class="dsh-bell" aria-label="Notifications">&#128276;<span class="bell-badge ${unread ? '' : 'hidden'}">${unread > 99 ? '99+' : unread}</span></button><span class="dsh-chev" aria-hidden="true">&#9660;</span></summary>
     <div class="dsh-list" id="dshNotifyBody">${dshNotifyBody()}</div>
   </details>
   <section class="dsh-card dsh-full" id="dsh-timeline"></section>
@@ -586,7 +586,7 @@ function dshPickerHtml(){
     const ym = `${year}-${String(m).padStart(2, '0')}`;
     opts.push(`<option value="${ym}"${dshPeriod === ym ? ' selected' : ''}${m > curM ? ' disabled' : ''}>${dshMonthName(ym)}</option>`);
   }
-  return `<div class="dsh-ctrl"><label>Duration <select id="dshPeriod">${opts.join('')}</select></label>` +
+  return `<div class="dsh-ctrl"><label><b>Duration</b> <select id="dshPeriod">${opts.join('')}</select></label>` +
     `<label><input type="checkbox" id="dshBackfill"${dshBackfillOn ? ' checked' : ''}> <b>Include backfill items</b></label></div>`;
 }
 function dshDrawAll(){ ['pie', 'timeline', 'country', 'ind', 'attackers', 'status'].forEach(dshDraw); }
