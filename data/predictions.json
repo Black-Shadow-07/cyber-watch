@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-12T00:59:19+06:00",
+  "generated_at": "2026-12-12T02:17:43+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5146
+    "reports": 5161
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5146,
-      "events": 5146,
+      "reports": 5161,
+      "events": 5161,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        884
+        899
       ],
       "status": "ok",
       "trends": [
@@ -46,25 +46,25 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 787,
+              "last_3_months": 796,
               "previous_3_months": 484,
-              "change_pct": 63,
+              "change_pct": 64,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 214,
+              "last_3_months": 216,
               "previous_3_months": 132,
-              "change_pct": 62,
+              "change_pct": 64,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 183,
+              "last_3_months": 185,
               "previous_3_months": 72,
-              "change_pct": 154,
+              "change_pct": 157,
               "direction": "rising",
               "precaution": ""
             },
@@ -78,9 +78,9 @@
             },
             {
               "name": "Malware",
-              "last_3_months": 37,
+              "last_3_months": 38,
               "previous_3_months": 24,
-              "change_pct": 54,
+              "change_pct": 58,
               "direction": "rising",
               "precaution": "Install updates and avoid unknown attachments and links."
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 440,
+              "last_3_months": 442,
               "previous_3_months": 225,
               "change_pct": 96,
               "direction": "rising",
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 138,
+              "last_3_months": 139,
               "previous_3_months": 51,
-              "change_pct": 171,
+              "change_pct": 173,
               "direction": "rising",
               "precaution": ""
             },
@@ -139,9 +139,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 76,
+              "last_3_months": 78,
               "previous_3_months": 105,
-              "change_pct": -28,
+              "change_pct": -26,
               "direction": "falling",
               "precaution": ""
             },
@@ -208,9 +208,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 31,
+              "last_3_months": 33,
               "previous_3_months": 56,
-              "change_pct": -45,
+              "change_pct": -41,
               "direction": "falling",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1878,
+        "last_3_months": 1893,
         "previous_3_months": 1258,
-        "change_pct": 49
+        "change_pct": 50
       }
     },
     "bangladesh": {
