@@ -262,7 +262,7 @@ def _row_matches(row: sqlite3.Row, f: dict, concepts: list, free_terms: list) ->
     return True
 
 
-def search(question: str, limit: int = 200) -> dict:
+def search(question: str, limit: int = 50, offset: int = 0) -> dict:
     parsed = parse_query(question)
     f = parsed["filters"]
     concepts = list(parsed["concepts"])
@@ -274,8 +274,8 @@ def search(question: str, limit: int = 200) -> dict:
         has_any_condition = bool(f.get("country") or f.get("date_from") or f.get("day") or f.get("month")
                                  or f.get("emails") or f.get("phones") or concepts or free_terms)
         if not has_any_condition:
-            rows = _candidates(con, f)[:limit]
-            return _pack(question, parsed, rows, "", "")
+            rows = _candidates(con, f)
+            return _pack(question, parsed, rows, "", "", limit, offset)
 
         for attempt in range(len(concepts) + len(free_terms) + 1):
             pool = _candidates(con, f)
@@ -291,8 +291,6 @@ def search(question: str, limit: int = 200) -> dict:
                 relaxed_note = f"সরাসরি মিল পাওয়া যায়নি, তাই '{dropped}' বিষয়টি বাদ দিয়ে খোঁজা হয়েছে।"
             else:
                 break
-        rows = rows[:limit]
-
         missing_note = ""
         if not rows and f.get("emails"):
             missing_note = ("এই ডাটাবেসে ইমেইল ঠিকানাটি পাওয়া যায়নি। ইমেইল ঠিকানা আলাদাভাবে সংগ্রহ করা হয় না, "
@@ -301,14 +299,16 @@ def search(question: str, limit: int = 200) -> dict:
             missing_note = ("এই ডাটাবেসে ফোন নম্বরটি পাওয়া যায়নি। ফোন নম্বর আলাদাভাবে সংগ্রহ করা হয় না।")
         elif not rows and f.get("country"):
             missing_note = f"ডাটাবেসে {f['country']} সংক্রান্ত মিল পাওয়া যায়নি।"
-        return _pack(question, parsed, rows, relaxed_note, missing_note)
+        return _pack(question, parsed, rows, relaxed_note, missing_note, limit, offset)
     finally:
         con.close()
 
 
-def _pack(question: str, parsed: dict, rows: list, relaxed: str, missing: str) -> dict:
+def _pack(question: str, parsed: dict, rows: list, relaxed: str, missing: str,
+          limit: int = 50, offset: int = 0) -> dict:
+    total = len(rows)  # the real number of matches, not just the page
     results = []
-    for r in rows:
+    for r in rows[offset:offset + limit]:
         results.append({
             "id": r["id"],
             "date": r["date_iso"],
@@ -327,7 +327,8 @@ def _pack(question: str, parsed: dict, rows: list, relaxed: str, missing: str) -
         explain.append(relaxed)
     if missing:
         explain.append(missing)
-    return {"question": question, "understood": explain, "total": len(results), "results": results}
+    return {"question": question, "understood": explain, "total": total,
+            "offset": offset, "limit": limit, "results": results}
 
 
 if __name__ == "__main__":

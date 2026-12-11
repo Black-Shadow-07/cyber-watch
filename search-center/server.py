@@ -44,9 +44,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, fh.read(), "text/html; charset=utf-8")
 
         if url.path == "/api/search":
-            q = parse_qs(url.query).get("q", [""])[0][:500]
+            params = parse_qs(url.query)
+            q = params.get("q", [""])[0][:500]
             try:
-                return self._json(200, search(q))
+                limit = min(max(int(params.get("limit", ["50"])[0]), 1), 500)
+                offset = max(int(params.get("offset", ["0"])[0]), 0)
+                return self._json(200, search(q, limit=limit, offset=offset))
             except FileNotFoundError as exc:
                 return self._json(500, {"error": str(exc)})
 
