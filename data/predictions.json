@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-12T04:53:43+06:00",
+  "generated_at": "2026-12-12T05:54:05+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5191
+    "reports": 5199
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5191,
-      "events": 5191,
+      "reports": 5199,
+      "events": 5199,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        929
+        937
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 807,
+              "last_3_months": 810,
               "previous_3_months": 484,
               "change_pct": 67,
               "direction": "rising",
@@ -54,23 +54,23 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 217,
+              "last_3_months": 218,
               "previous_3_months": 132,
-              "change_pct": 64,
+              "change_pct": 65,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 189,
+              "last_3_months": 191,
               "previous_3_months": 72,
-              "change_pct": 162,
+              "change_pct": 165,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 180,
+              "last_3_months": 181,
               "previous_3_months": 188,
               "change_pct": -4,
               "direction": "steady",
@@ -101,12 +101,12 @@
               "precaution": "Do not share OTPs. Open official sites by typing the address yourself."
             },
             {
-              "name": "Intrusion / account takeover",
+              "name": "Defacement",
               "last_3_months": 8,
-              "previous_3_months": 1,
-              "change_pct": 700,
-              "direction": "rising",
-              "precaution": ""
+              "previous_3_months": 11,
+              "change_pct": -27,
+              "direction": "falling",
+              "precaution": "Check website changes and restrict admin access."
             }
           ]
         },
@@ -123,17 +123,17 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 142,
+              "last_3_months": 143,
               "previous_3_months": 51,
-              "change_pct": 178,
+              "change_pct": 180,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 85,
+              "last_3_months": 86,
               "previous_3_months": 9,
-              "change_pct": 844,
+              "change_pct": 856,
               "direction": "rising",
               "precaution": ""
             },
@@ -163,9 +163,9 @@
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 32,
+              "last_3_months": 33,
               "previous_3_months": 37,
-              "change_pct": -14,
+              "change_pct": -11,
               "direction": "steady",
               "precaution": ""
             },
@@ -192,9 +192,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 79,
+              "last_3_months": 80,
               "previous_3_months": 29,
-              "change_pct": 172,
+              "change_pct": 176,
               "direction": "rising",
               "precaution": ""
             },
@@ -216,9 +216,9 @@
             },
             {
               "name": "Login credentials",
-              "last_3_months": 27,
+              "last_3_months": 28,
               "previous_3_months": 14,
-              "change_pct": 93,
+              "change_pct": 100,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,7 +253,7 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1923,
+        "last_3_months": 1931,
         "previous_3_months": 1258,
         "change_pct": 53
       }
