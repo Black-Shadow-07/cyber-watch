@@ -1,0 +1,14 @@
+# Secure gate: put this file in public_html.
+
+# No folder listings, ever.
+Options -Indexes
+
+# Keep the login/logout/admin pages reachable; everything else goes through index.php (the login check).
+RewriteEngine On
+RewriteRule ^(login|logout|admin)\.php$ - [L]
+RewriteRule ^ index.php [L]
+
+# Block direct access to any helper file that might be placed here by mistake.
+<FilesMatch "\.(sql|md|bak|old|env|ini|log|example)$">
+  Require all denied
+</FilesMatch>
