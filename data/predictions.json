@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-11T05:57:29+06:00",
+  "generated_at": "2026-12-11T07:03:07+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 4929
+    "reports": 4937
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 4929,
-      "events": 4929,
+      "reports": 4937,
+      "events": 4937,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        667
+        675
       ],
       "status": "ok",
       "trends": [
@@ -46,25 +46,25 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 685,
+              "last_3_months": 690,
               "previous_3_months": 484,
-              "change_pct": 42,
+              "change_pct": 43,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 189,
+              "last_3_months": 190,
               "previous_3_months": 132,
-              "change_pct": 43,
+              "change_pct": 44,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 166,
+              "last_3_months": 167,
               "previous_3_months": 72,
-              "change_pct": 131,
+              "change_pct": 132,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 405,
+              "last_3_months": 406,
               "previous_3_months": 225,
               "change_pct": 80,
               "direction": "rising",
@@ -139,9 +139,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 69,
+              "last_3_months": 70,
               "previous_3_months": 105,
-              "change_pct": -34,
+              "change_pct": -33,
               "direction": "falling",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 102,
+              "last_3_months": 105,
               "previous_3_months": 58,
-              "change_pct": 76,
+              "change_pct": 81,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1661,
+        "last_3_months": 1669,
         "previous_3_months": 1258,
-        "change_pct": 32
+        "change_pct": 33
       }
     },
     "bangladesh": {
