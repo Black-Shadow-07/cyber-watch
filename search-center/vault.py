@@ -80,7 +80,7 @@ def main() -> None:
         else:
             failed += 1
         time.sleep(PAUSE_SECONDS)
-    print(f"ভল্ট: নতুন সেভ {saved} টি (লেখাসহ), লেখা পাওয়া যায়নি {failed} টি, আগে থেকে ছিল {skipped} টি")
+    print(f"Vault: saved {saved} new (with text), text not available {failed}, already saved {skipped}")
 
 
 def load_bodies() -> dict[str, str]:

@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from search_core import search, _connect  # noqa: E402
+from synonyms import CONCEPTS  # noqa: E402
 from vault import VAULT  # noqa: E402
 
 HOST, PORT = "127.0.0.1", 8765
@@ -43,13 +44,28 @@ class Handler(BaseHTTPRequestHandler):
             with open(os.path.join(HERE, "public", "index.html"), "rb") as fh:
                 return self._send(200, fh.read(), "text/html; charset=utf-8")
 
+        if url.path == "/api/options":
+            con = _connect()
+            countries = [r[0] for r in con.execute(
+                "SELECT country, COUNT(*) c FROM incidents WHERE country <> '' GROUP BY country ORDER BY c DESC").fetchall()]
+            bounds = con.execute("SELECT MIN(date_iso), MAX(date_iso) FROM incidents WHERE date_iso <> ''").fetchone()
+            con.close()
+            return self._json(200, {"countries": countries, "topics": list(CONCEPTS.keys()),
+                                    "min_date": bounds[0], "max_date": bounds[1]})
+
         if url.path == "/api/search":
             params = parse_qs(url.query)
             q = params.get("q", [""])[0][:500]
+            extra = {
+                "country": params.get("country", [""])[0][:60] or None,
+                "date_from": params.get("from", [""])[0][:10] or None,
+                "date_to": params.get("to", [""])[0][:10] or None,
+                "topics": [t for t in params.get("topic", []) if t in CONCEPTS],
+            }
             try:
                 limit = min(max(int(params.get("limit", ["50"])[0]), 1), 500)
                 offset = max(int(params.get("offset", ["0"])[0]), 0)
-                return self._json(200, search(q, limit=limit, offset=offset))
+                return self._json(200, search(q, limit=limit, offset=offset, extra=extra))
             except FileNotFoundError as exc:
                 return self._json(500, {"error": str(exc)})
 
@@ -73,5 +89,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"সার্চ সেন্টার চালু: http://{HOST}:{PORT}/  (এই কম্পিউটারের ভেতরে)")
+    print(f"Search Center running: http://{HOST}:{PORT}/  (this computer only)")
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

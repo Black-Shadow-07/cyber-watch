@@ -67,9 +67,9 @@ def parse_query(raw: str) -> dict:
     if phones:
         text = re.sub(r"\+?\d[\d\s-]{8,}\d", " ", text)
     if filters["emails"]:
-        explain.append("ইমেইল খোঁজা হচ্ছে: " + ", ".join(filters["emails"]))
+        explain.append("Searching email: " + ", ".join(filters["emails"]))
     if filters["phones"]:
-        explain.append("ফোন নম্বর খোঁজা হচ্ছে: " + ", ".join(filters["phones"]))
+        explain.append("Searching phone number: " + ", ".join(filters["phones"]))
 
     # 2. Dates
     def month_num(word: str) -> int | None:
@@ -78,7 +78,7 @@ def parse_query(raw: str) -> dict:
     def set_full(y: int, m: int, d: int) -> None:
         iso = f"{y:04d}-{m:02d}-{d:02d}"
         filters["date_from"] = filters["date_to"] = iso
-        explain.append(f"তারিখ: {iso}")
+        explain.append(f"Date: {iso}")
 
     found_date = False
     for m in re.finditer(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b", text):
@@ -113,7 +113,7 @@ def parse_query(raw: str) -> dict:
         m = re.search(r"(\d{1,2})\s*(?:তারিখে|তারিখ|th)\b", text)
         if m:
             filters["day"] = int(m.group(1))
-            explain.append(f"প্রতি মাসের {filters['day']} তারিখ")
+            explain.append(f"Day {filters['day']} of every month")
             text = text.replace(m.group(0), " ", 1)
     if not found_date:
         # "December 2026" or "ডিসেম্বর ২০২৬": the whole month of that year
@@ -124,7 +124,7 @@ def parse_query(raw: str) -> dict:
                 last = monthrange(year, mon)[1]
                 filters["date_from"] = f"{year:04d}-{mon:02d}-01"
                 filters["date_to"] = f"{year:04d}-{mon:02d}-{last:02d}"
-                explain.append(f"মাস: {m.group(1)} {year}")
+                explain.append(f"Month: {m.group(1)} {year}")
                 text = text.replace(m.group(0), " ", 1)
                 found_date = True
                 break
@@ -133,14 +133,14 @@ def parse_query(raw: str) -> dict:
         if y:
             filters["date_from"] = f"{y.group(1)}-01-01"
             filters["date_to"] = f"{y.group(1)}-12-31"
-            explain.append(f"বছর: {y.group(1)}")
+            explain.append(f"Year: {y.group(1)}")
             text = text.replace(y.group(0), " ", 1)
     if not found_date and not filters["date_from"]:
         for word in re.findall(r"[a-z]+|[ঀ-৿]+", text):
             mon = month_num(word)
             if mon:
                 filters["month"] = mon
-                explain.append(f"মাস: {word} (সব বছর)")
+                explain.append(f"Month: {word} (all years)")
                 text = re.sub(r"\b" + re.escape(word) + r"\b", " ", text, count=1)
                 break
 
@@ -166,7 +166,7 @@ def parse_query(raw: str) -> dict:
                 break
     if country_hit:
         filters["country"] = country_hit
-        explain.append(f"দেশ: {country_hit}")
+        explain.append(f"Country: {country_hit}")
 
     # 4. Topics (multi-word first, then single words)
     for name, aliases in CONCEPTS.items():
@@ -191,9 +191,9 @@ def parse_query(raw: str) -> dict:
             free_terms.append(tok)
 
     for name, _ in concepts:
-        explain.append(f"বিষয়: {name}")
+        explain.append(f"Topic: {name}")
     if free_terms:
-        explain.append("খোঁজা হচ্ছে: " + ", ".join(free_terms))
+        explain.append("Searching for: " + ", ".join(free_terms))
 
     return {"filters": filters, "concepts": concepts, "free_terms": free_terms, "explain": explain}
 
@@ -202,18 +202,18 @@ def _set_day_month(filters: dict, explain: list, year: int | None, mon: int, day
     if year is None:
         filters["day"] = day
         filters["month"] = mon
-        explain.append(f"প্রতি বছরের {day} তারিখ, মাস {mon}")
+        explain.append(f"Day {day} of month {mon}, every year")
         return
     iso = f"{year:04d}-{mon:02d}-{day:02d}"
     filters["date_from"] = filters["date_to"] = iso
-    explain.append(f"তারিখ: {iso}")
+    explain.append(f"Date: {iso}")
 
 
 # ---------- searching ----------
 
 def _connect() -> sqlite3.Connection:
     if not os.path.exists(DB_PATH):
-        raise FileNotFoundError("search.db নেই। আগে build_index.py চালান।")
+        raise FileNotFoundError("search.db is missing. Run build_index.py first.")
     con = sqlite3.connect(DB_PATH)
     con.row_factory = sqlite3.Row
     return con
@@ -262,11 +262,26 @@ def _row_matches(row: sqlite3.Row, f: dict, concepts: list, free_terms: list) ->
     return True
 
 
-def search(question: str, limit: int = 50, offset: int = 0) -> dict:
+def search(question: str, limit: int = 50, offset: int = 0, extra: dict | None = None) -> dict:
+    """extra (from the page's filter panel): country, date_from, date_to, topics (list of topic names)."""
     parsed = parse_query(question)
     f = parsed["filters"]
     concepts = list(parsed["concepts"])
     free_terms = list(parsed["free_terms"])
+    if extra:
+        if extra.get("country"):
+            f["country"] = extra["country"]
+            parsed["explain"].append(f"Country (filter): {extra['country']}")
+        if extra.get("date_from"):
+            f["date_from"] = extra["date_from"]
+            parsed["explain"].append(f"From: {extra['date_from']}")
+        if extra.get("date_to"):
+            f["date_to"] = extra["date_to"]
+            parsed["explain"].append(f"To: {extra['date_to']}")
+        for topic in extra.get("topics", []):
+            if topic in CONCEPTS and all(topic != c[0] for c in concepts):
+                concepts.append((topic, CONCEPTS[topic]))
+                parsed["explain"].append(f"Topic (filter): {topic}")
     relaxed_note = ""
 
     con = _connect()
@@ -285,20 +300,20 @@ def search(question: str, limit: int = 50, offset: int = 0) -> dict:
             # Nothing matched: drop the weakest condition (free terms first, then topics) and say so.
             if free_terms:
                 dropped = free_terms.pop()
-                relaxed_note = f"সরাসরি মিল পাওয়া যায়নি, তাই '{dropped}' শব্দটি বাদ দিয়ে খোঁজা হয়েছে।"
+                relaxed_note = f"No exact match, so the word '{dropped}' was dropped."
             elif concepts:
                 dropped = concepts.pop()[0]
-                relaxed_note = f"সরাসরি মিল পাওয়া যায়নি, তাই '{dropped}' বিষয়টি বাদ দিয়ে খোঁজা হয়েছে।"
+                relaxed_note = f"No exact match, so the topic '{dropped}' was dropped."
             else:
                 break
         missing_note = ""
         if not rows and f.get("emails"):
-            missing_note = ("এই ডাটাবেসে ইমেইল ঠিকানাটি পাওয়া যায়নি। ইমেইল ঠিকানা আলাদাভাবে সংগ্রহ করা হয় না, "
-                            "শুধু শিরোনাম ও সূত্রে থাকলে খোঁজা যায়।")
+            missing_note = ("This database has no such email address. Emails are not collected separately, "
+                            "so they can only be found when they appear in a title or source.")
         elif not rows and f.get("phones"):
-            missing_note = ("এই ডাটাবেসে ফোন নম্বরটি পাওয়া যায়নি। ফোন নম্বর আলাদাভাবে সংগ্রহ করা হয় না।")
+            missing_note = ("This database has no such phone number. Phone numbers are not collected separately.")
         elif not rows and f.get("country"):
-            missing_note = f"ডাটাবেসে {f['country']} সংক্রান্ত মিল পাওয়া যায়নি।"
+            missing_note = f"No matching records for {f['country']} in the database."
         return _pack(question, parsed, rows, relaxed_note, missing_note, limit, offset)
     finally:
         con.close()

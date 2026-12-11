@@ -75,7 +75,7 @@ class SearchTests(unittest.TestCase):
     def test_unknown_email_is_reported_not_guessed(self):
         r = search("nobody@nowhere.invalid")
         self.assertEqual(r["total"], 0)
-        self.assertTrue(any("পাওয়া যায়নি" in line for line in r["understood"]))
+        self.assertTrue(any("no such email address" in line for line in r["understood"]))
 
 
 if __name__ == "__main__":

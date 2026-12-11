@@ -131,7 +131,7 @@ def main() -> None:
     con.commit()
     count = con.execute("SELECT COUNT(*) FROM incidents").fetchone()[0]
     con.close()
-    print(f"search.db তৈরি হয়েছে: {count} টি ঘটনা ({len(records) - count} টি ডুপ্লিকেট বা খালি বাদ)")
+    print(f"search.db built: {count} incidents ({len(records) - count} duplicates or empty skipped)")
 
 
 if __name__ == "__main__":
