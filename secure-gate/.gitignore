@@ -1,2 +1,4 @@
-private/auth/config.php
+secure-gate/private/auth/config.php
 *.local.php
+search-center/search.db
+search-center/vault/

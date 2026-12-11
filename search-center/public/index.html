@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>সার্চ সেন্টার</title>
+<style>
+  body{font-family:"Noto Sans Bengali",system-ui,sans-serif;margin:0;background:#eef3fa;color:#1b2a41}
+  header{background:#1b2a41;color:#fff;padding:18px 24px}
+  main{padding:20px 24px;max-width:1100px;margin:auto}
+  .search{display:flex;gap:10px}
+  input[type=text]{flex:1;padding:12px 14px;font-size:16px;border:1px solid #b9c6d8;border-radius:10px}
+  button{padding:12px 18px;border:0;border-radius:10px;background:#1b2a41;color:#fff;font-size:15px;cursor:pointer}
+  .hint{font-size:13px;color:#556;margin:8px 2px 14px}
+  .card{background:#fff;border-radius:10px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .meta{font-size:13px;color:#445}
+  .understood{background:#fff;border-left:4px solid #3b6fb6;padding:10px 14px;border-radius:8px;font-size:14px}
+  .understood div{margin:3px 0}
+  .warn{color:#8a5300}
+  a{color:#1f5fa8}
+  .count{font-weight:600;margin:12px 0 4px}
+</style>
+</head>
+<body>
+<header><h2 style="margin:0">সার্চ সেন্টার</h2><div style="font-size:13px;opacity:.85">শুধু এই কম্পিউটারের ভেতরে চলে</div></header>
+<main>
+  <form class="search" id="f">
+    <input type="text" id="q" placeholder="যেমন: বাংলাদেশের নিউজ, Canada attacks, bank cyberattacks, 10 Dec 2026" autocomplete="off">
+    <button>খুঁজুন</button>
+  </form>
+  <div class="hint">বাংলা, ইংরেজি বা মিশ্র ভাষায় লিখুন। তারিখ (2026-12-10, 10/12/2026, ১০ ডিসেম্বর ২০২৬), দেশ, বিষয়, ইমেইল বা ফোন নম্বর দিতে পারেন।</div>
+  <div class="understood" id="understood" hidden></div>
+  <div class="count" id="count"></div>
+  <div id="results"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function run(q) {
+  const res = await fetch('/api/search?q=' + encodeURIComponent(q));
+  const data = await res.json();
+  if (data.error) { $('results').innerHTML = `<div class="card warn">${esc(data.error)}</div>`; return; }
+  const u = $('understood');
+  u.hidden = false;
+  u.innerHTML = '<strong>আপনার সার্চ যেভাবে বুঝেছি:</strong>' +
+    (data.understood.length ? data.understood.map(x => `<div>${esc(x)}</div>`).join('') : '<div>কোনো নির্দিষ্ট শর্ত নেই, সর্বশেষ ঘটনা দেখানো হচ্ছে।</div>');
+  $('count').textContent = `মোট ${data.total} টি ঘটনা`;
+  $('results').innerHTML = data.results.map(x => `
+    <div class="card">
+      <h3>${esc(x.title)}</h3>
+      <div class="meta">${esc(x.date)} · দেশ: ${esc(x.country || '—')} · লক্ষ্য: ${esc(x.target || '—')} · ক্ষতি: ${esc(x.impact || '—')} · অবস্থা: ${esc(x.status || '—')}</div>
+      <div class="meta"><a href="/api/incident/${esc(x.id)}" target="_blank">বিস্তারিত ও সংরক্ষিত লেখা</a>
+        ${x.source_url ? ` · <a href="${esc(x.source_url)}" target="_blank" rel="noopener">মূল লিংক</a>` : ''}</div>
+    </div>`).join('');
+}
+
+$('f').addEventListener('submit', e => { e.preventDefault(); run($('q').value.trim()); });
+run('');
+</script>
+</body>
+</html>
