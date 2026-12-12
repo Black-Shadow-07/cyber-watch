@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-12T10:23:21+06:00",
+  "generated_at": "2026-12-12T12:18:03+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5221
+    "reports": 5226
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5221,
-      "events": 5221,
+      "reports": 5226,
+      "events": 5226,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        959
+        964
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 822,
+              "last_3_months": 825,
               "previous_3_months": 484,
               "change_pct": 70,
               "direction": "rising",
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 125,
+              "last_3_months": 126,
               "previous_3_months": 58,
-              "change_pct": 116,
+              "change_pct": 117,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1953,
+        "last_3_months": 1958,
         "previous_3_months": 1258,
-        "change_pct": 55
+        "change_pct": 56
       }
     },
     "bangladesh": {
