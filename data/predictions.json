@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-12T22:53:18+06:00",
+  "generated_at": "2026-12-12T23:52:52+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5288
+    "reports": 5295
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5288,
-      "events": 5288,
+      "reports": 5295,
+      "events": 5295,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1026
+        1033
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 854,
+              "last_3_months": 857,
               "previous_3_months": 484,
-              "change_pct": 76,
+              "change_pct": 77,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -70,17 +70,17 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 184,
+              "last_3_months": 186,
               "previous_3_months": 188,
-              "change_pct": -2,
+              "change_pct": -1,
               "direction": "steady",
               "precaution": "Keep offline backups and apply system updates on time."
             },
             {
               "name": "Malware",
-              "last_3_months": 39,
+              "last_3_months": 40,
               "previous_3_months": 24,
-              "change_pct": 62,
+              "change_pct": 67,
               "direction": "rising",
               "precaution": "Install updates and avoid unknown attachments and links."
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 459,
+              "last_3_months": 461,
               "previous_3_months": 225,
-              "change_pct": 104,
+              "change_pct": 105,
               "direction": "rising",
               "precaution": ""
             },
@@ -163,9 +163,9 @@
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 35,
+              "last_3_months": 36,
               "previous_3_months": 37,
-              "change_pct": -5,
+              "change_pct": -3,
               "direction": "steady",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 131,
+              "last_3_months": 132,
               "previous_3_months": 58,
-              "change_pct": 126,
+              "change_pct": 128,
               "direction": "rising",
               "precaution": ""
             },
@@ -216,9 +216,9 @@
             },
             {
               "name": "Login credentials",
-              "last_3_months": 29,
+              "last_3_months": 30,
               "previous_3_months": 14,
-              "change_pct": 107,
+              "change_pct": 114,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,7 +253,7 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2020,
+        "last_3_months": 2027,
         "previous_3_months": 1258,
         "change_pct": 61
       }
