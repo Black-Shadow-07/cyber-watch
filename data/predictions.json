@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-13T00:49:35+06:00",
+  "generated_at": "2026-12-13T02:10:30+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5301
+    "reports": 5307
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5301,
-      "events": 5301,
+      "reports": 5307,
+      "events": 5307,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1039
+        1045
       ],
       "status": "ok",
       "trends": [
@@ -46,33 +46,33 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 859,
+              "last_3_months": 860,
               "previous_3_months": 484,
-              "change_pct": 77,
+              "change_pct": 78,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 229,
+              "last_3_months": 230,
               "previous_3_months": 132,
-              "change_pct": 73,
+              "change_pct": 74,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 202,
+              "last_3_months": 203,
               "previous_3_months": 72,
-              "change_pct": 181,
+              "change_pct": 182,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 188,
+              "last_3_months": 189,
               "previous_3_months": 188,
-              "change_pct": 0,
+              "change_pct": 1,
               "direction": "steady",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 461,
+              "last_3_months": 464,
               "previous_3_months": 225,
-              "change_pct": 105,
+              "change_pct": 106,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,7 +253,7 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2033,
+        "last_3_months": 2039,
         "previous_3_months": 1258,
         "change_pct": 62
       }
