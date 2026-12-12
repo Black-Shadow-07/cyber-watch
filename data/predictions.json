@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-13T04:51:27+06:00",
+  "generated_at": "2026-12-13T05:52:13+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5325
+    "reports": 5330
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5325,
-      "events": 5325,
+      "reports": 5330,
+      "events": 5330,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1063
+        1068
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 866,
+              "last_3_months": 869,
               "previous_3_months": 484,
-              "change_pct": 79,
+              "change_pct": 80,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -70,7 +70,7 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 189,
+              "last_3_months": 190,
               "previous_3_months": 188,
               "change_pct": 1,
               "direction": "steady",
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 470,
+              "last_3_months": 471,
               "previous_3_months": 225,
               "change_pct": 109,
               "direction": "rising",
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 150,
+              "last_3_months": 151,
               "previous_3_months": 51,
-              "change_pct": 194,
+              "change_pct": 196,
               "direction": "rising",
               "precaution": ""
             },
@@ -139,9 +139,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 84,
+              "last_3_months": 85,
               "previous_3_months": 105,
-              "change_pct": -20,
+              "change_pct": -19,
               "direction": "steady",
               "precaution": ""
             },
@@ -192,9 +192,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 86,
+              "last_3_months": 87,
               "previous_3_months": 29,
-              "change_pct": 197,
+              "change_pct": 200,
               "direction": "rising",
               "precaution": ""
             },
@@ -208,9 +208,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 36,
+              "last_3_months": 37,
               "previous_3_months": 56,
-              "change_pct": -36,
+              "change_pct": -34,
               "direction": "falling",
               "precaution": ""
             },
@@ -253,7 +253,7 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2057,
+        "last_3_months": 2062,
         "previous_3_months": 1258,
         "change_pct": 64
       }
