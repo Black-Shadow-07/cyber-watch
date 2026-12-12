@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-12T08:45:46+06:00",
+  "generated_at": "2026-12-12T10:23:21+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5214
+    "reports": 5221
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5214,
-      "events": 5214,
+      "reports": 5221,
+      "events": 5221,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        952
+        959
       ],
       "status": "ok",
       "trends": [
@@ -46,25 +46,25 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 818,
+              "last_3_months": 822,
               "previous_3_months": 484,
-              "change_pct": 69,
+              "change_pct": 70,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 219,
+              "last_3_months": 220,
               "previous_3_months": 132,
-              "change_pct": 66,
+              "change_pct": 67,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 195,
+              "last_3_months": 196,
               "previous_3_months": 72,
-              "change_pct": 171,
+              "change_pct": 172,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 450,
+              "last_3_months": 451,
               "previous_3_months": 225,
               "change_pct": 100,
               "direction": "rising",
@@ -123,25 +123,25 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 144,
+              "last_3_months": 146,
               "previous_3_months": 51,
-              "change_pct": 182,
+              "change_pct": 186,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 86,
+              "last_3_months": 87,
               "previous_3_months": 9,
-              "change_pct": 856,
+              "change_pct": 867,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Healthcare",
-              "last_3_months": 80,
+              "last_3_months": 81,
               "previous_3_months": 105,
-              "change_pct": -24,
+              "change_pct": -23,
               "direction": "steady",
               "precaution": ""
             },
@@ -253,7 +253,7 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1946,
+        "last_3_months": 1953,
         "previous_3_months": 1258,
         "change_pct": 55
       }
