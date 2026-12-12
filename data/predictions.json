@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-12T23:52:52+06:00",
+  "generated_at": "2026-12-13T00:49:35+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5295
+    "reports": 5301
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5295,
-      "events": 5295,
+      "reports": 5301,
+      "events": 5301,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1033
+        1039
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 857,
+              "last_3_months": 859,
               "previous_3_months": 484,
               "change_pct": 77,
               "direction": "rising",
@@ -54,7 +54,7 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 228,
+              "last_3_months": 229,
               "previous_3_months": 132,
               "change_pct": 73,
               "direction": "rising",
@@ -70,9 +70,9 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 186,
+              "last_3_months": 188,
               "previous_3_months": 188,
-              "change_pct": -1,
+              "change_pct": 0,
               "direction": "steady",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -101,12 +101,12 @@
               "precaution": "Do not share OTPs. Open official sites by typing the address yourself."
             },
             {
-              "name": "Defacement",
-              "last_3_months": 8,
-              "previous_3_months": 11,
-              "change_pct": -27,
-              "direction": "falling",
-              "precaution": "Check website changes and restrict admin access."
+              "name": "Intrusion / account takeover",
+              "last_3_months": 9,
+              "previous_3_months": 1,
+              "change_pct": 800,
+              "direction": "rising",
+              "precaution": ""
             }
           ]
         },
@@ -200,9 +200,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 42,
+              "last_3_months": 43,
               "previous_3_months": 26,
-              "change_pct": 62,
+              "change_pct": 65,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2027,
+        "last_3_months": 2033,
         "previous_3_months": 1258,
-        "change_pct": 61
+        "change_pct": 62
       }
     },
     "bangladesh": {
