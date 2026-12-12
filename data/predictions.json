@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-12T14:37:35+06:00",
+  "generated_at": "2026-12-12T16:06:20+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5237
+    "reports": 5241
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5237,
-      "events": 5237,
+      "reports": 5241,
+      "events": 5241,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        975
+        979
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 832,
+              "last_3_months": 834,
               "previous_3_months": 484,
               "change_pct": 72,
               "direction": "rising",
@@ -131,9 +131,9 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 90,
+              "last_3_months": 91,
               "previous_3_months": 9,
-              "change_pct": 900,
+              "change_pct": 911,
               "direction": "rising",
               "precaution": ""
             },
@@ -200,9 +200,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 39,
+              "last_3_months": 40,
               "previous_3_months": 26,
-              "change_pct": 50,
+              "change_pct": 54,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,7 +253,7 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 1969,
+        "last_3_months": 1973,
         "previous_3_months": 1258,
         "change_pct": 57
       }
