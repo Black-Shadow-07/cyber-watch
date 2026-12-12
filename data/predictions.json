@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-12T21:49:40+06:00",
+  "generated_at": "2026-12-12T22:53:18+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5283
+    "reports": 5288
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5283,
-      "events": 5283,
+      "reports": 5288,
+      "events": 5288,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1021
+        1026
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 853,
+              "last_3_months": 854,
               "previous_3_months": 484,
               "change_pct": 76,
               "direction": "rising",
@@ -54,17 +54,17 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 227,
+              "last_3_months": 228,
               "previous_3_months": 132,
-              "change_pct": 72,
+              "change_pct": 73,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 200,
+              "last_3_months": 202,
               "previous_3_months": 72,
-              "change_pct": 178,
+              "change_pct": 181,
               "direction": "rising",
               "precaution": ""
             },
@@ -86,9 +86,9 @@
             },
             {
               "name": "Espionage",
-              "last_3_months": 26,
+              "last_3_months": 27,
               "previous_3_months": 17,
-              "change_pct": 53,
+              "change_pct": 59,
               "direction": "rising",
               "precaution": "Limit access to sensitive files and log every access."
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 458,
+              "last_3_months": 459,
               "previous_3_months": 225,
               "change_pct": 104,
               "direction": "rising",
@@ -163,9 +163,9 @@
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 34,
+              "last_3_months": 35,
               "previous_3_months": 37,
-              "change_pct": -8,
+              "change_pct": -5,
               "direction": "steady",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2015,
+        "last_3_months": 2020,
         "previous_3_months": 1258,
-        "change_pct": 60
+        "change_pct": 61
       }
     },
     "bangladesh": {
