@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-14T04:55:27+06:00",
+  "generated_at": "2026-12-14T05:48:15+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5459
+    "reports": 5468
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5459,
-      "events": 5459,
+      "reports": 5468,
+      "events": 5468,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1197
+        1206
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 924,
+              "last_3_months": 925,
               "previous_3_months": 484,
               "change_pct": 91,
               "direction": "rising",
@@ -54,23 +54,23 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 256,
+              "last_3_months": 259,
               "previous_3_months": 132,
-              "change_pct": 94,
+              "change_pct": 96,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 215,
+              "last_3_months": 218,
               "previous_3_months": 72,
-              "change_pct": 199,
+              "change_pct": 203,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 195,
+              "last_3_months": 196,
               "previous_3_months": 188,
               "change_pct": 4,
               "direction": "steady",
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 498,
+              "last_3_months": 502,
               "previous_3_months": 225,
-              "change_pct": 121,
+              "change_pct": 123,
               "direction": "rising",
               "precaution": ""
             },
@@ -155,17 +155,17 @@
             },
             {
               "name": "Industry / manufacturing",
-              "last_3_months": 43,
+              "last_3_months": 44,
               "previous_3_months": 26,
-              "change_pct": 65,
+              "change_pct": 69,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 41,
+              "last_3_months": 42,
               "previous_3_months": 37,
-              "change_pct": 11,
+              "change_pct": 14,
               "direction": "steady",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2191,
+        "last_3_months": 2200,
         "previous_3_months": 1258,
-        "change_pct": 74
+        "change_pct": 75
       }
     },
     "bangladesh": {
