@@ -94,11 +94,10 @@ document.getElementById('reports').addEventListener('click', e => {
   warnFilter = b.dataset.wf; curPage = 1; render();
 });
 
-// Daily report = one full Dhaka day. It switches at 12:00 Dhaka, so before noon the day before
-// yesterday is shown; after noon yesterday. The day is fixed, so its numbers do not change through the day.
+// Daily report = the previous full Dhaka day (yesterday). The day is fixed for the whole of today,
+// so its numbers do not change through the day.
 function dailyDay(now){
-  const dhakaHour = new Date(now + 6 * 3600e3).getUTCHours();
-  return dhakaYMD(dhakaHour >= 12 ? now - 864e5 : now - 1728e5);
+  return dhakaYMD(now - 864e5);
 }
 function renderReport(){
   const now = Date.now();
