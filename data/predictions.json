@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-13T11:53:18+06:00",
+  "generated_at": "2026-12-13T13:37:33+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5365
+    "reports": 5378
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5365,
-      "events": 5365,
+      "reports": 5378,
+      "events": 5378,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1103
+        1116
       ],
       "status": "ok",
       "trends": [
@@ -46,33 +46,33 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 881,
+              "last_3_months": 888,
               "previous_3_months": 484,
-              "change_pct": 82,
+              "change_pct": 83,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 235,
+              "last_3_months": 240,
               "previous_3_months": 132,
-              "change_pct": 78,
+              "change_pct": 82,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 208,
+              "last_3_months": 209,
               "previous_3_months": 72,
-              "change_pct": 189,
+              "change_pct": 190,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 190,
+              "last_3_months": 191,
               "previous_3_months": 188,
-              "change_pct": 1,
+              "change_pct": 2,
               "direction": "steady",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -94,10 +94,10 @@
             },
             {
               "name": "Phishing / fake sites",
-              "last_3_months": 11,
+              "last_3_months": 12,
               "previous_3_months": 15,
-              "change_pct": -27,
-              "direction": "falling",
+              "change_pct": -20,
+              "direction": "steady",
               "precaution": "Do not share OTPs. Open official sites by typing the address yourself."
             },
             {
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 480,
+              "last_3_months": 481,
               "previous_3_months": 225,
-              "change_pct": 113,
+              "change_pct": 114,
               "direction": "rising",
               "precaution": ""
             },
@@ -131,17 +131,17 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 99,
+              "last_3_months": 101,
               "previous_3_months": 9,
-              "change_pct": 1000,
+              "change_pct": 1022,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Healthcare",
-              "last_3_months": 87,
+              "last_3_months": 88,
               "previous_3_months": 105,
-              "change_pct": -17,
+              "change_pct": -16,
               "direction": "steady",
               "precaution": ""
             },
@@ -232,9 +232,9 @@
             },
             {
               "name": "Email addresses",
-              "last_3_months": 18,
+              "last_3_months": 19,
               "previous_3_months": 10,
-              "change_pct": 80,
+              "change_pct": 90,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2097,
+        "last_3_months": 2110,
         "previous_3_months": 1258,
-        "change_pct": 67
+        "change_pct": 68
       }
     },
     "bangladesh": {
