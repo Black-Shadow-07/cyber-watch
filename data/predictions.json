@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-13T07:08:50+06:00",
+  "generated_at": "2026-12-13T09:32:34+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5337
+    "reports": 5346
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5337,
-      "events": 5337,
+      "reports": 5346,
+      "events": 5346,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1075
+        1084
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 871,
+              "last_3_months": 876,
               "previous_3_months": 484,
-              "change_pct": 80,
+              "change_pct": 81,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -62,9 +62,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 206,
+              "last_3_months": 208,
               "previous_3_months": 72,
-              "change_pct": 186,
+              "change_pct": 189,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,33 +115,33 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 473,
+              "last_3_months": 474,
               "previous_3_months": 225,
-              "change_pct": 110,
+              "change_pct": 111,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 152,
+              "last_3_months": 153,
               "previous_3_months": 51,
-              "change_pct": 198,
+              "change_pct": 200,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 96,
+              "last_3_months": 98,
               "previous_3_months": 9,
-              "change_pct": 967,
+              "change_pct": 989,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Healthcare",
-              "last_3_months": 85,
+              "last_3_months": 87,
               "previous_3_months": 105,
-              "change_pct": -19,
+              "change_pct": -17,
               "direction": "steady",
               "precaution": ""
             },
@@ -154,19 +154,19 @@
               "precaution": ""
             },
             {
+              "name": "Energy & utilities",
+              "last_3_months": 39,
+              "previous_3_months": 37,
+              "change_pct": 5,
+              "direction": "steady",
+              "precaution": ""
+            },
+            {
               "name": "Industry / manufacturing",
               "last_3_months": 39,
               "previous_3_months": 26,
               "change_pct": 50,
               "direction": "rising",
-              "precaution": ""
-            },
-            {
-              "name": "Energy & utilities",
-              "last_3_months": 38,
-              "previous_3_months": 37,
-              "change_pct": 3,
-              "direction": "steady",
               "precaution": ""
             },
             {
@@ -184,17 +184,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 135,
+              "last_3_months": 137,
               "previous_3_months": 58,
-              "change_pct": 133,
+              "change_pct": 136,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 87,
+              "last_3_months": 88,
               "previous_3_months": 29,
-              "change_pct": 200,
+              "change_pct": 203,
               "direction": "rising",
               "precaution": ""
             },
@@ -208,9 +208,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 37,
+              "last_3_months": 38,
               "previous_3_months": 56,
-              "change_pct": -34,
+              "change_pct": -32,
               "direction": "falling",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2069,
+        "last_3_months": 2078,
         "previous_3_months": 1258,
-        "change_pct": 64
+        "change_pct": 65
       }
     },
     "bangladesh": {
