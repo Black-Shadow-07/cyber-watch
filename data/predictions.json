@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-14T00:52:27+06:00",
+  "generated_at": "2026-12-14T02:10:15+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5433
+    "reports": 5439
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5433,
-      "events": 5433,
+      "reports": 5439,
+      "events": 5439,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1171
+        1177
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 911,
+              "last_3_months": 914,
               "previous_3_months": 484,
-              "change_pct": 88,
+              "change_pct": 89,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -62,9 +62,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 213,
+              "last_3_months": 214,
               "previous_3_months": 72,
-              "change_pct": 196,
+              "change_pct": 197,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 491,
+              "last_3_months": 495,
               "previous_3_months": 225,
-              "change_pct": 118,
+              "change_pct": 120,
               "direction": "rising",
               "precaution": ""
             },
@@ -155,17 +155,17 @@
             },
             {
               "name": "Industry / manufacturing",
-              "last_3_months": 41,
+              "last_3_months": 42,
               "previous_3_months": 26,
-              "change_pct": 58,
+              "change_pct": 62,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 39,
+              "last_3_months": 40,
               "previous_3_months": 37,
-              "change_pct": 5,
+              "change_pct": 8,
               "direction": "steady",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 144,
+              "last_3_months": 145,
               "previous_3_months": 58,
-              "change_pct": 148,
+              "change_pct": 150,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2165,
+        "last_3_months": 2171,
         "previous_3_months": 1258,
-        "change_pct": 72
+        "change_pct": 73
       }
     },
     "bangladesh": {
