@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-13T15:30:48+06:00",
+  "generated_at": "2026-12-13T17:03:49+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5384
+    "reports": 5392
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5384,
-      "events": 5384,
+      "reports": 5392,
+      "events": 5392,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1122
+        1130
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 891,
+              "last_3_months": 894,
               "previous_3_months": 484,
-              "change_pct": 84,
+              "change_pct": 85,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -62,15 +62,15 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 209,
+              "last_3_months": 210,
               "previous_3_months": 72,
-              "change_pct": 190,
+              "change_pct": 192,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 191,
+              "last_3_months": 192,
               "previous_3_months": 188,
               "change_pct": 2,
               "direction": "steady",
@@ -115,17 +115,17 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 482,
+              "last_3_months": 483,
               "previous_3_months": 225,
-              "change_pct": 114,
+              "change_pct": 115,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 156,
+              "last_3_months": 157,
               "previous_3_months": 51,
-              "change_pct": 206,
+              "change_pct": 208,
               "direction": "rising",
               "precaution": ""
             },
@@ -139,9 +139,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 88,
+              "last_3_months": 89,
               "previous_3_months": 105,
-              "change_pct": -16,
+              "change_pct": -15,
               "direction": "steady",
               "precaution": ""
             },
@@ -154,19 +154,19 @@
               "precaution": ""
             },
             {
+              "name": "Industry / manufacturing",
+              "last_3_months": 40,
+              "previous_3_months": 26,
+              "change_pct": 54,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
               "name": "Energy & utilities",
               "last_3_months": 39,
               "previous_3_months": 37,
               "change_pct": 5,
               "direction": "steady",
-              "precaution": ""
-            },
-            {
-              "name": "Industry / manufacturing",
-              "last_3_months": 39,
-              "previous_3_months": 26,
-              "change_pct": 50,
-              "direction": "rising",
               "precaution": ""
             },
             {
@@ -208,9 +208,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 38,
+              "last_3_months": 39,
               "previous_3_months": 56,
-              "change_pct": -32,
+              "change_pct": -30,
               "direction": "falling",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2116,
+        "last_3_months": 2124,
         "previous_3_months": 1258,
-        "change_pct": 68
+        "change_pct": 69
       }
     },
     "bangladesh": {
