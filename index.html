@@ -122,5 +122,22 @@
 <div>All rights reserved. &copy; <span id="yr">2026</span>.</div>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </footer>
+<script>
+// Remember the open page in the address (#name), so a refresh reopens the same page.
+(function () {
+  var map = { btnDaily: 'daily', btnWeekly: 'weekly', btnMonthly: 'monthly', btnAll: 'all',
+              btnReport: 'report', btnCountry: 'country', btnPredict: 'predict', btnSearch: 'search' };
+  var rev = {};
+  Object.keys(map).forEach(function (id) { rev[map[id]] = id; });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button');
+    if (b && map[b.id]) history.replaceState(null, '', '#' + map[b.id]);
+  }, true);
+  var want = (location.hash || '').replace('#', '');
+  if (want && rev[want]) {
+    setTimeout(function () { var el = document.getElementById(rev[want]); if (el) el.click(); }, 0);
+  }
+})();
+</script>
 </body>
 </html>
