@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-14T06:59:39+06:00",
+  "generated_at": "2026-12-14T08:51:21+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5483
+    "reports": 5497
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5483,
-      "events": 5483,
+      "reports": 5497,
+      "events": 5497,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1221
+        1235
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 928,
+              "last_3_months": 935,
               "previous_3_months": 484,
-              "change_pct": 92,
+              "change_pct": 93,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -62,17 +62,17 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 219,
+              "last_3_months": 222,
               "previous_3_months": 72,
-              "change_pct": 204,
+              "change_pct": 208,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 196,
+              "last_3_months": 197,
               "previous_3_months": 188,
-              "change_pct": 4,
+              "change_pct": 5,
               "direction": "steady",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -102,9 +102,9 @@
             },
             {
               "name": "Intrusion / account takeover",
-              "last_3_months": 10,
+              "last_3_months": 11,
               "previous_3_months": 1,
-              "change_pct": 900,
+              "change_pct": 1000,
               "direction": "rising",
               "precaution": ""
             }
@@ -131,17 +131,17 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 103,
+              "last_3_months": 105,
               "previous_3_months": 9,
-              "change_pct": 1044,
+              "change_pct": 1067,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Healthcare",
-              "last_3_months": 89,
+              "last_3_months": 90,
               "previous_3_months": 105,
-              "change_pct": -15,
+              "change_pct": -14,
               "direction": "steady",
               "precaution": ""
             },
@@ -154,19 +154,19 @@
               "precaution": ""
             },
             {
+              "name": "Energy & utilities",
+              "last_3_months": 44,
+              "previous_3_months": 37,
+              "change_pct": 19,
+              "direction": "steady",
+              "precaution": ""
+            },
+            {
               "name": "Industry / manufacturing",
               "last_3_months": 44,
               "previous_3_months": 26,
               "change_pct": 69,
               "direction": "rising",
-              "precaution": ""
-            },
-            {
-              "name": "Energy & utilities",
-              "last_3_months": 42,
-              "previous_3_months": 37,
-              "change_pct": 14,
-              "direction": "steady",
               "precaution": ""
             },
             {
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 147,
+              "last_3_months": 149,
               "previous_3_months": 58,
-              "change_pct": 153,
+              "change_pct": 157,
               "direction": "rising",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2215,
+        "last_3_months": 2229,
         "previous_3_months": 1258,
-        "change_pct": 76
+        "change_pct": 77
       }
     },
     "bangladesh": {
