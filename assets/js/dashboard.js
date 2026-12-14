@@ -556,8 +556,6 @@ function renderDashboard(){
   document.getElementById('reports').innerHTML = `
 <section class="report rpt dsh" id="dashboard">
 <h3>Dashboard — Bangladesh, India, Myanmar</h3>
-${bdAlertHtml()}
-${dshThreatHtml(threeCountry)}
 ${dshPickerHtml()}
 <div class="dsh-grid">
   <section class="dsh-card" id="dsh-pie"></section>

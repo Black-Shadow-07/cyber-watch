@@ -81,6 +81,8 @@ function renderWarnings(){
   document.getElementById('reports').innerHTML = `
 <section class="report rpt" id="rptBox">
 <h3>Warnings and advisories</h3>
+${bdAlertHtml()}
+${dshThreatHtml(all.filter(i => DSH_COUNTRIES.includes(i.country)))}
 <p class="dsh-note" style="margin:0 0 10px">Warnings from authorities such as FBI, CISA, NCSC, CERT-In and BGD e-GOV CIRT. They are not counted as incidents.</p>
 <div class="warn-filters">${chips}</div>
 <ol class="warn-list" start="${(curPage - 1) * size + 1}">${page.length ? page.map(advLine).join('') : '<li>No warnings in this filter yet.</li>'}</ol>
