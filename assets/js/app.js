@@ -20,7 +20,7 @@ function render(){
     predictBarOn('analysis');
     document.getElementById('reports').innerHTML = '';
     const ps = predictions && predictions.sections || {};
-    const names = [['overall', 'Overall'], ['bangladesh', 'Bangladesh'], ['india', 'India'], ['myanmar', 'Myanmar']];
+    const names = [['overall', 'Overall']];
     document.getElementById('predictNote').innerHTML = '<div class="cw-box">' + (predictions ? names.map(([k, l]) =>
       `<h3 style="margin:14px 0 6px">${l}</h3>` + predictBlockHtml(ps[k])).join('')
       : '<p style="margin:0">Predictions are not available yet.</p>') + '</div>';
