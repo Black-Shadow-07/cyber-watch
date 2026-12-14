@@ -93,18 +93,10 @@
     .layout{grid-template-columns:minmax(0,1fr)}
     .local-badge{margin-left:0}
   }
-  /* Fixed page height: filters stay put, the results list scrolls inside its own column. */
-  html,body{height:100%}
-  body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
-  .top,.search-wrap{flex:none}
-  .layout{flex:1;min-height:0;width:100%;grid-template-rows:minmax(0,1fr);align-items:stretch}
-  .layout aside{overflow:visible;min-height:0}
-  .layout main{overflow-y:auto;min-height:0;padding-right:6px}
-  @media (max-width:900px){
-    body{height:auto;overflow:auto;display:block}
-    .layout{flex:none}
-    .layout aside,.layout main{overflow:visible}
-  }
+  .count-bar{max-width:1280px;margin:0 auto;padding:12px 20px 0}
+  /* Filters stay in place at the top while the news list scrolls. */
+  .layout aside{position:sticky;top:12px;align-self:start}
+  @media (max-width:900px){.layout aside{position:static}}
 </style>
 </head>
 <body>
@@ -134,6 +126,9 @@
   <div class="understood" id="understood"></div>
 </section>
 
+<div class="count-bar">
+  <div class="count" id="count">Loading…</div>
+</div>
 <div class="layout">
   <aside>
     <div class="panel">
@@ -165,9 +160,6 @@
   </aside>
 
   <main>
-    <div class="results-head">
-      <div class="count" id="count">Loading…</div>
-    </div>
     <div id="notice"></div>
     <div class="grid" id="results"></div>
     <div class="more" id="more"></div>
