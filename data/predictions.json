@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-14T08:51:21+06:00",
+  "generated_at": "2026-12-14T10:39:05+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5497
+    "reports": 5515
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5497,
-      "events": 5497,
+      "reports": 5515,
+      "events": 5515,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1235
+        1253
       ],
       "status": "ok",
       "trends": [
@@ -46,33 +46,33 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 935,
+              "last_3_months": 939,
               "previous_3_months": 484,
-              "change_pct": 93,
+              "change_pct": 94,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 265,
+              "last_3_months": 269,
               "previous_3_months": 132,
-              "change_pct": 101,
+              "change_pct": 104,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 222,
+              "last_3_months": 224,
               "previous_3_months": 72,
-              "change_pct": 208,
+              "change_pct": 211,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 197,
+              "last_3_months": 199,
               "previous_3_months": 188,
-              "change_pct": 5,
+              "change_pct": 6,
               "direction": "steady",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 504,
+              "last_3_months": 505,
               "previous_3_months": 225,
               "change_pct": 124,
               "direction": "rising",
@@ -131,17 +131,17 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 105,
+              "last_3_months": 109,
               "previous_3_months": 9,
-              "change_pct": 1067,
+              "change_pct": 1111,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Healthcare",
-              "last_3_months": 90,
+              "last_3_months": 91,
               "previous_3_months": 105,
-              "change_pct": -14,
+              "change_pct": -13,
               "direction": "steady",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 149,
+              "last_3_months": 151,
               "previous_3_months": 58,
-              "change_pct": 157,
+              "change_pct": 160,
               "direction": "rising",
               "precaution": ""
             },
@@ -208,9 +208,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 39,
+              "last_3_months": 40,
               "previous_3_months": 56,
-              "change_pct": -30,
+              "change_pct": -29,
               "direction": "falling",
               "precaution": ""
             },
@@ -253,9 +253,9 @@
       "confidence": "High",
       "confidence_reason": "news was collected evenly over the last 6 months",
       "trend_events": {
-        "last_3_months": 2229,
+        "last_3_months": 2247,
         "previous_3_months": 1258,
-        "change_pct": 77
+        "change_pct": 79
       }
     },
     "bangladesh": {
