@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cyber Watch — Search</title>
+<style>
+  :root{
+    --bg:#1f3354; --card:#2a4068; --card2:#243b5f; --ink:#eef3fb; --muted:#b4c3dc;
+    --label:#36537f; --line:#3d5582; --accent:#5b7fb8; --hover:#4a6aa5; --active:#3a5a8c;
+    --cyan:#7fd1ff; --yellow:#ffc857; --pink:#ff8fa3; --green:#9ee6a0; --purple:#c9a7ff; --orange:#ffb36b; --teal:#7ee8c7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  button,input,select{font:inherit}
+
+  .top{background:#192b48;border-bottom:1px solid var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand h1{margin:0;font-size:1.5rem;font-weight:900;letter-spacing:.3px}
+  .brand small{display:block;color:var(--muted);font-size:.85rem;font-weight:500}
+  .local-badge{margin-left:auto;font-size:.8rem;color:var(--green);border:1px solid #3f7a4c;background:#20392c;padding:4px 10px;border-radius:999px}
+
+  .search-wrap{max-width:1280px;margin:0 auto;padding:22px 20px 8px}
+  .search{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+  .search input{flex:1;background:transparent;border:0;color:var(--ink);font-size:1.05rem;padding:10px 12px;outline:none;min-width:0}
+  .search input::placeholder{color:var(--muted)}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:700;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--hover)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
+  .btn.ghost:hover{color:var(--ink);border-color:#7fa2d6}
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 2px 0}
+  .examples button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px;font-size:.84rem;cursor:pointer}
+  .examples button:hover{color:var(--ink);border-color:#7fa2d6}
+
+  .understood{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .understood .lbl{color:var(--muted);font-size:.85rem;margin-right:4px}
+  .pill{border-radius:999px;padding:4px 11px;font-size:.84rem;font-weight:600;border:1px solid}
+  .p-date{color:var(--purple);border-color:#6d59a0;background:#2d2a52}
+  .p-country{color:var(--cyan);border-color:#3f7aa3;background:#213d5c}
+  .p-topic{color:var(--yellow);border-color:#8a6d25;background:#3c3520}
+  .p-word{color:var(--teal);border-color:#2f7a68;background:#1d3a38}
+  .p-warn{color:var(--orange);border-color:#8a5a2b;background:#3b2b1d}
+
+  .layout{max-width:1280px;margin:0 auto;padding:12px 20px 48px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .panel h2{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 10px;font-weight:700}
+  .panel + .panel{margin-top:14px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+  .field label{font-size:.85rem;color:var(--muted)}
+  .field input[type=date],.field select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color-scheme:dark;width:100%}
+  .field input[type=date]:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .quick{display:flex;flex-wrap:wrap;gap:6px}
+  .quick button{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 9px;font-size:.8rem;cursor:pointer}
+  .quick button:hover,.quick button.on{color:var(--ink);border-color:#7fa2d6;background:var(--active)}
+  .topics{display:flex;flex-wrap:wrap;gap:6px}
+  .topics button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;font-size:.8rem;cursor:pointer}
+  .topics button.on{background:#3c3520;border-color:#c79a33;color:var(--yellow);font-weight:700}
+  .reset{width:100%}
+
+  .results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+  .count{font-size:1rem;font-weight:700}
+  .count span{color:var(--cyan)}
+  .notice{background:#3b2b1d;border:1px solid #8a5a2b;color:#ffd3a8;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.92rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s,background .15s}
+  .card:hover{transform:translateY(-2px);border-color:#7fa2d6;background:#2f4a75}
+  .card h3{margin:0;font-size:1rem;line-height:1.35;font-weight:700}
+  .card h3 a{color:var(--ink);text-decoration:none}
+  .card h3 a:hover{text-decoration:underline}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:.75rem;font-weight:700;border-radius:6px;padding:2px 7px;background:#213d5c}
+  .t-date{color:var(--purple);background:#2d2a52}
+  .t-country{color:var(--cyan);background:#213d5c}
+  .t-target{color:var(--yellow);background:#3c3520}
+  .t-impact{color:var(--pink);background:#4a2437}
+  .t-status{color:var(--green);background:#20392c}
+  .card .links{font-size:.84rem;margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+  .links a{color:#9fc4f2}
+  .more{display:flex;justify-content:center;margin:18px 0 0}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:30px;text-align:center;color:var(--muted)}
+  .skeleton{height:118px;border-radius:12px;background:linear-gradient(90deg,var(--card),#33507c,var(--card));background-size:200% 100%;animation:sh 1.2s linear infinite}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .local-badge{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2f5597" stroke="#ffffff" stroke-width="2.5"/><path d="M32 12 L48 18 V32 C48 42 41 49 32 53 C23 49 16 42 16 32 V18 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/></svg>
+      <div><h1>Cyber Watch</h1><small>Search</small></div>
+    </div>
+    <span class="local-badge" id="badge">Loading…</span>
+  </div>
+</header>
+
+<section class="search-wrap">
+  <form class="search" id="searchForm" autocomplete="off">
+    <input id="q" type="text" placeholder="Try: Canada attacks, bank cyberattacks, 10 Dec 2026, December 2026 ransomware" aria-label="Search">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <div class="examples">
+    <button type="button" data-q="Canada attacks">Canada attacks</button>
+    <button type="button" data-q="bank cyberattacks">Bank cyberattacks</button>
+    <button type="button" data-q="military attacks">Military attacks</button>
+    <button type="button" data-q="10 Dec 2026">10 Dec 2026</button>
+    <button type="button" data-q="ransomware">Ransomware</button>
+  </div>
+  <div class="understood" id="understood"></div>
+</section>
+
+<div class="layout">
+  <aside>
+    <div class="panel">
+      <h2>Date</h2>
+      <div class="quick" id="quick">
+        <button type="button" data-days="7">Last 7 days</button>
+        <button type="button" data-days="30">Last 30 days</button>
+        <button type="button" data-days="365">Last year</button>
+        <button type="button" data-days="all" class="on">All dates</button>
+      </div>
+      <div style="height:12px"></div>
+      <div class="field"><label for="from">From</label><input type="date" id="from"></div>
+      <div class="field"><label for="to">To</label><input type="date" id="to"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Country</h2>
+      <div class="field"><select id="country"><option value="">All countries</option></select></div>
+    </div>
+
+    <div class="panel">
+      <h2>Topic</h2>
+      <div class="topics" id="topics"></div>
+    </div>
+
+    <div class="panel">
+      <button class="btn ghost reset" type="button" id="reset">Reset all filters</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="results-head">
+      <div class="count" id="count">Loading…</div>
+    </div>
+    <div id="notice"></div>
+    <div class="grid" id="results"></div>
+    <div class="more" id="more"></div>
+  </main>
+</div>
+
+<script src="search-engine.js"></script>
+<script>
+const state = { q: '', country: '', from: '', to: '', topics: new Set(), offset: 0, total: 0, loaded: 0 };
+const PAGE = 50;
+let ROWS = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function isoDaysAgo(n) {
+  const d = new Date(); d.setDate(d.getDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+function renderUnderstood(list) {
+  const box = $('understood');
+  if (!list || !list.length) { box.innerHTML = ''; return; }
+  const cls = line => {
+    if (/^(Date|From|To|Day|Month|Year)/.test(line)) return 'p-date';
+    if (/^Country/.test(line)) return 'p-country';
+    if (/^Topic/.test(line)) return 'p-topic';
+    if (/No exact|No matching|not collected|not found|This database|missing/i.test(line)) return 'p-warn';
+    return 'p-word';
+  };
+  box.innerHTML = '<span class="lbl">Understood as:</span>' +
+    list.map(x => `<span class="pill ${cls(x)}">${esc(x)}</span>`).join('');
+}
+
+function card(x) {
+  const links = [];
+  if (x.source_url) links.push(`<a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">Original link</a>`);
+  const tags = [
+    x.date ? `<span class="tag t-date">${esc(x.date)}</span>` : '',
+    x.country ? `<span class="tag t-country">${esc(x.country)}</span>` : '',
+    x.target ? `<span class="tag t-target">${esc(x.target)}</span>` : '',
+    x.impact ? `<span class="tag t-impact">${esc(x.impact)}</span>` : '',
+    x.status ? `<span class="tag t-status">${esc(x.status)}</span>` : '',
+  ].join('');
+  return `<article class="card"><h3>${esc(x.title)}</h3><div class="tags">${tags}</div>
+          <div class="links">${links.join('')}</div></article>`;
+}
+
+function load(reset) {
+  if (reset) {
+    state.offset = 0; state.loaded = 0;
+    $('results').innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+  }
+  const data = CWSearch.search(ROWS, state.q, {
+    limit: PAGE, offset: state.offset,
+    extra: { country: state.country, date_from: state.from, date_to: state.to, topics: [...state.topics] }
+  });
+
+  state.total = data.total;
+  renderUnderstood(data.understood);
+  $('count').innerHTML = `<span>${data.total.toLocaleString('en-US')}</span> incidents found`;
+  const relaxed = (data.understood || []).find(x => /No exact match/.test(x));
+  $('notice').innerHTML = relaxed ? `<div class="notice">${esc(relaxed)}</div>` : '';
+
+  const html = data.results.map(card).join('');
+  if (reset) {
+    $('results').innerHTML = data.results.length ? html : '<div class="empty">No incidents match these filters.</div>';
+  } else {
+    $('results').insertAdjacentHTML('beforeend', html);
+  }
+  state.loaded = (reset ? 0 : state.loaded) + data.results.length;
+  state.offset = state.loaded;
+  const remaining = data.total - state.loaded;
+  $('more').innerHTML = remaining > 0
+    ? `<button class="btn ghost" type="button" id="moreBtn">Show more (${remaining.toLocaleString('en-US')} left)</button>` : '';
+  const btn = $('moreBtn');
+  if (btn) btn.addEventListener('click', () => load(false));
+}
+
+function setQuick(key) {
+  document.querySelectorAll('#quick button').forEach(b => b.classList.toggle('on', b.dataset.days === key));
+}
+
+document.querySelectorAll('#quick button').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.days;
+  setQuick(v);
+  if (v === 'all') { state.from = ''; state.to = ''; }
+  else { state.from = isoDaysAgo(Number(v)); state.to = new Date().toISOString().slice(0, 10); }
+  $('from').value = state.from; $('to').value = state.to;
+  load(true);
+}));
+
+['from', 'to'].forEach(id => $(id).addEventListener('change', () => {
+  state.from = $('from').value; state.to = $('to').value;
+  setQuick(null);
+  load(true);
+}));
+
+$('country').addEventListener('change', () => { state.country = $('country').value; load(true); });
+
+$('searchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  state.q = $('q').value.trim();
+  load(true);
+});
+
+document.querySelectorAll('.examples button').forEach(b => b.addEventListener('click', () => {
+  $('q').value = b.dataset.q; state.q = b.dataset.q; load(true);
+}));
+
+$('reset').addEventListener('click', () => {
+  state.q = ''; state.country = ''; state.from = ''; state.to = ''; state.topics.clear();
+  $('q').value = ''; $('country').value = ''; $('from').value = ''; $('to').value = '';
+  document.querySelectorAll('#topics button').forEach(b => b.classList.remove('on'));
+  setQuick('all');
+  load(true);
+});
+
+async function init() {
+  const raw = await (await fetch('search-index.json')).json();
+  ROWS = CWSearch.buildIndex(raw);
+  $('badge').textContent = `${ROWS.length.toLocaleString('en-US')} incidents in the search index`;
+
+  const sel = $('country');
+  [...new Set(ROWS.map(r => r.country).filter(Boolean))].sort().forEach(c => {
+    const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o);
+  });
+  const topics = $('topics');
+  CWSearch.topics.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = t;
+    b.addEventListener('click', () => {
+      state.topics.has(t) ? state.topics.delete(t) : state.topics.add(t);
+      b.classList.toggle('on');
+      load(true);
+    });
+    topics.appendChild(b);
+  });
+  const dates = ROWS.map(r => r.date_iso).filter(Boolean).sort();
+  if (dates.length) {
+    ['from', 'to'].forEach(id => { $(id).min = dates[0]; $(id).max = dates[dates.length - 1]; });
+  }
+  load(true);
+}
+init().catch(err => { $('count').textContent = 'Could not load the search index.'; console.error(err); });
+</script>
+</body>
+</html>

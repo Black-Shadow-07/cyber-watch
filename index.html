@@ -29,6 +29,7 @@
 <button id="btnReport">Report</button>
 <button id="btnCountry">Country Watch</button>
 <button id="btnPredict">Predictive Analysis</button>
+<button id="btnSearch">Search</button>
 </div>
 
 <div class="bar noshot hidden" id="dailyBar">
@@ -52,6 +53,7 @@
 <button class="sub-btn" data-grp="country" data-sub="mm">Myanmar</button>
 </div>
 <div class="search-bar noshot hidden" id="searchBar"><input id="q" type="search" placeholder="Search: title, country, target, group" aria-label="Search news"></div>
+<div id="searchView" class="hidden" style="margin:12px 0"><iframe id="searchFrame" title="Search" style="width:100%;height:1400px;border:0;border-radius:12px;background:#1f3354"></iframe></div>
 <div class="plabel" id="statsLabel"></div>
 <div class="stats" id="stats">
 <div class="s-total"><small>Total incidents</small><b id="sTotal">—</b></div>
@@ -88,6 +90,33 @@
 <script src="assets/js/bell.js?v=20261210m"></script>
 <script src="assets/js/copy.js?v=20261210m"></script>
 <script src="assets/js/main.js?v=20261210m"></script>
+<script>
+/* Search: opens search/index.html inside this page. Works the same on the live site and locally. */
+(function () {
+  var btn = document.getElementById('btnSearch'), view = document.getElementById('searchView');
+  var frame = document.getElementById('searchFrame');
+  if (!btn || !view || !frame) return;
+  var hideWhenOpen = ['statsLabel', 'stats', 'reports', 'foot', 'predictNote', 'disclaimer'];
+  function openSearch() {
+    if (!frame.getAttribute('src')) frame.setAttribute('src', 'search/index.html');
+    hideWhenOpen.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    view.classList.remove('hidden');
+    document.querySelectorAll('.bar button').forEach(function (b) { b.classList.remove('on'); });
+    btn.classList.add('on');
+  }
+  function closeSearch() {
+    if (view.classList.contains('hidden')) return;
+    view.classList.add('hidden');
+    hideWhenOpen.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); });
+    btn.classList.remove('on');
+  }
+  btn.addEventListener('click', openSearch);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#btnSearch')) return;
+    if (e.target.closest && e.target.closest('.bar button, .sub-btn, .rpt-sub')) closeSearch();
+  }, true);
+})();
+</script>
 <footer class="site-footer" style="max-width:1100px;margin:28px auto 16px;padding:16px 12px 0;border-top:1px solid #3d5582;text-align:center;color:#dbe6f7;font-size:15px;line-height:1.7;font-weight:600">
 <div>For Internal Use Only. Unauthorized use or disclosure is prohibited.</div>
 <div>All rights reserved. &copy; <span id="yr">2026</span>.</div>
