@@ -30,6 +30,7 @@
 <button id="btnCountry">Country Watch</button>
 <button id="btnPredict">Predictive Analysis</button>
 <button id="btnSearch">Search</button>
+<button id="btnSettings">Settings</button>
 </div>
 
 <div class="bar noshot hidden" id="dailyBar">
@@ -54,6 +55,14 @@
 </div>
 <div class="search-bar noshot hidden" id="searchBar"><input id="q" type="search" placeholder="Search: title, country, target, group" aria-label="Search news"></div>
 <div id="searchView" class="hidden" style="margin:12px 0"><iframe id="searchFrame" title="Search" style="width:100%;height:860px;border:0;border-radius:12px;background:#1f3354"></iframe></div>
+<div id="settingsView" class="hidden" style="margin:12px 0;padding:18px;border-radius:12px;background:#2a4068;color:#fff">
+<h2 style="margin:0 0 6px;font-size:20px">Settings</h2>
+<p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#dbe6f7">Paid services are off unless you turn them on. A switch that is off makes no calls and costs nothing. API keys are read from the local .env file, never shown here.</p>
+<p style="margin:0 0 10px;font-size:13px;color:#ffd58a">These settings work only on the Cyber Watch computer that runs the local server. On this website they are shown for reference and cannot be changed.</p>
+<div style="padding:12px 0;border-top:1px solid #3d5582"><div><b>Twitter/X API</b><div style="font-size:13px;color:#dbe6f7"><span class="st-warn">Local only.</span> Turn on to use it. Paid per request.</div></div><label style="display:flex;align-items:center;gap:8px;margin-top:6px"><input type="checkbox" class="cw-check" disabled> <span class="st-off">Off</span></label></div>
+<div style="padding:12px 0;border-top:1px solid #3d5582"><div><b>Paid Translator</b><div style="font-size:13px;color:#dbe6f7"><span class="st-warn">Local only.</span> Turn on to use it.</div></div><label style="display:flex;align-items:center;gap:8px;margin-top:6px"><input type="checkbox" class="cw-check" disabled> <span class="st-off">Off</span></label></div>
+<div style="padding:12px 0;border-top:1px solid #3d5582"><div><b>General Translator</b><div style="font-size:13px;color:#dbe6f7"><span class="st-on">Always on.</span> Runs on local server.</div></div></div>
+</div>
 <div class="plabel" id="statsLabel"></div>
 <div class="stats" id="stats">
 <div class="s-total"><small>Total incidents</small><b id="sTotal">—</b></div>
@@ -137,6 +146,24 @@
   if (want && rev[want]) {
     setTimeout(function () { var el = document.getElementById(rev[want]); if (el) el.click(); }, 0);
   }
+})();
+</script>
+<script>
+// Settings panel: opens from its menu button, closes when another menu button is used.
+(function () {
+  var setBtn = document.getElementById('btnSettings'), setView = document.getElementById('settingsView');
+  var sBtn = document.getElementById('btnSearch'), sView = document.getElementById('searchView');
+  function showSettings(on) { setView.classList.toggle('hidden', !on); }
+  setBtn.addEventListener('click', function () {
+    if (sView) sView.classList.add('hidden');
+    showSettings(true);
+    history.replaceState(null, '', '#settings');
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#btnSettings')) return;
+    if (e.target.closest && e.target.closest('.bar button, .sub-btn, .rpt-sub')) showSettings(false);
+  }, true);
+  if ((location.hash || '') === '#settings') setTimeout(function () { setBtn.click(); }, 0);
 })();
 </script>
 </body>
