@@ -298,3 +298,7 @@ html::-webkit-scrollbar{width:8px}
 html::-webkit-scrollbar-track{background:var(--card)}
 html::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
 select option{background:#2f4a75}
+
+/* Menu rows: the gap between the main row and a visible sub-row matches the button gap (10px). */
+.bar:has(+ .bar:not(.hidden)){margin-bottom:10px}
+.bar + .bar{margin-top:0}
