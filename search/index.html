@@ -93,6 +93,18 @@
     .layout{grid-template-columns:minmax(0,1fr)}
     .local-badge{margin-left:0}
   }
+  /* Fixed page height: filters stay put, the results list scrolls inside its own column. */
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  .top,.search-wrap{flex:none}
+  .layout{flex:1;min-height:0;align-items:stretch;width:100%}
+  .layout aside{overflow-y:auto;min-height:0}
+  .layout main{overflow-y:auto;min-height:0;padding-right:6px}
+  @media (max-width:900px){
+    body{height:auto;overflow:auto;display:block}
+    .layout{flex:none}
+    .layout aside,.layout main{overflow:visible}
+  }
 </style>
 </head>
 <body>
