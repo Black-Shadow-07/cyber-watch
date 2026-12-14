@@ -292,8 +292,9 @@ a{color:#cfe0ff;word-break:break-all}
 .pr-months span{position:absolute;bottom:calc(100% + 4px);left:0;right:0;text-align:center;font-size:.75rem;color:var(--ink)}
 .pr-months small{position:absolute;top:100%;left:0;right:0;text-align:center;font-size:.7rem;color:var(--muted)}
 
-/* Settings panel (read-only on the website). */
-.cw-check{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin:0;border:1px solid #3d5582;border-radius:4px;background:#2a4068;display:inline-grid;place-content:center;flex:none}
-.st-on{color:#7ee8a0;font-weight:700}
-.st-off{color:#9fb2d4;font-weight:600}
-.st-warn{color:#ffb36b;font-weight:600}
+/* Dark page controls: native scrollbar and dropdown list match the site */
+html{color-scheme:dark;scrollbar-width:thin;scrollbar-color:var(--accent) var(--card);scrollbar-gutter:stable both-edges}
+html::-webkit-scrollbar{width:8px}
+html::-webkit-scrollbar-track{background:var(--card)}
+html::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+select option{background:#2f4a75}

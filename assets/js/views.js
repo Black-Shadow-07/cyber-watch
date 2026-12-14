@@ -141,9 +141,13 @@ function renderAll(){
 
 let cwSub = 'bd'; // active Country Watch sub-button: bd, in or mm
 function setActive(){
-  ['btnDaily','btnMonthly','btnWeekly','btnAll','btnReport','btnCountry','btnPredict'].forEach(id => document.getElementById(id).classList.remove('on'));
+  ['btnDaily','btnTimeline','btnMonthly','btnWeekly','btnAll','btnReport','btnCountry','btnPredict'].forEach(id => document.getElementById(id).classList.remove('on'));
   const map = {daily:'btnDaily', monthly:'btnMonthly', weekly:'btnWeekly', all:'btnAll', report:'btnReport', country:'btnCountry', predict:'btnPredict'};
   document.getElementById(map[view]).classList.add('on');
+  // Timeline: the Weekly / Monthly / Show all row shows only for those three views.
+  const inTimeline = ['weekly', 'monthly', 'all'].includes(view);
+  document.getElementById('btnTimeline').classList.toggle('on', inTimeline);
+  document.getElementById('timelineBar').classList.toggle('hidden', !inTimeline);
   document.getElementById('dailyBar').classList.toggle('hidden', view !== 'daily');
   document.getElementById('reportBar').classList.toggle('hidden', view !== 'report');
   document.getElementById('predictBar').classList.toggle('hidden', view !== 'predict');

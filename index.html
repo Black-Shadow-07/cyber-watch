@@ -7,6 +7,17 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <link rel="icon" href="data:,">  <!-- no favicon file: stops a 404 request -->
 <link rel="stylesheet" href="assets/css/site.css?v=20261210m">
+<style>
+  /* Settings switches: site colours, not the browser default black box. */
+  input.cw-check{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin:0;border:1px solid #3d5582;border-radius:4px;background:#2a4068;cursor:pointer;display:inline-grid;place-content:center;flex:none}
+  input.cw-check:checked{background:#5b7fb8;border-color:#5b7fb8}
+  input.cw-check:checked::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+  input.cw-check:focus-visible{outline:2px solid #7fa2d6;outline-offset:2px}
+  .st-on{color:#7ee8a0;font-weight:700}
+  .st-off{color:#9fb2d4;font-weight:600}
+  .st-ok{color:#7ee8a0;font-weight:600}
+  .st-warn{color:#ffb36b;font-weight:600}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -23,9 +34,7 @@
 
 <div class="bar noshot">
 <button id="btnDaily">Daily</button>
-<button id="btnWeekly">Weekly</button>
-<button id="btnMonthly">Monthly</button>
-<button id="btnAll">Show all</button>
+<button id="btnTimeline">Timeline</button>
 <button id="btnReport">Report</button>
 <button id="btnCountry">Country Watch</button>
 <button id="btnPredict">Predictive Analysis</button>
@@ -38,6 +47,11 @@
 <button id="btnLive">Live (Refresh)</button>
 </div>
 
+<div class="bar noshot hidden" id="timelineBar">
+<button id="btnWeekly">Weekly</button>
+<button id="btnMonthly">Monthly</button>
+<button id="btnAll">Show all</button>
+</div>
 <div class="bar noshot hidden rpt-bar" id="reportBar">
 <button class="rpt-sub" data-m="daily">Daily Summary</button>
 <button class="rpt-sub" data-m="weekly">Weekly Summary</button>
@@ -134,7 +148,7 @@
 <script>
 // Remember the open page in the address (#name), so a refresh reopens the same page.
 (function () {
-  var map = { btnDaily: 'daily', btnWeekly: 'weekly', btnMonthly: 'monthly', btnAll: 'all',
+  var map = { btnDaily: 'daily', btnTimeline: 'timeline', btnWeekly: 'weekly', btnMonthly: 'monthly', btnAll: 'all',
               btnReport: 'report', btnCountry: 'country', btnPredict: 'predict', btnSearch: 'search' };
   var rev = {};
   Object.keys(map).forEach(function (id) { rev[map[id]] = id; });
@@ -149,19 +163,35 @@
 })();
 </script>
 <script>
-// Settings panel: opens from its menu button, closes when another menu button is used.
+// Menu behaviour: Timeline opens its Weekly / Monthly / Show all row; Settings is a read-only panel here.
 (function () {
+  var mainIds = ['statsLabel', 'stats', 'reports', 'foot', 'predictNote', 'disclaimer'];
+  var subBarIds = ['timelineBar', 'dailyBar', 'reportBar', 'predictBar', 'countryBar', 'searchBar'];
   var setBtn = document.getElementById('btnSettings'), setView = document.getElementById('settingsView');
-  var sBtn = document.getElementById('btnSearch'), sView = document.getElementById('searchView');
-  function showSettings(on) { setView.classList.toggle('hidden', !on); }
-  setBtn.addEventListener('click', function () {
+  var sView = document.getElementById('searchView');
+  function setVisible(ids, on) {
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle('hidden', !on); });
+  }
+  function closeSettings() {
+    if (!setView || setView.classList.contains('hidden')) return;
+    setView.classList.add('hidden');
+    setVisible(mainIds, true);
+    if (typeof setActive === 'function') setActive();
+  }
+  var tlBtn = document.getElementById('btnTimeline');
+  if (tlBtn) tlBtn.addEventListener('click', function () { go('weekly'); });
+  if (setBtn) setBtn.addEventListener('click', function () {
     if (sView) sView.classList.add('hidden');
-    showSettings(true);
+    setVisible(subBarIds, false);
+    setVisible(mainIds, false);
+    setView.classList.remove('hidden');
     history.replaceState(null, '', '#settings');
   });
+  // Any other menu button closes Settings and shows the normal page again.
   document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('#btnSettings')) return;
-    if (e.target.closest && e.target.closest('.bar button, .sub-btn, .rpt-sub')) showSettings(false);
+    var b = e.target.closest ? e.target.closest('.bar button, .sub-btn, .rpt-sub, #btnSearch') : null;
+    if (!b || b.id === 'btnSettings') return;
+    closeSettings();
   }, true);
   if ((location.hash || '') === '#settings') setTimeout(function () { setBtn.click(); }, 0);
 })();
