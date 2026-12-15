@@ -83,6 +83,7 @@
 .cpm-n small{display:block;color:#9fb2d4;font-size:12px;margin-top:2px}
 .cpm-lbl{font-size:13px;color:#dbe6f7;margin:0 0 6px}
 .cpm-h{font-size:22px;font-weight:700;margin:0 0 8px}
+body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foot,body.cpm-on #predictNote,body.cpm-on #disclaimer,body.cpm-on #timelineBar,body.cpm-on #dailyBar,body.cpm-on #reportBar,body.cpm-on #predictBar,body.cpm-on #countryBar,body.cpm-on #searchBar{display:none !important}
 @media(max-width:700px){.cpm-split{grid-template-columns:1fr !important}}
 </style>
 <h2 style="margin:0 0 4px;font-size:22px;text-align:center">CPM — Country Print Media</h2>
@@ -302,6 +303,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle('hidden', !on); });
   }
   function closeCpm() {
+    document.body.classList.remove('cpm-on');
     if (view.classList.contains('hidden')) return;
     view.classList.add('hidden');
     setVis(mainIds, true);
@@ -313,6 +315,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     setVis(subBarIds, false);
     setVis(mainIds, false);
     view.classList.remove('hidden');
+    document.body.classList.add('cpm-on');
     document.querySelectorAll('.bar button').forEach(function (b) { b.classList.remove('on'); });
     btn.classList.add('on');
     history.replaceState(null, '', location.pathname.replace(/[^\/]*$/, '') + 'cpm');
