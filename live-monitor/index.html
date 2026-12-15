@@ -39,7 +39,7 @@ a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid va
 @media(max-width:900px){.c3,.c4,.c6,.c8,.c12{grid-column:span 12}}
 @media(max-width:600px){body{padding:14px 24px}.big{font-size:30px}.chartbox{height:220px}.item .c{width:80px}}
 
-.alert{position:fixed;top:16px;right:16px;width:360px;max-width:calc(100vw - 32px);z-index:50;background:#1f3354;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid #ff5c6c}
+.alert{position:relative;width:auto;margin:0 0 16px;background:#1f3354;border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);border:1px solid #ff5c6c}
 .alert.stale{border-color:#9fb2d4}
 .alert.hidden{display:none}
 .alert .ah{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -51,20 +51,20 @@ a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid va
 .alert li{margin-bottom:4px}
 .alert a{color:#7fd1ff;text-decoration:none}
 .alert a:hover{text-decoration:underline}
-@media(max-width:600px){.alert{top:8px;right:8px;left:8px;width:auto}}
+
 </style>
 </head>
 <body>
-<div id="alertCard" class="alert hidden" role="status" aria-live="polite">
-  <div class="ah"><span class="at" id="alertTitle"></span><button class="ax" id="alertClose" aria-label="Close">×</button></div>
-  <div class="am" id="alertWhy"></div>
-  <ol id="alertList"></ol>
-</div>
 <header>
   <div><h1>Cyber Watch — Live Monitor</h1><div class="sub" id="upd">Loading…</div></div>
   <div id="clock"></div>
   <a class="back" href="../index.html">← Main page</a>
 </header>
+<div id="alertCard" class="alert hidden" role="status" aria-live="polite">
+  <div class="ah"><span class="at" id="alertTitle"></span><button class="ax" id="alertClose" aria-label="Close">×</button></div>
+  <div class="am" id="alertWhy"></div>
+  <ol id="alertList"></ol>
+</div>
 
 <div class="grid">
   <div class="card c3"><div class="label">Today's incidents</div><div class="big" id="kToday">–</div><div class="meter"><span id="mToday" style="background:var(--cyan)"></span></div></div>
@@ -104,6 +104,7 @@ const mk = (id, cfg) => { const el = document.getElementById(id); const old = Ch
 
 // Notification card: Bangladesh-related items from the last 24 hours, plus a warning if data is older than 15 minutes.
 const ALERT_KEY = 'cw_alert_dismissed';
+const STALE_KEY = 'cw_alert_stale_dismissed';
 const BD_RE = /bangladesh|বাংলাদেশ|dhaka|ঢাকা/i;
 function alertCheck(inc, adv){
   const card = document.getElementById('alertCard');
@@ -119,7 +120,8 @@ function alertCheck(inc, adv){
   const ageMin = newest ? Math.round((now - newest) / 60000) : null;
   const stale = ageMin !== null && ageMin > 15;
 
-  if (!fresh.length && !stale){ card.classList.add('hidden'); return; }
+  const staleDismissed = localStorage.getItem(STALE_KEY) === String(newest);
+  if (!fresh.length && (!stale || staleDismissed)){ card.classList.add('hidden'); return; }
   card.classList.toggle('stale', !fresh.length);
   const title = document.getElementById('alertTitle');
   const why = document.getElementById('alertWhy');
@@ -134,6 +136,7 @@ function alertCheck(inc, adv){
     list.innerHTML = '';
   }
   card.dataset.keys = JSON.stringify(fresh.map(x => x.found_iso + '|' + (x.title || '')));
+  card.dataset.newest = fresh.length ? '' : String(newest);
   card.classList.remove('hidden');
 }
 document.getElementById('alertClose').addEventListener('click', () => {
@@ -142,6 +145,7 @@ document.getElementById('alertClose').addEventListener('click', () => {
   const seen = new Set(JSON.parse(localStorage.getItem(ALERT_KEY) || '[]'));
   keys.forEach(k => seen.add(k));
   localStorage.setItem(ALERT_KEY, JSON.stringify([...seen].slice(-500)));
+  if (card.dataset.newest) localStorage.setItem(STALE_KEY, card.dataset.newest);
   card.classList.add('hidden');
 });
 
