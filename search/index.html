@@ -21,13 +21,13 @@
   button,input,select{font:inherit}
 
   .top{background:#192b48;border-bottom:1px solid var(--line)}
-  .top-in{max-width:1280px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .top-in{margin:0;padding:16px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:12px}
   .brand h1{margin:0;font-size:1.5rem;font-weight:900;letter-spacing:.3px}
   .brand small{display:block;color:var(--muted);font-size:.85rem;font-weight:500}
   .local-badge{margin-left:auto;font-size:.8rem;color:var(--green);border:1px solid #3f7a4c;background:#20392c;padding:4px 10px;border-radius:999px}
 
-  .search-wrap{max-width:1280px;margin:0 auto;padding:22px 20px 8px}
+  .search-wrap{margin:0;padding:22px 0 8px}
   .search{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
   .search input{flex:1;background:transparent;border:0;color:var(--ink);font-size:1.05rem;padding:10px 12px;outline:none;min-width:0}
   .search input::placeholder{color:var(--muted)}
@@ -48,7 +48,7 @@
   .p-word{color:var(--teal);border-color:#2f7a68;background:#1d3a38}
   .p-warn{color:var(--orange);border-color:#8a5a2b;background:#3b2b1d}
 
-  .layout{max-width:1280px;margin:0 auto;padding:12px 20px 48px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+  .layout{margin:0;padding:12px 0 48px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
   .panel h2{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 10px;font-weight:700}
   .panel + .panel{margin-top:14px}
@@ -93,7 +93,7 @@
     .layout{grid-template-columns:minmax(0,1fr)}
     .local-badge{margin-left:0}
   }
-  .count-bar{max-width:1280px;margin:0 auto;padding:12px 20px 0}
+  .count-bar{margin:0;padding:12px 0 0}
   /* Filters stay in place at the top while the news list scrolls. */
   .layout aside{position:sticky;top:12px;align-self:start}
   @media (max-width:900px){.layout aside{position:static}}
