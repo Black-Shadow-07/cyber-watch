@@ -158,7 +158,19 @@ Promise.all([
   new Chart(document.getElementById('cIssuer'), {
     type: 'bar',
     data: { labels: iss.map(x => x[0]), datasets: [{ data: iss.map(x => x[1]), backgroundColor: iss.map((_, n) => PAL[n % PAL.length]) }] },
-    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+    plugins: [{ id: 'endValues', afterDatasetsDraw(ch) {
+      const ctx = ch.ctx;
+      ch.getDatasetMeta(0).data.forEach((bar, n) => {
+        ctx.save();
+        ctx.fillStyle = '#e6edf7';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(ch.data.datasets[0].data[n]), bar.x + 6, bar.y);
+        ctx.restore();
+      });
+    } }],
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, suggestedMax: Math.max(...iss.map(x => x[1]), 1) * 1.15 } } }
   });
 
   // Latest serious items (short)
