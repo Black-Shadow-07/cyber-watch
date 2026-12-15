@@ -286,7 +286,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
       return '<button class="cpm-c' + (c[0] === sel ? ' on' : '') + '" data-code="' + c[0] + '"><img class="cpm-f" alt="" src="assets/flags/' + c[0].toLowerCase() + '.svg">' + c[1] + '</button>';
     }).join('');
   }
-  var curCode = 'BD', curPortal = null, cpmData = null, bdOpen = false;
+  var curCode = 'BD', curPortal = 0, cpmData = null, bdOpen = false;
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -338,7 +338,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     return '<a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"' + rtl + '>' + esc(it.title) + '</a>';
   }
   function show(code) {
-    if (code !== curCode) curPortal = null;
+    if (code !== curCode) curPortal = 0;
     curCode = code;
     fetch('data/cpm.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
       .then(function (d) { cpmData = d; }).catch(function () { cpmData = null; })
@@ -351,7 +351,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     var p = e.target.closest ? e.target.closest('.cpm-p[data-portal]') : null;
     if (p) {
       var idx = Number(p.getAttribute('data-portal'));
-      curPortal = curPortal === idx ? null : idx;
+      curPortal = idx;
       render();
     }
   });
