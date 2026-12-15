@@ -132,8 +132,14 @@ Promise.all([
   const sectors = Object.entries(sectorCount).sort((a, b) => b[1] - a[1]).slice(0, 6);
   new Chart(document.getElementById('cSector'), {
     type: 'doughnut',
-    data: { labels: sectors.map(s => s[0]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: PAL, borderColor: '#2a4068' }] },
-    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    data: { labels: sectors.map(s => s[0] + ' ' + s[1]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: PAL, borderColor: '#2a4068' }] },
+    options: { maintainAspectRatio: false, plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 14, weight: 'bold' } } },
+      tooltip: { callbacks: { label: c => {
+        const total = c.dataset.data.reduce((a, b) => a + b, 0);
+        return ' ' + sectors[c.dataIndex][0] + ': ' + c.parsed + ' (' + Math.round(c.parsed / total * 100) + '%)';
+      } } }
+    } }
   });
 
   // Country bars (7 days)
