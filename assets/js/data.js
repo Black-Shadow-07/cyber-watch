@@ -4,16 +4,18 @@
 let predictions = null; // data/predictions.json, written by scripts/predict.py
 async function loadPredictions(){
   try {
-    const r = await fetch('data/predictions.json?t=' + Date.now(), {cache:'no-store'});
+    const r = await fetch('data/predictions.json', {cache:'no-cache'});
     if (r.ok) predictions = await r.json();
   } catch (e) { predictions = null; }
 }
 // The site reads only what it shows: cards, warnings and run status (data/state.json is the collector's own memory).
 async function getJson(path, fallback){
-  try { const r = await fetch(path + '?t=' + Date.now(), {cache:'no-store'}); return r.ok ? await r.json() : fallback; }
+  try { const r = await fetch(path, {cache:'no-cache'}); return r.ok ? await r.json() : fallback; }
   catch (e) { return fallback; }
 }
+let lastLoadAt = 0;  // when the data was last loaded (used to stop repeated Live clicks from reloading)
 async function load(){
+  lastLoadAt = Date.now();
   const [inc, adv, status] = await Promise.all([
     getJson('data/incidents.json', null), getJson('data/advisories.json', {advisories: []}), getJson('data/status.json', {}), loadPredictions()]);
   if (!inc) throw new Error('data/incidents.json not loaded');
