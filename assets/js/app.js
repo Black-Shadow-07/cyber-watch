@@ -96,7 +96,7 @@ document.getElementById('btnLatest').addEventListener('click', () => { dailyMode
 document.getElementById('btnLive').addEventListener('click', async () => {
   const btn = document.getElementById('btnLive');
   btn.textContent = 'Refreshing…';
-  if (Date.now() - lastLoadAt > 60 * 1000) { try { await load(); } catch (e) { /* keep current data if refresh fails */ } }
+  try { await load(); } catch (e) { /* keep current data if refresh fails */ }
   updateLine();
   btn.textContent = 'Live (Refresh)';
   liveEnd = Date.now();
