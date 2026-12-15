@@ -2,6 +2,8 @@
 // Part of the Cyber Watch site; files are plain scripts loaded in order by index.html.
 
 // Same periods as the rest of the site: publish date, week from Sunday, calendar month.
+// Each country's prediction heading has its own colour.
+const PRED_COLOR = { bd: '#7fd1ff', in: '#ffc857', mm: '#9ee6a0' };
 function cwAgeDays(i){ const t = whenOf(i); return t ? (Date.now() - t) / 86400000 : 9999; }
 const cwThisWeek = i => whenOf(i) && weekKey(whenOf(i)) === weekKey(Date.now());
 const cwThisMonth = i => whenOf(i) && monthKey(whenOf(i)) === monthKey(Date.now());
@@ -96,7 +98,7 @@ function countryWatchHtml(key){
   return `<div class="cw-box">
     <h3><span class="k-country">${esc(name)}</span></h3>
     <div class="cw-part"><h4>Analysis</h4>${analysis}</div>
-    <div class="cw-part"><h4 class="cw-pred">Prediction</h4>${prediction}${psec ? '' : '<p class="cw-note">This is based only on past trends. It is not a certain forecast.</p>'}</div>
+    <div class="cw-part"><h4 class="cw-pred" style="color:${PRED_COLOR[key] || '#c9a7ff'}">${esc(name)} Prediction</h4>${prediction}${psec ? '' : '<p class="cw-note">This is based only on past trends. It is not a certain forecast.</p>'}</div>
     <div class="foot card-foot"><button class="cpt cw-cpt" data-cw="${key}">Copy text</button><button class="shr cw-shr" data-cw="${key}">Share</button></div>
   </div>`;
 }
