@@ -36,7 +36,7 @@ function cwText(key){
     parts.push((i.impact || '').slice(0, 140));
     return '- ' + parts.join(' | ');
   });
-  return ['Cyber Watch - ' + name, 'Attacks this week: ' + week, 'Attacks this month: ' + month, 'Attacker groups: ' + groups, 'Target types: ' + types, '', 'Recent attacks (latest 20):', ...(rows.length ? rows : ['No attacks yet.']), '', 'Note: this is based only on past trends, not a certain forecast.'].join('\n');
+  return ['Cyber Watch - ' + name, 'Attacks this week: ' + week, 'Attacks this month: ' + month, 'Attacker groups: ' + groups, 'Target types: ' + types, '', 'Recent Incidents (latest 20):', ...(rows.length ? rows : ['No attacks yet.']), '', 'Note: this is based only on past trends, not a certain forecast.'].join('\n');
 }
 document.getElementById('reports').addEventListener('click', async e => {
   const t = e.target.closest('.cw-cpt, .cw-shr');
@@ -71,7 +71,11 @@ function countryWatchHtml(key){
       : `Target: <span class="rc1">Not confirmed</span>`;
     const group = i.group ? ` · <span class="rc4">${esc(i.group)}</span>` : '';
     const where = place ? ` · Place: <span class="rc3">${esc(place)}</span>` : '';
-    return `<li><span class="rc0">${esc(d)}</span> · ${target}${where}${group} · <span class="rc5">${esc((i.impact || '').slice(0, 140))}</span></li>`;
+    const href = /^https?:\/\//.test(i.source || '') ? i.source : '';
+    const headline = href
+      ? `<a href="${esc(href)}" target="_blank" rel="noopener" style="color:inherit">${esc(i.title || 'Untitled')}</a>`
+      : esc(i.title || 'Untitled');
+    return `<li><span class="rc0">${esc(d)}</span> · ${headline} · ${target}${where}${group}</li>`;
   });
   const analysis = `
     <ul>
@@ -80,7 +84,7 @@ function countryWatchHtml(key){
       <li>Attacker groups: ${groups.length ? groups.slice(0, 3).map((g, k) => '<span class="rc' + (k % 8) + '">' + esc(g[0]) + ' (' + g[1] + ')</span>').join(', ') : 'Not confirmed'}</li>
       <li>Target types: ${types.length ? types.map((t, k) => '<span class="rc' + (k % 8) + '">' + esc(t[0]) + ' (' + t[1] + ')</span> — <span class="rc' + ((k + 4) % 8) + '">' + CW_MOTIVE[t[0]] + '</span>').join('; ') : 'Not confirmed'}</li>
     </ul>
-    <h4>Recent attacks (${numSpan(sorted.length, 0)})</h4>
+    <h4>Recent Incidents (${numSpan(sorted.length, 0)})</h4>
     <ul>${rows.length ? rows.join('') : '<li>No attacks yet.</li>'}</ul>${pagerHtml(sorted.length, size)}`;
   const recent = cwTally(typed.filter(i => cwAgeDays(i) <= 30).map(i => cwTargetType(i.target)));
   const before = cwTally(typed.filter(i => cwAgeDays(i) > 30 && cwAgeDays(i) <= 60).map(i => cwTargetType(i.target)));
