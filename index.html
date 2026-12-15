@@ -39,6 +39,7 @@
 <button id="btnCountry">Country Watch</button>
 <button id="btnPredict">Predictive Analysis</button>
 <button id="btnSearch">Search</button>
+<button id="btnLiveMon">Live</button>
 <button id="btnSettings">Settings</button>
 </div>
 
@@ -198,6 +199,10 @@
   }, true);
   if ((location.hash || '') === '#settings') setTimeout(function () { setBtn.click(); }, 0);
 })();
+</script>
+<script>
+// Live: opens the Live Monitor page (its own full page).
+document.getElementById('btnLiveMon').addEventListener('click', function () { location.href = 'live-monitor/index.html'; });
 </script>
 </body>
 </html>

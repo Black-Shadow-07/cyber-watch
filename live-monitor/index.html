@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Watch — Live Monitor</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#1f3354;--card:#2a4068;--line:#3d5582;--ink:#eef4ff;--muted:#9fb2d4;--cyan:#7fd1ff;--yellow:#ffc857;--red:#ff6b7f;--green:#7ee8a0;--purple:#c9a7ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h1{margin:0;font-size:22px}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+#clock{font-size:22px;font-weight:700;color:var(--green)}
+a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:8px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.label{font-size:12px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase}
+.big{font-size:40px;font-weight:800;margin:6px 0 2px}
+.meter{height:10px;border-radius:6px;background:#1b2d4d;overflow:hidden;margin-top:10px}
+.meter span{display:block;height:100%;width:0;border-radius:6px;transition:width .6s}
+.chartbox{position:relative;height:250px}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.row b{width:120px;flex:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .meter{flex:1;margin:0}
+.row em{font-style:normal;color:var(--muted);width:40px;text-align:right}
+.item{display:flex;gap:10px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.item time{color:var(--cyan);flex:none;width:52px}
+.item .c{color:var(--yellow);flex:none;width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px}
+@media(max-width:900px){.c3,.c4,.c6,.c8{grid-column:span 12}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Cyber Watch — Live Monitor</h1><div class="sub" id="upd">লোড হচ্ছে…</div></div>
+  <div id="clock"></div>
+  <a class="back" href="../index.html">← মূল পেজ</a>
+</header>
+
+<div class="grid">
+  <div class="card c3"><div class="label">আজকের ঘটনা</div><div class="big" id="kToday">–</div><div class="meter"><span id="mToday" style="background:var(--cyan)"></span></div></div>
+  <div class="card c3"><div class="label">দুই+ উৎসে নিশ্চিত</div><div class="big" id="kConf">–</div><div class="meter"><span id="mConf" style="background:var(--green)"></span></div></div>
+  <div class="card c3"><div class="label">আজকের সতর্কবার্তা</div><div class="big" id="kWarn">–</div><div class="meter"><span id="mWarn" style="background:var(--yellow)"></span></div></div>
+  <div class="card c3"><div class="label">আক্রান্ত দেশ (আজ)</div><div class="big" id="kCty">–</div><div class="meter"><span id="mCty" style="background:var(--red)"></span></div></div>
+
+  <div class="card c8"><div class="label">৭ দিনের ঘটনার প্রবণতা</div><div class="chartbox"><canvas id="cTrend"></canvas></div></div>
+  <div class="card c4"><div class="label">আক্রান্ত খাত (৭ দিন)</div><div class="chartbox"><canvas id="cSector"></canvas></div></div>
+
+  <div class="card c6"><div class="label">দেশভিত্তিক ঘটনা (৭ দিন)</div><div id="bars"></div></div>
+  <div class="card c6"><div class="label">সতর্কবার্তার উৎস</div><div class="chartbox"><canvas id="cIssuer"></canvas></div></div>
+
+  <div class="card c12"><div class="label">সর্বশেষ গুরুত্বপূর্ণ ঘটনা</div><div id="latest"></div></div>
+</div>
+
+<script>
+const TZ = 'Asia/Dhaka';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayKey = iso => iso ? new Date(iso).toLocaleDateString('en-CA', { timeZone: TZ }) : '';
+const hhmm = iso => iso ? new Date(iso).toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }) : '';
+const pct = (v, max) => max ? Math.round(Math.min(100, v / max * 100)) : 0;
+const setW = (id, p) => { document.getElementById(id).style.width = p + '%'; };
+
+function tickClock() {
+  const n = new Date();
+  document.getElementById('clock').textContent = n.toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' · ঢাকা';
+}
+tickClock(); setInterval(tickClock, 1000);
+
+Chart.defaults.color = '#9fb2d4';
+Chart.defaults.borderColor = '#3d5582';
+const PAL = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a'];
+
+Promise.all([
+  fetch('../data/incidents.json', { cache: 'no-store' }).then(r => r.json()),
+  fetch('../data/advisories.json', { cache: 'no-store' }).then(r => r.json())
+]).then(([incRaw, advRaw]) => {
+  const inc = Array.isArray(incRaw) ? incRaw : (incRaw.incidents || []);
+  const adv = Array.isArray(advRaw) ? advRaw : Object.values(advRaw).find(Array.isArray) || [];
+
+  // Last 7 Dhaka days, oldest first
+  const days = [];
+  for (let k = 6; k >= 0; k--) days.push(dayKey(new Date(Date.now() - k * 86400000).toISOString()));
+  const today = days[6];
+  const inDay = d => inc.filter(i => dayKey(i.found_iso) === d);
+  const advDay = d => adv.filter(a => dayKey(a.found_iso) === d);
+  const perDay = days.map(d => inDay(d).length);
+  const warnPerDay = days.map(d => advDay(d).length);
+  const todayInc = inDay(today);
+  const week = inc.filter(i => days.includes(dayKey(i.found_iso)));
+
+  // KPI cards
+  const conf = todayInc.filter(i => (i.source_count || 0) >= 2).length;
+  const todayWarn = advDay(today);
+  const bdWarn = todayWarn.filter(a => a.bangladesh).length;
+  const countries = new Set(todayInc.map(i => i.country).filter(Boolean)).size;
+  document.getElementById('kToday').textContent = todayInc.length;
+  setW('mToday', pct(todayInc.length, Math.max(...perDay, 1)));
+  document.getElementById('kConf').textContent = conf;
+  setW('mConf', pct(conf, todayInc.length || 1));
+  document.getElementById('kWarn').textContent = todayWarn.length;
+  setW('mWarn', pct(todayWarn.length, Math.max(...warnPerDay, 1)));
+  document.getElementById('kCty').textContent = countries;
+  setW('mCty', pct(countries, 10));
+  document.getElementById('upd').textContent = 'ডাটা: ' + (days[0] ? '' : '') + 'শেষ আপডেট ' + (inc[0] && inc[0].found_iso ? hhmm(inc.reduce((m, i) => (i.found_iso > m ? i.found_iso : m), '')) + ' (ঢাকা)' : 'নেই');
+
+  // 7-day trend
+  new Chart(document.getElementById('cTrend'), {
+    type: 'line',
+    data: {
+      labels: days.map(d => d.slice(5)),
+      datasets: [
+        { label: 'ঘটনা', data: perDay, borderColor: '#7fd1ff', backgroundColor: 'rgba(127,209,255,.18)', fill: true, tension: .35 },
+        { label: 'সতর্কবার্তা', data: warnPerDay, borderColor: '#ffc857', backgroundColor: 'transparent', tension: .35 }
+      ]
+    },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  // Sector doughnut (7 days)
+  const sectorCount = {};
+  week.forEach(i => { const k = i.target_key || 'অন্যান্য'; sectorCount[k] = (sectorCount[k] || 0) + 1; });
+  const sectors = Object.entries(sectorCount).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  new Chart(document.getElementById('cSector'), {
+    type: 'doughnut',
+    data: { labels: sectors.map(s => s[0]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: PAL, borderColor: '#2a4068' }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+  });
+
+  // Country bars (7 days)
+  const ctyCount = {};
+  week.forEach(i => { if (i.country) ctyCount[i.country] = (ctyCount[i.country] || 0) + 1; });
+  const ctys = Object.entries(ctyCount).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  const cMax = ctys.length ? ctys[0][1] : 1;
+  document.getElementById('bars').innerHTML = ctys.map((c, n) =>
+    `<div class="row"><b>${esc(c[0])}</b><div class="meter"><span style="background:${PAL[n % PAL.length]};width:${pct(c[1], cMax)}%"></span></div><em>${c[1]}</em></div>`
+  ).join('') || '<div class="sub">ডাটা নেই</div>';
+
+  // Advisory issuers (all)
+  const issCount = {};
+  adv.forEach(a => { const k = a.issuer || 'Other'; issCount[k] = (issCount[k] || 0) + 1; });
+  const iss = Object.entries(issCount).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  new Chart(document.getElementById('cIssuer'), {
+    type: 'bar',
+    data: { labels: iss.map(x => x[0]), datasets: [{ data: iss.map(x => x[1]), backgroundColor: iss.map((_, n) => PAL[n % PAL.length]) }] },
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+  });
+
+  // Latest serious items (short)
+  const latest = [...inc].sort((a, b) => (b.found_iso || '').localeCompare(a.found_iso || '')).slice(0, 8);
+  document.getElementById('latest').innerHTML = latest.map(i =>
+    `<div class="item"><time>${esc(hhmm(i.found_iso))}</time><span class="c">${esc(i.country || '—')}</span><span class="t"><span class="dot"></span>${esc(i.title)}</span></div>`
+  ).join('') || '<div class="sub">ডাটা নেই</div>';
+}).catch(() => {
+  document.getElementById('upd').textContent = 'ডাটা লোড করা যায়নি';
+});
+</script>
+</body>
+</html>
