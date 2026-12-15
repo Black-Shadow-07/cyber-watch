@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-15T16:08:19+06:00",
+  "generated_at": "2026-12-15T17:47:39+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5806
+    "reports": 5820
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5806,
-      "events": 5806,
+      "reports": 5820,
+      "events": 5820,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1544
+        1558
       ],
       "status": "ok",
       "trends": [
@@ -46,17 +46,17 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1049,
+              "last_3_months": 1057,
               "previous_3_months": 484,
-              "change_pct": 117,
+              "change_pct": 118,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 323,
+              "last_3_months": 326,
               "previous_3_months": 132,
-              "change_pct": 145,
+              "change_pct": 147,
               "direction": "rising",
               "precaution": ""
             },
@@ -94,9 +94,9 @@
             },
             {
               "name": "Phishing / fake sites",
-              "last_3_months": 14,
+              "last_3_months": 15,
               "previous_3_months": 15,
-              "change_pct": -7,
+              "change_pct": 0,
               "direction": "steady",
               "precaution": "Do not share OTPs. Open official sites by typing the address yourself."
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 553,
+              "last_3_months": 555,
               "previous_3_months": 225,
-              "change_pct": 146,
+              "change_pct": 147,
               "direction": "rising",
               "precaution": ""
             },
@@ -139,9 +139,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 101,
+              "last_3_months": 102,
               "previous_3_months": 105,
-              "change_pct": -4,
+              "change_pct": -3,
               "direction": "steady",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 175,
+              "last_3_months": 177,
               "previous_3_months": 58,
-              "change_pct": 202,
+              "change_pct": 205,
               "direction": "rising",
               "precaution": ""
             },
@@ -216,9 +216,9 @@
             },
             {
               "name": "Login credentials",
-              "last_3_months": 34,
+              "last_3_months": 35,
               "previous_3_months": 14,
-              "change_pct": 143,
+              "change_pct": 150,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (5806 events over 12 months, but collection is uneven (fewest 397, most 1544 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (5820 events over 12 months, but collection is uneven (fewest 397, most 1558 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "5806 events over 12 months, but collection is uneven (fewest 397, most 1544 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "5820 events over 12 months, but collection is uneven (fewest 397, most 1558 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2538,
+        "last_3_months": 2552,
         "previous_3_months": 1258,
-        "change_pct": 102
+        "change_pct": 103
       }
     },
     "bangladesh": {
