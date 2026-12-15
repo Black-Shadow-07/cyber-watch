@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T08:36:48Z",
+ "updated": "2026-12-15T08:39:57Z",
  "countries": {
   "BD": {
    "portals": [
@@ -9,8 +9,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "সুন্দরবনে অভয়ারণ্যের আওতা কমল, পর্যটনের সুযোগ বাড়বে, ধরা যাবে মাছ–কাঁকড়া, ‘ক্ষতি হবে’ বনের",
-       "url": "https://www.prothomalo.com/bangladesh/environment/3omo60f2ii",
+       "title": "‘এর চেয়ে ফালতু কথা হতে পারে না’: বুদ্ধিজীবী হত্যাকাণ্ড নিয়ে তাহেরের বক্তব্যের জবাবে তথ্য উপদেষ্টা",
+       "url": "https://www.prothomalo.com/bangladesh/ft2771kfof",
        "bd_mention": false
       },
       {
@@ -289,8 +289,8 @@
        "bd_mention": false
       },
       {
-       "title": "Supreme Court seeks Air India crash investigation report in sealed cover",
-       "url": "https://indianexpress.com/article/legal-news/supreme-court-sc-seeks-air-india-crash-investigation-report-sealed-cover-11006466/",
+       "title": "57 trapped miners, 37 hours, a poison gas chamber: Race against time in Bengal",
+       "url": "https://indianexpress.com/article/cities/kolkata/asansol-kulti-eastern-coalfields-poison-gas-methane-mine-57-trapped-11006198/",
        "bd_mention": false
       }
      ]
@@ -1252,12 +1252,12 @@
        "bd_mention": false
       },
       {
-       "title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20The US president was pushing back against criticism from European leaders of Russian President Vladimir Putin at the G20 summit in Miam.28 mins agoEurope",
+       "title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20The US president was pushing back against criticism from European leaders of Russian President Vladimir Putin at the G20 summit in Miam.30 mins agoEurope",
        "url": "https://www.bbc.com/news/articles/c5y4jzjxy7wko",
        "bd_mention": false
       },
       {
-       "title": "'Some of them I do not like', Trump on G20 leaders Donald Trump hosted a banquet and Mar-a-Lago in Palm Beach, Florida on Monday night, attended by G20 leaders and prominent business leaders.54 mins ago",
+       "title": "'Some of them I do not like', Trump on G20 leaders Donald Trump hosted a banquet and Mar-a-Lago in Palm Beach, Florida on Monday night, attended by G20 leaders and prominent business leaders.56 mins ago",
        "url": "https://www.bbc.com/news/videos/crjwjed5jn2vo",
        "bd_mention": false
       },
@@ -1572,8 +1572,34 @@
     {
      "name": "Haaretz",
      "url": "https://www.haaretz.com/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "Can the Israeli Left's Rising Star Rescue a Welfare System in Free Fall?",
+       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-14/ty-article-magazine/.premium/naama-lazimi-has-waited-years-for-this-can-she-change-israels-welfare-system/000001a2-751d-d2a0-a7f3-7fbdce960000",
+       "bd_mention": false
+      },
+      {
+       "title": "More Than 60 Hurt, Two Seriously, in Jerusalem High-Rise Fire",
+       "url": "https://www.haaretz.com/israel-news/2026-12-14/ty-article/.premium/fire-breaks-out-in-jerusalem-high-rise-possibly-dozens-trapped-inside/000001a2-7671-df23-afba-7efd3dcd0000",
+       "bd_mention": false
+      },
+      {
+       "title": "'Palestinians Should Write About the Occupation, Not Sex? I Write What I Want'",
+       "url": "https://www.haaretz.com/life/2026-12-14/ty-article-magazine/.highlight/palestinians-should-write-about-the-occupation-not-sex-i-write-what-i-want/000001a2-54af-d276-abae-dfffa2460000",
+       "bd_mention": false
+      },
+      {
+       "title": "Knesset Scraps Netanyahu-Era Law Weakening Attorney General in Heated Vote",
+       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-15/ty-article/.premium/knesset-scraps-netanyahu-era-law-weakening-attorney-general-in-stormy-vote/000001a2-7611-dfbc-abab-febf0fdf0000",
+       "bd_mention": false
+      },
+      {
+       "title": "Palestinian Man Dies After IDF Troops Beat Him in West Bank, Sources Say",
+       "url": "https://www.haaretz.com/west-bank/2026-12-15/ty-article/.premium/palestinian-man-dies-after-idf-troops-beat-him-in-west-bank-sources-say/000001a2-7881-de8a-abe2-78917f3d0000",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "The Jerusalem Post",
@@ -1623,8 +1649,8 @@
        "bd_mention": false
       },
       {
-       "title": "Bill seeks to bar draft dodgers from CabinetYesh Atid’s Meirav Cohen seeks to bar ministers who failed to meet military service obligations from key security postsMoran Azulay",
-       "url": "https://www.ynetnews.com/article/hjuz11uceql",
+       "title": "Nvidia to launch AI security group in IsraelNvidia is recruiting a director to lead a team of dozens of workers focused on protecting autonomous AI agentsOmer Kabir, Calcalist",
+       "url": "https://www.ynetnews.com/tech-and-digital/article/hj6syo0gql",
        "bd_mention": false
       },
       {
@@ -1676,6 +1702,24 @@
   "IR": {
    "portals": [
     {
+     "name": "Tehran Times",
+     "url": "https://www.tehrantimes.com/",
+     "status": "error_URLError",
+     "items": []
+    },
+    {
+     "name": "IRNA English",
+     "url": "https://en.irna.ir/",
+     "status": "error_URLError",
+     "items": []
+    },
+    {
+     "name": "Press TV",
+     "url": "https://www.presstv.ir/",
+     "status": "error_URLError",
+     "items": []
+    },
+    {
      "name": "Iran International",
      "url": "https://www.iranintl.com/",
      "status": "ok",
@@ -1706,6 +1750,12 @@
        "bd_mention": false
       }
      ]
+    },
+    {
+     "name": "Tasnim",
+     "url": "https://www.tasnimnews.com/en",
+     "status": "error_URLError",
+     "items": []
     }
    ]
   },
@@ -1950,23 +2000,23 @@
        "bd_mention": false
       },
       {
-       "title": "G20 summit enters final day in Miami",
-       "url": "https://www.aa.com.tr/en/live-blog/g20-summit-enters-final-day-in-miami/7381",
+       "title": "Turkish first lady attends luncheon hosted by Melania Trump on sidelines of G20 summit",
+       "url": "https://www.aa.com.tr/en/world/turkish-first-lady-attends-luncheon-hosted-by-melania-trump-on-sidelines-of-g20-summit/4159478",
        "bd_mention": false
       },
       {
-       "title": "US judge dismisses classified information leak case against former FBI chief",
-       "url": "https://www.aa.com.tr/en/americas/us-judge-dismisses-classified-information-leak-case-against-former-fbi-chief/4159374",
+       "title": "UK jobless rate falls to 4.7% as employment picks up",
+       "url": "https://www.aa.com.tr/en/economy/uk-jobless-rate-falls-to-47-as-employment-picks-up/4159444",
        "bd_mention": false
       },
       {
-       "title": "Saudi Civil Defense issues emergency alert in southwestern Jazan",
-       "url": "https://www.aa.com.tr/en/world/saudi-civil-defense-issues-emergency-alert-in-southwestern-jazan/4159260",
+       "title": "Warren Buffett leaves at least $100,000 to each longtime Berkshire headquarters employee",
+       "url": "https://www.aa.com.tr/en/americas/warren-buffett-leaves-at-least-100-000-to-each-longtime-berkshire-headquarters-employee/4159431",
        "bd_mention": false
       },
       {
-       "title": "Qatar-linked LNG carrier hit by unidentified object in Strait of Hormuz",
-       "url": "https://www.aa.com.tr/en/middle-east/qatar-linked-lng-carrier-hit-by-unidentified-object-in-strait-of-hormuz/4159290",
+       "title": "Human Rights Watch urges Eisenkot’s government to immediately allow humanitarian aid into Gaza",
+       "url": "https://www.aa.com.tr/en/middle-east/human-rights-watch-urges-eisenkot-s-government-to-immediately-allow-humanitarian-aid-into-gaza/4159423",
        "bd_mention": false
       }
      ]
