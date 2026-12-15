@@ -123,7 +123,7 @@
   var hideWhenOpen = ['statsLabel', 'stats', 'reports', 'foot', 'predictNote', 'disclaimer'];
   var subBarIds = ['timelineBar', 'dailyBar', 'reportBar', 'predictBar', 'countryBar', 'searchBar'];
   function openSearch() {
-    if (!frame.getAttribute('src')) frame.setAttribute('src', 'search/index.html');
+    if (!frame.getAttribute('src')) frame.setAttribute('src', 'search-page/index.html');
     subBarIds.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     hideWhenOpen.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     view.classList.remove('hidden');
@@ -150,19 +150,26 @@
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </footer>
 <script>
-// Remember the open page in the address (#name), so a refresh reopens the same page.
+// Clean addresses: the open page shows as /cyber-watch/timeline, /cyber-watch/search, etc. (no index.html, no #).
+// Old #name links and the 404.html redirect (?/name) still open the right page.
 (function () {
   var map = { btnDaily: 'daily', btnTimeline: 'timeline', btnWeekly: 'weekly', btnMonthly: 'monthly', btnAll: 'all',
-              btnReport: 'report', btnCountry: 'country', btnPredict: 'predict', btnSearch: 'search' };
+              btnReport: 'report', btnCountry: 'country', btnPredict: 'predict', btnSearch: 'search', btnSettings: 'settings' };
   var rev = {};
   Object.keys(map).forEach(function (id) { rev[map[id]] = id; });
+  var base = location.pathname.replace(/[^\/]*$/, '');   // the folder of the site, e.g. /cyber-watch/
+  var name = '';
+  var fromRedirect = (location.search || '').match(/^\?\/([^&]*)/);
+  if (fromRedirect) name = decodeURIComponent(fromRedirect[1]).replace(/\/+$/, '');
+  else if (location.hash) name = location.hash.replace('#', '');
+  else name = location.pathname.split('/').pop();
+  if (fromRedirect || location.hash) history.replaceState(null, '', base + (rev[name] ? map[rev[name]] : ''));
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button');
-    if (b && map[b.id]) history.replaceState(null, '', '#' + map[b.id]);
+    if (b && map[b.id]) history.replaceState(null, '', base + map[b.id]);
   }, true);
-  var want = (location.hash || '').replace('#', '');
-  if (want && rev[want]) {
-    setTimeout(function () { var el = document.getElementById(rev[want]); if (el) el.click(); }, 0);
+  if (name && rev[name]) {
+    setTimeout(function () { var el = document.getElementById(rev[name]); if (el) el.click(); }, 0);
   }
 })();
 </script>
@@ -189,7 +196,7 @@
     setVisible(subBarIds, false);
     setVisible(mainIds, false);
     setView.classList.remove('hidden');
-    history.replaceState(null, '', '#settings');
+    history.replaceState(null, '', location.pathname.replace(/[^\/]*$/, '') + 'settings');
   });
   // Any other menu button closes Settings and shows the normal page again.
   document.addEventListener('click', function (e) {
@@ -197,7 +204,6 @@
     if (!b || b.id === 'btnSettings') return;
     closeSettings();
   }, true);
-  if ((location.hash || '') === '#settings') setTimeout(function () { setBtn.click(); }, 0);
 })();
 </script>
 <script>
