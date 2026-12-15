@@ -27,17 +27,17 @@ SOURCES = {
     "IN": [("Times of India", "https://timesofindia.indiatimes.com/"), ("The Hindu", "https://www.thehindu.com/"), ("Hindustan Times", "https://www.hindustantimes.com/"), ("The Indian Express", "https://indianexpress.com/"), ("The Print", "https://theprint.in/")],
     "PK": [("Dawn", "https://www.dawn.com/"), ("The News International", "https://www.thenews.com.pk/"), ("Geo News", "https://www.geo.tv/"), ("Express Tribune", "https://tribune.com.pk/"), ("Samaa", "https://www.samaa.tv/")],
     "CN": [("Xinhua", "https://english.news.cn/"), ("CGTN", "https://www.cgtn.com/"), ("South China Morning Post", "https://www.scmp.com/"), ("China Daily", "https://www.chinadaily.com.cn/"), ("Global Times", "https://www.globaltimes.cn/")],
-    "MM": [("The Irrawaddy", "https://www.irrawaddy.com/"), ("Myanmar Now", "https://myanmar-now.org/"), ("DVB", "https://english.dvb.no/"), ("Eleven Myanmar", "https://elevenmyanmar.com/")],
+    "MM": [("The Irrawaddy", "https://www.irrawaddy.com/"), ("Myanmar Now", "https://myanmar-now.org/"), ("DVB", "https://english.dvb.no/"), ("Eleven Myanmar", "https://elevenmyanmar.com/"), ("Global New Light of Myanmar", "https://www.gnlm.com.mm/")],
     "NP": [("The Kathmandu Post", "https://kathmandupost.com/"), ("The Himalayan Times", "https://thehimalayantimes.com/"), ("Republica", "https://myrepublica.nagariknetwork.com/"), ("Onlinekhabar English", "https://english.onlinekhabar.com/"), ("Nepali Times", "https://www.nepalitimes.com/")],
     "LK": [("Daily Mirror", "https://www.dailymirror.lk/"), ("Daily FT", "https://www.ft.lk/"), ("The Island", "https://island.lk/"), ("Sunday Times Sri Lanka", "https://www.sundaytimes.lk/"), ("Ada Derana", "https://www.adaderana.lk/")],
     "US": [("CNN", "https://edition.cnn.com/"), ("NBC News", "https://www.nbcnews.com/"), ("LA Times", "https://www.latimes.com/"), ("Newsweek", "https://www.newsweek.com/")],
     "GB": [("BBC News", "https://www.bbc.com/news"), ("The Guardian", "https://www.theguardian.com/international"), ("The Independent", "https://www.independent.co.uk/"), ("Evening Standard", "https://www.standard.co.uk/"), ("Daily Mail", "https://www.dailymail.co.uk/")],
     "RU": [("TASS", "https://tass.com/"), ("RIA Novosti", "https://ria.ru/"), ("Interfax", "https://www.interfax.com/"), ("Kommersant", "https://www.kommersant.ru/"), ("Meduza", "https://meduza.io/")],
-    "IL": [("Haaretz", "https://www.haaretz.com/"), ("The Jerusalem Post", "https://www.jpost.com/"), ("Ynetnews", "https://www.ynetnews.com/"), ("Israel National News", "https://www.israelnationalnews.com/")],
+    "IL": [("Haaretz", "https://www.haaretz.com/"), ("The Jerusalem Post", "https://www.jpost.com/"), ("Ynetnews", "https://www.ynetnews.com/"), ("Israel National News", "https://www.israelnationalnews.com/"), ("i24NEWS", "https://www.i24news.tv/en")],
     "IR": [("Tehran Times", "https://www.tehrantimes.com/"), ("IRNA English", "https://en.irna.ir/"), ("Press TV", "https://www.presstv.ir/"), ("Iran International", "https://www.iranintl.com/"), ("Tasnim", "https://www.tasnimnews.com/en")],
     "UA": [("Ukrinform", "https://www.ukrinform.net/"), ("The Kyiv Independent", "https://kyivindependent.com/"), ("Kyiv Post", "https://www.kyivpost.com/"), ("RFE/RL", "https://www.rferl.org/"), ("Euromaidan Press", "https://euromaidanpress.com/")],
     "TR": [("Hurriyet Daily News", "https://www.hurriyetdailynews.com/"), ("Daily Sabah", "https://www.dailysabah.com/"), ("Anadolu Agency", "https://www.aa.com.tr/en"), ("TRT World", "https://www.trtworld.com/"), ("Turkish Minute", "https://www.turkishminute.com/")],
-    "SA": [("Saudi Gazette", "https://saudigazette.com.sa/"), ("Asharq Al-Awsat English", "https://english.aawsat.com/"), ("Okaz", "https://www.okaz.com.sa/")],
+    "SA": [("Saudi Gazette", "https://saudigazette.com.sa/"), ("Asharq Al-Awsat English", "https://english.aawsat.com/"), ("Okaz", "https://www.okaz.com.sa/"), ("Sabq", "https://sabq.org/en")],
 }
 
 
