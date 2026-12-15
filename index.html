@@ -88,6 +88,8 @@
 .cpm-p[data-portal]:hover{background:#2c4670;border-color:#7fd1ff}
 .cpm-p.on{background:#4a6fa5;border-color:#7fd1ff}
 .cpm-n a:hover{color:#7fd1ff;text-decoration:underline}
+.cpm-g{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.cpm-gh{font-size:13px;color:#9fb2d4;margin:4px 0 2px}
 body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foot,body.cpm-on #predictNote,body.cpm-on #disclaimer,body.cpm-on #timelineBar,body.cpm-on #dailyBar,body.cpm-on #reportBar,body.cpm-on #predictBar,body.cpm-on #countryBar,body.cpm-on #searchBar{display:none !important}
 @media(max-width:700px){.cpm-split{grid-template-columns:1fr !important}}
 </style>
@@ -311,21 +313,26 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
       var label = p.status === 'ok' ? 'Top ' + p.items.length + ' today' : statusText(p.status);
       return '<div class="cpm-p' + (curPortal === i ? ' on' : '') + '" data-portal="' + i + '">' + esc(p.name) + '<small>' + esc(label) + '</small></div>';
     }).join('');
-    var rows = [];
-    portals.forEach(function (p, i) {
-      if (curPortal === null || curPortal === i) p.items.forEach(function (it) { rows.push({ portal: p.name, it: it }); });
-    });
-    document.getElementById('cpmNews').innerHTML = rows.length ? rows.map(function (r) {
-      return '<div class="cpm-n"><small>' + esc(r.portal) + '</small><a href="' + esc(r.it.url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + esc(r.it.title) + '</a></div>';
-    }).join('') : '<div class="cpm-n">No news data yet</div>';
+    var lines = portals.map(function (p, i) {
+      if (curPortal !== null && curPortal !== i) return '';
+      if (!p.items.length) return '';
+      return '<div class="cpm-g"><div class="cpm-gh">' + esc(p.name) + '</div>' + p.items.slice(0, 5).map(function (it) {
+        return '<div class="cpm-n">' + link(it) + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+    document.getElementById('cpmNews').innerHTML = lines || '<div class="cpm-n">No news data yet</div>';
     var bd = [];
     portals.forEach(function (p) { p.items.forEach(function (it) { if (it.bd_mention) bd.push(it); }); });
     var bdBox = document.getElementById('cpmBd');
     if (!data) bdBox.textContent = 'No news data yet.';
     else if (!bd.length) bdBox.textContent = 'No';
-    else bdBox.innerHTML = bd.slice(0, 5).map(function (it) {
-      return '<div><a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + esc(it.title) + '</a></div>';
-    }).join('');
+    else bdBox.innerHTML = '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px">' + bd.slice(0, 5).map(function (it) {
+      return '<li>' + link(it) + '</li>';
+    }).join('') + '</ul>';
+  }
+  function link(it) {
+    var rtl = /[\u0600-\u06FF]/.test(it.title) ? ' dir="rtl"' : '';
+    return '<a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"' + rtl + '>' + esc(it.title) + '</a>';
   }
   function show(code) {
     if (code !== curCode) curPortal = null;
