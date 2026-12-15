@@ -18,6 +18,8 @@ a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid va
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
 .label{font-size:12px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase}
+.sec{padding:18px 18px 16px}
+.ct{font-size:15px;font-weight:700;letter-spacing:.4px;margin-bottom:14px}
 .big{font-size:40px;font-weight:800;margin:6px 0 2px}
 .meter{height:10px;border-radius:6px;background:#1b2d4d;overflow:hidden;margin-top:10px}
 .meter span{display:block;height:100%;width:0;border-radius:6px;transition:width .6s}
@@ -51,13 +53,13 @@ a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid va
   <div class="card c3"><div class="label">Today's warnings</div><div class="big" id="kWarn">–</div><div class="meter"><span id="mWarn" style="background:var(--yellow)"></span></div></div>
   <div class="card c3"><div class="label">Countries affected (today)</div><div class="big" id="kCty">–</div><div class="meter"><span id="mCty" style="background:var(--red)"></span></div></div>
 
-  <div class="card c8"><div class="label">7-day trend</div><div class="chartbox"><canvas id="cTrend"></canvas></div></div>
-  <div class="card c4"><div class="label">Targeted sectors (7 days)</div><div class="chartbox"><canvas id="cSector"></canvas></div></div>
+  <div class="card c8 sec"><div class="label ct" style="color:#7fd1ff">7-day trend</div><div class="chartbox"><canvas id="cTrend"></canvas></div></div>
+  <div class="card c4 sec"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox"><canvas id="cSector"></canvas></div></div>
 
-  <div class="card c6"><div class="label">Incidents by country (7 days)</div><div id="bars"></div></div>
-  <div class="card c6"><div class="label">Warning sources</div><div class="chartbox"><canvas id="cIssuer"></canvas></div></div>
+  <div class="card c6 sec"><div class="label ct" style="color:#ff8fa3">Incidents by country (7 days)</div><div id="bars"></div></div>
+  <div class="card c6 sec"><div class="label ct" style="color:#9ee6a0">Warning sources</div><div class="chartbox"><canvas id="cIssuer"></canvas></div></div>
 
-  <div class="card c12"><div class="label">Latest key incidents</div><div id="latest"></div></div>
+  <div class="card c12 sec"><div class="label ct" style="color:#c9a7ff">Latest key incidents</div><div id="latest"></div></div>
 </div>
 
 <script>
