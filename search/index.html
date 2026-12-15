@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cyber Watch - Search</title>
+<script>
+// Old address /search/ (and /search): open the main page's Search view at the clean address /cyber-watch/search.
+(function () {
+  var site = '/' + location.pathname.split('/').filter(Boolean)[0] + '/';
+  location.replace(site + '?/search');
+})();
+</script>
+</head>
+<body></body>
+</html>
