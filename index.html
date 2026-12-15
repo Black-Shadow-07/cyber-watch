@@ -279,24 +279,65 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
       return '<button class="cpm-c' + (c[0] === sel ? ' on' : '') + '" data-code="' + c[0] + '"><img class="cpm-f" alt="" src="assets/flags/' + c[0].toLowerCase() + '.svg">' + c[1] + '</button>';
     }).join('');
   }
-  function show(code) {
-    var c = NAMES[code];
-    document.getElementById('cpmNb').innerHTML = cards(NB, code);
-    document.getElementById('cpmWd').innerHTML = cards(WD, code);
-    document.getElementById('cpmFlag').src = 'assets/flags/' + code.toLowerCase() + '.svg';
+  var curCode = 'BD', curPortal = null, cpmData = null;
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function statusText(s) {
+    if (s === 'ok') return '';
+    if (s === 'no_url') return 'No news data yet';
+    if (s === 'no_headlines') return 'No headlines found';
+    if (/^blocked_/.test(s)) return 'Blocked by site (' + s.slice(8) + ')';
+    return 'Could not fetch';
+  }
+  function render() {
+    var c = NAMES[curCode];
+    document.getElementById('cpmNb').innerHTML = cards(NB, curCode);
+    document.getElementById('cpmWd').innerHTML = cards(WD, curCode);
+    document.getElementById('cpmFlag').src = 'assets/flags/' + curCode.toLowerCase() + '.svg';
     document.getElementById('cpmName').textContent = c[1];
-    var list = PORTALS[code] || [];
-    document.getElementById('cpmPortals').innerHTML = list.map(function (p) {
-      return '<div class="cpm-p">' + p + '<small>Top 5 today</small></div>';
+    var data = cpmData && cpmData.countries && cpmData.countries[curCode];
+    var portals = data ? data.portals : (PORTALS[curCode] || []).map(function (n) {
+      return { name: n, status: 'no_url', items: [] };
+    });
+    document.getElementById('cpmPortals').innerHTML = portals.map(function (p, i) {
+      var label = p.status === 'ok' ? 'Top ' + p.items.length + ' today' : statusText(p.status);
+      return '<div class="cpm-p' + (curPortal === i ? ' on' : '') + '" data-portal="' + i + '">' + esc(p.name) + '<small>' + esc(label) + '</small></div>';
     }).join('');
-    document.getElementById('cpmNews').innerHTML = list.map(function (p) {
-      return '<div class="cpm-n">' + p + '<small>No news data yet</small></div>';
+    var rows = [];
+    portals.forEach(function (p, i) {
+      if (curPortal === null || curPortal === i) p.items.forEach(function (it) { rows.push({ portal: p.name, it: it }); });
+    });
+    document.getElementById('cpmNews').innerHTML = rows.length ? rows.map(function (r) {
+      return '<div class="cpm-n"><small>' + esc(r.portal) + '</small><a href="' + esc(r.it.url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + esc(r.it.title) + '</a></div>';
+    }).join('') : '<div class="cpm-n">No news data yet</div>';
+    var bd = [];
+    portals.forEach(function (p) { p.items.forEach(function (it) { if (it.bd_mention) bd.push(it); }); });
+    var bdBox = document.getElementById('cpmBd');
+    if (!data) bdBox.textContent = 'No news data yet.';
+    else if (!bd.length) bdBox.textContent = 'No';
+    else bdBox.innerHTML = bd.slice(0, 5).map(function (it) {
+      return '<div><a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + esc(it.title) + '</a></div>';
     }).join('');
-    document.getElementById('cpmBd').textContent = 'No news data yet.';
+  }
+  function show(code) {
+    if (code !== curCode) curPortal = null;
+    curCode = code;
+    fetch('data/cpm.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (d) { cpmData = d; }).catch(function () { cpmData = null; })
+      .then(render);
   }
   view.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button[data-code]') : null;
-    if (b) show(b.getAttribute('data-code'));
+    if (b) { show(b.getAttribute('data-code')); return; }
+    var p = e.target.closest ? e.target.closest('.cpm-p[data-portal]') : null;
+    if (p) {
+      var idx = Number(p.getAttribute('data-portal'));
+      curPortal = curPortal === idx ? null : idx;
+      render();
+    }
   });
   show('BD');
 
