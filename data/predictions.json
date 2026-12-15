@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-15T07:03:04+06:00",
+  "generated_at": "2026-12-15T09:26:38+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5748
+    "reports": 5755
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5748,
-      "events": 5748,
+      "reports": 5755,
+      "events": 5755,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1486
+        1493
       ],
       "status": "ok",
       "trends": [
@@ -46,31 +46,31 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1028,
+              "last_3_months": 1031,
               "previous_3_months": 484,
-              "change_pct": 112,
+              "change_pct": 113,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 313,
+              "last_3_months": 314,
               "previous_3_months": 132,
-              "change_pct": 137,
+              "change_pct": 138,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 251,
+              "last_3_months": 252,
               "previous_3_months": 72,
-              "change_pct": 249,
+              "change_pct": 250,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 216,
+              "last_3_months": 217,
               "previous_3_months": 188,
               "change_pct": 15,
               "direction": "steady",
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 540,
+              "last_3_months": 544,
               "previous_3_months": 225,
-              "change_pct": 140,
+              "change_pct": 142,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 168,
+              "last_3_months": 169,
               "previous_3_months": 58,
-              "change_pct": 190,
+              "change_pct": 191,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (5748 events over 12 months, but collection is uneven (fewest 397, most 1486 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (5755 events over 12 months, but collection is uneven (fewest 397, most 1493 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "5748 events over 12 months, but collection is uneven (fewest 397, most 1486 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "5755 events over 12 months, but collection is uneven (fewest 397, most 1493 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2480,
+        "last_3_months": 2487,
         "previous_3_months": 1258,
-        "change_pct": 97
+        "change_pct": 98
       }
     },
     "bangladesh": {
