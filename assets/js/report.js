@@ -65,6 +65,18 @@ const WARN_FILTERS = [
   ['other', 'Others', a => !a.bangladesh && !['FBI', 'CISA', 'NSA', 'CERT-In'].includes(a.issuer)]
 ];
 let warnFilter = 'all';
+// The two boxes (Bangladesh Alert, Threat Level) scan all incidents. Work them out once per data load
+// and per minute, not on every page / filter click.
+let _boxCache = { all: null, adv: null, minute: -1, bd: '', th: '' };
+function boxesHtml(){
+  const minute = Math.floor(Date.now() / 60000);
+  if (_boxCache.all !== all || _boxCache.adv !== advisories || _boxCache.minute !== minute) {
+    _boxCache = { all, adv: advisories, minute,
+      bd: bdAlertHtml(),
+      th: dshThreatHtml(all.filter(i => DSH_COUNTRIES.includes(i.country))) };
+  }
+  return _boxCache;
+}
 function renderWarnings(){
   predictBarOn('warnings');
   document.getElementById('stats').classList.add('hidden');
@@ -85,8 +97,8 @@ function renderWarnings(){
 <div class="warn-filters">${chips}</div>
 <ol class="warn-list" start="${(curPage - 1) * size + 1}">${page.length ? page.map(advLine).join('') : '<li>No warnings in this filter yet.</li>'}</ol>
 ${pagerHtml(list.length, size)}
-${bdAlertHtml()}
-${dshThreatHtml(all.filter(i => DSH_COUNTRIES.includes(i.country)))}
+${boxesHtml().bd}
+${boxesHtml().th}
 </section>
 <div class="foot card-foot"><button class="rpt-text">Text</button></div>`;
 }
