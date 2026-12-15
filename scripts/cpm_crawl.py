@@ -79,13 +79,15 @@ def top_headlines(page_url, html):
     seen, items = set(), []
     for href, text in parser.links:
         text = re.sub(r"^LIVE\s*", "", text).strip()
-        if len(text) < MIN_TITLE_CHARS or "@" in text:
+        if len(text) < MIN_TITLE_CHARS or "@" in text or re.search(r"[{};]|function\s*\(", text):
             continue
         absolute = urljoin(page_url, href.split("#")[0])
         parsed = urlparse(absolute)
         if parsed.scheme not in ("http", "https"):
             continue
         if parsed.netloc.lower().removeprefix("www.") != host:
+            continue
+        if re.search(r"/(podcasts?|audio|shows?)(/|$)", parsed.path, re.I):
             continue
         if absolute in seen or absolute.rstrip("/") == page_url.rstrip("/"):
             continue

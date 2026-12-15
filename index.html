@@ -110,8 +110,8 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <div class="cpm-split" style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start">
 <div id="cpmNews" style="display:flex;flex-direction:column;gap:8px"></div>
 <div style="background:#1f3354;border-radius:12px;padding:12px">
-<div class="cpm-h" style="color:#ff9f43;font-size:17px;white-space:nowrap">Bangladesh Coverage</div>
-<div id="cpmBd" style="font-size:14px;line-height:1.6"></div>
+<button id="cpmBdBtn" type="button" class="cpm-h" style="color:#ff9f43;font-size:17px;white-space:nowrap;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-align:left">Bangladesh Coverage</button>
+<div id="cpmBd" style="font-size:14px;line-height:1.6;display:none"></div>
 </div>
 </div>
 </div>
@@ -286,7 +286,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
       return '<button class="cpm-c' + (c[0] === sel ? ' on' : '') + '" data-code="' + c[0] + '"><img class="cpm-f" alt="" src="assets/flags/' + c[0].toLowerCase() + '.svg">' + c[1] + '</button>';
     }).join('');
   }
-  var curCode = 'BD', curPortal = null, cpmData = null;
+  var curCode = 'BD', curPortal = null, cpmData = null, bdOpen = false;
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -324,11 +324,14 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     var bd = [];
     portals.forEach(function (p) { p.items.forEach(function (it) { if (it.bd_mention) bd.push(it); }); });
     var bdBox = document.getElementById('cpmBd');
+    var bdBtn = document.getElementById('cpmBdBtn');
+    bdBtn.textContent = 'Bangladesh Coverage (' + bd.length + ')';
     if (!data) bdBox.textContent = 'No news data yet.';
     else if (!bd.length) bdBox.textContent = 'No';
     else bdBox.innerHTML = '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px">' + bd.slice(0, 5).map(function (it) {
       return '<li>' + link(it) + '</li>';
     }).join('') + '</ul>';
+    bdBox.style.display = bdOpen ? 'block' : 'none';
   }
   function link(it) {
     var rtl = /[\u0600-\u06FF]/.test(it.title) ? ' dir="rtl"' : '';
@@ -342,6 +345,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
       .then(render);
   }
   view.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#cpmBdBtn')) { bdOpen = !bdOpen; render(); return; }
     var b = e.target.closest ? e.target.closest('button[data-code]') : null;
     if (b) { show(b.getAttribute('data-code')); return; }
     var p = e.target.closest ? e.target.closest('.cpm-p[data-portal]') : null;
