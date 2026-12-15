@@ -119,7 +119,7 @@ function load() { return Promise.all([
   mk('cTrend', {
     type: 'line',
     data: {
-      labels: days.map(d => d.slice(5)),
+      labels: days.map(d => ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5,7) - 1] + '-' + d.slice(8)),
       datasets: [
         { label: 'Incidents', data: perDay, borderColor: '#7fd1ff', backgroundColor: 'rgba(127,209,255,.18)', fill: true, tension: .35 },
         { label: 'Warnings', data: warnPerDay, borderColor: '#ffc857', backgroundColor: 'transparent', tension: .35 }
