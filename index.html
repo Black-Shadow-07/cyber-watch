@@ -37,6 +37,7 @@
 <button id="btnTimeline">Timeline</button>
 <button id="btnReport">Report</button>
 <button id="btnCountry">Country Watch</button>
+<button id="btnCpm">CPM</button>
 <button id="btnPredict">Predictive Analysis</button>
 <button id="btnSearch">Search</button>
 <button id="btnLiveMon">Live</button>
@@ -70,6 +71,37 @@
 </div>
 <div class="search-bar noshot hidden" id="searchBar"><input id="q" type="search" placeholder="Search: title, country, target, group" aria-label="Search news"></div>
 <div id="searchView" class="hidden" style="margin:12px 0"><iframe id="searchFrame" title="Search" style="width:100%;height:860px;border:0;border-radius:12px;background:#1f3354"></iframe></div>
+<div id="cpmView" class="hidden" style="margin:12px 0;padding:18px;border-radius:12px;background:#2a4068;color:#fff">
+<style>
+.cpm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.cpm-c{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:0.5px solid #3d5582;background:#1f3354;color:#fff;font-size:14px;cursor:pointer;text-align:left;font-family:inherit}
+.cpm-c.on{background:#4a6fa5;border-color:#7fd1ff}
+.cpm-f{width:20px;height:14px;border-radius:2px;display:inline-block;flex:none}
+.cpm-p{border:0.5px solid #3d5582;border-radius:10px;padding:10px 12px;font-size:14px;background:#1f3354}
+.cpm-p small{display:block;color:#9fb2d4;font-size:12px;margin-top:2px}
+.cpm-n{border:0.5px solid #3d5582;border-radius:10px;padding:10px 12px;background:#1f3354;font-size:14px}
+.cpm-n small{display:block;color:#9fb2d4;font-size:12px;margin-top:2px}
+.cpm-lbl{font-size:13px;color:#dbe6f7;margin:0 0 6px}
+@media(max-width:700px){.cpm-split{grid-template-columns:1fr !important}}
+</style>
+<h2 style="margin:0 0 4px;font-size:20px">CPM</h2>
+<p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#dbe6f7">Country news monitor. Pick a country to see its five news portals.</p>
+<div class="cpm-lbl">Neighbours</div>
+<div id="cpmNb" class="cpm-grid" style="margin-bottom:12px"></div>
+<div class="cpm-lbl">World</div>
+<div id="cpmWd" class="cpm-grid" style="margin-bottom:18px"></div>
+<div style="display:flex;align-items:center;gap:8px;margin:0 0 10px">
+<span id="cpmFlag" class="cpm-f"></span><span id="cpmName" style="font-size:18px;font-weight:500"></span>
+</div>
+<div id="cpmPortals" class="cpm-grid" style="margin-bottom:14px"></div>
+<div class="cpm-split" style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start">
+<div id="cpmNews" style="display:flex;flex-direction:column;gap:8px"></div>
+<div style="background:#1f3354;border-radius:12px;padding:12px">
+<div class="cpm-lbl">Bangladesh coverage</div>
+<div id="cpmBd" style="font-size:14px;line-height:1.6"></div>
+</div>
+</div>
+</div>
 <div id="settingsView" class="hidden" style="margin:12px 0;padding:18px;border-radius:12px;background:#2a4068;color:#fff">
 <h2 style="margin:0 0 6px;font-size:20px">Settings</h2>
 <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#dbe6f7">Paid services are off unless you turn them on. A switch that is off makes no calls and costs nothing. API keys are read from the local .env file, never shown here.</p>
@@ -154,7 +186,7 @@
 // Old #name links and the 404.html redirect (?/name) still open the right page.
 (function () {
   var map = { btnDaily: 'daily', btnTimeline: 'timeline', btnWeekly: 'weekly', btnMonthly: 'monthly', btnAll: 'all',
-              btnReport: 'report', btnCountry: 'country', btnPredict: 'predict', btnSearch: 'search', btnSettings: 'settings' };
+              btnReport: 'report', btnCountry: 'country', btnPredict: 'predict', btnSearch: 'search', btnSettings: 'settings', btnCpm: 'cpm' };
   var rev = {};
   Object.keys(map).forEach(function (id) { rev[map[id]] = id; });
   var base = location.pathname.replace(/[^\/]*$/, '');   // the folder of the site, e.g. /cyber-watch/
@@ -209,6 +241,87 @@
 <script>
 // Live: opens the Live Monitor page (its own full page).
 document.getElementById('btnLiveMon').addEventListener('click', function () { window.open('live-monitor/', '_blank'); });
+</script>
+<script>
+// CPM: country news monitor view (layout placeholder until the news crawler is connected).
+(function () {
+  var NB = [['BD','Bangladesh','#006a4e'],['IN','India','#ff9933'],['PK','Pakistan','#01411c'],['CN','China','#de2910'],['MM','Myanmar','#fecb00'],['NP','Nepal','#003893'],['LK','Sri Lanka','#8d153a']];
+  var WD = [['US','USA','#3c3b6e'],['GB','UK','#012169'],['RU','Russia','#0039a6'],['IL','Israel','#0038b8'],['IR','Iran','#239f40'],['UA','Ukraine','#005bbb'],['TR','Turkey','#e30a17'],['SA','Saudi Arabia','#006c35']];
+  var PORTALS = {
+    BD: ['Prothom Alo','The Daily Star','bdnews24.com','Dhaka Tribune','The Business Standard'],
+    IN: ['Times of India','NDTV','The Hindu','Hindustan Times','The Indian Express'],
+    PK: ['Dawn','The News International','Geo News','Express Tribune','Samaa'],
+    CN: ['Xinhua','CGTN','South China Morning Post','China Daily','Global Times'],
+    MM: ['The Irrawaddy','Myanmar Now','Mizzima','Frontier Myanmar','DVB'],
+    NP: ['The Kathmandu Post','The Himalayan Times','Republica','Onlinekhabar English','Nepali Times'],
+    LK: ['Daily Mirror','Daily FT','The Island','Sunday Times Sri Lanka','Ada Derana'],
+    US: ['The New York Times','The Washington Post','CNN','The Wall Street Journal','AP News'],
+    GB: ['BBC News','The Guardian','The Telegraph','The Times','Sky News'],
+    RU: ['TASS','RIA Novosti','Interfax','Kommersant','Meduza'],
+    IL: ['The Times of Israel','Haaretz','The Jerusalem Post','Ynetnews','Israel Hayom'],
+    IR: ['Tehran Times','IRNA English','Press TV','Iran International','Tasnim'],
+    UA: ['Ukrinform','The Kyiv Independent','Ukrainska Pravda','Kyiv Post','Radio Free Europe/Radio Liberty'],
+    TR: ['Hurriyet Daily News','Daily Sabah','Anadolu Agency','TRT World','Turkish Minute'],
+    SA: ['Arab News','Saudi Gazette','Al Arabiya English','Asharq Al-Awsat English','SPA']
+  };
+  var NAMES = {};
+  NB.concat(WD).forEach(function (c) { NAMES[c[0]] = c; });
+  var view = document.getElementById('cpmView');
+  if (!view) return;
+  function cards(list, sel) {
+    return list.map(function (c) {
+      return '<button class="cpm-c' + (c[0] === sel ? ' on' : '') + '" data-code="' + c[0] + '"><span class="cpm-f" style="background:' + c[2] + '"></span>' + c[1] + '</button>';
+    }).join('');
+  }
+  function show(code) {
+    var c = NAMES[code];
+    document.getElementById('cpmNb').innerHTML = cards(NB, code);
+    document.getElementById('cpmWd').innerHTML = cards(WD, code);
+    document.getElementById('cpmFlag').style.background = c[2];
+    document.getElementById('cpmName').textContent = c[1];
+    var list = PORTALS[code] || [];
+    document.getElementById('cpmPortals').innerHTML = list.map(function (p) {
+      return '<div class="cpm-p">' + p + '<small>Top 5 today</small></div>';
+    }).join('');
+    document.getElementById('cpmNews').innerHTML = list.map(function (p) {
+      return '<div class="cpm-n">' + p + '<small>No news data yet</small></div>';
+    }).join('');
+    document.getElementById('cpmBd').textContent = 'No news data yet.';
+  }
+  view.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-code]') : null;
+    if (b) show(b.getAttribute('data-code'));
+  });
+  show('BD');
+
+  var btn = document.getElementById('btnCpm');
+  var mainIds = ['statsLabel', 'stats', 'reports', 'foot', 'predictNote', 'disclaimer'];
+  var subBarIds = ['timelineBar', 'dailyBar', 'reportBar', 'predictBar', 'countryBar', 'searchBar'];
+  function setVis(ids, on) {
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle('hidden', !on); });
+  }
+  function closeCpm() {
+    if (view.classList.contains('hidden')) return;
+    view.classList.add('hidden');
+    setVis(mainIds, true);
+    if (typeof setActive === 'function') setActive();
+  }
+  btn.addEventListener('click', function () {
+    var sv = document.getElementById('searchView'); if (sv) sv.classList.add('hidden');
+    var st = document.getElementById('settingsView'); if (st) st.classList.add('hidden');
+    setVis(subBarIds, false);
+    setVis(mainIds, false);
+    view.classList.remove('hidden');
+    document.querySelectorAll('.bar button').forEach(function (b) { b.classList.remove('on'); });
+    btn.classList.add('on');
+    history.replaceState(null, '', location.pathname.replace(/[^\/]*$/, '') + 'cpm');
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.bar button, .sub-btn, .rpt-sub') : null;
+    if (!b || b.id === 'btnCpm') return;
+    closeCpm();
+  }, true);
+})();
 </script>
 </body>
 </html>
