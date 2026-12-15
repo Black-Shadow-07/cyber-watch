@@ -170,7 +170,7 @@
 <script src="search-engine.js"></script>
 <script>
 const state = { q: '', country: '', from: '', to: '', topics: new Set(), offset: 0, total: 0, loaded: 0 };
-const PAGE = 50;
+const PAGE = 48;
 let ROWS = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
