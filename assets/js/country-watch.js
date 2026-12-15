@@ -98,7 +98,7 @@ function countryWatchHtml(key){
   return `<div class="cw-box">
     <h3><span class="k-country">${esc(name)}</span></h3>
     <div class="cw-part"><h4>Analysis</h4>${analysis}</div>
-    <div class="cw-part"><h4 class="cw-pred" style="color:${PRED_COLOR[key] || '#c9a7ff'}">${esc(name)} Prediction</h4>${prediction}${psec ? '' : '<p class="cw-note">This is based only on past trends. It is not a certain forecast.</p>'}</div>
+    <div class="cw-part"><h4 class="cw-pred" style="color:${PRED_COLOR[key] || '#c9a7ff'}">Prediction for ${esc(name)}</h4>${prediction}${psec ? '' : '<p class="cw-note">This is based only on past trends. It is not a certain forecast.</p>'}</div>
     <div class="foot card-foot"><button class="cpt cw-cpt" data-cw="${key}">Copy text</button><button class="shr cw-shr" data-cw="${key}">Share</button></div>
   </div>`;
 }
