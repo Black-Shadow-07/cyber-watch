@@ -38,9 +38,28 @@ a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid va
 @media(max-width:1100px){.c3{grid-column:span 6}}
 @media(max-width:900px){.c3,.c4,.c6,.c8,.c12{grid-column:span 12}}
 @media(max-width:600px){body{padding:14px 24px}.big{font-size:30px}.chartbox{height:220px}.item .c{width:80px}}
+
+.alert{position:fixed;top:16px;right:16px;width:360px;max-width:calc(100vw - 32px);z-index:50;background:#1f3354;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid #ff5c6c}
+.alert.stale{border-color:#9fb2d4}
+.alert.hidden{display:none}
+.alert .ah{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.alert .at{font-size:15px;font-weight:700;color:#ff8f9b}
+.alert.stale .at{color:#dbe6f7}
+.alert .ax{background:none;border:0;color:#dbe6f7;font-size:20px;cursor:pointer;line-height:1;padding:0 4px}
+.alert .am{font-size:13px;color:#dbe6f7;margin-bottom:8px;line-height:1.5}
+.alert ol{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
+.alert li{margin-bottom:4px}
+.alert a{color:#7fd1ff;text-decoration:none}
+.alert a:hover{text-decoration:underline}
+@media(max-width:600px){.alert{top:8px;right:8px;left:8px;width:auto}}
 </style>
 </head>
 <body>
+<div id="alertCard" class="alert hidden" role="status" aria-live="polite">
+  <div class="ah"><span class="at" id="alertTitle"></span><button class="ax" id="alertClose" aria-label="Close">×</button></div>
+  <div class="am" id="alertWhy"></div>
+  <ol id="alertList"></ol>
+</div>
 <header>
   <div><h1>Cyber Watch — Live Monitor</h1><div class="sub" id="upd">Loading…</div></div>
   <div id="clock"></div>
@@ -81,6 +100,50 @@ Chart.defaults.borderColor = '#3d5582';
 const PAL = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a'];
 // Re-create a chart on each refresh (destroy the old one first)
 const mk = (id, cfg) => { const el = document.getElementById(id); const old = Chart.getChart(el); if (old) old.destroy(); return new Chart(el, cfg); };
+
+
+// Notification card: Bangladesh-related items from the last 24 hours, plus a warning if data is older than 15 minutes.
+const ALERT_KEY = 'cw_alert_dismissed';
+const BD_RE = /bangladesh|বাংলাদেশ|dhaka|ঢাকা/i;
+function alertCheck(inc, adv){
+  const card = document.getElementById('alertCard');
+  if (!card) return;
+  const now = Date.now();
+  const dayAgo = now - 24 * 3600 * 1000;
+  const seen = new Set(JSON.parse(localStorage.getItem(ALERT_KEY) || '[]'));
+  const recent = inc.filter(i => i.found_iso && Date.parse(i.found_iso) >= dayAgo);
+  const bdInc = recent.filter(i => BD_RE.test((i.country || '') + ' ' + (i.title || '')));
+  const bdAdv = adv.filter(a => a.found_iso && Date.parse(a.found_iso) >= dayAgo && (a.bangladesh || BD_RE.test(a.title || '')));
+  const fresh = bdInc.concat(bdAdv).filter(x => !seen.has(x.found_iso + '|' + (x.title || '')));
+  const newest = inc.reduce((m, i) => Math.max(m, Date.parse(i.found_iso) || 0), 0);
+  const ageMin = newest ? Math.round((now - newest) / 60000) : null;
+  const stale = ageMin !== null && ageMin > 15;
+
+  if (!fresh.length && !stale){ card.classList.add('hidden'); return; }
+  card.classList.toggle('stale', !fresh.length);
+  const title = document.getElementById('alertTitle');
+  const why = document.getElementById('alertWhy');
+  const list = document.getElementById('alertList');
+  if (fresh.length){
+    title.textContent = 'Bangladesh alert: ' + fresh.length + ' new item' + (fresh.length > 1 ? 's' : '');
+    why.textContent = 'Found in the last 24 hours. Matched on Bangladesh in the country or title.';
+    list.innerHTML = fresh.slice(0, 3).map(x => '<li><a href="' + esc(x.source || '#') + '" target="_blank" rel="noopener">' + esc(x.title || 'Untitled') + '</a></li>').join('');
+  } else {
+    title.textContent = 'Data may be old';
+    why.textContent = 'Latest item is ' + ageMin + ' minutes old. The collector may be delayed.';
+    list.innerHTML = '';
+  }
+  card.dataset.keys = JSON.stringify(fresh.map(x => x.found_iso + '|' + (x.title || '')));
+  card.classList.remove('hidden');
+}
+document.getElementById('alertClose').addEventListener('click', () => {
+  const card = document.getElementById('alertCard');
+  const keys = JSON.parse(card.dataset.keys || '[]');
+  const seen = new Set(JSON.parse(localStorage.getItem(ALERT_KEY) || '[]'));
+  keys.forEach(k => seen.add(k));
+  localStorage.setItem(ALERT_KEY, JSON.stringify([...seen].slice(-500)));
+  card.classList.add('hidden');
+});
 
 function load() { return Promise.all([
   fetch('../data/incidents.json', { cache: 'no-store' }).then(r => r.json()),
@@ -178,6 +241,7 @@ function load() { return Promise.all([
   });
 
   // Latest serious items (short)
+  alertCheck(inc, adv);
   const latest = [...inc].sort((a, b) => (b.found_iso || '').localeCompare(a.found_iso || '')).slice(0, 8);
   document.getElementById('latest').innerHTML = latest.map(i =>
     `<div class="item"><time>${esc(hhmm(i.found_iso))}</time><span class="c">${esc(i.country || '—')}</span><span class="t"><span class="dot"></span>${i.source ? `<a href="${esc(i.source)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title)}</span></div>`
