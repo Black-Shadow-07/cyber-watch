@@ -23,21 +23,21 @@ BD_RE = re.compile(r"bangladesh|বাংলাদেশ|dhaka|ঢাকা", re
 
 # country code -> list of (portal name shown on the page, news page URL or None if not set yet)
 SOURCES = {
-    "BD": [("Prothom Alo", "https://www.prothomalo.com/"), ("The Daily Star", "https://www.thedailystar.net/"), ("bdnews24.com", "https://bdnews24.com/"), ("Dhaka Tribune", "https://www.dhakatribune.com/"), ("The Business Standard", "https://www.tbsnews.net/")],
-    "IN": [("Times of India", "https://timesofindia.indiatimes.com/"), ("NDTV", "https://www.ndtv.com/"), ("The Hindu", "https://www.thehindu.com/"), ("Hindustan Times", "https://www.hindustantimes.com/"), ("The Indian Express", "https://indianexpress.com/")],
+    "BD": [("Prothom Alo", "https://www.prothomalo.com/"), ("The Daily Star", "https://www.thedailystar.net/"), ("bdnews24.com", "https://bdnews24.com/"), ("The Business Standard", "https://www.tbsnews.net/"), ("The Financial Express", "https://thefinancialexpress.com.bd/")],
+    "IN": [("Times of India", "https://timesofindia.indiatimes.com/"), ("The Hindu", "https://www.thehindu.com/"), ("Hindustan Times", "https://www.hindustantimes.com/"), ("The Indian Express", "https://indianexpress.com/"), ("The Print", "https://theprint.in/")],
     "PK": [("Dawn", "https://www.dawn.com/"), ("The News International", "https://www.thenews.com.pk/"), ("Geo News", "https://www.geo.tv/"), ("Express Tribune", "https://tribune.com.pk/"), ("Samaa", "https://www.samaa.tv/")],
     "CN": [("Xinhua", "https://english.news.cn/"), ("CGTN", "https://www.cgtn.com/"), ("South China Morning Post", "https://www.scmp.com/"), ("China Daily", "https://www.chinadaily.com.cn/"), ("Global Times", "https://www.globaltimes.cn/")],
-    "MM": [("The Irrawaddy", "https://www.irrawaddy.com/"), ("Myanmar Now", "https://myanmar-now.org/"), ("Mizzima", "https://mizzima.com/"), ("Frontier Myanmar", "https://www.frontiermyanmar.net/"), ("DVB", "https://english.dvb.no/")],
+    "MM": [("The Irrawaddy", "https://www.irrawaddy.com/"), ("Myanmar Now", "https://myanmar-now.org/"), ("DVB", "https://english.dvb.no/"), ("Eleven Myanmar", "https://elevenmyanmar.com/")],
     "NP": [("The Kathmandu Post", "https://kathmandupost.com/"), ("The Himalayan Times", "https://thehimalayantimes.com/"), ("Republica", "https://myrepublica.nagariknetwork.com/"), ("Onlinekhabar English", "https://english.onlinekhabar.com/"), ("Nepali Times", "https://www.nepalitimes.com/")],
     "LK": [("Daily Mirror", "https://www.dailymirror.lk/"), ("Daily FT", "https://www.ft.lk/"), ("The Island", "https://island.lk/"), ("Sunday Times Sri Lanka", "https://www.sundaytimes.lk/"), ("Ada Derana", "https://www.adaderana.lk/")],
-    "US": [("The New York Times", "https://www.nytimes.com/"), ("The Washington Post", "https://www.washingtonpost.com/"), ("CNN", "https://edition.cnn.com/"), ("The Wall Street Journal", "https://www.wsj.com/"), ("AP News", "https://apnews.com/")],
-    "GB": [("BBC News", "https://www.bbc.com/news"), ("The Guardian", "https://www.theguardian.com/international"), ("The Telegraph", "https://www.telegraph.co.uk/"), ("The Times", "https://www.thetimes.co.uk/"), ("Sky News", "https://news.sky.com/")],
+    "US": [("CNN", "https://edition.cnn.com/"), ("NBC News", "https://www.nbcnews.com/"), ("LA Times", "https://www.latimes.com/"), ("Newsweek", "https://www.newsweek.com/")],
+    "GB": [("BBC News", "https://www.bbc.com/news"), ("The Guardian", "https://www.theguardian.com/international"), ("The Independent", "https://www.independent.co.uk/"), ("Evening Standard", "https://www.standard.co.uk/"), ("Daily Mail", "https://www.dailymail.co.uk/")],
     "RU": [("TASS", "https://tass.com/"), ("RIA Novosti", "https://ria.ru/"), ("Interfax", "https://www.interfax.com/"), ("Kommersant", "https://www.kommersant.ru/"), ("Meduza", "https://meduza.io/")],
-    "IL": [("The Times of Israel", "https://www.timesofisrael.com/"), ("Haaretz", "https://www.haaretz.com/"), ("The Jerusalem Post", "https://www.jpost.com/"), ("Ynetnews", "https://www.ynetnews.com/"), ("Israel Hayom", "https://www.israelhayom.com/")],
-    "IR": [("Tehran Times", "https://www.tehrantimes.com/"), ("IRNA English", "https://en.irna.ir/"), ("Press TV", "https://www.presstv.ir/"), ("Iran International", "https://www.iranintl.com/"), ("Tasnim", "https://www.tasnimnews.com/en")],
-    "UA": [("Ukrinform", "https://www.ukrinform.net/"), ("The Kyiv Independent", "https://kyivindependent.com/"), ("Ukrainska Pravda", "https://www.pravda.com.ua/eng/"), ("Kyiv Post", "https://www.kyivpost.com/"), ("RFE/RL", "https://www.rferl.org/")],
+    "IL": [("Haaretz", "https://www.haaretz.com/"), ("The Jerusalem Post", "https://www.jpost.com/"), ("Ynetnews", "https://www.ynetnews.com/"), ("Israel National News", "https://www.israelnationalnews.com/")],
+    "IR": [("Iran International", "https://www.iranintl.com/")],
+    "UA": [("Ukrinform", "https://www.ukrinform.net/"), ("The Kyiv Independent", "https://kyivindependent.com/"), ("Kyiv Post", "https://www.kyivpost.com/"), ("RFE/RL", "https://www.rferl.org/"), ("Euromaidan Press", "https://euromaidanpress.com/")],
     "TR": [("Hurriyet Daily News", "https://www.hurriyetdailynews.com/"), ("Daily Sabah", "https://www.dailysabah.com/"), ("Anadolu Agency", "https://www.aa.com.tr/en"), ("TRT World", "https://www.trtworld.com/"), ("Turkish Minute", "https://www.turkishminute.com/")],
-    "SA": [("Arab News", "https://www.arabnews.com/"), ("Saudi Gazette", "https://saudigazette.com.sa/"), ("Al Arabiya English", "https://english.alarabiya.net/"), ("Asharq Al-Awsat English", "https://english.aawsat.com/"), ("SPA", "https://www.spa.gov.sa/en")],
+    "SA": [("Saudi Gazette", "https://saudigazette.com.sa/"), ("Asharq Al-Awsat English", "https://english.aawsat.com/"), ("Okaz", "https://www.okaz.com.sa/")],
 }
 
 

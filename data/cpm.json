@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T08:30:50Z",
+ "updated": "2026-12-15T08:36:48Z",
  "countries": {
   "BD": {
    "portals": [
@@ -100,12 +100,6 @@
      ]
     },
     {
-     "name": "Dhaka Tribune",
-     "url": "https://www.dhakatribune.com/",
-     "status": "blocked_403",
-     "items": []
-    },
-    {
      "name": "The Business Standard",
      "url": "https://www.tbsnews.net/",
      "status": "ok",
@@ -113,6 +107,16 @@
       {
        "title": "KNF opens fire on BGB patrol in Rangamati, injuring one border guard",
        "url": "https://www.tbsnews.net/bangladesh/knf-opens-fire-bgb-patrol-bandarban-bgb-member-injured-1633806",
+       "bd_mention": false
+      },
+      {
+       "title": "Red Cross urges KNF to ensure safe return of three hostages in Rangamati",
+       "url": "https://www.tbsnews.net/bangladesh/red-cross-urges-knf-ensure-safe-return-three-hostages-rangamati-1633531",
+       "bd_mention": false
+      },
+      {
+       "title": "KNF sticks to demand for release of 17 detainees, down from 76",
+       "url": "https://www.tbsnews.net/bangladesh/law-order/knf-sticks-demand-release-17-detainees-down-76-1631846",
        "bd_mention": false
       },
       {
@@ -124,16 +128,38 @@
        "title": "Arson attack targets NCP leader Sarjis Alam's family home in Panchagarh",
        "url": "https://www.tbsnews.net/bangladesh/arson-attack-targets-ncp-leader-sarjis-alams-family-home-panchagarh-1633716",
        "bd_mention": false
-      },
+      }
+     ]
+    },
+    {
+     "name": "The Financial Express",
+     "url": "https://thefinancialexpress.com.bd/",
+     "status": "ok",
+     "items": [
       {
-       "title": "HC orders authorities to produce missing Miraj Sheikh or submit report by 14 January",
-       "url": "https://www.tbsnews.net/bangladesh/court/hc-orders-authorities-produce-missing-miraj-sheikh-or-submit-report-14-january",
+       "title": "33rd Anniversary Issue - III",
+       "url": "https://thefinancialexpress.com.bd/category/33rd-anniversary-issue-iii",
        "bd_mention": false
       },
       {
-       "title": "IGP declares zero tolerance for sabotage, warns of firm action against arson, bomb attacks",
-       "url": "https://www.tbsnews.net/bangladesh/igp-declares-zero-tolerance-sabotage-warns-firm-action-against-arson-bomb-attacks-1633686",
+       "title": "Bangladesh at an economic crossroads",
+       "url": "https://thefinancialexpress.com.bd/33rd-anniversary-issue-iii/bangladesh-at-an-economic-crossroads",
+       "bd_mention": true
+      },
+      {
+       "title": "Global growth and globalisation on retreat",
+       "url": "https://thefinancialexpress.com.bd/33rd-anniversary-issue-iii/global-growth-and-globalisation-on-retreat",
        "bd_mention": false
+      },
+      {
+       "title": "Bangladesh's money laundering bonanza",
+       "url": "https://thefinancialexpress.com.bd/33rd-anniversary-issue-iii/bangladeshs-money-laundering-bonanza",
+       "bd_mention": true
+      },
+      {
+       "title": "Future of Bangladesh's SMEs in a fragmented world",
+       "url": "https://thefinancialexpress.com.bd/33rd-anniversary-issue-iii/future-of-bangladeshs-smes-in-a-fragmented-world",
+       "bd_mention": true
       }
      ]
     }
@@ -172,12 +198,6 @@
        "bd_mention": false
       }
      ]
-    },
-    {
-     "name": "NDTV",
-     "url": "https://www.ndtv.com/",
-     "status": "blocked_403",
-     "items": []
     },
     {
      "name": "The Hindu",
@@ -249,7 +269,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "India, US have only agreed to a trade agreement. When will the actual trade deal be signed?",
+       "title": "India, US have only agreed to a trade agreement. When will the actual deal be signed?",
        "url": "https://indianexpress.com/article/india/india-us-trade-deal-signing-on-hold-section-301-probe-what-next-11006364/",
        "bd_mention": false
       },
@@ -271,6 +291,38 @@
       {
        "title": "Supreme Court seeks Air India crash investigation report in sealed cover",
        "url": "https://indianexpress.com/article/legal-news/supreme-court-sc-seeks-air-india-crash-investigation-report-sealed-cover-11006466/",
+       "bd_mention": false
+      }
+     ]
+    },
+    {
+     "name": "The Print",
+     "url": "https://theprint.in/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "India hasn’t lost its love for flying. Higher fuel bills, costlier tickets are grounding some passengers",
+       "url": "https://theprint.in/economy/india-hasnt-lost-its-love-for-flying-higher-fuel-bills-costlier-tickets-are-grounding-some-passengers/3125478/",
+       "bd_mention": false
+      },
+      {
+       "title": "Amid legal battle over CAPF promotions, govt moves to cap direct recruitment to 2 entry-level CRPF posts",
+       "url": "https://theprint.in/india/amid-row-over-capf-act-mha-moves-to-trim-direct-recruitment-of-crpf-assistant-commandant-sub-inspector/3126929/",
+       "bd_mention": false
+      },
+      {
+       "title": "India, US announce conclusion of talks on deal that aims to double bilateral trade to $500 bn by 2030",
+       "url": "https://theprint.in/diplomacy/india-us-announce-conclusion-of-talks-on-deal-that-aims-to-double-bilateral-trade-to-500-bn-by-2030/3126780/",
+       "bd_mention": false
+      },
+      {
+       "title": "Why ally Sanjay Nishad’s tears have put BJP under pressure in eastern UP",
+       "url": "https://theprint.in/politics/why-ally-sanjay-nishads-tears-have-put-bjp-under-pressure-in-eastern-up/3126530/",
+       "bd_mention": false
+      },
+      {
+       "title": "Indian politics has split in two. Street politics and elite politics",
+       "url": "https://theprint.in/opinion/between-political-lines/indian-politics-has-split-in-two-street-politics-and-elite-politics/3126410/",
        "bd_mention": false
       }
      ]
@@ -386,6 +438,11 @@
        "bd_mention": false
       },
       {
+       "title": "Two killed, eight injured in Khairpur police station blast",
+       "url": "https://tribune.com.pk/story/2645683/two-killed-eight-injured-in-khairpur-police-station-blast",
+       "bd_mention": false
+      },
+      {
        "title": "K-P police bans unauthorised groups, Aman Committees within force",
        "url": "https://tribune.com.pk/story/2645679/k-p-police-bans-unauthorised-groups-aman-committees-within-force",
        "bd_mention": false
@@ -398,11 +455,6 @@
       {
        "title": "SBP holds policy rate at 12%",
        "url": "https://tribune.com.pk/story/2645586/sbp-holds-policy-rate-at-12-1",
-       "bd_mention": false
-      },
-      {
-       "title": "PM gives nod to revised Qatar LNG deal",
-       "url": "https://tribune.com.pk/story/2645589/pm-gives-nod-to-revised-qatar-lng-deal",
        "bd_mention": false
       }
      ]
@@ -662,18 +714,6 @@
      ]
     },
     {
-     "name": "Mizzima",
-     "url": "https://mizzima.com/",
-     "status": "blocked_403",
-     "items": []
-    },
-    {
-     "name": "Frontier Myanmar",
-     "url": "https://www.frontiermyanmar.net/",
-     "status": "blocked_403",
-     "items": []
-    },
-    {
      "name": "DVB",
      "url": "https://english.dvb.no/",
      "status": "ok",
@@ -701,6 +741,38 @@
       {
        "title": "IIMM warns of surge in online hate speech in Myanmar inciting violence against Rohingya",
        "url": "https://english.dvb.no/iimm-warns-of-surge-in-online-hate-speech-in-myanmar-inciting-violence-against-rohingya/",
+       "bd_mention": false
+      }
+     ]
+    },
+    {
+     "name": "Eleven Myanmar",
+     "url": "https://elevenmyanmar.com/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "UEC announces applications for domestic and international observers to monitor April 4, 2027 by-election",
+       "url": "https://elevenmyanmar.com/news/uec-announces-applications-for-domestic-and-international-observers-to-monitor-april-4-2027-by",
+       "bd_mention": false
+      },
+      {
+       "title": "Reconstruction of Gote Twin Bridge on the Mandalay–Lashio–Muse Union Highway in Nawnghkio Township completed",
+       "url": "https://elevenmyanmar.com/news/reconstruction-of-gote-twin-bridge-on-the-mandalay-lashio-muse-union-highway-in-nawnghkio",
+       "bd_mention": false
+      },
+      {
+       "title": "Foreign Minister U Tin Maung Swe holds diplomatic coffee morning with diplomats based in Myanmar",
+       "url": "https://elevenmyanmar.com/news/foreign-minister-u-tin-maung-swe-holds-diplomatic-coffee-morning-with-diplomats-based-in",
+       "bd_mention": false
+      },
+      {
+       "title": "President stresses importance of ending armed conflicts and building lasting peace, citing internal conflicts and...",
+       "url": "https://elevenmyanmar.com/news/president-stresses-importance-of-ending-armed-conflicts-and-building-lasting-peace-citing",
+       "bd_mention": false
+      },
+      {
+       "title": "Private healthcare providers urged to offer services at reasonable costs: Health Minister",
+       "url": "https://elevenmyanmar.com/news/private-healthcare-providers-urged-to-offer-services-at-reasonable-costs-health-minister",
        "bd_mention": false
       }
      ]
@@ -811,6 +883,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "Govt yet to fix sugarcane price as farmers grow frustrated",
+       "url": "https://english.onlinekhabar.com/govt-yet-to-fix-sugarcane-price-as-farmers-grow-frustrated.html",
+       "bd_mention": false
+      },
+      {
        "title": "Nearly two decades on, temporary PRC requirement continues to burden CTEVT graduates",
        "url": "https://english.onlinekhabar.com/ctevt-diploma-add-exam-medical-studies.html",
        "bd_mention": false
@@ -819,11 +896,6 @@
        "title": "Opposition invokes constitutional provision to demand special parliamentary session",
        "url": "https://english.onlinekhabar.com/opposition-constitution-special-session.html",
        "bd_mention": false
-      },
-      {
-       "title": "Bestinet’s migrant worker recruitment network links alleged fraud in Bangladesh and Nepal",
-       "url": "https://english.onlinekhabar.com/bestinets-migrant-recruitment-fraud.html",
-       "bd_mention": true
       },
       {
        "title": "MP Acharya urges government to finalise new Rasuwagadhi border crossing and highway alignment",
@@ -1038,18 +1110,6 @@
   "US": {
    "portals": [
     {
-     "name": "The New York Times",
-     "url": "https://www.nytimes.com/",
-     "status": "blocked_403",
-     "items": []
-    },
-    {
-     "name": "The Washington Post",
-     "url": "https://www.washingtonpost.com/",
-     "status": "error_TimeoutError",
-     "items": []
-    },
-    {
      "name": "CNN",
      "url": "https://edition.cnn.com/",
      "status": "ok",
@@ -1082,16 +1142,100 @@
      ]
     },
     {
-     "name": "The Wall Street Journal",
-     "url": "https://www.wsj.com/",
-     "status": "blocked_401",
-     "items": []
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "With just days left in power, Republican Congress limps to the finish line",
+       "url": "https://www.nbcnews.com/politics/congress/republicans-days-left-control-congress-to-do-list-democrats-election-rcna614115",
+       "bd_mention": false
+      },
+      {
+       "title": "NBC News’ Sahil Kapur breaks down the hurdles each bill faces",
+       "url": "https://www.nbcnews.com/meet-the-press/video/what-happened-to-the-golden-era-lame-duck-session-promised-by-republicans-275250757824",
+       "bd_mention": false
+      },
+      {
+       "title": "Judge tosses another Trump administration effort to charge James Comey",
+       "url": "https://www.nbcnews.com/politics/justice-department/judge-tosses-another-trump-administration-effort-charge-james-comey-rcna614601",
+       "bd_mention": false
+      },
+      {
+       "title": "Judge cites statute of limitations in case against the former FBI director",
+       "url": "https://www.nbcnews.com/video/judge-dismisses-d-c-criminal-case-against-comey-alleging-he-helped-leak-classified-information-275255365682",
+       "bd_mention": false
+      },
+      {
+       "title": "European leaders criticize Putin’s virtual presence at summit",
+       "url": "https://www.nbcnews.com/meet-the-press/video/european-leaders-obviously-critical-of-putin-as-he-virtually-addressed-g20-foreign-policy-expert-275253317640",
+       "bd_mention": false
+      }
+     ]
     },
     {
-     "name": "AP News",
-     "url": "https://apnews.com/",
-     "status": "blocked_403",
-     "items": []
+     "name": "LA Times",
+     "url": "https://www.latimes.com/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "Technology & the Internet",
+       "url": "https://www.latimes.com/business/technology",
+       "bd_mention": false
+      },
+      {
+       "title": "101 Best Restaurants in L.A.",
+       "url": "https://www.latimes.com/food/list/101-best-restaurants-los-angeles",
+       "bd_mention": false
+      },
+      {
+       "title": "Rights, Clearance & Permissions",
+       "url": "https://www.latimes.com/about/how-to-obtain-rights-permissions",
+       "bd_mention": false
+      },
+      {
+       "title": "This Evening’s Big Stories",
+       "url": "https://www.latimes.com/archives/sign-up-to-receive-this-evenings-big-stories-in-your-inbox",
+       "bd_mention": false
+      },
+      {
+       "title": "L.A. Things to Do for Under $20",
+       "url": "https://www.latimes.com/travel/list/free-cheap-things-to-do-los-angeles-guide",
+       "bd_mention": false
+      }
+     ]
+    },
+    {
+     "name": "Newsweek",
+     "url": "https://www.newsweek.com/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "Putin Reiterates Nuclear War Warning in G20 Remarks",
+       "url": "https://www.newsweek.com/putin-nuclear-war-warning-g20-summit-trump-ukraine-12823702",
+       "bd_mention": false
+      },
+      {
+       "title": "Judge Gives James Comey Major Win Against DOJ Charges",
+       "url": "https://www.newsweek.com/trump-appointed-judge-gives-james-comey-major-win-against-doj-charges-12824761",
+       "bd_mention": false
+      },
+      {
+       "title": "Jacky Liang Updates: Judge Cites Attack Video as Teen Faces Adult Charges",
+       "url": "https://www.newsweek.com/jacky-liangs-alleged-subway-attacker-to-be-tried-as-adult-latest-updates-12823759",
+       "bd_mention": false
+      },
+      {
+       "title": "FBI Announces Rescue of Children From Sex Trafficking In Texas",
+       "url": "https://www.newsweek.com/fbi-announces-rescue-of-children-from-sex-trafficking-in-texas-12825504",
+       "bd_mention": false
+      },
+      {
+       "title": "Scott Jennings Warns Howard Lutnick of GOP ‘Rough Ride’ Over Nvidia",
+       "url": "https://www.newsweek.com/scott-jennings-warns-howard-lutnick-of-gop-rough-ride-over-nvidia-12825381",
+       "bd_mention": false
+      }
+     ]
     }
    ]
   },
@@ -1108,12 +1252,12 @@
        "bd_mention": false
       },
       {
-       "title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20The US president was pushing back against criticism from European leaders of Russian President Vladimir Putin at the G20 summit in Miam.22 mins agoEurope",
+       "title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20The US president was pushing back against criticism from European leaders of Russian President Vladimir Putin at the G20 summit in Miam.28 mins agoEurope",
        "url": "https://www.bbc.com/news/articles/c5y4jzjxy7wko",
        "bd_mention": false
       },
       {
-       "title": "'Some of them I do not like', Trump on G20 leaders Donald Trump hosted a banquet and Mar-a-Lago in Palm Beach, Florida on Monday night, attended by G20 leaders and prominent business leaders.48 mins ago",
+       "title": "'Some of them I do not like', Trump on G20 leaders Donald Trump hosted a banquet and Mar-a-Lago in Palm Beach, Florida on Monday night, attended by G20 leaders and prominent business leaders.54 mins ago",
        "url": "https://www.bbc.com/news/videos/crjwjed5jn2vo",
        "bd_mention": false
       },
@@ -1162,22 +1306,100 @@
      ]
     },
     {
-     "name": "The Telegraph",
-     "url": "https://www.telegraph.co.uk/",
-     "status": "blocked_402",
-     "items": []
+     "name": "The Independent",
+     "url": "https://www.independent.co.uk/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "Trump taps out of greeting G20 dinner guests just as Canadian Prime Minister Mark Carney arrives",
+       "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-mark-carney-g20-dinner-canada-b3102718.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Live updates: Trump says he doesn’t ‘respect’ some G20 leaders as he defends Putin",
+       "url": "https://www.independent.co.uk/news/world/europe/g20-russia-ukraine-war-live-updates-trump-burnham-putin-b3102752.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Trump positions himself with strongmen dictators in G20 family photo",
+       "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-g20-family-photo-b3102494.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Internet mocks Trump for appearing to nod off during G20 summit",
+       "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-g20-summit-sleeping-b3102614.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Visitors to Trump’s G20 summit are greeted with his favorite sight — a giant gold statue of himself",
+       "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-g20-gold-statue-miami-golf-club-b3102696.html",
+       "bd_mention": false
+      }
+     ]
     },
     {
-     "name": "The Times",
-     "url": "https://www.thetimes.co.uk/",
-     "status": "no_headlines",
-     "items": []
+     "name": "Evening Standard",
+     "url": "https://www.standard.co.uk/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "RMT agrees to third round of TfL talks to avert Christmas Tube strikes",
+       "url": "https://www.standard.co.uk/news/london/tube-strikes-talks-rmt-london-underground-drivers-christmas-b1308901.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Burnham warns world could be ‘weeks away from dangerous AI incident’",
+       "url": "https://www.standard.co.uk/news/politics/andy-burnham-ai-incident-dangerous-b1309033.html",
+       "bd_mention": false
+      },
+      {
+       "title": "London’s worst hotspots for car theft revealed",
+       "url": "https://www.standard.co.uk/news/london/car-theft-london-worst-hotspots-revealed-b1308990.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Watchdog takes no action over Green Party’s ‘Zionism is racism’ policy",
+       "url": "https://www.standard.co.uk/news/politics/green-party-zionism-racism-zack-polanski-b1309037.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Londoners to save £80 on energy bills with scheme that burns rubbish",
+       "url": "https://www.standard.co.uk/news/london/black-bin-rubbish-energy-bills-southwark-b1308985.html",
+       "bd_mention": false
+      }
+     ]
     },
     {
-     "name": "Sky News",
-     "url": "https://news.sky.com/",
-     "status": "blocked_403",
-     "items": []
+     "name": "Daily Mail",
+     "url": "https://www.dailymail.co.uk/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "Trump singles out G20 leader who went scorched earth on Putin during summit as he makes toast at glitzy Mar-a-Lago banquet",
+       "url": "https://www.dailymail.co.uk/news/article-16368233/mar-lago-g20-dinner-trump.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Flight nightmare as two passenger planes collide on tarmac at JFK airport, sparking emergency response and leaving three people with minor injuries",
+       "url": "https://www.dailymail.co.uk/news/article-16370253/planes-collide-tarmac-JFK-airport-Delta-El-Al.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Lawyer for teenage girl in NYC subway stomping attack blames chef for tragedy: 'Escalated this situation'",
+       "url": "https://www.dailymail.co.uk/news/article-16370255/Jacky-Liang-teenage-suspect-lawyer-escalated.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Mysterious message claiming 'the Internet will shut down' tomorrow has millions bracing for disaster",
+       "url": "https://www.dailymail.co.uk/sciencetech/article-16369133/internet-shutdown-warning-skynet-social-media.html",
+       "bd_mention": false
+      },
+      {
+       "title": "In-N-Out Burger plots a major expansion to yet another state as construction begins on two new restaurants",
+       "url": "https://www.dailymail.co.uk/yourmoney/article-16367623/in-n-burger-expansion-albuquerque-new-mexico.html",
+       "bd_mention": false
+      }
+     ]
     }
    ]
   },
@@ -1295,6 +1517,11 @@
        "bd_mention": false
       },
       {
+       "title": "На Камчатке из-за гриппа ввели частичный масочный режим",
+       "url": "https://www.kommersant.ru/doc/9185313",
+       "bd_mention": false
+      },
+      {
        "title": "РЖД ввела скидки до 50% на перевозки грузов по МТК «Север—Юг»",
        "url": "https://www.kommersant.ru/doc/9185292",
        "bd_mention": false
@@ -1302,11 +1529,6 @@
       {
        "title": "Во Франции CNews оштрафовали за одностороннее освещение конфликта на Украине",
        "url": "https://www.kommersant.ru/doc/9185291",
-       "bd_mention": false
-      },
-      {
-       "title": "Сборная России по футболу сыграет с командой Омана в 2027 году",
-       "url": "https://www.kommersant.ru/doc/9185297",
        "bd_mention": false
       }
      ]
@@ -1348,42 +1570,10 @@
   "IL": {
    "portals": [
     {
-     "name": "The Times of Israel",
-     "url": "https://www.timesofisrael.com/",
-     "status": "blocked_403",
-     "items": []
-    },
-    {
      "name": "Haaretz",
      "url": "https://www.haaretz.com/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Can the Israeli Left's Rising Star Rescue a Welfare System in Free Fall?",
-       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-14/ty-article-magazine/.premium/naama-lazimi-has-waited-years-for-this-can-she-change-israels-welfare-system/000001a2-751d-d2a0-a7f3-7fbdce960000",
-       "bd_mention": false
-      },
-      {
-       "title": "More Than 60 Hurt, Two Seriously, in Jerusalem High-Rise Fire",
-       "url": "https://www.haaretz.com/israel-news/2026-12-14/ty-article/.premium/fire-breaks-out-in-jerusalem-high-rise-possibly-dozens-trapped-inside/000001a2-7671-df23-afba-7efd3dcd0000",
-       "bd_mention": false
-      },
-      {
-       "title": "'Palestinians Should Write About the Occupation, Not Sex? I Write What I Want'",
-       "url": "https://www.haaretz.com/life/2026-12-14/ty-article-magazine/.highlight/palestinians-should-write-about-the-occupation-not-sex-i-write-what-i-want/000001a2-54af-d276-abae-dfffa2460000",
-       "bd_mention": false
-      },
-      {
-       "title": "Knesset Scraps Netanyahu-Era Law Weakening Attorney General in Heated Vote",
-       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-15/ty-article/.premium/knesset-scraps-netanyahu-era-law-weakening-attorney-general-in-stormy-vote/000001a2-7611-dfbc-abab-febf0fdf0000",
-       "bd_mention": false
-      },
-      {
-       "title": "Palestinian Man Dies After IDF Troops Beat Him in West Bank, Sources Say",
-       "url": "https://www.haaretz.com/west-bank/2026-12-15/ty-article/.premium/palestinian-man-dies-after-idf-troops-beat-him-in-west-bank-sources-say/000001a2-7881-de8a-abe2-78917f3d0000",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_403",
+     "items": []
     },
     {
      "name": "The Jerusalem Post",
@@ -1423,23 +1613,23 @@
      "status": "ok",
      "items": [
       {
-       "title": "New bill seeks to bar draft dodgers from Security Cabinet, risking rift with ultra-OrthodoxYesh Atid lawmaker Meirav Cohen proposes barring ministers who failed to fulfill their military service obligations from key security posts, days after criticizing coalition’s concessions to Haredi parties and calling for Ra’am to joinMoran Azulay",
-       "url": "https://www.ynetnews.com/article/hjuz11uceql",
+       "title": "Netanyahu challenges October 7 inquiry: What happens if he refuses to cooperate?After three years of resisting a state inquiry, Netanyahu is challenging its legitimacy as opposition leaders weigh a boycott; the commission can impose fines and jail terms, while parliamentary immunity offers limited protection for lawmakersNetael Bandel",
+       "url": "https://www.ynetnews.com/article/skfqxdrxml",
        "bd_mention": false
       },
       {
-       "title": "Can Netanyahu refuse to testify on October 7?As Netanyahu questions the inquiry’s legitimacy and opposition leaders weigh a boycott, refusal could mean fines or jailNetael Bandel",
-       "url": "https://www.ynetnews.com/article/skfqxdrxml",
+       "title": "Meet Morocco’s first ambassador to IsraelA key figure in the Abraham Accords, Zineb Bentahila will become first woman to serve as an Arab ambassador to IsraelItamar Eichner",
+       "url": "https://www.ynetnews.com/article/h1dm00uaxxe",
+       "bd_mention": false
+      },
+      {
+       "title": "Bill seeks to bar draft dodgers from CabinetYesh Atid’s Meirav Cohen seeks to bar ministers who failed to meet military service obligations from key security postsMoran Azulay",
+       "url": "https://www.ynetnews.com/article/hjuz11uceql",
        "bd_mention": false
       },
       {
        "title": "Israeli jazz guitarist takes on Ariana GrandeGilad Hekselman earns two Grammy nominations and discusses competing against stars and the challenges Israeli artists faceOmer Tessel",
        "url": "https://www.ynetnews.com/culture/article/bkk8qd0l7l",
-       "bd_mention": false
-      },
-      {
-       "title": "El Al plane involved in ground collision at JFKThe collision occurred during pushback with engines off; El Al is arranging alternative flights and hotels for passengersIris Lifshitz-Klieger",
-       "url": "https://www.ynetnews.com/travel/article/h1bb8w0lxx",
        "bd_mention": false
       },
       {
@@ -1450,33 +1640,41 @@
      ]
     },
     {
-     "name": "Israel Hayom",
-     "url": "https://www.israelhayom.com/",
-     "status": "blocked_403",
-     "items": []
+     "name": "Israel National News",
+     "url": "https://www.israelnationalnews.com/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "October 7th Inquiry to be based on comptroller's materialsAhead of the establishment of a state commission of inquiry into the October 7 failures, an unusual request is planned for the state comptroller to provide materials collected by his office.Moshe Levi8:18",
+       "url": "https://www.israelnationalnews.com/news/438685",
+       "bd_mention": false
+      },
+      {
+       "title": "Wave of harassment targets Kathmandu Chabad HouseChezky and Chani Lifshitz, Chabad emissaries in Kathmandu, reported that all signs directing visitors to Chabad House had been vandalized and covered with pro-Palestinian stickers.Israel National News8:14",
+       "url": "https://www.israelnationalnews.com/news/438684",
+       "bd_mention": false
+      },
+      {
+       "title": "President Herzog welcomes Euroleague's return to IsraelPresident Isaac Herzog welcomed the EuroLeague management's decision to bring European basketball games back to Israel.Neri Weiss8:01",
+       "url": "https://www.israelnationalnews.com/news/438683",
+       "bd_mention": false
+      },
+      {
+       "title": "The inherent flaw in the commission of inquiryA commission of inquiry whose mandate is set and members appointed by people whose own responsibility for the disaster requires scrutiny could entrench the prevailing assumptions rather than correct them. Opinion.Michael Puah7:56",
+       "url": "https://www.israelnationalnews.com/news/438682",
+       "bd_mention": false
+      },
+      {
+       "title": "Wick-burning ceremonies at yeshivasHanukkah wick-burning ceremonies were held at Roeh Yisrael Yeshiva and the Nachalat Yisrael institutions in Migdal HaEmek, with rabbis and students taking part.Dvir Amar7:43",
+       "url": "https://www.israelnationalnews.com/news/438681",
+       "bd_mention": false
+      }
+     ]
     }
    ]
   },
   "IR": {
    "portals": [
-    {
-     "name": "Tehran Times",
-     "url": "https://www.tehrantimes.com/",
-     "status": "error_URLError",
-     "items": []
-    },
-    {
-     "name": "IRNA English",
-     "url": "https://en.irna.ir/",
-     "status": "error_URLError",
-     "items": []
-    },
-    {
-     "name": "Press TV",
-     "url": "https://www.presstv.ir/",
-     "status": "error_URLError",
-     "items": []
-    },
     {
      "name": "Iran International",
      "url": "https://www.iranintl.com/",
@@ -1508,12 +1706,6 @@
        "bd_mention": false
       }
      ]
-    },
-    {
-     "name": "Tasnim",
-     "url": "https://www.tasnimnews.com/en",
-     "status": "error_URLError",
-     "items": []
     }
    ]
   },
@@ -1584,12 +1776,6 @@
      ]
     },
     {
-     "name": "Ukrainska Pravda",
-     "url": "https://www.pravda.com.ua/eng/",
-     "status": "blocked_403",
-     "items": []
-    },
-    {
      "name": "Kyiv Post",
      "url": "https://www.kyivpost.com/",
      "status": "ok",
@@ -1649,6 +1835,38 @@
       {
        "title": "In Focus: Summit Offers Spotlight For South Caucasus, Central Asia",
        "url": "https://www.rferl.org/a/us-g20-central-asia-south-caucasus-summit/33918618.html",
+       "bd_mention": false
+      }
+     ]
+    },
+    {
+     "name": "Euromaidan Press",
+     "url": "https://euromaidanpress.com/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "“Carol of the Bells”: the whole world sings it. It’s Ukrainian. Ukrainians made masterpieces in times like these. Help us tell 30 of their stories: $5,000 Support us",
+       "url": "https://euromaidanpress.com/christmas2026/?from=topbar-3a",
+       "bd_mention": false
+      },
+      {
+       "title": "Russo-Ukrainian war 2022-2026",
+       "url": "https://euromaidanpress.com/category/russian-aggression/russian-ukrainian-war-news/",
+       "bd_mention": false
+      },
+      {
+       "title": "Submit an op-ed to Euromaidan Press",
+       "url": "https://euromaidanpress.com/submit-an-op-ed-to-euromaidan-press/",
+       "bd_mention": false
+      },
+      {
+       "title": "Advertising and partnership",
+       "url": "https://euromaidanpress.com/2025/06/05/advertising-and-partnership-opportunities-with-euromaidan-press",
+       "bd_mention": false
+      },
+      {
+       "title": "Donate to Euromaidan Press",
+       "url": "https://euromaidanpress.com/donate/",
        "bd_mention": false
       }
      ]
@@ -1822,12 +2040,6 @@
   "SA": {
    "portals": [
     {
-     "name": "Arab News",
-     "url": "https://www.arabnews.com/",
-     "status": "blocked_403",
-     "items": []
-    },
-    {
      "name": "Saudi Gazette",
      "url": "https://saudigazette.com.sa/",
      "status": "ok",
@@ -1858,12 +2070,6 @@
        "bd_mention": false
       }
      ]
-    },
-    {
-     "name": "Al Arabiya English",
-     "url": "https://english.alarabiya.net/",
-     "status": "blocked_403",
-     "items": []
     },
     {
      "name": "Asharq Al-Awsat English",
@@ -1898,10 +2104,36 @@
      ]
     },
     {
-     "name": "SPA",
-     "url": "https://www.spa.gov.sa/en",
-     "status": "no_headlines",
-     "items": []
+     "name": "Okaz",
+     "url": "https://www.okaz.com.sa/",
+     "status": "ok",
+     "items": [
+      {
+       "title": "ولي العهد أمام قمة العشرين: العالم يدفع ثمن الاضطرابات.. والسلام طريق الازدهار",
+       "url": "https://www.okaz.com.sa/local/saudi-arabia/2280653",
+       "bd_mention": false
+      },
+      {
+       "title": "ترمب لمحمد بن سلمان: «نحن معك».. رسائل سياسية وأمنية من قمة العشرين",
+       "url": "https://www.okaz.com.sa/local/saudi-arabia/2280660",
+       "bd_mention": false
+      },
+      {
+       "title": "قمة ميامي.. رسائل سلام ومواجهات سياسية وحسابات نفطية",
+       "url": "https://www.okaz.com.sa/local/saudi-arabia/2280667",
+       "bd_mention": false
+      },
+      {
+       "title": "التضخم في السعودية يستقر عند 1.7% للشهر الثاني.. والإيجارات ترتفع 3.3%",
+       "url": "https://www.okaz.com.sa/economy/na/2280735",
+       "bd_mention": false
+      },
+      {
+       "title": "«ناقلات» القطرية تعلن تعرض سفينتها «الخرسعة» إلى حادث في مضيق هرمز",
+       "url": "https://www.okaz.com.sa/politics/na/2280734",
+       "bd_mention": false
+      }
+     ]
     }
    ]
   }
