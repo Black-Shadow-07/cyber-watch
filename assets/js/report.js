@@ -4,7 +4,8 @@
 // ---------- Report (Daily / Weekly / Monthly Summary) ----------
 let reportMode = 'daily';    // Report: daily | weekly | monthly
 let predictMode = 'dashboard'; // Predictive Analysis: dashboard | analysis | warnings (Dashboard opens first)
-let rptText = '';            // plain text of the report currently on screen
+let rptText = '';
+let rptPageText = '';           // warnings on the current page only (Copy this page)            // plain text of the report currently on screen
 let rptItems = [];
 let rptMeta = {};            // header details of that report (title, period, count) for its PDF and Word files           // cards of the report block on screen (its Text, PDF, DOC, Image, Share buttons use them)
 
@@ -89,7 +90,9 @@ function renderWarnings(){
   // Each chip: its name and its count take different colours, and no neighbour shares one.
   const WF_PAL = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a', '#ff9fcf', '#8fb8ff'];
   const chips = WARN_FILTERS.map(([k, label, f], i) => `<button class="wf${k === warnFilter ? ' on' : ''}" data-wf="${k}"><span style="color:${WF_PAL[(2 * i) % 10]}">${label}</span> (<span style="color:${WF_PAL[(2 * i + 1) % 10]}">${advisories.filter(f).length}</span>)</button>`).join('');
-  rptText = ['*Cyber Watch — Warnings*', ...list.map(a => `- ${a.date} | ${a.issuer} | ${a.title}${a.source ? ' | ' + a.source : ''}`)].join('\n');
+  const warnLine = a => `- ${a.date} | ${a.issuer} | ${a.title}${a.source ? ' | ' + a.source : ''}`;
+  rptText = ['*Cyber Watch — Warnings (all pages)*', ...list.map(warnLine)].join('\n');
+  rptPageText = ['*Cyber Watch — Warnings (page ' + curPage + ')*', ...page.map(warnLine)].join('\n');
   document.getElementById('reports').innerHTML = `
 <section class="report rpt" id="rptBox">
 <h3>Warnings and advisories</h3>
@@ -100,7 +103,7 @@ ${pagerHtml(list.length, size)}
 ${boxesHtml().bd}
 ${boxesHtml().th}
 </section>
-<div class="foot card-foot"><button class="rpt-text">Text</button></div>`;
+<div class="foot card-foot"><button class="rpt-text" data-copy="page">Copy this page</button><button class="rpt-text" data-copy="all">Copy all warnings</button></div>`;
 }
 document.getElementById('reports').addEventListener('click', e => {
   const b = e.target.closest('.wf');

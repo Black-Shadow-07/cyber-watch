@@ -60,8 +60,12 @@ document.getElementById('reportBar').addEventListener('click', e => {
 document.getElementById('reports').addEventListener('click', async e => {
   const txt = e.target.closest('.rpt-text');
   if (txt) {
-    try { await navigator.clipboard.writeText(rptText); txt.textContent = 'Copied ✓'; }
+    // Warnings have two buttons (data-copy="page" / "all"); other pages keep the single Text button.
+    const text = txt.dataset.copy === 'page' ? rptPageText : rptText;
+    const label = txt.textContent;
+    try { await navigator.clipboard.writeText(text); txt.textContent = 'Copied ✓'; }
     catch (err) { txt.textContent = 'Copy failed'; }
+    setTimeout(() => { txt.textContent = label; }, 1500);
     return;
   }
   const shr = e.target.closest('.rpt-share');
