@@ -80,10 +80,10 @@ function renderWarnings(){
   rptText = ['*Cyber Watch — Warnings*', ...list.map(a => `- ${a.date} | ${a.issuer} | ${a.title}${a.source ? ' | ' + a.source : ''}`)].join('\n');
   document.getElementById('reports').innerHTML = `
 <section class="report rpt" id="rptBox">
-<h3>Warnings and advisories</h3>
-${bdAlertHtml()}
-${dshThreatHtml(all.filter(i => DSH_COUNTRIES.includes(i.country)))}
 <p class="dsh-note" style="margin:0 0 10px">Warnings from authorities such as FBI, CISA, NCSC, CERT-In and BGD e-GOV CIRT. They are not counted as incidents.</p>
+${bdAlertHtml()}
+<h3>Warnings and advisories</h3>
+${dshThreatHtml(all.filter(i => DSH_COUNTRIES.includes(i.country)))}
 <div class="warn-filters">${chips}</div>
 <ol class="warn-list" start="${(curPage - 1) * size + 1}">${page.length ? page.map(advLine).join('') : '<li>No warnings in this filter yet.</li>'}</ol>
 </section>
