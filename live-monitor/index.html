@@ -77,8 +77,10 @@ tickClock(); setInterval(tickClock, 1000);
 Chart.defaults.color = '#9fb2d4';
 Chart.defaults.borderColor = '#3d5582';
 const PAL = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a'];
+// Re-create a chart on each refresh (destroy the old one first)
+const mk = (id, cfg) => { const el = document.getElementById(id); const old = Chart.getChart(el); if (old) old.destroy(); return new Chart(el, cfg); };
 
-Promise.all([
+function load() { return Promise.all([
   fetch('../data/incidents.json', { cache: 'no-store' }).then(r => r.json()),
   fetch('../data/advisories.json', { cache: 'no-store' }).then(r => r.json())
 ]).then(([incRaw, advRaw]) => {
@@ -114,7 +116,7 @@ Promise.all([
   document.getElementById('upd').innerHTML = 'Data: last update <span style="color:var(--green);font-weight:600">' + esc(dateTxt) + '</span>, <span style="color:var(--cyan);font-weight:600">' + esc(newest ? hhmm(newest) : '') + ' (Dhaka)</span>';
 
   // 7-day trend
-  new Chart(document.getElementById('cTrend'), {
+  mk('cTrend', {
     type: 'line',
     data: {
       labels: days.map(d => d.slice(5)),
@@ -130,7 +132,7 @@ Promise.all([
   const sectorCount = {};
   week.forEach(i => { const k = i.target_key || 'Other'; sectorCount[k] = (sectorCount[k] || 0) + 1; });
   const sectors = Object.entries(sectorCount).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  new Chart(document.getElementById('cSector'), {
+  mk('cSector', {
     type: 'doughnut',
     data: { labels: sectors.map(s => s[0] + ' ' + s[1]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: PAL, borderColor: '#2a4068' }] },
     options: { maintainAspectRatio: false, plugins: {
@@ -155,7 +157,7 @@ Promise.all([
   const issCount = {};
   adv.forEach(a => { const k = a.issuer || 'Other'; issCount[k] = (issCount[k] || 0) + 1; });
   const iss = Object.entries(issCount).sort((a, b) => b[1] - a[1]).slice(0, 7);
-  new Chart(document.getElementById('cIssuer'), {
+  mk('cIssuer', {
     type: 'bar',
     data: { labels: iss.map(x => x[0]), datasets: [{ data: iss.map(x => x[1]), backgroundColor: iss.map((_, n) => PAL[n % PAL.length]) }] },
     plugins: [{ id: 'endValues', afterDatasetsDraw(ch) {
@@ -180,7 +182,11 @@ Promise.all([
   ).join('') || '<div class="sub">No data</div>';
 }).catch(() => {
   document.getElementById('upd').textContent = 'Could not load data';
-});
+}); }
+
+load();
+// Auto-refresh every 5 minutes: fetch new data and redraw in place (no page reload)
+setInterval(load, 5 * 60 * 1000);
 </script>
 <footer class="site-footer" style="margin:28px 0 16px;padding:16px 12px 0;border-top:1px solid #3d5582;text-align:center;color:#dbe6f7;font-size:15px;line-height:1.7;font-weight:600">
 <div>For Internal Use Only. Unauthorized use or disclosure is prohibited.</div>
