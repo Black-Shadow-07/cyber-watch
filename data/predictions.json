@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T02:08:57+06:00",
+  "generated_at": "2026-12-17T02:47:13+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6098
+    "reports": 6102
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6098,
-      "events": 6098,
+      "reports": 6102,
+      "events": 6102,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1836
+        1840
       ],
       "status": "ok",
       "trends": [
@@ -46,17 +46,17 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1173,
+              "last_3_months": 1174,
               "previous_3_months": 484,
-              "change_pct": 142,
+              "change_pct": 143,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 364,
+              "last_3_months": 365,
               "previous_3_months": 132,
-              "change_pct": 176,
+              "change_pct": 177,
               "direction": "rising",
               "precaution": ""
             },
@@ -70,9 +70,9 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 245,
+              "last_3_months": 246,
               "previous_3_months": 188,
-              "change_pct": 30,
+              "change_pct": 31,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6098 events over 12 months, but collection is uneven (fewest 397, most 1836 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6102 events over 12 months, but collection is uneven (fewest 397, most 1840 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6098 events over 12 months, but collection is uneven (fewest 397, most 1836 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6102 events over 12 months, but collection is uneven (fewest 397, most 1840 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2830,
+        "last_3_months": 2834,
         "previous_3_months": 1258,
         "change_pct": 125
       }
