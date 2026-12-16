@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-16T13:00:25+06:00",
+  "generated_at": "2026-12-16T13:53:16+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5974
+    "reports": 5975
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5974,
-      "events": 5974,
+      "reports": 5975,
+      "events": 5975,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1712
+        1713
       ],
       "status": "ok",
       "trends": [
@@ -70,10 +70,10 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 234,
+              "last_3_months": 236,
               "previous_3_months": 188,
-              "change_pct": 24,
-              "direction": "steady",
+              "change_pct": 26,
+              "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
             {
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 581,
+              "last_3_months": 582,
               "previous_3_months": 225,
-              "change_pct": 158,
+              "change_pct": 159,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (5974 events over 12 months, but collection is uneven (fewest 397, most 1712 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (5975 events over 12 months, but collection is uneven (fewest 397, most 1713 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "5974 events over 12 months, but collection is uneven (fewest 397, most 1712 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "5975 events over 12 months, but collection is uneven (fewest 397, most 1713 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2706,
+        "last_3_months": 2707,
         "previous_3_months": 1258,
         "change_pct": 115
       }
