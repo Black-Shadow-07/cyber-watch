@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-16T18:00:32+06:00",
+  "generated_at": "2026-12-16T18:45:17+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6011
+    "reports": 6015
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6011,
-      "events": 6011,
+      "reports": 6015,
+      "events": 6015,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1749
+        1753
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1137,
+              "last_3_months": 1138,
               "previous_3_months": 484,
               "change_pct": 135,
               "direction": "rising",
@@ -54,17 +54,17 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 353,
+              "last_3_months": 355,
               "previous_3_months": 132,
-              "change_pct": 167,
+              "change_pct": 169,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 270,
+              "last_3_months": 271,
               "previous_3_months": 72,
-              "change_pct": 275,
+              "change_pct": 276,
               "direction": "rising",
               "precaution": ""
             },
@@ -78,9 +78,9 @@
             },
             {
               "name": "Malware",
-              "last_3_months": 54,
+              "last_3_months": 55,
               "previous_3_months": 24,
-              "change_pct": 125,
+              "change_pct": 129,
               "direction": "rising",
               "precaution": "Install updates and avoid unknown attachments and links."
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 587,
+              "last_3_months": 588,
               "previous_3_months": 225,
               "change_pct": 161,
               "direction": "rising",
@@ -155,9 +155,9 @@
             },
             {
               "name": "Education",
-              "last_3_months": 81,
+              "last_3_months": 82,
               "previous_3_months": 31,
-              "change_pct": 161,
+              "change_pct": 165,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6011 events over 12 months, but collection is uneven (fewest 397, most 1749 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6015 events over 12 months, but collection is uneven (fewest 397, most 1753 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6011 events over 12 months, but collection is uneven (fewest 397, most 1749 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6015 events over 12 months, but collection is uneven (fewest 397, most 1753 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2743,
+        "last_3_months": 2747,
         "previous_3_months": 1258,
         "change_pct": 118
       }
