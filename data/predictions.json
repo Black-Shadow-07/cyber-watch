@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-16T08:05:32+06:00",
+  "generated_at": "2026-12-16T08:45:31+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5945
+    "reports": 5949
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5945,
-      "events": 5945,
+      "reports": 5949,
+      "events": 5949,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1683
+        1687
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1112,
+              "last_3_months": 1114,
               "previous_3_months": 484,
               "change_pct": 130,
               "direction": "rising",
@@ -70,9 +70,9 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 232,
+              "last_3_months": 233,
               "previous_3_months": 188,
-              "change_pct": 23,
+              "change_pct": 24,
               "direction": "steady",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -223,18 +223,18 @@
               "precaution": ""
             },
             {
-              "name": "Source code & system data",
+              "name": "Email addresses",
               "last_3_months": 24,
-              "previous_3_months": 12,
-              "change_pct": 100,
+              "previous_3_months": 10,
+              "change_pct": 140,
               "direction": "rising",
               "precaution": ""
             },
             {
-              "name": "Email addresses",
-              "last_3_months": 23,
-              "previous_3_months": 10,
-              "change_pct": 130,
+              "name": "Source code & system data",
+              "last_3_months": 24,
+              "previous_3_months": 12,
+              "change_pct": 100,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (5945 events over 12 months, but collection is uneven (fewest 397, most 1683 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (5949 events over 12 months, but collection is uneven (fewest 397, most 1687 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "5945 events over 12 months, but collection is uneven (fewest 397, most 1683 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "5949 events over 12 months, but collection is uneven (fewest 397, most 1687 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2677,
+        "last_3_months": 2681,
         "previous_3_months": 1258,
         "change_pct": 113
       }
