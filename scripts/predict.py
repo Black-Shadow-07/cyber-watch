@@ -10,8 +10,8 @@ Rules (see the project plan):
 - If there is not enough history, the result says so instead of guessing.
 - Country results use only the country the data gives; no blame.
 """
-import json, re, sys, datetime as dt
-from collections import Counter, defaultdict
+import re, sys, datetime as dt
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))

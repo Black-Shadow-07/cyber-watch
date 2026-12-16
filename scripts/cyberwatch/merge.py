@@ -177,11 +177,9 @@ def within_days(a, b, days=ENTITY_WINDOW_DAYS):
     return abs((pa - pb).days) <= days
 
 
-def same_entity_story(card_a, card_b, toks_a, toks_b):
-    """Same named organisation, published within a week. Big names also need three shared words."""
-    if not within_days(card_a, card_b):
-        return False
-    shared = entities(card_a.get("title", "")) & entities(card_b.get("title", ""))
+def shared_entity_match(ents_a, ents_b, toks_a, toks_b):
+    """Both headlines name the same organisation. Big names alone also need three shared words."""
+    shared = ents_a & ents_b
     if not shared:
         return False
     if shared <= BIG_NAMES:
@@ -189,32 +187,95 @@ def same_entity_story(card_a, card_b, toks_a, toks_b):
     return True
 
 
+def same_entity_story(card_a, card_b, toks_a, toks_b):
+    """Same named organisation, published within a week."""
+    if not within_days(card_a, card_b):
+        return False
+    return shared_entity_match(entities(card_a.get("title", "")), entities(card_b.get("title", "")), toks_a, toks_b)
+
+
+# Second word rule, for the same story told in different words ("Cyberattack hits Canadian government networks"
+# and "Canadian Government Data Compromised by AI-Enabled Hackers"): published within CLOSE_DAYS of each other,
+# sharing at least 3 distinctive words and a quarter of them, and at least 2 of the shared words rare in the news
+# (in at most RARE_SHARE of all headlines). Measured on 2,734 cards (16 Dec 2026): about 17 in 18 of the pairs it
+# joins are the same story. Question and filler words never count as rare.
+CLOSE_DAYS = 3
+RARE_SHARE = 0.015
+FILLER_WORDS = set("""
+what how why who when where which know need more than about your you are was were will can could would should
+not but all one two out off now today week year first last latest report reports update updates
+class action lawsuit lawsuits settle settles settlement proposed alleged alleges
+""".split())
+_RARE_WORDS = set()  # set by collapse() from the cards being compared
+
+
+def rare_vocabulary(token_sets):
+    counts = {}
+    for toks in token_sets:
+        for w in toks:
+            counts[w] = counts.get(w, 0) + 1
+    limit = max(10, int(len(token_sets) * RARE_SHARE))
+    return {w for w, n in counts.items() if n <= limit and w not in FILLER_WORDS}
+
+
+def close_retelling(toks_a, toks_b, published_a, published_b):
+    """Same story in different words, published within a few days (the second word rule above)."""
+    if published_a is None or published_b is None or abs((published_a - published_b).days) > CLOSE_DAYS:
+        return False
+    shared = toks_a & toks_b
+    if len(shared) < 3 or len(shared) / len(toks_a | toks_b) < 0.25:
+        return False
+    return len(shared & _RARE_WORDS) >= 2
+
+
+class _Sig:
+    """What collapse() compares, worked out once per card instead of once per pair of cards."""
+    __slots__ = ("card", "tokens", "places", "entities", "published")
+
+    def __init__(self, card):
+        title = card.get("title", "")
+        self.card = card
+        self.tokens = distinct_tokens(title)
+        self.places = places_in(title)
+        self.entities = entities(title)
+        self.published = publish_date(card)
+
+    def same_story_as(self, other):
+        # Rules in order: different countries never merge; then word overlap; then same organisation in a week.
+        if self.places and other.places and not (self.places & other.places):
+            return False
+        if same_story(self.tokens, other.tokens):
+            return True
+        if self.published is None or other.published is None:
+            return False
+        if close_retelling(self.tokens, other.tokens, self.published, other.published):
+            return True
+        if abs((self.published - other.published).days) > ENTITY_WINDOW_DAYS:
+            return False
+        return shared_entity_match(self.entities, other.entities, self.tokens, other.tokens)
+
+
 def collapse(cards):
     """Merge cards that describe the same story. Oldest card stays; input and output are newest first.
 
-    Two cards are one story when the headlines overlap by words (same_story), or when they name the same
-    organisation within a week (same_entity_story).
+    Two cards are one story when the headlines overlap by words (same_story), tell the same story in other
+    words within a few days (close_retelling), or name the same organisation within a week (same_entity_story). Each card's words, places, names and date are worked out
+    once, so a run over thousands of cards takes about a second.
     """
-    global _LOWER_WORDS
+    global _LOWER_WORDS, _RARE_WORDS
     _LOWER_WORDS = lower_vocabulary(cards)
+    _RARE_WORDS = rare_vocabulary([distinct_tokens(c.get("title", "")) for c in cards])
     kept = []
-    kept_tokens = []
     by_title = {}
     for card in reversed(cards):  # oldest first
-        t = card.get("title", "").lower()
-        toks = distinct_tokens(card.get("title", ""))
-        target = by_title.get(t)
+        title = card.get("title", "").lower()
+        target = by_title.get(title)
         if target is None:
-            for i, kt in enumerate(kept_tokens):
-                if different_places(card.get("title", ""), kept[i].get("title", "")):
-                    continue
-                if same_story(toks, kt) or same_entity_story(card, kept[i], toks, kt):
-                    target = kept[i]
-                    break
+            sig = _Sig(card)
+            target = next((k.card for k in kept if sig.same_story_as(k)), None)
         if target is None:
-            kept.append(card)
-            kept_tokens.append(toks)
-            by_title[t] = card
+            kept.append(sig)
+            by_title[title] = card
         else:
             merge_card(target, card)
-    return list(reversed(kept))
+    return [k.card for k in reversed(kept)]

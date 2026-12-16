@@ -9,17 +9,43 @@ import sys
 from .places import BD_NAME_RE, MM_NAME_RE
 from .sources import month_windows, publisher_of
 from .sources import ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MM_QUERIES, fetch, gn_url, normal_date, parse_items
-from .classify import WARN_RE, advisory_issuer, classify_headline, is_attack
+from .classify import WARN_RE, advisory_issuer, classify_headline
 from .extract import extract_fields
 from .article import fetch_article
 from .reading import article_fields, full_fields
-from .merge import add_link, collapse, different_places, distinct_tokens, link_id, same_story
+from .merge import add_link, collapse, different_places, distinct_tokens, link_id, same_story, set_sources
 from .dates import publish_date
 from .store import KEEP_SEEN_DAYS, archive_old, known_ids, load_seen, load_store, save_store, window_days
 
 
 # Full articles read per run. A new card that is not read keeps its headline-based fields.
 MAX_ARTICLE_READS = 60
+
+# When the last run was longer ago than the normal search window (the computer or GitHub stopped for a while),
+# search back to that run instead, up to this many days, so the news in between is not missed.
+MAX_CATCH_UP_DAYS = 30
+
+
+def catch_up_window(window, runs, now):
+    """The normal window ("2d"), or a longer one that reaches back to the last run after a long gap."""
+    try:
+        last = dt.datetime.fromisoformat(runs[-1])
+    except (IndexError, TypeError, ValueError):
+        return window
+    gap_days = (now - last).days + 1  # +1: also cover the day the last run happened
+    if gap_days <= window_days(window):
+        return window
+    return f"{min(gap_days, MAX_CATCH_UP_DAYS)}d"
+
+
+def use_publisher_link(rec, url, publisher):
+    """Show the publisher's own link instead of the Google News one.
+
+    It is still one report, so the card counts one link id (the publisher's). The Google News link's id is
+    already in the seen list, so that link cannot bring the same report back as a new card either.
+    """
+    rec["source"] = url
+    set_sources(rec, [url], {link_id(url)}, {url: publisher} if publisher else None)
 
 
 def main():
@@ -35,7 +61,12 @@ def main():
     # BACKFILL_MONTHS ("2026-01..2026-09") searches each calendar month separately, which finds far more older
     # news than one long window (Google News returns at most about 100 items per search).
     windows = month_windows(os.environ.get("BACKFILL_MONTHS", ""))
-    is_backfill = bool(windows) or window_days(window) > 3  # older news is being filled in
+    is_backfill = bool(windows) or window_days(window) > 3  # older news is being filled in on purpose
+    if not windows:
+        caught_up = catch_up_window(window, store.get("runs", []), now)
+        if caught_up != window:
+            print(f"last run was long ago: searching the last {caught_up} instead of {window}")
+            window = caught_up
     windows = windows or [window]
     label_of = (lambda q, w: f"{q} [{w[6:]}]") if is_backfill and windows[0].startswith("month:") else (lambda q, w: q)
     feeds = [] if windows[0].startswith("month:") else [(u, "en", u.split("/")[2]) for u in FEEDS]
@@ -51,11 +82,6 @@ def main():
     if not windows[0].startswith("month:"):
         feeds += [(u, "en", "ADV " + u.split("/")[2]) for u in ADVISORY_FEEDS]
     pause = 1.0 if len(feeds) > 80 else 0  # be gentle with Google News during a long backfill
-    # Filter v2 decides. The old filter's verdict is still recorded where the two disagree, for review.
-    shadow = store.get("filter_shadow") or {"since": today, "would_add": [], "would_drop": []}
-    shadow.pop("advisories", None)
-    shadow["note"] = "would_add: kept by filter v2, old filter would have dropped. would_drop: dropped by v2, old kept."
-    shadow_seen = {x["id"] for k in ("would_add", "would_drop") for x in shadow[k]}
     advisories = store.get("advisories", [])
     adv_seen = {x["id"] for x in advisories}
     # Non-English searches are paused until a translation service is chosen (see the project task list).
@@ -68,7 +94,6 @@ def main():
         try:
             for item in parse_items(fetch(feed)):
                 st["items"] += 1
-                # Google News titles end with " - Publisher"; drop that part for matching and storage.
                 # Google News titles end with " - Publisher": keep the publisher's name, drop it from the title.
                 pub_m = re.search(r"\s+-\s+([^-]{2,60})$", item["title"]) if "news.google.com" in feed else None
                 item["publisher"] = pub_m.group(1).strip() if pub_m else publisher_of(item["link"])
@@ -84,12 +109,7 @@ def main():
                 kind = classify_headline(item["title"]) if place_ok else ""
                 if feed in adv_feeds and kind == "incident":
                     kind = "advisory" if WARN_RE.search(item["title"]) else kind
-                old_ok = is_attack(item["title"]) and place_ok
                 lid = link_id(k)
-                if lid not in shadow_seen and kind != "advisory" and (kind == "incident") != old_ok:
-                    shadow["would_add" if kind == "incident" else "would_drop"].append(
-                        {"id": lid, "date": today, "title": item["title"][:200], "link": item["link"], "feed": label})
-                    shadow_seen.add(lid)
                 if kind == "advisory":
                     if lid not in adv_seen:
                         advisories.insert(0, {"id": lid, "date": normal_date(item["pub"], now.strftime("%d %b %Y")),
@@ -157,6 +177,8 @@ def main():
         elif reads < MAX_ARTICLE_READS:
             reads += 1
             art = fetch_article(item["link"])
+            if art["url"]:
+                use_publisher_link(rec, art["url"], item.get("publisher", ""))
             if art["ok"]:
                 text, desc, read = art["text"], art["desc"], "article"
             else:
@@ -193,9 +215,6 @@ def main():
     store["runs"] = (store.get("runs", []) + [now.astimezone(dt.timezone.utc).isoformat()])[-200:]
     store["last_new_count"] = len(fresh)
     store["feed_stats"] = stats
-    for k in ("would_add", "would_drop"):
-        shadow[k] = shadow[k][-300:]
-    store["filter_shadow"] = shadow
     adv_cut = now.astimezone(dt.timezone.utc) - dt.timedelta(days=365)  # warnings are kept for a year
     store["advisories"] = [a for a in advisories if (publish_date(a) or adv_cut) >= adv_cut][:1500]
     save_store(store)

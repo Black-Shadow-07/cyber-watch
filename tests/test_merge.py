@@ -35,6 +35,15 @@ def run():
     check(len(woolies) == 1 and woolies[0]["source_count"] == 2, "same organisation within 7 days is one card")
     check(sum(1 for x in out if "government platforms" in x["title"]) == 2, "different countries stay separate")
     check(all(x["source_count"] == len(card_ids(x)) for x in out), "count equals distinct link ids")
+    a = "Payment network of Zylo Bank breached, customers locked out"
+    b = "Zylo Bank payment outage blamed on intrusion by unknown actors"
+    retold = collapse([card(a, "https://z/2", "10 Dec 2026"), card(b, "https://z/1", "09 Dec 2026")])
+    check(len(retold) == 1, "the same story in other words, a day apart, is one card")
+    apart = collapse([card(a, "https://z/4", "20 Dec 2026"), card(b, "https://z/3", "09 Dec 2026")])
+    check(len(apart) == 2, "the same words far apart in time stay separate")
+    filler = collapse([card("Pharmacy chain Alphacare: what members need to know", "https://h/1", "09 Dec 2026"),
+                       card("Airline Skyjet outage: what travellers need to know", "https://h/2", "09 Dec 2026")])
+    check(len(filler) == 2, "shared filler words alone never join two stories")
     print("merge:", "all passed" if ok else "failures above")
     return ok
 

@@ -6,11 +6,14 @@
 <script>
 // GitHub Pages sends unknown paths here (for example /cyber-watch/timeline).
 // Send the visitor to the main page and keep the path, so index.html opens the right view.
+// Works both in a sub-folder (GitHub Pages: /cyber-watch/timeline) and at the top of a domain (/timeline).
 (function () {
+  var PAGES = ['daily', 'timeline', 'weekly', 'monthly', 'all', 'report', 'country', 'predict', 'search', 'settings', 'cpm'];
   var l = window.location;
-  var parts = l.pathname.split('/').filter(Boolean);   // e.g. ['cyber-watch', 'timeline']
-  var site = '/' + parts[0] + '/';
-  var rest = parts.slice(1).join('/');
+  var parts = l.pathname.split('/').filter(Boolean);   // e.g. ['cyber-watch', 'timeline'] or ['timeline']
+  var atTop = !parts.length || PAGES.indexOf(parts[0]) >= 0;
+  var site = atTop ? '/' : '/' + parts[0] + '/';
+  var rest = (atTop ? parts : parts.slice(1)).join('/');
   l.replace(site + '?/' + rest + (l.search ? '&' + l.search.slice(1) : '') + l.hash);
 })();
 </script>

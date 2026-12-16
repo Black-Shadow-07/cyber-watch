@@ -55,9 +55,9 @@ function whenOf(i){
   const ms = /^\d{1,2} \w{3} \d{4}$/.test(d) ? Date.parse(d + ' UTC') : Date.parse(d);
   return ms || Date.parse(i.found_at) || 0;
 }
-function dhakaYMD(ms){
-  return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Dhaka', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(ms));
-}
+// One formatter for every call: building a new one each time was slow in loops over thousands of cards.
+const DHAKA_YMD = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Dhaka', year:'numeric', month:'2-digit', day:'2-digit'});
+function dhakaYMD(ms){ return DHAKA_YMD.format(new Date(ms)); }
 function weekKey(ms){
   const [y, mo, d] = dhakaYMD(ms).split('-').map(Number);
   const dt = new Date(Date.UTC(y, mo - 1, d));

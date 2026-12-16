@@ -5,8 +5,9 @@
 <title>Cyber Watch - Search</title>
 <script>
 // Old address /search/ (and /search): open the main page's Search view at the clean address /cyber-watch/search.
+// The site folder is whatever comes before "search/", so this also works at the top of a domain.
 (function () {
-  var site = '/' + location.pathname.split('/').filter(Boolean)[0] + '/';
+  var site = location.pathname.replace(/search\/?(index\.html)?$/, '') || '/';
   location.replace(site + '?/search');
 })();
 </script>

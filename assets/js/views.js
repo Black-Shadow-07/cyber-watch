@@ -54,8 +54,10 @@ async function shareCardImage(t, item){
 }
 
 const foundMs = i => (i.found_iso ? Date.parse(i.found_iso) : 0);
-const fmtDhakaClock = ms => new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true}).format(ms);
-const fmtDhakaTime = ms => new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:false}).format(ms);
+const DHAKA_CLOCK = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true});
+const DHAKA_TIME = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:false});
+const fmtDhakaClock = ms => DHAKA_CLOCK.format(ms);
+const fmtDhakaTime = ms => DHAKA_TIME.format(ms);
 function renderDaily(){
   const today = dhakaYMD(Date.now());
   if (dailyMode === 'live'){

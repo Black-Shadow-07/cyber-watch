@@ -1,12 +1,15 @@
 """Reads the full text of a news article for a new card: the page's description and its paragraphs.
 
-Only new cards are read, one page each per run. Any failure (blocked, paywalled, Google News redirect page,
-no text) returns ok=False so the card falls back to headline-based fields and says so.
+Only new cards are read, one page each per run. A Google News link is first turned into the publisher's
+own link (see gnews.py). Any failure (blocked, paywalled, link not found, no text) returns ok=False so the
+card falls back to headline-based fields and says so.
 """
 
 import re
 import urllib.request
 from html.parser import HTMLParser
+
+from .gnews import is_google_news, real_link
 
 TIMEOUT = 8
 MAX_BYTES = 400_000
@@ -47,7 +50,23 @@ class _Text(HTMLParser):
 
 
 def fetch_article(url):
-    """Returns {"ok", "text", "desc", "reason"}. text is the article paragraphs joined, not stored in the data."""
+    """Returns {"ok", "text", "desc", "reason", "url"}.
+
+    url is the publisher's own link when a Google News link was resolved (else ""). text is the article
+    paragraphs joined; it is used to fill the card and is not stored in the data.
+    """
+    resolved = ""
+    if is_google_news(url):
+        resolved = real_link(url) or ""
+        if not resolved:
+            return {"ok": False, "text": "", "desc": "", "reason": "google news link not resolved", "url": ""}
+        url = resolved
+    result = _read_page(url)
+    result["url"] = resolved
+    return result
+
+
+def _read_page(url):
     if not url or not url.startswith("http"):
         return {"ok": False, "text": "", "desc": "", "reason": "no link"}
     try:

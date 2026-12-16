@@ -7,7 +7,9 @@ with its status; one failing portal never stops the others.
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -17,6 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "cpm.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) CyberWatchCPM/1.0"
 TIMEOUT = 25
+MAX_BYTES = 5_000_000  # a news home page is well under this; stops a broken server from filling memory
+WORKERS = 8            # portals read at the same time (each is a different website)
 TOP_N = 5
 MIN_TITLE_CHARS = 25
 BD_RE = re.compile(r"bangladesh|বাংলাদেশ|dhaka|ঢাকা", re.I)
@@ -34,7 +38,7 @@ SOURCES = {
     "GB": [("BBC News", "https://www.bbc.com/news"), ("The Guardian", "https://www.theguardian.com/international"), ("The Independent", "https://www.independent.co.uk/"), ("Evening Standard", "https://www.standard.co.uk/"), ("Daily Mail", "https://www.dailymail.co.uk/")],
     "RU": [("TASS", "https://tass.com/"), ("RIA Novosti", "https://ria.ru/"), ("Interfax", "https://www.interfax.com/"), ("Kommersant", "https://www.kommersant.ru/"), ("Meduza", "https://meduza.io/")],
     "IL": [("Haaretz", "https://www.haaretz.com/"), ("The Jerusalem Post", "https://www.jpost.com/"), ("Ynetnews", "https://www.ynetnews.com/"), ("Israel National News", "https://www.israelnationalnews.com/"), ("i24NEWS", "https://www.i24news.tv/en")],
-    "IR": [("Tehran Times", "https://www.tehrantimes.com/"), ("IRNA English", "https://en.irna.ir/"), ("Press TV", "https://www.presstv.ir/"), ("Iran International", "https://www.iranintl.com/"), ("Tasnim", "https://www.tasnimnews.com/en")],
+    "IR": [("Tehran Times", "https://www.tehrantimes.com/"), ("IranWire", "https://iranwire.com/en/"), ("Kayhan Life", "https://kayhanlife.com/"), ("Iran International", "https://www.iranintl.com/"), ("Tasnim", "https://www.tasnimnews.com/en")],
     "UA": [("Ukrinform", "https://www.ukrinform.net/"), ("The Kyiv Independent", "https://kyivindependent.com/"), ("Kyiv Post", "https://www.kyivpost.com/"), ("RFE/RL", "https://www.rferl.org/"), ("Euromaidan Press", "https://euromaidanpress.com/")],
     "TR": [("Hurriyet Daily News", "https://www.hurriyetdailynews.com/"), ("Daily Sabah", "https://www.dailysabah.com/"), ("Anadolu Agency", "https://www.aa.com.tr/en"), ("TRT World", "https://www.trtworld.com/"), ("Turkish Minute", "https://www.turkishminute.com/")],
     "SA": [("Saudi Gazette", "https://saudigazette.com.sa/"), ("Asharq Al-Awsat English", "https://english.aawsat.com/"), ("Okaz", "https://www.okaz.com.sa/"), ("Sabq", "https://sabq.org/en")],
@@ -69,7 +73,7 @@ def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en,bn;q=0.8"})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         charset = r.headers.get_content_charset() or "utf-8"
-        return r.read().decode(charset, errors="replace")
+        return r.read(MAX_BYTES).decode(charset, errors="replace")
 
 
 def top_headlines(page_url, html):
@@ -113,10 +117,14 @@ def crawl_portal(name, url):
 
 def main():
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    countries = {}
-    for code, portals in SOURCES.items():
-        countries[code] = {"portals": [crawl_portal(n, u) for n, u in portals]}
-        print(code, [(p["name"], p["status"], len(p["items"])) for p in countries[code]["portals"]])
+    jobs = [(code, name, url) for code, portals in SOURCES.items() for name, url in portals]
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        results = list(pool.map(lambda job: crawl_portal(job[1], job[2]), jobs))  # keeps the list order
+    countries = {code: {"portals": []} for code in SOURCES}
+    for (code, _, _), portal in zip(jobs, results):
+        countries[code]["portals"].append(portal)
+    for code, country in countries.items():
+        print(code, ", ".join(f"{p['name']}: {p['status']} ({len(p['items'])})" for p in country["portals"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".json.tmp")
     tmp.write_text(json.dumps({"updated": now, "countries": countries}, ensure_ascii=False, indent=1), encoding="utf-8")

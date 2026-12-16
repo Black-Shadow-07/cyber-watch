@@ -17,9 +17,9 @@ jobs:
   crawl:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
 
@@ -27,14 +27,24 @@ jobs:
         run: python scripts/cpm_crawl.py
 
       - name: Commit cpm.json if it changed
+        # The news collector pushes to main often, so a push can meet a newer main. cpm.json is only
+        # written here, so pulling the latest main on top and pushing again is always safe.
         run: |
           git config user.name "Cyber Watch"
           git config user.email "cyber-watch@users.noreply.github.com"
           git add data/cpm.json
           if git diff --cached --quiet; then
             echo "No change in cpm.json"
-          else
-            git commit -m "CPM: update portal headlines"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            exit 0
           fi
+          git commit -q -m "CPM: update portal headlines"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push failed (attempt $attempt); trying again"
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 10))
+          done
+          echo "Could not push cpm.json after 3 attempts"
+          exit 1

@@ -5,7 +5,7 @@ All data lives in data/ at the top of the repository:
     data/incidents.json      cards shown on the site (last KEEP_DAYS days by publish date)
     data/advisories.json     warnings from authorities (kept one year)
     data/status.json         last run time, recent run times, new-card count, per-feed counts
-    data/state.json          collector memory only, never loaded by the site: seen links, filter log
+    data/state.json          collector memory only, never loaded by the site: seen links
     data/predictions.json    written by scripts/predict.py
     data/archive/YYYY-MM.json   older cards, by publish month
     data/archive/index.json     which archive months exist and how many cards each holds
@@ -39,7 +39,7 @@ KEEP_DAYS = 90
 KEEP_SEEN_DAYS = 400
 
 STATUS_KEYS = ("last_run", "last_new_count", "runs", "feed_stats")
-STATE_KEYS = ("seen", "filter_shadow")
+STATE_KEYS = ("seen",)  # the old-filter comparison log ("filter_shadow") ended with filter v2 on 16 Dec 2026
 
 
 def load_json(path, default):

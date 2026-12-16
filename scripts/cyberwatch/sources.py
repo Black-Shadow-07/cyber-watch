@@ -96,12 +96,19 @@ def gn_url(query, window, hl="en-US", gl="US", ceid="US:en"):
 
 
 UA = {"User-Agent": "Mozilla/5.0 (cyber-watch collector)"}
+MAX_FEED_BYTES = 10_000_000  # a feed is a few hundred KB; this only stops a broken or hostile server
 
 
 def fetch(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+        return r.read(MAX_FEED_BYTES)
+
+
+def web_link(link):
+    """Keep only http(s) links: the site shows them as clickable links, so "javascript:" and the like are dropped."""
+    link = (link or "").strip()
+    return link if urllib.parse.urlparse(link).scheme in ("http", "https") else ""
 
 
 def clean(text):
@@ -109,12 +116,28 @@ def clean(text):
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
+def _items(xml_bytes):
+    """The <item> elements of a feed. When one broken item spoils the whole file (it happens with a few
+    sites now and then), the items are read one by one and only the broken ones are skipped."""
+    try:
+        return list(ET.fromstring(xml_bytes).iter("item"))
+    except ET.ParseError:
+        text = xml_bytes.decode("utf-8", "replace")
+        namespaces = " ".join(re.findall(r'xmlns:\w+="[^"]*"', text[:3000]))
+        items = []
+        for chunk in re.findall(r"<item\b.*?</item>", text, re.S):
+            try:
+                items.append(ET.fromstring(f"<rss {namespaces}>{chunk}</rss>").find("item"))
+            except ET.ParseError:
+                continue
+        return items
+
+
 def parse_items(xml_bytes):
-    root = ET.fromstring(xml_bytes)
-    for item in root.iter("item"):
+    for item in _items(xml_bytes):
         yield {
             "title": clean(item.findtext("title")),
-            "link": (item.findtext("link") or "").strip(),
+            "link": web_link(item.findtext("link")),
             "summary": clean(item.findtext("description")),
             "pub": (item.findtext("pubDate") or "").strip(),
             "body": next((clean(c.text) for c in item if c.tag.endswith("}encoded") and c.text), ""),

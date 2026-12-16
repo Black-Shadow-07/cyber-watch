@@ -261,7 +261,7 @@ function bdAlertHtml(){
 }
 
 // Day key in Dhaka time, e.g. 2026-12-10
-function dshDayKey(t){ return new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }); }
+function dshDayKey(t){ return dhakaYMD(t); }  // YYYY-MM-DD in Dhaka (shared formatter from core.js)
 
 // Threat level: serious incidents of the last 24 hours against the usual daily count (median of the last 30 days, today excluded).
 function dshThreatHtml(threeCountry){

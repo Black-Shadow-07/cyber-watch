@@ -33,6 +33,7 @@ def step(name, script):
 def collect():
     ok = step("Collecting news", "scripts/collect.py")
     step("Updating predictions", "scripts/predict.py")
+    step("Updating the search index", "scripts/build_search_index.py")
     return ok
 
 
