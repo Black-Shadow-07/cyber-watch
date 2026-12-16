@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-16T16:27:42+06:00",
+  "generated_at": "2026-12-16T17:18:55+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5996
+    "reports": 6006
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5996,
-      "events": 5996,
+      "reports": 6006,
+      "events": 6006,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1734
+        1744
       ],
       "status": "ok",
       "trends": [
@@ -46,17 +46,17 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1131,
+              "last_3_months": 1135,
               "previous_3_months": 484,
-              "change_pct": 134,
+              "change_pct": 135,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 351,
+              "last_3_months": 352,
               "previous_3_months": 132,
-              "change_pct": 166,
+              "change_pct": 167,
               "direction": "rising",
               "precaution": ""
             },
@@ -70,9 +70,9 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 236,
+              "last_3_months": 238,
               "previous_3_months": 188,
-              "change_pct": 26,
+              "change_pct": 27,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -123,17 +123,17 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 194,
+              "last_3_months": 195,
               "previous_3_months": 51,
-              "change_pct": 280,
+              "change_pct": 282,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 132,
+              "last_3_months": 134,
               "previous_3_months": 9,
-              "change_pct": 1367,
+              "change_pct": 1389,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,17 +184,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 189,
+              "last_3_months": 190,
               "previous_3_months": 58,
-              "change_pct": 226,
+              "change_pct": 228,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 110,
+              "last_3_months": 111,
               "previous_3_months": 29,
-              "change_pct": 279,
+              "change_pct": 283,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (5996 events over 12 months, but collection is uneven (fewest 397, most 1734 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6006 events over 12 months, but collection is uneven (fewest 397, most 1744 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "5996 events over 12 months, but collection is uneven (fewest 397, most 1734 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6006 events over 12 months, but collection is uneven (fewest 397, most 1744 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2728,
+        "last_3_months": 2738,
         "previous_3_months": 1258,
-        "change_pct": 117
+        "change_pct": 118
       }
     },
     "bangladesh": {
