@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T05:05:41+06:00",
+  "generated_at": "2026-12-17T05:33:46+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6136
+    "reports": 6137
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6136,
-      "events": 6136,
+      "reports": 6137,
+      "events": 6137,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1874
+        1875
       ],
       "status": "ok",
       "trends": [
@@ -54,7 +54,7 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 373,
+              "last_3_months": 374,
               "previous_3_months": 132,
               "change_pct": 183,
               "direction": "rising",
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6136 events over 12 months, but collection is uneven (fewest 397, most 1874 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6137 events over 12 months, but collection is uneven (fewest 397, most 1875 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6136 events over 12 months, but collection is uneven (fewest 397, most 1874 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6137 events over 12 months, but collection is uneven (fewest 397, most 1875 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2868,
+        "last_3_months": 2869,
         "previous_3_months": 1258,
         "change_pct": 128
       }
