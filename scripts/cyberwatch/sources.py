@@ -27,11 +27,32 @@ FEEDS = [
 # Google News search feeds (English). The first 14 are the original government/military searches (kept as a backup);
 # the last 4 are general searches for all cyber attacks.
 # The time window comes from the BACKFILL_WINDOW env var (set by the workflow); default is the last 2 days.
-# Searches for Bangladesh. A headline from these must also name Bangladesh or a Bangladeshi city.
+# Searches for Bangladesh. A headline from these must also name Bangladesh or a Bangladeshi city, or come from
+# a Bangladeshi publisher (their headlines often name only the agency, e.g. "NCTB website hacked, data deleted").
 BD_QUERIES = ["Bangladesh cyberattack", "Bangladesh hackers", "Bangladesh data breach", "Dhaka cyberattack",
               "Bangladesh hacked", "Bangladesh website hacked", "Bangladesh ransomware", "Bangladesh Bank cyber",
               "bKash hack", "Nagad hack", "Bangladesh NID data leak", "Bangladesh phishing", "gov.bd hacked",
-              "Bangladesh hacktivist", "Bangladesh malware", "Bangladesh cyber alert"]
+              "Bangladesh hacktivist", "Bangladesh malware", "Bangladesh cyber alert",
+              "NCTB hacked", "National Savings cyberattack", "BTCL hacked", "Bangladesh Computer Council cyber"]
+
+# Bangladeshi news publishers, as Google News names them after " - " in a headline (lower case).
+BD_PUBLISHERS = {
+    "daily sun", "new age bd", "new age", "the daily star", "daily star", "prothom alo", "prothom alo english",
+    "bdnews24.com", "bdnews24", "the business standard", "tbs news", "the financial express",
+    "financial express", "thefinancialexpress.com.bd", "dhaka tribune", "daily observer", "the daily observer",
+    "dainik shiksha", "jagonews24", "jagonews24.com", "the daily ittefaq", "ittefaq", "kaler kantho", "samakal",
+    "jugantor", "bss", "bangladesh sangbad sangstha", "unb", "united news of bangladesh", "bangladesh post",
+    "the bangladesh post", "risingbd", "risingbd.com", "dhaka post", "banglanews24", "banglanews24.com",
+    "somoy news", "channel 24", "ntv", "the daily messenger", "daily messenger", "the asian age",
+    "daily asian age", "daily industry", "the daily industry", "news bangla 24", "bangla tribune",
+    "dhakatribune.com", "bdnews24 english", "techshohor", "the daily new nation", "new nation",
+}
+
+
+def bangladeshi_publisher(name, link=""):
+    """True for a Bangladeshi news site, by its Google News name or a .bd web address."""
+    host = urllib.parse.urlparse(link or "").netloc.lower()
+    return (name or "").strip().lower() in BD_PUBLISHERS or host.endswith(".bd")
 
 
 # Searches for Myanmar. A headline from these must also name Myanmar or a Myanmar city.

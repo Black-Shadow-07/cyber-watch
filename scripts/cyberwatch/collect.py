@@ -8,7 +8,8 @@ import sys
 
 from .places import BD_NAME_RE, MM_NAME_RE
 from .sources import month_windows, publisher_of
-from .sources import ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MM_QUERIES, fetch, gn_url, normal_date, parse_items
+from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MM_QUERIES,
+                      bangladeshi_publisher, fetch, gn_url, normal_date, parse_items)
 from .classify import WARN_RE, advisory_issuer, classify_headline
 from .extract import extract_fields
 from .article import fetch_article
@@ -36,6 +37,14 @@ def catch_up_window(window, runs, now):
     if gap_days <= window_days(window):
         return window
     return f"{min(gap_days, MAX_CATCH_UP_DAYS)}d"
+
+
+def fill_bangladesh(cards):
+    """A card with no country, told by a Bangladeshi paper, is a Bangladesh story ("NCTB website hacked")."""
+    for c in cards:
+        if not c.get("country") and any(bangladeshi_publisher(name, link)
+                                         for link, name in (c.get("source_names") or {}).items()):
+            c["country"] = "Bangladesh"
 
 
 def use_publisher_link(rec, url, publisher):
@@ -104,7 +113,9 @@ def main():
                     continue
                 # Only items that are kept are remembered, so a rejected headline is judged again
                 # whenever the rules change.
-                place_ok = not ((feed in bd_feeds and not BD_NAME_RE.search(item["title"])) or
+                bd_by_publisher = (feed in bd_feeds and not BD_NAME_RE.search(item["title"])
+                                   and bangladeshi_publisher(item["publisher"], item["link"]))
+                place_ok = not ((feed in bd_feeds and not BD_NAME_RE.search(item["title"]) and not bd_by_publisher) or
                                 (feed in mm_feeds and not MM_NAME_RE.search(item["title"])))
                 kind = classify_headline(item["title"]) if place_ok else ""
                 if feed in adv_feeds and kind == "incident":
@@ -204,6 +215,7 @@ def main():
     fresh_keys = {(c["source"], c["title"]) for c in fresh}
     # Merge again with the new cards in, so a new report of a known story joins its card in this run.
     store["incidents"] = collapse(fresh + store["incidents"])
+    fill_bangladesh(store["incidents"])
     fresh = [c for c in store["incidents"] if (c.get("source"), c.get("title")) in fresh_keys]
     # Archive after the new items are added, so older backfill items go to archive/ in the same run.
     store["incidents"], archived = archive_old(store["incidents"], now)

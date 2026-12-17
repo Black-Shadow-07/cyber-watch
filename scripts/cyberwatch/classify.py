@@ -70,7 +70,9 @@ NON_CYBER_V2_RE = re.compile(
     r"\bhacked (?:to death|to pieces|down|off|apart|up)\b|\b(?:machete|axe|knife|sword|dao)\b|"
     r"\b(?:life|growth|kitchen|travel|money|cleaning|beauty|productivity) hacks?\b|\bhacking cough\b|"
     r"\bgrowth hack\w*|\bhack together\b|\bhackathons?\b|\bheart attack\b|\bpanic attack\b|\bshark attack\b|\bdog attack\b|\b(?:killed|shot|stabbed|murdered|slain)\b|"
-    r"\bbreached the (?:border|fence|wall|barrier|dam)\b", re.I)
+    r"\bbreached the (?:border|fence|wall|barrier|dam)\b|"
+    # Bangladeshi English uses "hacked" for knife attacks: "Businessman hacked, Tk 6 lakh looted"
+    r"\b(?:muggers?|robbers?|robbery|looted|snatched|snatchers?|miscreants|chopped)\b", re.I)
 
 
 # Physical warfare words drop a story only when no strong cyber word is present.
@@ -82,6 +84,7 @@ NOT_NEWS_RE = re.compile(
     r"\btips?\b|\bways to\b|\bchecklist\b|\bhow to (?:protect|check|stay|spot|avoid|prevent|keep|secure)\b|"
     r"\bdocumentar\w*|\bfilm\b|\bmovie\b|\bthriller\b|\bepisode\b|\bpodcast\b|\bwebinar\b|\bbook\b|\breview:|\bquiz\b|"
     r"\btop \d+\b|\bbest \w+ (?:software|tools?|apps?|managers?)\b|\bthe best\b|\bcourse\b|\btraining\b|\bdrills?\b|"
+    r"\bworkshops?\b|\bseminars?\b|\broundtables?\b|\bawareness (?:session|programme|program|campaign|event)s?\b|"
     r"\bexercises?\b|\bsimulat\w*|\bwar ?games?\b|\bscenarios?\b|\btabletop\b|"
     r"\bstocks? to (?:watch|buy)\b|\bmarket\b.{0,40}\b(?:grow\w*|reach\w*|cagr|forecast)\b|\bmarket (?:size|report)\b|\bto reach \$|"
     r"\b(?:report|study|research|survey) (?:finds|shows)\b|\bcost of (?:a )?data breach\b|\bdata breach costs?\b|"
@@ -119,7 +122,8 @@ VULN_RE = re.compile(r"\b(?:flaws?|vulnerabilit\w*|(?:zero|0)-?days?|cve-\d|patc
 SOFT_NOT_NEWS_RE = re.compile(
     r"\bhow to\b|\bwhat (?:is|are|we found|can|to do)\b|\bwhat you (?:need|should)\b|\bexplain(?:ed|er|s)?\b|"
     r"\bguide\b|\blessons?\b|\btakeaways?\b|\bsurges?\b|\bon the rise\b|\btrends?\b|\bpredictions?\b|\bconference\b|"
-    r"\bsummit\b|\bhere'?s what\b|\bcould a\b|\bhacking tools?\b|\bpostpones\b|\bseries\b|\bcolumn\b|\bresilien\w*", re.I)
+    r"\bsummit\b|\bhere'?s what\b|\bcould a\b|\bhacking tools?\b|\bpostpones\b|\bseries\b|\bcolumn\b|\bresilien\w*|"
+    r"\bmust be\b|\bsteps up\b|\bfocus on\b", re.I)  # opinion and "bank steps up its security" items
 
 
 # Words that show a specific attack happened (used to tell an incident from a general warning).
