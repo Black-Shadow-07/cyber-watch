@@ -41,6 +41,12 @@ jobs:
         env:
           BACKFILL_WINDOW: ${{ github.event.inputs.window || 'auto' }}
           BACKFILL_MONTHS: ${{ github.event.inputs.months || '' }}
+          # AI writing (optional): set repository variables AI_PROVIDER (openai or gemini) and AI_MODEL,
+          # and the secret OPENAI_API_KEY or GEMINI_API_KEY. Empty means AI is off and nothing is called.
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/collect.py
 
       - name: Update predictions
@@ -57,6 +63,12 @@ jobs:
         env:
           BACKFILL_WINDOW: ${{ github.event.inputs.window || 'auto' }}
           BACKFILL_MONTHS: ${{ github.event.inputs.months || '' }}
+          # AI writing (optional): set repository variables AI_PROVIDER (openai or gemini) and AI_MODEL,
+          # and the secret OPENAI_API_KEY or GEMINI_API_KEY. Empty means AI is off and nothing is called.
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           git config user.name "cyber-watch-bot"
           git config user.email "actions@users.noreply.github.com"

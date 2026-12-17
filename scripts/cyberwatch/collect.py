@@ -13,6 +13,7 @@ from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QU
                       bangladeshi_publisher, fetch, gn_url, normal_date, parse_items, tidy_title)
 from .classify import WARN_RE, advisory_issuer, classify_headline
 from .extract import extract_fields
+from . import ai
 from .article import fetch_article
 from .reading import article_fields, full_fields
 from .merge import (add_link, card_ids, card_links, collapse, different_places, distinct_tokens, link_id,
@@ -99,6 +100,11 @@ def apply_article(rec, text, desc):
                 rec["target_key"] = v
             if k == "group":
                 rec["group_key"] = v
+    # AI writing (only when switched on in Settings and a key is set): it fills the card from the article.
+    written = ai.describe(rec.get("title", ""), text)
+    if written:
+        ai.apply(rec, written)
+        told_loss = told_loss or bool(written.get("loss"))
     return told_loss
 
 

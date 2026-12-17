@@ -6,7 +6,7 @@
 <title>Cyber Watch — Threat / Attack Monitor</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
 <link rel="icon" href="data:,">  <!-- no favicon file: stops a 404 request -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261215e">
+<link rel="stylesheet" href="assets/css/site.css?v=20261217a">
 <style>
   /* Settings switches: site colours, not the browser default black box. */
   input.cw-check{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin:0;border:1px solid #3d5582;border-radius:4px;background:#2a4068;cursor:pointer;display:inline-grid;place-content:center;flex:none}
@@ -121,6 +121,7 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <p style="margin:0 0 10px;font-size:13px;color:#ffd58a">These settings work only on the Cyber Watch computer that runs the local server. On this website they are shown for reference and cannot be changed.</p>
 <div style="padding:12px 0;border-top:1px solid #3d5582"><div><b>Twitter/X API</b><div style="font-size:13px;color:#dbe6f7"><span class="st-warn">Local only.</span> Turn on to use it. Paid per request.</div></div><label style="display:flex;align-items:center;gap:8px;margin-top:6px"><input type="checkbox" class="cw-check" disabled> <span class="st-off">Off</span></label></div>
 <div style="padding:12px 0;border-top:1px solid #3d5582"><div><b>Paid Translator</b><div style="font-size:13px;color:#dbe6f7"><span class="st-warn">Local only.</span> Turn on to use it.</div></div><label style="display:flex;align-items:center;gap:8px;margin-top:6px"><input type="checkbox" class="cw-check" disabled> <span class="st-off">Off</span></label></div>
+<div style="padding:12px 0;border-top:1px solid #3d5582"><div><b>AI writing (OpenAI / Gemini)</b><div style="font-size:13px;color:#dbe6f7"><span class="st-warn">Local only.</span> Connect an API key with Admin Login on the Cyber Watch computer, then turn it on.</div></div><label style="display:flex;align-items:center;gap:8px;margin-top:6px"><input type="checkbox" class="cw-check" disabled> <span class="st-off">Off</span></label></div>
 <div style="padding:12px 0;border-top:1px solid #3d5582"><div><b>General Translator</b><div style="font-size:13px;color:#dbe6f7"><span class="st-on">Always on.</span> Runs on local server.</div></div></div>
 </div>
 <div class="plabel" id="statsLabel"></div>
@@ -148,8 +149,8 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx@9.8.1/dist/index.iife.js" integrity="sha384-VG7nNHhMlezbK+XRucsDQymGisKRncnWqwFcAe+MAHxdR+d/6Brmvux2OlSb8je3" crossorigin="anonymous"></script>
 <script src="assets/js/rules.js?v=20261215e"></script>
-<script src="assets/js/core.js?v=20261215e"></script>
-<script src="assets/js/views.js?v=20261215e"></script>
+<script src="assets/js/core.js?v=20261217a"></script>
+<script src="assets/js/views.js?v=20261217a"></script>
 <script src="assets/js/report.js?v=20261215e"></script>
 <script src="assets/js/dashboard.js?v=20261215e"></script>
 <script src="assets/js/country-watch.js?v=20261215g"></script>
