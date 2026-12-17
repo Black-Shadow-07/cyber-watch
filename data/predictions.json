@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-18T04:38:47+06:00",
+  "generated_at": "2026-12-18T05:13:26+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6193
+    "reports": 6195
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6193,
-      "events": 6193,
+      "reports": 6195,
+      "events": 6195,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         409,
         468,
         433,
-        2031
+        2033
       ],
       "status": "ok",
       "trends": [
@@ -62,9 +62,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 342,
+              "last_3_months": 343,
               "previous_3_months": 72,
-              "change_pct": 375,
+              "change_pct": 376,
               "direction": "rising",
               "precaution": ""
             },
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 263,
+              "last_3_months": 265,
               "previous_3_months": 51,
-              "change_pct": 416,
+              "change_pct": 420,
               "direction": "rising",
               "precaution": ""
             },
@@ -192,9 +192,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 161,
+              "last_3_months": 163,
               "previous_3_months": 29,
-              "change_pct": 455,
+              "change_pct": 462,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6193 events over 12 months, but collection is uneven (fewest 397, most 2031 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6195 events over 12 months, but collection is uneven (fewest 397, most 2033 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6193 events over 12 months, but collection is uneven (fewest 397, most 2031 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6195 events over 12 months, but collection is uneven (fewest 397, most 2033 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2932,
+        "last_3_months": 2934,
         "previous_3_months": 1251,
-        "change_pct": 134
+        "change_pct": 135
       }
     },
     "bangladesh": {
