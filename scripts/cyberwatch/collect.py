@@ -11,10 +11,10 @@ from .sources import month_windows, publisher_of
 from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MM_QUERIES,
                       bangladeshi_publisher, fetch, gn_url, normal_date, parse_items, tidy_title)
 from .classify import WARN_RE, advisory_issuer, classify_headline
-from .extract import extract_fields
+from .extract import extract_fields, impact_line, pick_country, pick_group, plain_text
 from .article import fetch_article
 from .reading import article_fields, full_fields
-from .merge import (add_link, card_ids, card_links, collapse, different_places, distinct_tokens, link_id,
+from .merge import (add_link, background_impact, card_ids, card_links, collapse, different_places, distinct_tokens, link_id,
                     publisher_key, same_story, set_sources)
 from .dates import publish_date
 from .store import (KEEP_SEEN_DAYS, archive_files, archive_old, known_ids, load_json, load_seen, load_store, save_store,
@@ -47,6 +47,89 @@ def fill_bangladesh(cards):
         if not c.get("country") and any(bangladeshi_publisher(name, link)
                                          for link, name in (c.get("source_names") or {}).items()):
             c["country"] = "Bangladesh"
+
+
+def apply_article(rec, text, desc):
+    """Fill a card from its article: the impact, purpose and keywords, and the country, target and group that the
+    headline left empty (the headline wins where it named them)."""
+    read = article_fields(rec.get("title", ""), text, desc)
+    told_loss = read.get("impact_src") == "article"
+    if rec.get("impact") and not told_loss:  # the article said nothing new about the loss
+        for k in ("impact", "impact_src"):
+            read.pop(k, None)
+    rec.update({k: v for k, v in read.items() if v})
+    for k, v in full_fields(rec.get("title", ""), text, desc).items():
+        if v and not rec.get(k):
+            rec[k] = v
+            if k == "target":
+                rec["target_key"] = v
+            if k == "group":
+                rec["group_key"] = v
+    return told_loss
+
+
+# Cards made before the current reading rules (DETAILS_VERSION) are read again, a few each run: the most reported
+# stories first, then the newest. Each card's links are tried in turn until one opens; each card is tried once.
+DETAILS_VERSION = 2
+REREAD_DAYS = 3
+MAX_REREADS = 15
+LINKS_PER_CARD = 3
+
+
+def reread_stored(cards, now, budget):
+    budget = min(budget, MAX_REREADS)
+    if budget <= 0:
+        return
+    cutoff = (now - dt.timedelta(days=REREAD_DAYS)).astimezone(dt.timezone.utc).isoformat()
+    todo = [c for c in cards if c.get("details") != DETAILS_VERSION and c.get("found_iso", "") >= cutoff]
+    todo.sort(key=lambda c: (c.get("source_count") or 1, c.get("found_iso", "")), reverse=True)
+    done = 0
+    for c in todo[:budget]:
+        c["details"] = DETAILS_VERSION
+        reason = ""
+        # Publishers' own links first: they open without asking Google, which limits how often it answers.
+        for link in sorted(card_links(c), key=lambda l: "news.google.com" in l)[:LINKS_PER_CARD]:
+            art = fetch_article(link)
+            if art["url"]:  # show the publisher's own link instead of the Google News one
+                names = c.get("source_names") or {}
+                links = [art["url"] if l == link else l for l in card_links(c)]
+                if c.get("source") == link:
+                    c["source"] = art["url"]
+                set_sources(c, links, card_ids(c) | {link_id(art["url"])},
+                            {art["url"]: names[link]} if names.get(link) else None)
+            if art["ok"]:
+                told_loss = apply_article(c, art["text"], art["desc"])
+                c["read"] = "article"
+                c.pop("read_note", None)
+                if told_loss:  # this link told what was lost; no need to try the next one
+                    done += 1
+                    break
+                reason = "article says little about the loss"
+                continue
+            reason = art["reason"]
+        else:
+            if reason and c.get("read") != "article":
+                c["read_note"] = reason
+    if todo:
+        print(f"  older cards read again: {done} of {min(len(todo), budget)} tried ({len(todo)} waiting)")
+
+
+def fill_from_headline(cards):
+    """Country and hacker group from the headline for cards that have none: the rules have learned states and
+    provinces ("Alberta" is Canada) and more ways of naming a group ("hacker group Azur")."""
+    for c in cards:
+        if background_impact(c.get("impact", "")):  # about other victims or an earlier report, not this attack
+            c["impact"] = impact_line(c.get("title", ""))
+            c["impact_src"] = "headline" if c["impact"] else ""
+        if c.get("country") and c.get("group"):
+            continue
+        text = plain_text(c.get("title", ""))
+        if not c.get("country"):
+            c["country"] = pick_country(text)
+        if not c.get("group"):
+            g = pick_group(text)
+            if g:
+                c["group"] = c["group_key"] = g
 
 
 def tidy_archive_sources():
@@ -216,25 +299,21 @@ def main():
         else:
             note = "not read: run limit reached"
         if text:
-            rec.update(article_fields(item["title"], text, desc))
-            for k, v in full_fields(item["title"], text, desc).items():
-                if v and not rec.get(k):  # the headline wins; the article fills what is empty
-                    rec[k] = v
-                    if k == "target":
-                        rec["target_key"] = v
-                    if k == "group":
-                        rec["group_key"] = v
+            apply_article(rec, text, desc)
         rec["read"] = read
+        rec["details"] = DETAILS_VERSION
         if note:
             rec["read_note"] = note
         if is_backfill:
             rec["backfill"] = True
         fresh.append(rec)
 
+    reread_stored(store["incidents"], now, MAX_ARTICLE_READS - reads)
     fresh_keys = {(c["source"], c["title"]) for c in fresh}
     # Merge again with the new cards in, so a new report of a known story joins its card in this run.
     store["incidents"] = collapse(fresh + store["incidents"])
     fill_bangladesh(store["incidents"])
+    fill_from_headline(store["incidents"])
     for c in store["incidents"]:  # one link per outlet; count outlets, not links (cards saved before this rule)
         if c.get("publishers") is None:
             set_sources(c, card_links(c), card_ids(c))

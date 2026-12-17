@@ -44,6 +44,14 @@ def run():
     filler = collapse([card("Pharmacy chain Alphacare: what members need to know", "https://h/1", "09 Dec 2026"),
                        card("Airline Skyjet outage: what travellers need to know", "https://h/2", "09 Dec 2026")])
     check(len(filler) == 2, "shared filler words alone never join two stories")
+    from cyberwatch.merge import victims
+    check(victims("DOJ confirms probe into cyberattack that hit emergency comms system") ==
+          victims("US Justice Department confirms cyberattack amid AI hacking wave") == {"justice:US"}, "DOJ is the Justice Department")
+    check(victims("DOJ Seizes $3M in USDT as Global Operation Disrupts Akira Ransomware") == set(), "DOJ acting is not a victim")
+    check(victims("Queensland Justice Department hit by cyberattack") == {"justice:Australia"}, "a state justice department keeps its country")
+    check(victims("Alberta Government Data Breach Claim: Hacker Group Azur Says") ==
+          victims("Experts echo Ottawa's cyberattack warnings as Alberta confirms breach") == {"state:alberta"}, "Alberta government is one victim")
+    check(victims("Texas county hit by ransomware") == set(), "a state name alone is not a victim")
     for test in (test_one_link_per_outlet, test_old_card_repeated_outlet):
         try:
             test()

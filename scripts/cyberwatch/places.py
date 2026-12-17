@@ -54,3 +54,34 @@ DEMONYMS = {
 
 # One label per country, so "US" and "United States" are not counted as two countries.
 CANON = {"USA": "US", "United States": "US", "United Kingdom": "UK", "Britain": "UK", "England": "UK"}
+
+
+# States, provinces and a few capital cities, for headlines that name the place but not the country
+# ("Alberta confirms breach" is Canada, "Queensland justice department" is Australia).
+REGIONS = {
+    "Canada": "Alberta|Ontario|Quebec|Manitoba|Saskatchewan|Nova Scotia|New Brunswick|Newfoundland|Prince Edward Island|"
+              "British Columbia|Yukon|Nunavut|Northwest Territories|Ottawa|Toronto|Vancouver|Montreal|Calgary|Edmonton|Winnipeg",
+    "Australia": "Queensland|Qld|NSW|New South Wales|Victoria state|Tasmania|South Australia|Western Australia|Northern Territory|"
+                 "Canberra|Sydney|Melbourne|Brisbane|Perth|Adelaide",
+    "US": "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Hawaii|Idaho|Illinois|"
+          "Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|"
+          "Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|"
+          "Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Wisconsin|Wyoming|"
+          "Washington DC|Washington, D\\.C\\.|Pentagon|Capitol Hill",
+    "UK": "Scotland|Scottish Government|Wales|Welsh Government|Northern Ireland|London",
+    "India": "Maharashtra|Karnataka|Tamil Nadu|Kerala|Telangana|Andhra Pradesh|Uttar Pradesh|West Bengal|Gujarat|"
+             "Rajasthan|Punjab government|Delhi|Mumbai|Bengaluru|Bangalore|Kolkata|Chennai|Hyderabad",
+    "Germany": "Bavaria|Berlin",
+    "Japan": "Tokyo|Osaka",
+}
+_REGION_RE = [(country, re.compile(r"\b(?:" + names + r")\b")) for country, names in REGIONS.items()]
+
+
+def region_country(text):
+    """The country of the first state, province or capital named in the text, or ""."""
+    best = None
+    for country, rx in _REGION_RE:
+        m = rx.search(text or "")
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), country)
+    return best[1] if best else ""

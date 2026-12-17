@@ -4,7 +4,7 @@ import functools
 import hashlib
 import re
 
-from .places import CANON, COUNTRIES, DEMONYMS
+from .places import CANON, COUNTRIES, DEMONYMS, REGIONS, region_country
 from .dates import publish_date
 
 
@@ -160,10 +160,32 @@ def add_link(card, link, name=""):
 FILL_FIELDS = ("country", "attacker", "target", "target_key", "group", "group_key", "impact", "impact_key")
 
 
+# Impact text that is background (other victims, an earlier report), not what this attack did.
+BACKGROUND_RE = re.compile(r"\b(?:\d[\d,]*\s+(?:organi[sz]ations|companies|agencies|entities|victims)|report (?:published|released)|"
+                           r"over the past|in (?:a|its) report|according to (?:a|the) report|researchers (?:found|said))\b", re.I)
+
+
+def background_impact(text):
+    return bool(BACKGROUND_RE.search(text or ""))
+
+
+# Fields read from the article. A merged card takes them from the other card when only the other was read.
+ARTICLE_FIELDS = ("impact", "impact_key", "impact_src", "purpose", "keywords", "audience", "numbers")
+
+
 def merge_card(keep, other):
     for f in FILL_FIELDS:
         if not keep.get(f) and other.get(f):
             keep[f] = other[f]
+    if background_impact(keep.get("impact", "")) and other.get("impact") and not background_impact(other["impact"]):
+        for f in ("impact", "impact_key", "impact_src"):
+            if other.get(f):
+                keep[f] = other[f]
+    if other.get("read") == "article" and keep.get("read") != "article":
+        for f in ARTICLE_FIELDS:
+            if other.get(f):
+                keep[f] = other[f]
+        keep["read"] = "article"
     links = card_links(keep)
     for l in card_links(other):
         if l and l not in links:
@@ -284,9 +306,44 @@ def close_retelling(toks_a, toks_b, published_a, published_b):
     return len(shared & _RARE_WORDS) >= 2
 
 
+# Third rule: the same victim named in different words ("DOJ" and "Justice Department"; "Alberta confirms breach" and
+# "Alberta government data breach claim") within VICTIM_DAYS, when both headlines say the victim was attacked.
+# A headline where the victim is the one acting (seizes, charges, warns) names no victim.
+VICTIM_DAYS = 4
+VICTIM_WORDS_RE = re.compile(r"\b(?:hit|hits|breach\w*|hack(?:ed|s)?|cyber ?attack\w*|attack on|targeted|targets|compromised|"
+                             r"investigat\w*|probe|exposed|data theft|stolen|incident|outage|intrusion|ransomware)\b", re.I)
+ACTOR_WORDS_RE = re.compile(r"\b(?:seiz\w*|charg\w*|indict\w*|arrest\w*|sentenc\w*|extradit\w*|disrupts?|takedown|dismantl\w*|"
+                            r"sanction\w*|warns?|advis\w*|guidance|reward|prosecut\w*|pleads?|convict\w*|used in)\b", re.I)
+JUSTICE_RE = re.compile(r"\b(?:DOJ|Justice Department|Department of Justice|justice department)\b")
+_CITIES = set("Ottawa Toronto Vancouver Montreal Calgary Edmonton Winnipeg Canberra Sydney Melbourne Brisbane Perth Adelaide "
+              "London Delhi Mumbai Bengaluru Bangalore Kolkata Chennai Hyderabad Berlin Tokyo Osaka Pentagon".split())
+_STATE_NAMES = [n for names in REGIONS.values() for n in names.split("|")
+                if n.replace("\\", "") == n and n.split()[0] not in _CITIES and n not in {"Qld", "NSW", "Capitol Hill", "Washington DC"}]
+_STATE_RE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, _STATE_NAMES), key=len, reverse=True)) + r")(?:['’]s)?\s+"
+                       r"(?i:government|provincial|state government|minister|premier|province|health|confirms|says|admits)\b")
+
+
+def victims(title):
+    """Keys of the victim a headline names: a justice department by country, or a state or province government."""
+    if not VICTIM_WORDS_RE.search(title) or ACTOR_WORDS_RE.search(title):
+        return set()
+    keys = set()
+    if JUSTICE_RE.search(title):
+        keys.add("justice:" + (region_country(title) or next(iter(places_in(title)), "") or "US"))
+    m = _STATE_RE.search(title)
+    if m:
+        keys.add("state:" + m.group(1).lower())
+    elif re.search(r"\b(?:Province|provincial government)\b", title):
+        for n in _STATE_NAMES:
+            if re.search(r"\b" + re.escape(n) + r"\b", title):
+                keys.add("state:" + n.lower())
+                break
+    return keys
+
+
 class _Sig:
     """What collapse() compares, worked out once per card instead of once per pair of cards."""
-    __slots__ = ("card", "tokens", "places", "entities", "published")
+    __slots__ = ("card", "tokens", "places", "entities", "published", "victims")
 
     def __init__(self, card):
         title = card.get("title", "")
@@ -295,6 +352,7 @@ class _Sig:
         self.places = places_in(title)
         self.entities = entities(title)
         self.published = publish_date(card)
+        self.victims = victims(title)
 
     def same_story_as(self, other):
         # Rules in order: different countries never merge; then word overlap; then same organisation in a week.
@@ -305,6 +363,8 @@ class _Sig:
         if self.published is None or other.published is None:
             return False
         if close_retelling(self.tokens, other.tokens, self.published, other.published):
+            return True
+        if self.victims & other.victims and abs((self.published - other.published).days) <= VICTIM_DAYS:
             return True
         if abs((self.published - other.published).days) > ENTITY_WINDOW_DAYS:
             return False

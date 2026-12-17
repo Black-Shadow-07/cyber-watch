@@ -2,7 +2,7 @@
 
 import re
 
-from .places import CANON, COUNTRIES, DEMONYMS
+from .places import CANON, COUNTRIES, DEMONYMS, region_country
 
 
 TARGET_PATTERNS = [
@@ -63,7 +63,11 @@ TARGET_PUBLISHER_NAMES = {"Defense Post", "Defence Post", "Washington Post", "Je
 # countries as hackers, so it was removed. Names that are really countries, nationalities, companies or
 # research teams are rejected.
 GROUP_PATTERNS = [
+    r"\b(?:[Hh]acker|[Hh]acking|[Rr]ansomware|[Tt]hreat|[Cc]ybercrime|[Hh]acktivist|[Ee]xtortion) (?:[Gg]roup|[Gg]ang|[Cc]rew|[Aa]ctor)"
+    r"(?:,? (?:called|calling itself|named|known as))? ((?!The\b|That\b|Which\b|Behind\b)[A-Z][\w$-]+)",
+    r"\b(?:group|gang) (?:calling itself|called|known as|named) ((?!The\b)[A-Z][\w$-]+(?: [A-Z][\w$-]+)?)",
     r"\b((?!The\b)[A-Z][\w-]+(?: [A-Z][\w-]+)? (?:group|Group|gang|Gang|team|Team))\b",
+    r"\b((?!The\b|It\b|He\b|She\b|They\b|We\b|Police\b|Officials?\b)[A-Z][\w$-]+) (?:has |have )?claimed responsibility\b",
 ]
 
 
@@ -119,7 +123,13 @@ def pick_country(text):
         pos, w, _, _ = (cued or found)[0]
         name = mapping[w] if mapping else w
         return CANON.get(name, name)
-    return ""
+    return region_country(text)
+
+
+def plain_text(text):
+    """Money amounts ("US$80 million") are not the country US; U.S. and U.K. are written US and UK."""
+    text = re.sub(r"[A-Z]{0,3}\$\s?\d[\d,.]*", " ", text or "")
+    return re.sub(r"\bU\.S\.(?:A\.)?", "US", re.sub(r"\bU\.K\.", "UK", text))
 
 
 def pick_target(text):
@@ -258,8 +268,7 @@ def impact_line(title):
 def extract_fields(item):
     summary = real_summary(item["title"], item["summary"])
     # Money amounts such as "US$80 million" must not be read as the country "US".
-    text = re.sub(r"[A-Z]{0,3}\$\s?\d[\d,.]*", " ", item["title"] + ". " + summary)
-    text = re.sub(r"\bU\.S\.(?:A\.)?", "US", re.sub(r"\bU\.K\.", "UK", text))
+    text = plain_text(item["title"] + ". " + summary)
     target = pick_target(text)
     group = pick_group(text)
     return {
