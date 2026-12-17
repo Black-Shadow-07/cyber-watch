@@ -6,7 +6,7 @@
 <title>Cyber Watch — Live Monitor</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
 <style>
-:root{--bg:#1f3354;--card:#2a4068;--line:#3d5582;--ink:#eef4ff;--muted:#9fb2d4;--cyan:#7fd1ff;--yellow:#ffc857;--red:#ff6b7f;--green:#7ee8a0;--purple:#c9a7ff}
+:root{--bg:#1f3354;--card:#2a4068;--line:#3d5582;--ink:#eef4ff;--muted:#9fb2d4;--cyan:#7fd1ff;--yellow:#ffc857;--red:#ff6b7f;--green:#7ee8a0;--purple:#c9a7ff;--orange:#ffb36b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif;padding:20px 48px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -21,6 +21,7 @@ a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid va
 .sec{padding:18px 18px 16px}
 .ct{font-size:15px;font-weight:700;letter-spacing:.4px;margin-bottom:14px}
 .big{font-size:40px;font-weight:800;margin:6px 0 2px}
+.lvl{font-size:34px;font-weight:800;margin:6px 0 2px}
 .meter{height:10px;border-radius:6px;background:#1b2d4d;overflow:hidden;margin-top:10px}
 .meter span{display:block;height:100%;width:0;border-radius:6px;transition:width .6s}
 .chartbox{position:relative;height:250px}
@@ -28,16 +29,21 @@ a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid va
 .row b{width:120px;flex:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .meter{flex:1;margin:0}
 .row em{font-style:normal;color:var(--muted);width:40px;text-align:right}
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.trig{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.trig .st{width:16px;flex:none;font-weight:800}
+.trig small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .item{display:flex;gap:10px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
 .item time{color:var(--cyan);flex:none;width:52px}
 .item .c{color:var(--yellow);flex:none;width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .p{color:var(--muted);flex:none;width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px}
 .item a{color:var(--ink);text-decoration:none}
 .item a:hover{color:var(--cyan);text-decoration:underline}
 @media(max-width:1100px){.c3{grid-column:span 6}}
 @media(max-width:900px){.c3,.c4,.c6,.c8,.c12{grid-column:span 12}}
-@media(max-width:600px){body{padding:14px 24px}.big{font-size:30px}.chartbox{height:220px}.item .c{width:80px}}
+@media(max-width:600px){body{padding:14px 24px}.big{font-size:30px}.chartbox{height:220px}.item .c,.item .p{width:80px}}
 
 .alert{position:relative;width:auto;margin:0 0 16px;background:#1f3354;border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);border:1px solid #ff5c6c}
 .alert.stale{border-color:#9fb2d4}
@@ -72,11 +78,18 @@ a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid va
   <div class="card c3"><div class="label">Today's warnings</div><div class="big" id="kWarn">–</div><div class="meter"><span id="mWarn" style="background:var(--yellow)"></span></div></div>
   <div class="card c3"><div class="label">Countries affected (today)</div><div class="big" id="kCty">–</div><div class="meter"><span id="mCty" style="background:var(--red)"></span></div></div>
 
-  <div class="card c8 sec"><div class="label ct" style="color:#7fd1ff">7-day trend</div><div class="chartbox"><canvas id="cTrend"></canvas></div></div>
-  <div class="card c4 sec"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox"><canvas id="cSector"></canvas></div></div>
+  <div class="card c4"><div class="label">Bangladesh today</div><div class="big" id="kBd">–</div><div class="meter"><span id="mBd" style="background:var(--green)"></span></div><div class="note" id="nBd"></div></div>
+  <div class="card c4"><div class="label">Threat level</div><div class="lvl" id="kLvl">–</div><div class="note">HIGH if any high trigger fires; MEDIUM if any medium trigger fires; otherwise LOW.</div></div>
+  <div class="card c4"><div class="label">New in the last hour</div><div class="big" id="kHour">–</div><div class="meter"><span id="mHour" style="background:var(--yellow)"></span></div><div class="note" id="nHour"></div></div>
 
-  <div class="card c6 sec"><div class="label ct" style="color:#ff8fa3">Incidents by country (7 days)</div><div id="bars"></div></div>
-  <div class="card c6 sec"><div class="label ct" style="color:#9ee6a0">Warning sources</div><div class="chartbox"><canvas id="cIssuer"></canvas></div></div>
+  <div class="card c8 sec"><div class="label ct" style="color:#7fd1ff">7-day trend</div><div class="chartbox"><canvas id="cTrend"></canvas></div></div>
+  <div class="card c4 sec"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox"><canvas id="cSector"></canvas></div><div class="note">Sector comes from the target. If the target is empty, it is guessed from the headline.</div></div>
+
+  <div class="card c6 sec"><div class="label ct" style="color:#ff8fa3">Incidents by country (7 days)</div><div id="bars"></div><div class="note" id="ctyNote"></div></div>
+  <div class="card c6 sec"><div class="label ct" style="color:#9ee6a0">Warning sources</div><div class="chartbox"><canvas id="cIssuer"></canvas></div><div class="note">Issuer comes from the advisory. If it is "Other", it is guessed from the headline.</div></div>
+
+  <div class="card c6 sec"><div class="label ct" style="color:#ffc857">Alert triggers (7)</div><div class="note" id="trigSum" style="margin:-6px 0 8px"></div><div id="triggers"></div></div>
+  <div class="card c6 sec"><div class="label ct" style="color:#c9a7ff">Active groups (7 days)</div><div id="groups"></div></div>
 
   <div class="card c12 sec"><div class="label ct" style="color:#c9a7ff">Latest key incidents</div><div id="latest"></div></div>
 </div>
@@ -88,6 +101,7 @@ const dayKey = iso => iso ? new Date(iso).toLocaleDateString('en-CA', { timeZone
 const hhmm = iso => iso ? new Date(iso).toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }) : '';
 const pct = (v, max) => max ? Math.round(Math.min(100, v / max * 100)) : 0;
 const setW = (id, p) => { document.getElementById(id).style.width = p + '%'; };
+const setT = (id, t) => { document.getElementById(id).textContent = t; };
 
 function tickClock() {
   const n = new Date();
@@ -98,6 +112,7 @@ tickClock(); setInterval(tickClock, 1000);
 Chart.defaults.color = '#9fb2d4';
 Chart.defaults.borderColor = '#3d5582';
 const PAL = ['#7fd1ff', '#ffc857', '#ff8fa3', '#9ee6a0', '#c9a7ff', '#ffb36b', '#7ee8c7', '#f5f08a'];
+const GREY = '#6b7fa3';
 // Re-create a chart on each refresh (destroy the old one first)
 const mk = (id, cfg) => { const el = document.getElementById(id); const old = Chart.getChart(el); if (old) old.destroy(); return new Chart(el, cfg); };
 
@@ -149,6 +164,69 @@ document.getElementById('alertClose').addEventListener('click', () => {
   card.classList.add('hidden');
 });
 
+// Keyword rules: used only when the stored field is empty. Order matters (first match wins).
+const PINNED = ['Bangladesh', 'India', 'Myanmar', 'Nepal', 'Bhutan'];
+const CRITICAL = ['Finance', 'Healthcare', 'Energy & utilities', 'Telecom', 'Transport'];
+const SECTOR_RULES = [
+  ['Government & military', /government|ministry|minister|parliament|military|army|navy|air force|defen[cs]e|police|president|state department|justice department|\bfbi\b|\bnsa\b/i],
+  ['Finance', /\bbank|financ|payment|fintech|crypto|insurance|fraud|stock/i],
+  ['Healthcare', /hospital|health|medical|pharma|patient/i],
+  ['Education', /universit|school|college|educat|student/i],
+  ['Energy & utilities', /energy|power|\boil\b|\bgas\b|electric|utilit|water|nuclear/i],
+  ['Telecom', /telecom|telco|\bisp\b|broadband|mobile operator/i],
+  ['Transport', /airline|airport|airways|aviation|railway|shipping|transport/i],
+  ['Retail & e-commerce', /retail|e-?commerce|online store|shopper|customers/i],
+  ['Tech & software', /software|microsoft|google|apple|cloud|saas|vendor|platform|\bapps?\b/i],
+  ['Media', /media|news|broadcast|newspaper|journalist/i]
+];
+const ISSUER_RULES = [
+  ['CERT-In', /cert-?in\b/i],
+  ['CISA', /\bcisa\b/i],
+  ['NCSC', /\bncsc\b/i],
+  ['FBI', /\bfbi\b/i],
+  ['NSA', /\bnsa\b/i],
+  ['Microsoft', /microsoft/i],
+  ['Google', /google/i],
+  ['Police', /police/i],
+  ['BGD e-GOV CIRT', /e-?gov|\bcirt\b/i]
+];
+const COUNTRY_RULES = [
+  ['Bangladesh', BD_RE],
+  ['India', /\bindia\b|indian/i],
+  ['Myanmar', /myanmar|burma/i],
+  ['Nepal', /\bnepal/i],
+  ['Bhutan', /\bbhutan/i],
+  ['Pakistan', /pakistan/i],
+  ['China', /\bchina\b|chinese/i],
+  ['Russia', /russia/i],
+  ['Ukraine', /ukrain/i],
+  ['Iran', /\biran\b|iranian/i],
+  ['Israel', /israel/i],
+  ['US', /\bUS\b|United States/],
+  ['UK', /\bUK\b|Britain|British/],
+  ['Australia', /australia/i],
+  ['Canada', /canad/i],
+  ['Japan', /japan/i],
+  ['South Korea', /south korea/i],
+  ['Germany', /german/i],
+  ['France', /france|french/i]
+];
+function countryOf(i) {
+  if (i.country) return i.country;
+  const m = COUNTRY_RULES.find(([, re]) => re.test(i.title || ''));
+  return m ? m[0] : '';
+}
+function sectorOf(i) {
+  const t = [i.target_key, i.target, i.title, i.impact].join(' ');
+  const m = SECTOR_RULES.find(([, re]) => re.test(t));
+  return m ? m[0] : 'Unclassified';
+}
+function issuerOf(a) {
+  if (a.issuer && a.issuer !== 'Other') return a.issuer;
+  const m = ISSUER_RULES.find(([, re]) => re.test(a.title || ''));
+  return m ? m[0] : 'Other';
+}
+
 function load() { return Promise.all([
   fetch('../data/incidents.json', { cache: 'no-cache' }).then(r => r.json()),
   fetch('../data/advisories.json', { cache: 'no-cache' }).then(r => r.json())
@@ -199,11 +277,11 @@ function load() { return Promise.all([
 
   // Sector doughnut (7 days)
   const sectorCount = {};
-  week.forEach(i => { const k = i.target_key || 'Other'; sectorCount[k] = (sectorCount[k] || 0) + 1; });
-  const sectors = Object.entries(sectorCount).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  week.forEach(i => { const k = sectorOf(i); sectorCount[k] = (sectorCount[k] || 0) + 1; });
+  const sectors = Object.entries(sectorCount).sort((a, b) => b[1] - a[1]).slice(0, 7);
   mk('cSector', {
     type: 'doughnut',
-    data: { labels: sectors.map(s => s[0] + ' ' + s[1]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: PAL, borderColor: '#2a4068' }] },
+    data: { labels: sectors.map(s => s[0] + ' ' + s[1]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: sectors.map((s, n) => s[0] === 'Unclassified' ? GREY : PAL[n % PAL.length]), borderColor: '#2a4068' }] },
     options: { maintainAspectRatio: false, plugins: {
       legend: { position: 'bottom', labels: { font: { size: 14, weight: 'bold' } } },
       tooltip: { callbacks: { label: c => {
@@ -213,18 +291,21 @@ function load() { return Promise.all([
     } }
   });
 
-  // Country bars (7 days)
+  // Country bars (7 days): Bangladesh and neighbours always shown
   const ctyCount = {};
-  week.forEach(i => { if (i.country) ctyCount[i.country] = (ctyCount[i.country] || 0) + 1; });
-  const ctys = Object.entries(ctyCount).sort((a, b) => b[1] - a[1]).slice(0, 7);
-  const cMax = ctys.length ? ctys[0][1] : 1;
-  document.getElementById('bars').innerHTML = ctys.map((c, n) =>
-    `<div class="row"><b>${esc(c[0])}</b><div class="meter"><span style="background:${PAL[n % PAL.length]};width:${pct(c[1], cMax)}%"></span></div><em>${c[1]}</em></div>`
-  ).join('') || '<div class="sub">No data</div>';
+  week.forEach(i => { const c = countryOf(i); if (c) ctyCount[c] = (ctyCount[c] || 0) + 1; });
+  const notStated = week.filter(i => !countryOf(i)).length;
+  const otherCty = Object.entries(ctyCount).filter(([c]) => !PINNED.includes(c)).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const ctyRows = PINNED.map(c => [c, ctyCount[c] || 0]).concat(otherCty);
+  const cMax = Math.max(...ctyRows.map(r => r[1]), notStated, 1);
+  document.getElementById('bars').innerHTML = ctyRows.map((c, n) =>
+    `<div class="row"><b>${esc(c[0])}${PINNED.includes(c[0]) ? ' <span style="color:var(--green)">★</span>' : ''}</b><div class="meter"><span style="background:${PAL[n % PAL.length]};width:${pct(c[1], cMax)}%"></span></div><em>${c[1]}</em></div>`
+  ).join('') + `<div class="row"><b style="color:var(--muted)">Not stated</b><div class="meter"><span style="background:${GREY};width:${pct(notStated, cMax)}%"></span></div><em>${notStated}</em></div>`;
+  setT('ctyNote', '★ Bangladesh and its neighbours (India, Myanmar, Nepal, Bhutan) are always shown, even at 0. Country comes from the country field; if empty, it is guessed from the headline.');
 
   // Advisory issuers (all)
   const issCount = {};
-  adv.forEach(a => { const k = a.issuer || 'Other'; issCount[k] = (issCount[k] || 0) + 1; });
+  adv.forEach(a => { const k = issuerOf(a); issCount[k] = (issCount[k] || 0) + 1; });
   const iss = Object.entries(issCount).sort((a, b) => b[1] - a[1]).slice(0, 7);
   mk('cIssuer', {
     type: 'bar',
@@ -244,12 +325,71 @@ function load() { return Promise.all([
     options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, suggestedMax: Math.max(...iss.map(x => x[1]), 1) * 1.15 } } }
   });
 
-  // Latest serious items (short)
+  // Live status: Bangladesh today, threat level, last hour, 7 triggers, active groups
+  const HOUR = 3600e3, DAY = 24 * HOUR, nowMs = Date.now();
+  const ageOf = iso => iso ? nowMs - Date.parse(iso) : Infinity;
+  const latestIso = inc.reduce((m, i) => (i.found_iso > m ? i.found_iso : m), '');
+  const ageMin = latestIso ? Math.round(ageOf(latestIso) / 60000) : null;
+  const hourInc = inc.filter(i => ageOf(i.found_iso) <= HOUR);
+  const day24 = inc.filter(i => ageOf(i.found_iso) <= DAY);
+  const adv24 = adv.filter(a => ageOf(a.found_iso) <= DAY);
+  const avgPrev = perDay.slice(0, 6).reduce((a, b) => a + b, 0) / 6;
+  const bdToday = todayInc.filter(i => countryOf(i) === 'Bangladesh').length;
+  const bd24 = day24.filter(i => countryOf(i) === 'Bangladesh').length;
+  const bdAdv24 = adv24.filter(a => a.bangladesh || BD_RE.test(a.title || '')).length;
+  const confHour = hourInc.filter(i => (i.source_count || 0) >= 2).length;
+  const govHit = day24.filter(i => sectorOf(i) === 'Government & military').length;
+  const critHit = day24.filter(i => CRITICAL.includes(sectorOf(i))).length;
+  const certHit = adv24.filter(a => ['CERT-In', 'BGD e-GOV CIRT', 'NCSC'].includes(issuerOf(a))).length;
+  const TRIG = [
+    { n: 'Bangladesh item in last 24h', sev: 'high', on: bd24 + bdAdv24 > 0, d: (bd24 + bdAdv24) + ' item(s)' },
+    { n: 'Confirmed by 2+ sources: 3 or more in last hour', sev: 'high', on: confHour >= 3, d: confHour + ' item(s) in last hour' },
+    { n: 'Government or military target: 5 or more in last 24h', sev: 'high', on: govHit >= 5, d: govHit + ' item(s) in last 24h' },
+    { n: 'Today above 1.5× the 6-day average (min 5)', sev: 'medium', on: todayInc.length >= 5 && todayInc.length > 1.5 * avgPrev, d: todayInc.length + ' today vs avg ' + avgPrev.toFixed(1) },
+    { n: 'Finance, health, energy, telecom or transport: 10 or more in last 24h', sev: 'medium', on: critHit >= 10, d: critHit + ' item(s) in last 24h' },
+    { n: 'CERT-In, NCSC or BGD e-GOV advisory, last 24h', sev: 'medium', on: certHit > 0, d: certHit + ' advisory' },
+    { n: 'Data older than 15 minutes', sev: 'low', on: ageMin !== null && ageMin > 15, d: ageMin === null ? 'no data' : ageMin + ' min old' }
+  ];
+  const fired = TRIG.filter(t => t.on);
+  const lvl = fired.some(t => t.sev === 'high') ? 'HIGH' : fired.some(t => t.sev === 'medium') ? 'MEDIUM' : 'LOW';
+  const lvlColor = lvl === 'HIGH' ? 'var(--red)' : lvl === 'MEDIUM' ? 'var(--orange)' : 'var(--green)';
+  const SEV_COLOR = { high: 'var(--red)', medium: 'var(--orange)', low: 'var(--green)' };
+
+  setT('kBd', bdToday);
+  setW('mBd', pct(bdToday, todayInc.length || 1));
+  setT('nBd', 'Last 24h: ' + bd24 + ' incident(s), ' + bdAdv24 + ' advisory');
+  setT('kLvl', lvl);
+  document.getElementById('kLvl').style.color = lvlColor;
+  setT('kHour', hourInc.length);
+  setW('mHour', pct(hourInc.length, 10));
+  setT('nHour', 'Last 24h: ' + day24.length + ' incidents');
+  document.getElementById('trigSum').innerHTML = fired.length
+    ? '<b style="color:' + lvlColor + '">' + lvl + '</b> — ' + fired.length + ' trigger(s) fired'
+    : '<b style="color:var(--green)">LOW</b> — no trigger fired now';
+  document.getElementById('triggers').innerHTML = TRIG.map(t =>
+    '<div class="trig"><span class="st" style="color:' + (t.on ? SEV_COLOR[t.sev] : 'var(--muted)') + '">' + (t.on ? '●' : '○') + '</span><div>' + esc(t.n) +
+    '<small>' + (t.on ? esc(t.d) + ' · ' + t.sev : 'not fired') + '</small></div></div>'
+  ).join('');
+
+  // Active groups (7 days)
+  const gc = {};
+  week.forEach(i => { if (i.group) gc[i.group] = (gc[i.group] || 0) + 1; });
+  const grp = Object.entries(gc).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const gMax = grp.length ? grp[0][1] : 1;
+  document.getElementById('groups').innerHTML = grp.map((g, n) =>
+    `<div class="row"><b>${esc(g[0])}</b><div class="meter"><span style="background:${PAL[n % PAL.length]};width:${pct(g[1], gMax)}%"></span></div><em>${g[1]}</em></div>`
+  ).join('') || '<div class="note">No group named in the last 7 days.</div>';
+
+  // Latest key incidents (last 10, with publisher)
   alertCheck(inc, adv);
-  const latest = [...inc].sort((a, b) => (b.found_iso || '').localeCompare(a.found_iso || '')).slice(0, 8);
-  document.getElementById('latest').innerHTML = latest.map(i =>
-    `<div class="item"><time>${esc(hhmm(i.found_iso))}</time><span class="c">${esc(i.country || '—')}</span><span class="t"><span class="dot"></span>${i.source ? `<a href="${esc(i.source)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title)}</span></div>`
-  ).join('') || '<div class="sub">No data</div>';
+  const latest = [...inc].sort((a, b) => (b.found_iso || '').localeCompare(a.found_iso || '')).slice(0, 10);
+  document.getElementById('latest').innerHTML = latest.map(i => {
+    const pub = (i.source_names && i.source && i.source_names[i.source]) || (i.source ? 'Source' : '');
+    const link = i.source && /^https?:\/\//i.test(i.source)
+      ? `<a href="${esc(i.source)}" target="_blank" rel="noopener">${esc(i.title)}</a>`
+      : esc(i.title);
+    return `<div class="item"><time>${esc(hhmm(i.found_iso))}</time><span class="c">${esc(countryOf(i) || '—')}</span><span class="p">${esc(pub)}</span><span class="t"><span class="dot"></span>${link}</span></div>`;
+  }).join('') || '<div class="sub">No data</div>';
 }).catch(() => {
   document.getElementById('upd').textContent = 'Could not load data';
 }); }
