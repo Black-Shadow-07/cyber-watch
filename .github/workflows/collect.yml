@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       window:
-        description: "How far back to search, e.g. 2d or 20d (use 20d once for the backfill)"
+        description: "auto = only the news since the last run. Or how far back to search, e.g. 2d or 20d"
         required: false
-        default: "2d"
+        default: "auto"
       months:
         description: "Backfill by calendar month instead, e.g. 2026-03 or 2026-01..2026-09 (leave empty normally)"
         required: false
@@ -39,7 +39,7 @@ jobs:
 
       - name: Collect new incidents
         env:
-          BACKFILL_WINDOW: ${{ github.event.inputs.window || '2d' }}
+          BACKFILL_WINDOW: ${{ github.event.inputs.window || 'auto' }}
           BACKFILL_MONTHS: ${{ github.event.inputs.months || '' }}
         run: python scripts/collect.py
 
@@ -55,7 +55,7 @@ jobs:
 
       - name: Commit changes
         env:
-          BACKFILL_WINDOW: ${{ github.event.inputs.window || '2d' }}
+          BACKFILL_WINDOW: ${{ github.event.inputs.window || 'auto' }}
           BACKFILL_MONTHS: ${{ github.event.inputs.months || '' }}
         run: |
           git config user.name "cyber-watch-bot"

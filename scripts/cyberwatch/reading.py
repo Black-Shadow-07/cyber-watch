@@ -145,10 +145,11 @@ def full_fields(title, text, desc):
     """Country, target and hacker group from the article, for the rows that the headline left empty."""
     sents = _sentences(text)[:8]
     head = plain_text(" ".join([title or "", desc or ""] + sents))
+    wider = plain_text(" ".join([title or "", desc or ""] + _sentences(text)[:25]))  # the country is often named later
     target = re.split(r"\s+(?:and|or|with|was|were|has|had|have|but|after|as|that|which)\b", pick_target(head))[0]
     target = re.sub(r"\s+\d[\d,.]*$", "", target).strip(" .,;:")
     return {
-        "country": pick_country(head),
+        "country": pick_country(head) or pick_country(wider),
         "attacker": attacker_country(head),
         "target": target,
         "group": pick_group(head),

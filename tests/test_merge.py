@@ -52,6 +52,11 @@ def run():
     check(victims("Alberta Government Data Breach Claim: Hacker Group Azur Says") ==
           victims("Experts echo Ottawa's cyberattack warnings as Alberta confirms breach") == {"state:alberta"}, "Alberta government is one victim")
     check(victims("Texas county hit by ransomware") == set(), "a state name alone is not a victim")
+    doj_a = card("DOJ confirms probe into cyberattack that hit emergency comms system", "https://d1.example/1", "17 Dec 2026", details=2)
+    doj_b = card("US Justice Department confirms cyberattack amid AI hacking wave", "https://d2.example/2", "17 Dec 2026", details=2)
+    check(len(collapse([doj_b, doj_a])) == 1, "two new reports of the same victim are one card")
+    old_a = card("DOJ confirms probe into cyberattack that hit emergency comms system", "https://d1.example/1", "17 Dec 2026")
+    check(len(collapse([doj_b, old_a])) == 2, "cards collected before the new rules are not joined by it")
     for test in (test_one_link_per_outlet, test_old_card_repeated_outlet):
         try:
             test()

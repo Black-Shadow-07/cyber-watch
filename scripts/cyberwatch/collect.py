@@ -1,6 +1,7 @@
 """One collection run: read every feed, sort headlines, update cards, save."""
 
 import datetime as dt
+import email.utils
 import os
 import time
 import re
@@ -11,10 +12,10 @@ from .sources import month_windows, publisher_of
 from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MM_QUERIES,
                       bangladeshi_publisher, fetch, gn_url, normal_date, parse_items, tidy_title)
 from .classify import WARN_RE, advisory_issuer, classify_headline
-from .extract import extract_fields, impact_line, pick_country, pick_group, plain_text
+from .extract import extract_fields
 from .article import fetch_article
 from .reading import article_fields, full_fields
-from .merge import (add_link, background_impact, card_ids, card_links, collapse, different_places, distinct_tokens, link_id,
+from .merge import (add_link, card_ids, card_links, collapse, different_places, distinct_tokens, link_id,
                     publisher_key, same_story, set_sources)
 from .dates import publish_date
 from .store import (KEEP_SEEN_DAYS, archive_files, archive_old, known_ids, load_json, load_seen, load_store, save_store,
@@ -22,7 +23,40 @@ from .store import (KEEP_SEEN_DAYS, archive_files, archive_old, known_ids, load_
 
 
 # Full articles read per run. A new card that is not read keeps its headline-based fields.
-MAX_ARTICLE_READS = 60
+MAX_ARTICLE_READS = 150   # every new card is read in full; with only the news since the last run this is enough
+READ_TIME_LIMIT = 240     # seconds; a run stops reading articles after this so it ends before the next one starts
+
+# Each run asks only for the news since the last run, plus this much overlap, so a story published just
+# before the last run but listed late by Google News is not lost. Links already seen are skipped either way.
+OVERLAP_HOURS = 3
+
+
+def since_last_run(runs, now):
+    """(window, cutoff): the search window that reaches back to the last run ("2h", "3d"), and the time before
+    which items are skipped. With no earlier run: the last 2 days."""
+    try:
+        last = dt.datetime.fromisoformat(runs[-1])
+    except (IndexError, TypeError, ValueError):
+        return "2d", now - dt.timedelta(days=2)
+    cutoff = last - dt.timedelta(hours=OVERLAP_HOURS)
+    hours = max(1, int((now - cutoff).total_seconds() // 3600) + 1)
+    if hours <= 48:
+        return f"{hours}h", cutoff
+    days = min(MAX_CATCH_UP_DAYS, -(-hours // 24))
+    return f"{days}d", max(cutoff, now - dt.timedelta(days=days))
+
+
+def published_before(item, cutoff):
+    """True when the item has a publish time and it is before the cutoff."""
+    try:
+        pub = email.utils.parsedate_to_datetime(item.get("pub", ""))
+    except (TypeError, ValueError, IndexError):
+        return False
+    if pub is None:
+        return False
+    if pub.tzinfo is None:
+        pub = pub.replace(tzinfo=dt.timezone.utc)
+    return pub < cutoff
 
 # When the last run was longer ago than the normal search window (the computer or GitHub stopped for a while),
 # search back to that run instead, up to this many days, so the news in between is not missed.
@@ -68,68 +102,9 @@ def apply_article(rec, text, desc):
     return told_loss
 
 
-# Cards made before the current reading rules (DETAILS_VERSION) are read again, a few each run: the most reported
-# stories first, then the newest. Each card's links are tried in turn until one opens; each card is tried once.
+# Cards made with the current reading rules carry this number. Only cards that carry it are joined by the
+# same-victim rule (merge.py); cards collected before it stay as they were.
 DETAILS_VERSION = 2
-REREAD_DAYS = 3
-MAX_REREADS = 15
-LINKS_PER_CARD = 3
-
-
-def reread_stored(cards, now, budget):
-    budget = min(budget, MAX_REREADS)
-    if budget <= 0:
-        return
-    cutoff = (now - dt.timedelta(days=REREAD_DAYS)).astimezone(dt.timezone.utc).isoformat()
-    todo = [c for c in cards if c.get("details") != DETAILS_VERSION and c.get("found_iso", "") >= cutoff]
-    todo.sort(key=lambda c: (c.get("source_count") or 1, c.get("found_iso", "")), reverse=True)
-    done = 0
-    for c in todo[:budget]:
-        c["details"] = DETAILS_VERSION
-        reason = ""
-        # Publishers' own links first: they open without asking Google, which limits how often it answers.
-        for link in sorted(card_links(c), key=lambda l: "news.google.com" in l)[:LINKS_PER_CARD]:
-            art = fetch_article(link)
-            if art["url"]:  # show the publisher's own link instead of the Google News one
-                names = c.get("source_names") or {}
-                links = [art["url"] if l == link else l for l in card_links(c)]
-                if c.get("source") == link:
-                    c["source"] = art["url"]
-                set_sources(c, links, card_ids(c) | {link_id(art["url"])},
-                            {art["url"]: names[link]} if names.get(link) else None)
-            if art["ok"]:
-                told_loss = apply_article(c, art["text"], art["desc"])
-                c["read"] = "article"
-                c.pop("read_note", None)
-                if told_loss:  # this link told what was lost; no need to try the next one
-                    done += 1
-                    break
-                reason = "article says little about the loss"
-                continue
-            reason = art["reason"]
-        else:
-            if reason and c.get("read") != "article":
-                c["read_note"] = reason
-    if todo:
-        print(f"  older cards read again: {done} of {min(len(todo), budget)} tried ({len(todo)} waiting)")
-
-
-def fill_from_headline(cards):
-    """Country and hacker group from the headline for cards that have none: the rules have learned states and
-    provinces ("Alberta" is Canada) and more ways of naming a group ("hacker group Azur")."""
-    for c in cards:
-        if background_impact(c.get("impact", "")):  # about other victims or an earlier report, not this attack
-            c["impact"] = impact_line(c.get("title", ""))
-            c["impact_src"] = "headline" if c["impact"] else ""
-        if c.get("country") and c.get("group"):
-            continue
-        text = plain_text(c.get("title", ""))
-        if not c.get("country"):
-            c["country"] = pick_country(text)
-        if not c.get("group"):
-            g = pick_group(text)
-            if g:
-                c["group"] = c["group_key"] = g
 
 
 def tidy_archive_sources():
@@ -166,12 +141,17 @@ def main():
     for lid in known_ids(store):
         seen.setdefault(lid, today)
 
-    window = os.environ.get("BACKFILL_WINDOW", "2d")
+    window = (os.environ.get("BACKFILL_WINDOW") or "auto").strip()
+    cutoff = None  # items published before this are skipped (only when collecting since the last run)
     # BACKFILL_MONTHS ("2026-01..2026-09") searches each calendar month separately, which finds far more older
     # news than one long window (Google News returns at most about 100 items per search).
     windows = month_windows(os.environ.get("BACKFILL_MONTHS", ""))
     is_backfill = bool(windows) or window_days(window) > 3  # older news is being filled in on purpose
-    if not windows:
+    if not windows and window == "auto":
+        window, cutoff = since_last_run(store.get("runs", []), now)
+        print(f"collecting news since the last run: search window {window}, from {cutoff:%d %b %H:%M} UTC")
+        is_backfill = False
+    elif not windows:
         caught_up = catch_up_window(window, store.get("runs", []), now)
         if caught_up != window:
             print(f"last run was long ago: searching the last {caught_up} instead of {window}")
@@ -212,6 +192,8 @@ def main():
                 k = item["link"] or item["title"]
                 if not k or link_id(k) in seen:
                     continue
+                if cutoff is not None and published_before(item, cutoff):
+                    continue  # older than the last run: already collected then (or not news for us)
                 # Only items that are kept are remembered, so a rejected headline is judged again
                 # whenever the rules change.
                 bd_by_publisher = (feed in bd_feeds and not BD_NAME_RE.search(item["title"])
@@ -252,6 +234,7 @@ def main():
 
     fresh = []
     reads = 0  # full articles read this run; the rest of the new cards use headline fields
+    reading_since = time.time()
     for item in new:
         # Look in this run's new cards first, then in the newest stored cards.
         t = item["title"].lower()
@@ -287,7 +270,7 @@ def main():
         text, desc, read, note = "", "", "headline", ""
         if len(item.get("body", "")) > 200:
             text, read = item["body"], "feed"
-        elif reads < MAX_ARTICLE_READS:
+        elif reads < MAX_ARTICLE_READS and time.time() - reading_since < READ_TIME_LIMIT:
             reads += 1
             art = fetch_article(item["link"])
             if art["url"]:
@@ -308,12 +291,10 @@ def main():
             rec["backfill"] = True
         fresh.append(rec)
 
-    reread_stored(store["incidents"], now, MAX_ARTICLE_READS - reads)
     fresh_keys = {(c["source"], c["title"]) for c in fresh}
     # Merge again with the new cards in, so a new report of a known story joins its card in this run.
     store["incidents"] = collapse(fresh + store["incidents"])
     fill_bangladesh(store["incidents"])
-    fill_from_headline(store["incidents"])
     for c in store["incidents"]:  # one link per outlet; count outlets, not links (cards saved before this rule)
         if c.get("publishers") is None:
             set_sources(c, card_links(c), card_ids(c))

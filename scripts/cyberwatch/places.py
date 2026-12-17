@@ -71,8 +71,21 @@ REGIONS = {
     "UK": "Scotland|Scottish Government|Wales|Welsh Government|Northern Ireland|London",
     "India": "Maharashtra|Karnataka|Tamil Nadu|Kerala|Telangana|Andhra Pradesh|Uttar Pradesh|West Bengal|Gujarat|"
              "Rajasthan|Punjab government|Delhi|Mumbai|Bengaluru|Bangalore|Kolkata|Chennai|Hyderabad",
-    "Germany": "Bavaria|Berlin",
-    "Japan": "Tokyo|Osaka",
+    "Germany": "Bavaria|Berlin|Munich|Frankfurt|Hamburg",
+    "Japan": "Tokyo|Osaka|Kyoto|Yokohama",
+    "South Korea": "Seoul|Busan|Incheon",
+    "Pakistan": "Khyber|Peshawar|Karachi|Lahore|Islamabad|Rawalpindi|Punjab province|Sindh|Balochistan",
+    "Nepal": "Kathmandu", "Sri Lanka": "Colombo", "Indonesia": "Jakarta", "Philippines": "Manila",
+    "Thailand": "Bangkok", "Vietnam": "Hanoi|Ho Chi Minh City", "Malaysia": "Kuala Lumpur", "Saudi Arabia": "Riyadh|Jeddah",
+    "United Arab Emirates": "Dubai|Abu Dhabi", "Iran": "Tehran", "Israel": "Tel Aviv|Jerusalem", "Russia": "Moscow|St Petersburg",
+    "Ukraine": "Kyiv|Kiev|Kharkiv|Odesa", "China": "Beijing|Shanghai|Shenzhen|Guangzhou", "Taiwan": "Taipei",
+    "Turkey": "Ankara|Istanbul", "Egypt": "Cairo", "Nigeria": "Lagos|Abuja", "Kenya": "Nairobi",
+    "South Africa": "Johannesburg|Cape Town|Pretoria", "Mexico": "Mexico City", "Brazil": "São Paulo|Sao Paulo|Rio de Janeiro|Brasília|Brasilia",
+    "France": "Paris|Marseille|Lyon", "Italy": "Rome|Milan", "Spain": "Madrid|Barcelona", "Netherlands": "Amsterdam|The Hague|Rotterdam",
+    "Belgium": "Brussels", "Sweden": "Stockholm", "Norway": "Oslo", "Denmark": "Copenhagen", "Poland": "Warsaw", "Czech Republic": "Prague",
+    "Austria": "Vienna", "Switzerland": "Zurich|Geneva|Bern", "Ireland": "Dublin", "Portugal": "Lisbon", "Greece": "Athens",
+    "Romania": "Bucharest", "Hungary": "Budapest", "Finland": "Helsinki", "Estonia": "Tallinn", "Latvia": "Riga", "Lithuania": "Vilnius",
+    "New Zealand": "Wellington|Auckland", "Singapore": "Changi",
 }
 _REGION_RE = [(country, re.compile(r"\b(?:" + names + r")\b")) for country, names in REGIONS.items()]
 

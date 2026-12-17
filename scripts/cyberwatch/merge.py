@@ -177,15 +177,16 @@ def merge_card(keep, other):
     for f in FILL_FIELDS:
         if not keep.get(f) and other.get(f):
             keep[f] = other[f]
-    if background_impact(keep.get("impact", "")) and other.get("impact") and not background_impact(other["impact"]):
-        for f in ("impact", "impact_key", "impact_src"):
-            if other.get(f):
-                keep[f] = other[f]
-    if other.get("read") == "article" and keep.get("read") != "article":
-        for f in ARTICLE_FIELDS:
-            if other.get(f):
-                keep[f] = other[f]
-        keep["read"] = "article"
+    if keep.get("details") and other.get("details"):  # cards made before the current reading rules stay as they were
+        if background_impact(keep.get("impact", "")) and other.get("impact") and not background_impact(other["impact"]):
+            for f in ("impact", "impact_key", "impact_src"):
+                if other.get(f):
+                    keep[f] = other[f]
+        if other.get("read") == "article" and keep.get("read") != "article":
+            for f in ARTICLE_FIELDS:
+                if other.get(f):
+                    keep[f] = other[f]
+            keep["read"] = "article"
     links = card_links(keep)
     for l in card_links(other):
         if l and l not in links:
@@ -308,7 +309,8 @@ def close_retelling(toks_a, toks_b, published_a, published_b):
 
 # Third rule: the same victim named in different words ("DOJ" and "Justice Department"; "Alberta confirms breach" and
 # "Alberta government data breach claim") within VICTIM_DAYS, when both headlines say the victim was attacked.
-# A headline where the victim is the one acting (seizes, charges, warns) names no victim.
+# A headline where the victim is the one acting (seizes, charges, warns) names no victim. Only cards made with the
+# current reading rules (they carry "details") are joined this way; older cards stay as they were.
 VICTIM_DAYS = 4
 VICTIM_WORDS_RE = re.compile(r"\b(?:hit|hits|breach\w*|hack(?:ed|s)?|cyber ?attack\w*|attack on|targeted|targets|compromised|"
                              r"investigat\w*|probe|exposed|data theft|stolen|incident|outage|intrusion|ransomware)\b", re.I)
@@ -364,7 +366,8 @@ class _Sig:
             return False
         if close_retelling(self.tokens, other.tokens, self.published, other.published):
             return True
-        if self.victims & other.victims and abs((self.published - other.published).days) <= VICTIM_DAYS:
+        if (self.card.get("details") and other.card.get("details") and self.victims & other.victims
+                and abs((self.published - other.published).days) <= VICTIM_DAYS):
             return True
         if abs((self.published - other.published).days) > ENTITY_WINDOW_DAYS:
             return False
