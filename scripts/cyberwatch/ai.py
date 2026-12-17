@@ -1,4 +1,4 @@
-"""AI writing for new cards (optional, off by default): OpenAI (any model) or Gemini.
+"""AI writing for new cards (optional, off by default): OpenAI, Gemini or Claude (one active at a time).
 
 When AI is on, the collector sends a new card's article to the chosen AI and asks for short fields:
 country, target, who hacked it, how they got in, what was lost, and whether the victim confirmed it.
@@ -8,8 +8,8 @@ and the word rules fill the card as before. No call is made unless AI is switche
 Where the switch and key come from:
 - On the Cyber Watch computer: Settings (Admin Login) writes them; settings_store.py at the site root
   keeps the switch in settings.json and the key in .env. Keys are never stored in this repository.
-- On GitHub: repository variable AI_PROVIDER (openai or gemini) and AI_MODEL, and the secret
-  OPENAI_API_KEY or GEMINI_API_KEY. If AI_PROVIDER is empty, AI is off.
+- On GitHub: repository variable AI_PROVIDER (openai, gemini or claude) and AI_MODEL, and the secret
+  OPENAI_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY. If AI_PROVIDER is empty, AI is off.
 Standard library only.
 """
 
@@ -22,7 +22,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-PROVIDERS = {"openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY"}
+PROVIDERS = {"openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY", "claude": "ANTHROPIC_API_KEY"}
 MAX_TEXT = 6000        # characters of the article sent to the AI
 MAX_CALLS = 40         # AI calls per collector run
 TIMEOUT = 40
@@ -98,6 +98,18 @@ def _ask_gemini(model, key, prompt):
     return j["candidates"][0]["content"]["parts"][0]["text"]
 
 
+def _ask_claude(model, key, prompt):
+    j = _post("https://api.anthropic.com/v1/messages",
+              {"model": model, "max_tokens": 700, "messages": [{"role": "user", "content": prompt}]},
+              {"x-api-key": key, "anthropic-version": "2023-06-01"})
+    text = "".join(part.get("text", "") for part in j.get("content", []) if part.get("type") == "text")
+    m = re.search(r"\{.*\}", text, re.S)  # the JSON object, without any words around it
+    return m.group(0) if m else text
+
+
+ASK = {"openai": _ask_openai, "gemini": _ask_gemini, "claude": _ask_claude}
+
+
 def _clean(value, words=FIELD_WORDS):
     v = re.sub(r"\s+", " ", str(value or "")).strip()
     if v.lower() in {"unknown", "n/a", "none", "null", "not stated", "not mentioned"}:
@@ -116,7 +128,7 @@ def describe(title, text):
     prompt = PROMPT.format(words=FIELD_WORDS, title=title or "", text=text[:MAX_TEXT])
     _calls += 1
     try:
-        raw = (_ask_openai if provider == "openai" else _ask_gemini)(model, key, prompt)
+        raw = ASK[provider](model, key, prompt)
         data = json.loads(raw)
     except urllib.error.HTTPError as e:
         if e.code in (401, 403, 429):  # bad key or no quota left: stop asking for the rest of this run

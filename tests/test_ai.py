@@ -27,9 +27,11 @@ def run():
         calls.append(url)
         if "openai" in url:
             return {"choices": [{"message": {"content": json.dumps(answer)}}]}
+        if "anthropic" in url:
+            return {"content": [{"type": "text", "text": "Here is the row: " + json.dumps(answer)}]}
         return {"candidates": [{"content": {"parts": [{"text": json.dumps(answer)}]}}]}
     ai._post = fake_post
-    for provider, key in (("openai", "OPENAI_API_KEY"), ("gemini", "GEMINI_API_KEY")):
+    for provider, key in (("openai", "OPENAI_API_KEY"), ("gemini", "GEMINI_API_KEY"), ("claude", "ANTHROPIC_API_KEY")):
         ai.config = lambda p=provider: (p, "test-model", "k" * 30)
         ai._stopped, ai._calls = "", 0
         out = ai.describe("Alberta confirms breach", "article text")
