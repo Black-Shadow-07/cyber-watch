@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-18T01:46:51+06:00",
+  "generated_at": "2026-12-18T02:18:12+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6148
+    "reports": 6157
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6148,
-      "events": 6148,
+      "reports": 6157,
+      "events": 6157,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         409,
         468,
         433,
-        1986
+        1995
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1244,
+              "last_3_months": 1246,
               "previous_3_months": 481,
               "change_pct": 159,
               "direction": "rising",
@@ -54,25 +54,25 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 389,
+              "last_3_months": 391,
               "previous_3_months": 129,
-              "change_pct": 202,
+              "change_pct": 203,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 323,
+              "last_3_months": 327,
               "previous_3_months": 72,
-              "change_pct": 349,
+              "change_pct": 354,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 257,
+              "last_3_months": 259,
               "previous_3_months": 188,
-              "change_pct": 37,
+              "change_pct": 38,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 547,
+              "last_3_months": 548,
               "previous_3_months": 223,
-              "change_pct": 145,
+              "change_pct": 146,
               "direction": "rising",
               "precaution": ""
             },
@@ -147,17 +147,17 @@
             },
             {
               "name": "Education",
-              "last_3_months": 78,
+              "last_3_months": 79,
               "previous_3_months": 31,
-              "change_pct": 152,
+              "change_pct": 155,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 74,
+              "last_3_months": 77,
               "previous_3_months": 37,
-              "change_pct": 100,
+              "change_pct": 108,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 271,
+              "last_3_months": 273,
               "previous_3_months": 58,
-              "change_pct": 367,
+              "change_pct": 371,
               "direction": "rising",
               "precaution": ""
             },
@@ -199,18 +199,18 @@
               "precaution": ""
             },
             {
-              "name": "Documents & internal files",
-              "last_3_months": 62,
-              "previous_3_months": 25,
-              "change_pct": 148,
+              "name": "Login credentials",
+              "last_3_months": 63,
+              "previous_3_months": 14,
+              "change_pct": 350,
               "direction": "rising",
               "precaution": ""
             },
             {
-              "name": "Login credentials",
+              "name": "Documents & internal files",
               "last_3_months": 62,
-              "previous_3_months": 14,
-              "change_pct": 343,
+              "previous_3_months": 25,
+              "change_pct": 148,
               "direction": "rising",
               "precaution": ""
             },
@@ -224,9 +224,9 @@
             },
             {
               "name": "Email addresses",
-              "last_3_months": 52,
+              "last_3_months": 53,
               "previous_3_months": 10,
-              "change_pct": 420,
+              "change_pct": 430,
               "direction": "rising",
               "precaution": ""
             },
@@ -240,20 +240,20 @@
             },
             {
               "name": "Phone numbers",
-              "last_3_months": 18,
+              "last_3_months": 19,
               "previous_3_months": 1,
-              "change_pct": 1700,
+              "change_pct": 1800,
               "direction": "rising",
               "precaution": ""
             }
           ]
         }
       ],
-      "note": "Confidence: Medium (6148 events over 12 months, but collection is uneven (fewest 397, most 1986 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6157 events over 12 months, but collection is uneven (fewest 397, most 1995 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6148 events over 12 months, but collection is uneven (fewest 397, most 1986 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6157 events over 12 months, but collection is uneven (fewest 397, most 1995 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2887,
+        "last_3_months": 2896,
         "previous_3_months": 1251,
         "change_pct": 131
       }
