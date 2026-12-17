@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T06:06:11+06:00",
+  "generated_at": "2026-12-17T06:58:15+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6142
+    "reports": 6150
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6142,
-      "events": 6142,
+      "reports": 6150,
+      "events": 6150,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1880
+        1888
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1186,
+              "last_3_months": 1188,
               "previous_3_months": 484,
               "change_pct": 145,
               "direction": "rising",
@@ -54,9 +54,9 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 375,
+              "last_3_months": 379,
               "previous_3_months": 132,
-              "change_pct": 184,
+              "change_pct": 187,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 599,
+              "last_3_months": 600,
               "previous_3_months": 225,
-              "change_pct": 166,
+              "change_pct": 167,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 199,
+              "last_3_months": 200,
               "previous_3_months": 58,
-              "change_pct": 243,
+              "change_pct": 245,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6142 events over 12 months, but collection is uneven (fewest 397, most 1880 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6150 events over 12 months, but collection is uneven (fewest 397, most 1888 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6142 events over 12 months, but collection is uneven (fewest 397, most 1880 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6150 events over 12 months, but collection is uneven (fewest 397, most 1888 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2874,
+        "last_3_months": 2882,
         "previous_3_months": 1258,
-        "change_pct": 128
+        "change_pct": 129
       }
     },
     "bangladesh": {
