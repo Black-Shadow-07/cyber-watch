@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T08:29:11+06:00",
+  "generated_at": "2026-12-17T09:13:41+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6166
+    "reports": 6174
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6166,
-      "events": 6166,
+      "reports": 6174,
+      "events": 6174,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1904
+        1912
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1195,
+              "last_3_months": 1197,
               "previous_3_months": 484,
               "change_pct": 147,
               "direction": "rising",
@@ -54,9 +54,9 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 382,
+              "last_3_months": 383,
               "previous_3_months": 132,
-              "change_pct": 189,
+              "change_pct": 190,
               "direction": "rising",
               "precaution": ""
             },
@@ -70,9 +70,9 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 252,
+              "last_3_months": 253,
               "previous_3_months": 188,
-              "change_pct": 34,
+              "change_pct": 35,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6166 events over 12 months, but collection is uneven (fewest 397, most 1904 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6174 events over 12 months, but collection is uneven (fewest 397, most 1912 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6166 events over 12 months, but collection is uneven (fewest 397, most 1904 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6174 events over 12 months, but collection is uneven (fewest 397, most 1912 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2898,
+        "last_3_months": 2906,
         "previous_3_months": 1258,
-        "change_pct": 130
+        "change_pct": 131
       }
     },
     "bangladesh": {
