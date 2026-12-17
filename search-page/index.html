@@ -201,7 +201,8 @@ function card(x) {
     x.date ? `<span class="tag t-date">${esc(x.date)}</span>` : '',
     x.country ? `<span class="tag t-country">${esc(x.country)}</span>` : '',
     x.target ? `<span class="tag t-target">${esc(x.target)}</span>` : '',
-    x.impact ? `<span class="tag t-impact">${esc(x.impact)}</span>` : '',
+    // A short label ("Data exposed") only; a long sentence here is the article summary, not the impact.
+    x.impact && x.impact.length <= 40 ? `<span class="tag t-impact">${esc(x.impact)}</span>` : '',
     x.status ? `<span class="tag t-status">${esc(x.status)}</span>` : '',
   ].join('');
   return `<article class="card"><h3>${esc(x.title)}</h3><div class="tags">${tags}</div>
