@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T15:24:12+06:00",
+  "generated_at": "2026-12-17T15:32:24+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5957
+    "reports": 5960
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5957,
-      "events": 5957,
+      "reports": 5960,
+      "events": 5960,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         409,
         468,
         433,
-        1795
+        1798
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1142,
+              "last_3_months": 1144,
               "previous_3_months": 481,
-              "change_pct": 137,
+              "change_pct": 138,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -70,7 +70,7 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 240,
+              "last_3_months": 241,
               "previous_3_months": 188,
               "change_pct": 28,
               "direction": "rising",
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 205,
+              "last_3_months": 206,
               "previous_3_months": 51,
-              "change_pct": 302,
+              "change_pct": 304,
               "direction": "rising",
               "precaution": ""
             },
@@ -147,9 +147,9 @@
             },
             {
               "name": "Education",
-              "last_3_months": 73,
+              "last_3_months": 74,
               "previous_3_months": 31,
-              "change_pct": 135,
+              "change_pct": 139,
               "direction": "rising",
               "precaution": ""
             },
@@ -192,9 +192,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 118,
+              "last_3_months": 119,
               "previous_3_months": 29,
-              "change_pct": 307,
+              "change_pct": 310,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (5957 events over 12 months, but collection is uneven (fewest 397, most 1795 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (5960 events over 12 months, but collection is uneven (fewest 397, most 1798 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "5957 events over 12 months, but collection is uneven (fewest 397, most 1795 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "5960 events over 12 months, but collection is uneven (fewest 397, most 1798 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2696,
+        "last_3_months": 2699,
         "previous_3_months": 1251,
         "change_pct": 116
       }
