@@ -15,12 +15,14 @@ document.getElementById('reports').addEventListener('click', async e => {
   if (!t.matches('.cpt, .cpi, .shr')) return;
   const item = dailyItems[Number(t.dataset.idx)];
   if (!item) return;
+  // A Latest table card holds several news (an array); other cards hold one.
+  const group = Array.isArray(item);
   if (t.classList.contains('shr')) {
-    try { await shareCardImage(t, item); } catch (err) { t.textContent = 'Share failed'; }
+    try { await shareCardImage(t, group ? item[0] : item); } catch (err) { t.textContent = 'Share failed'; }
     return;
   }
   if (t.classList.contains('cpt')) {
-    try { await navigator.clipboard.writeText(textOf(item)); t.textContent = 'Copied ✓'; }
+    try { await navigator.clipboard.writeText(group ? textOfGroup(item) : textOf(item)); t.textContent = 'Copied ✓'; }
     catch (err) { t.textContent = 'Copy failed'; }
     return;
   }
@@ -79,12 +81,19 @@ function renderDaily(){
       : `<div class="nothing">${emptyLive}</div>`;
     return;
   }
-  // Latest: the 3 newest incidents, whatever their date. Total boxes show all of today's incidents.
+  // Latest: the newest incidents, whatever their date, in table cards of LATEST_PER_CARD news,
+  // LATEST_CARDS cards per page. Total boxes show all of today's incidents.
   const todays = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === today);
-  dailyItems = all.slice(0, 3);
-  viewItems = dailyItems; pageItems = dailyItems;  // the Copy text button acts on these
+  const size = LATEST_PER_CARD * LATEST_CARDS;
+  const page = pageSlice(all, size);
+  const from = (curPage - 1) * size;
+  dailyItems = [];
+  for (let k = 0; k < page.length; k += LATEST_PER_CARD) dailyItems.push(page.slice(k, k + LATEST_PER_CARD));
+  viewItems = page; pageItems = page;  // the Copy text button acts on these
   statsFor(todays, fmtYMD(today));
-  document.getElementById('reports').innerHTML = dailyItems.length ? dailyItems.map(cardWithCopy).join('') : nothing();
+  document.getElementById('reports').innerHTML = page.length
+    ? dailyItems.map((g, k) => latestCard(g, from + k * LATEST_PER_CARD + 1, k)).join('') + pagerHtml(all.length, size)
+    : nothing();
 }
 
 

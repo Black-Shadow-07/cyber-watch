@@ -306,3 +306,21 @@ select option{background:#2f4a75}
 /* Menu rows: the gap between the main row and a visible sub-row matches the button gap (10px). */
 .bar:has(+ .bar:not(.hidden)){margin-bottom:10px}
 .bar + .bar{margin-top:0}
+
+/* Daily → Latest: several news in one table card (one row each). Other views keep the one-news cards. */
+.ltable{table-layout:fixed}
+.ltable th{width:auto;padding:10px;font-size:.82rem;letter-spacing:.3px}
+.ltable td{padding:10px;font-size:.9rem;line-height:1.45}
+.ltable tr:nth-child(odd) td{background:rgba(255,255,255,.03)}
+.ltable .lt-num{color:var(--muted)}
+.ltable .lt-head{font-weight:600}
+.ltable .lt-col{display:block;color:var(--muted);font-size:.78rem}
+.ltable .lt-how{display:block;color:#c9a7ff;font-size:.82rem;margin-top:4px}
+.ltable .lt-src .tag{display:inline-block;margin-bottom:6px}
+.ltable .lt-src a{display:block;margin-top:4px}
+@media(max-width:900px){.ltable{table-layout:auto}.ltable colgroup{display:none}.ltable tr.lt-hd{display:none}
+.ltable,.ltable tbody,.ltable tr,.ltable td{display:block;width:100%}
+.ltable tr{border-bottom:2px solid var(--line);padding:6px 0}
+.ltable td{border-bottom:0;padding:4px 14px}
+.ltable td::before{content:attr(data-label);display:block;font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.ltable td.lt-num::before{content:none}.ltable td.lt-num{font-weight:800;color:#ffc857}}

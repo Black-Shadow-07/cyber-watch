@@ -196,6 +196,49 @@ function nothing(){ return `<div class="nothing">Nothing found</div>`; }
 
 // Each Daily card gets its own Copy text / Copy as image buttons.
 let dailyItems = [];
+
+// Daily → Latest: news in table cards, LATEST_PER_CARD rows each, LATEST_CARDS cards per page.
+// Only the Latest button uses this layout; every other view keeps the one-news cards above.
+const LATEST_PER_CARD = 5;
+const LATEST_CARDS = 4;
+const LATEST_IMPACT_MAX = 240;  // characters of the impact shown in a table row
+// The impact text can end with "Way in: <flaw>"; the table shows that part under Hacked by.
+function splitImpact(impact){
+  const m = /\s*Way in:\s*(.+)$/.exec(impact || '');
+  return m ? [impact.slice(0, m.index).trim(), m[1].replace(/\.$/, '')] : [impact || '', ''];
+}
+function latestRow(i, n){
+  const [full, way] = splitImpact(i.impact);
+  // Keep the table short; Copy text still gives the whole impact.
+  const loss = full.length > LATEST_IMPACT_MAX ? full.slice(0, LATEST_IMPACT_MAX).replace(/\s+\S*$/, '') + '…' : full;
+  const marks = [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact'], ...numGroups(i)];
+  const collected = i.found_iso ? `<span class="lt-col">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '';
+  const links = srcList(i).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(srcLabel(u, i))}</a>`).join('');
+  return `<tr>
+<td class="lt-num" data-label="#">${n}</td>
+<td data-label="Date">${i.date ? esc(i.date) : '<span class="nc">Not confirmed</span>'}${collected}</td>
+<td class="lt-head" data-label="Headline">${markMulti(i.title, marks)}</td>
+<td data-label="Country">${hl(i.country, i.country, 'k-country') || NC}</td>
+<td data-label="Target">${hl(i.target, i.target_key, 'k-target') || NC}</td>
+<td data-label="Hacked by">${hl(i.group, i.group_key, 'k-actor') || '<span class="nc">Unknown</span>'}${i.attacker ? `<span class="lt-how">Attacker (claimed): ${esc(i.attacker)}</span>` : ''}${way ? `<span class="lt-how">Way in: ${esc(way)}</span>` : ''}</td>
+<td data-label="Loss / impact">${markMulti(loss, marks) || NC}</td>
+<td class="lt-src" data-label="Status & source"><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span>${links || '—'}</td>
+</tr>`;
+}
+function latestCard(items, firstNo, idx){
+  const day = items[0] ? (items[0].date || '') : '';
+  const range = items.length > 1 ? `${firstNo}–${firstNo + items.length - 1}` : `${firstNo}`;
+  return `<div class="cell"><section class="report">
+<div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(day)} · Latest incidents ${range}</span><span>${items.length} incident${items.length > 1 ? 's' : ''}</span></div>
+<table class="ltable"><colgroup><col style="width:3%"><col style="width:9%"><col style="width:20%"><col style="width:8%"><col style="width:12%"><col style="width:12%"><col style="width:24%"><col style="width:12%"></colgroup>
+<tr class="lt-hd"><th>#</th><th>Date</th><th>Headline</th><th>Country</th><th>Target</th><th>Hacked by</th><th>Loss / impact</th><th>Status &amp; source</th></tr>
+${items.map((i, k) => latestRow(i, firstNo + k)).join('')}
+</table></section><div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
+}
+// Copy text of a table card: every news in it, one block each.
+function textOfGroup(items){
+  return items.map(i => textOf(i)).join('\n\n');
+}
 function cardWithCopy(i, idx){
   return `<div class="cell">` + cardInner(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
 }
