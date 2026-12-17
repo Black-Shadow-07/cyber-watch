@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T05:33:46+06:00",
+  "generated_at": "2026-12-17T06:06:11+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6137
+    "reports": 6142
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6137,
-      "events": 6137,
+      "reports": 6142,
+      "events": 6142,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         416,
         508,
         486,
-        1875
+        1880
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1185,
+              "last_3_months": 1186,
               "previous_3_months": 484,
               "change_pct": 145,
               "direction": "rising",
@@ -54,9 +54,9 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 374,
+              "last_3_months": 375,
               "previous_3_months": 132,
-              "change_pct": 183,
+              "change_pct": 184,
               "direction": "rising",
               "precaution": ""
             },
@@ -70,9 +70,9 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 249,
+              "last_3_months": 250,
               "previous_3_months": 188,
-              "change_pct": 32,
+              "change_pct": 33,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 597,
+              "last_3_months": 599,
               "previous_3_months": 225,
-              "change_pct": 165,
+              "change_pct": 166,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6137 events over 12 months, but collection is uneven (fewest 397, most 1875 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6142 events over 12 months, but collection is uneven (fewest 397, most 1880 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6137 events over 12 months, but collection is uneven (fewest 397, most 1875 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6142 events over 12 months, but collection is uneven (fewest 397, most 1880 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2869,
+        "last_3_months": 2874,
         "previous_3_months": 1258,
         "change_pct": 128
       }
