@@ -122,14 +122,55 @@ def tidy_archive_sources():
         write_archive_index()
 
 
-def use_publisher_link(rec, url, publisher):
-    """Show the publisher's own link instead of the Google News one.
+# A queued item is made into a card from its headline only when its article could not be read after this many
+# tries, or after waiting this long (the news would otherwise be lost). During a backfill nothing waits.
+MAX_TRIES = 3
+MAX_WAIT_HOURS = 24
+QUEUE_FIELDS = ("title", "link", "publisher", "pub", "lang", "_k", "_date")
 
-    It is still one report, so the card counts one link id (the publisher's). The Google News link's id is
-    already in the seen list, so that link cannot bring the same report back as a new card either.
-    """
-    rec["source"] = url
-    set_sources(rec, [url], {link_id(url)}, {url: publisher} if publisher else None, publishers=set())
+
+def queue_item(item, lid, now):
+    """What the queue keeps of a new item: its headline, link and dates, and a short summary. The feed body is
+    kept only while it is short; a long one is read in the same run, so no article text is stored."""
+    q = {k: item.get(k, "") for k in QUEUE_FIELDS}
+    q.update({"_lid": lid, "summary": (item.get("summary") or "")[:300], "queued": now.astimezone(dt.timezone.utc).isoformat(),
+              "tries": 0, "google_link": item["link"] if "news.google.com" in (item.get("link") or "") else ""})
+    if len(item.get("body", "")) > 200:
+        q["body"] = item["body"]
+    return q
+
+
+def give_up(item, now, is_backfill):
+    """True when a queued item should become a card from its headline instead of waiting longer."""
+    if is_backfill or item.get("tries", 0) >= MAX_TRIES:
+        return True
+    try:
+        waited = now - dt.datetime.fromisoformat(item["queued"])
+    except (KeyError, TypeError, ValueError):
+        return True
+    return waited > dt.timedelta(hours=MAX_WAIT_HOURS)
+
+
+def new_card(item, now, run_time):
+    fields = extract_fields(item)
+    link = item["link"]
+    rec = {
+        "found_at": run_time,
+        "found_iso": now.astimezone(dt.timezone.utc).isoformat(),
+        "date": item.get("_date") or normal_date(item["pub"], now.strftime("%d %b %Y")),
+        "title": item["title"],
+        "source": link,
+        "sources": [link] if link else [],
+        "source_names": {link: item["publisher"]} if link and item.get("publisher") else {},
+        "link_ids": [link_id(link)] if link else [],
+        "publishers": [publisher_key(link, item.get("publisher", ""))] if link else [],
+        "source_count": 1,
+        "status": "Reported",
+        "lang": item.get("lang", "en"),
+        **fields,
+    }
+    rec["v"] = 2
+    return rec
 
 
 def main():
@@ -235,8 +276,19 @@ def main():
     fresh = []
     reads = 0  # full articles read this run; the rest of the new cards use headline fields
     reading_since = time.time()
+    # New items wait in a queue until their article is read, so every card is made from the full news.
+    # A run reads as many as it can in READ_TIME_LIMIT; the rest wait for the next run (oldest first).
+    pending = store.get("pending", [])
+    queued = {p["_lid"] for p in pending}
     for item in new:
-        # Look in this run's new cards first, then in the newest stored cards.
+        lid = link_id(item["_k"])
+        seen[lid] = today
+        if lid not in queued:
+            queued.add(lid)
+            pending.append(queue_item(item, lid, now))
+    waiting = []
+    for item in pending:
+        # A report of a story that already has a card joins it; no need to read it.
         t = item["title"].lower()
         toks = distinct_tokens(item["title"])
         card = None
@@ -245,42 +297,30 @@ def main():
                                                    and same_story(toks, distinct_tokens(c.get("title", "")))):
                 card = c
                 break
-        seen[link_id(item["_k"])] = today
         if card is not None:
             add_link(card, item["link"], item.get("publisher", ""))
             continue
-        fields = extract_fields(item)
-        rec = {
-            "found_at": run_time,
-            "found_iso": now.astimezone(dt.timezone.utc).isoformat(),
-            "date": item.get("_date") or normal_date(item["pub"], now.strftime("%d %b %Y")),
-            "title": item["title"],
-            "source": item["link"],
-            "sources": [item["link"]] if item["link"] else [],
-            "source_names": {item["link"]: item["publisher"]} if item["link"] and item.get("publisher") else {},
-            "link_ids": [link_id(item["link"])] if item["link"] else [],
-            "publishers": [publisher_key(item["link"], item.get("publisher", ""))] if item["link"] else [],
-            "source_count": 1,
-            "status": "Reported",
-            "lang": item.get("lang", "en"),
-            **fields,
-        }
-        rec["v"] = 2
-        # Full text: the feed's own body first (no extra request), then the article page for the rest.
+        # Full text: the feed's own body first (no extra request), then the article page.
         text, desc, read, note = "", "", "headline", ""
         if len(item.get("body", "")) > 200:
             text, read = item["body"], "feed"
         elif reads < MAX_ARTICLE_READS and time.time() - reading_since < READ_TIME_LIMIT:
             reads += 1
+            item["tries"] = item.get("tries", 0) + 1
             art = fetch_article(item["link"])
             if art["url"]:
-                use_publisher_link(rec, art["url"], item.get("publisher", ""))
+                item["link"] = art["url"]  # the publisher's own link, so a second try does not ask Google again
             if art["ok"]:
                 text, desc, read = art["text"], art["desc"], "article"
             else:
                 note = art["reason"]
-        else:
-            note = "not read: run limit reached"
+                item["note"] = note
+        if not text and not give_up(item, now, is_backfill):
+            waiting.append(item)
+            continue
+        if not text:
+            note = "full article could not be read: " + (item.get("note") or "not tried")
+        rec = new_card(item, now, run_time)
         if text:
             apply_article(rec, text, desc)
         rec["read"] = read
@@ -290,6 +330,9 @@ def main():
         if is_backfill:
             rec["backfill"] = True
         fresh.append(rec)
+    store["pending"] = waiting
+    if waiting:
+        print(f"  waiting for their article: {len(waiting)} (read in the next run)")
 
     fresh_keys = {(c["source"], c["title"]) for c in fresh}
     # Merge again with the new cards in, so a new report of a known story joins its card in this run.

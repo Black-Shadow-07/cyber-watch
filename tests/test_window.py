@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from cyberwatch.collect import published_before, since_last_run  # noqa: E402
+from cyberwatch.collect import give_up, published_before, queue_item, since_last_run  # noqa: E402
 
 
 def run():
@@ -24,6 +24,16 @@ def run():
     check(published_before({"pub": "Wed, 17 Dec 2026 01:00:00 GMT"}, now - dt.timedelta(hours=3)), "older item is skipped")
     check(not published_before({"pub": "Wed, 17 Dec 2026 07:30:00 GMT"}, now - dt.timedelta(hours=3)), "new item is kept")
     check(not published_before({"pub": ""}, now), "an item without a date is kept")
+    item = {"title": "X hacked", "link": "https://news.google.com/rss/articles/A", "publisher": "P", "pub": "",
+            "summary": "s" * 500, "body": "", "lang": "en", "_k": "https://news.google.com/rss/articles/A", "_date": ""}
+    q = queue_item(item, "id1", now)
+    check(len(q["summary"]) == 300 and "body" not in q and q["google_link"], "the queue keeps no article text")
+    check(not give_up(q, now, False), "a new item waits for its article")
+    q["tries"] = 3
+    check(give_up(q, now, False), "after 3 tries it becomes a card from its headline")
+    q["tries"] = 0
+    check(give_up(q, now + dt.timedelta(hours=25), False), "after a day of waiting it becomes a card")
+    check(give_up(q, now, True), "during a backfill nothing waits")
     print("window:", "all passed" if ok else "failures above")
     return ok
 
