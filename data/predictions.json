@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:23:43+06:00",
+  "generated_at": "2026-12-17T18:01:02+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
@@ -46,15 +46,15 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1169,
+              "last_3_months": 1174,
               "previous_3_months": 481,
-              "change_pct": 143,
+              "change_pct": 144,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 363,
+              "last_3_months": 362,
               "previous_3_months": 129,
               "change_pct": 181,
               "direction": "rising",
@@ -62,9 +62,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 277,
+              "last_3_months": 276,
               "previous_3_months": 72,
-              "change_pct": 285,
+              "change_pct": 283,
               "direction": "rising",
               "precaution": ""
             },
@@ -86,9 +86,9 @@
             },
             {
               "name": "Espionage",
-              "last_3_months": 27,
+              "last_3_months": 28,
               "previous_3_months": 17,
-              "change_pct": 59,
+              "change_pct": 65,
               "direction": "rising",
               "precaution": "Limit access to sensitive files and log every access."
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 527,
+              "last_3_months": 526,
               "previous_3_months": 223,
               "change_pct": 136,
               "direction": "rising",
@@ -123,17 +123,17 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 220,
+              "last_3_months": 221,
               "previous_3_months": 51,
-              "change_pct": 331,
+              "change_pct": 333,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 143,
+              "last_3_months": 144,
               "previous_3_months": 9,
-              "change_pct": 1489,
+              "change_pct": 1500,
               "direction": "rising",
               "precaution": ""
             },
@@ -155,9 +155,9 @@
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 64,
+              "last_3_months": 65,
               "previous_3_months": 37,
-              "change_pct": 73,
+              "change_pct": 76,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,17 +184,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 227,
+              "last_3_months": 231,
               "previous_3_months": 58,
-              "change_pct": 291,
+              "change_pct": 298,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 131,
+              "last_3_months": 132,
               "previous_3_months": 29,
-              "change_pct": 352,
+              "change_pct": 355,
               "direction": "rising",
               "precaution": ""
             },
@@ -224,9 +224,9 @@
             },
             {
               "name": "Email addresses",
-              "last_3_months": 37,
+              "last_3_months": 39,
               "previous_3_months": 10,
-              "change_pct": 270,
+              "change_pct": 290,
               "direction": "rising",
               "precaution": ""
             },
