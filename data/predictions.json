@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T14:20:26+06:00",
+  "generated_at": "2026-12-17T14:32:28+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5945
+    "reports": 5949
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5945,
-      "events": 5945,
+      "reports": 5949,
+      "events": 5949,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         409,
         468,
         433,
-        1783
+        1787
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1135,
+              "last_3_months": 1138,
               "previous_3_months": 481,
-              "change_pct": 136,
+              "change_pct": 137,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -62,9 +62,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 262,
+              "last_3_months": 263,
               "previous_3_months": 72,
-              "change_pct": 264,
+              "change_pct": 265,
               "direction": "rising",
               "precaution": ""
             },
@@ -86,9 +86,9 @@
             },
             {
               "name": "Espionage",
-              "last_3_months": 26,
+              "last_3_months": 27,
               "previous_3_months": 17,
-              "change_pct": 53,
+              "change_pct": 59,
               "direction": "rising",
               "precaution": "Limit access to sensitive files and log every access."
             },
@@ -123,17 +123,17 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 200,
+              "last_3_months": 201,
               "previous_3_months": 51,
-              "change_pct": 292,
+              "change_pct": 294,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 132,
+              "last_3_months": 133,
               "previous_3_months": 9,
-              "change_pct": 1367,
+              "change_pct": 1378,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 210,
+              "last_3_months": 211,
               "previous_3_months": 58,
-              "change_pct": 262,
+              "change_pct": 264,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (5945 events over 12 months, but collection is uneven (fewest 397, most 1783 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (5949 events over 12 months, but collection is uneven (fewest 397, most 1787 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "5945 events over 12 months, but collection is uneven (fewest 397, most 1783 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "5949 events over 12 months, but collection is uneven (fewest 397, most 1787 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2684,
+        "last_3_months": 2688,
         "previous_3_months": 1251,
         "change_pct": 115
       }
