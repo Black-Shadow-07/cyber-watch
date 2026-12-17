@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T11:17:15+06:00",
+  "generated_at": "2026-12-17T11:57:51+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 5887
+    "reports": 5888
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 5887,
-      "events": 5887,
+      "reports": 5888,
+      "events": 5888,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         409,
         468,
         433,
-        1725
+        1726
       ],
       "status": "ok",
       "trends": [
@@ -62,9 +62,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 256,
+              "last_3_months": 257,
               "previous_3_months": 72,
-              "change_pct": 256,
+              "change_pct": 257,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (5887 events over 12 months, but collection is uneven (fewest 397, most 1725 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (5888 events over 12 months, but collection is uneven (fewest 397, most 1726 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "5887 events over 12 months, but collection is uneven (fewest 397, most 1725 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "5888 events over 12 months, but collection is uneven (fewest 397, most 1726 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 2626,
+        "last_3_months": 2627,
         "previous_3_months": 1251,
         "change_pct": 110
       }
