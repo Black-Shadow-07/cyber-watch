@@ -9,7 +9,7 @@ import sys
 from .places import BD_NAME_RE, MM_NAME_RE
 from .sources import month_windows, publisher_of
 from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MM_QUERIES,
-                      bangladeshi_publisher, fetch, gn_url, normal_date, parse_items)
+                      bangladeshi_publisher, fetch, gn_url, normal_date, parse_items, tidy_title)
 from .classify import WARN_RE, advisory_issuer, classify_headline
 from .extract import extract_fields
 from .article import fetch_article
@@ -108,6 +108,7 @@ def main():
                 item["publisher"] = pub_m.group(1).strip() if pub_m else publisher_of(item["link"])
                 if pub_m:
                     item["title"] = item["title"][:pub_m.start()]
+                item["title"] = tidy_title(item["title"])
                 k = item["link"] or item["title"]
                 if not k or link_id(k) in seen:
                     continue
@@ -216,6 +217,8 @@ def main():
     # Merge again with the new cards in, so a new report of a known story joins its card in this run.
     store["incidents"] = collapse(fresh + store["incidents"])
     fill_bangladesh(store["incidents"])
+    for c in store["incidents"]:  # cards saved before titles were tidied
+        c["title"] = tidy_title(c.get("title", "")) or c.get("title", "")
     fresh = [c for c in store["incidents"] if (c.get("source"), c.get("title")) in fresh_keys]
     # Archive after the new items are added, so older backfill items go to archive/ in the same run.
     store["incidents"], archived = archive_old(store["incidents"], now)

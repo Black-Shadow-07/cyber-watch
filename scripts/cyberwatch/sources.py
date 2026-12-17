@@ -49,6 +49,26 @@ BD_PUBLISHERS = {
 }
 
 
+MAX_TITLE = 200
+
+
+def tidy_title(title):
+    """A headline, not a social post: no links, no "Publisher. . " lead-in, at most about 200 characters.
+
+    Some feeds send a whole post as the title ("The New York Times. . A New York Times investigation found
+    ... https://nytimes.visitlink.me/x"). Keep the first sentence when it is that long.
+    """
+    t = re.split(r"\s*(?:https?://|www\.)\S*", title or "", maxsplit=1)[0]
+    t = re.sub(r"^[^.!?]{2,40}\.\s*\.\s+(?=[A-Z])", "", t)  # "The New York Times. . " / "DW News. . "
+    t = re.sub(r"\s+", " ", t).strip()
+    if len(t) <= MAX_TITLE:
+        return t
+    m = re.search(r"^(.{40,%d}?(?<![A-Z.])[.!?])\s+(?=[A-Z])" % MAX_TITLE, t)  # not "A.I." or "U.S."
+    if m:
+        return m.group(1)
+    return t[:MAX_TITLE].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+
+
 def bangladeshi_publisher(name, link=""):
     """True for a Bangladeshi news site, by its Google News name or a .bd web address."""
     host = urllib.parse.urlparse(link or "").netloc.lower()

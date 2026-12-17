@@ -1,4 +1,4 @@
-"""Bangladesh stories: publisher rule, country fill, and "hacked" used for knife attacks.
+"""Bangladesh stories (publisher rule, country fill, "hacked" for knife attacks) and title tidying.
 Run: python tests/test_bangladesh.py"""
 import sys
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cyberwatch.classify import classify_headline  # noqa: E402
 from cyberwatch.collect import fill_bangladesh  # noqa: E402
-from cyberwatch.sources import bangladeshi_publisher  # noqa: E402
+from cyberwatch.sources import bangladeshi_publisher, tidy_title  # noqa: E402
 
 CYBER = ["NCTB website hacked, data deleted", "National Savings server hit by 'AI-powered' cyberattack",
          "Youth held for 'hacking NBR customs system'", "Hackers looted Tk 10 crore from bank accounts"]
@@ -39,7 +39,14 @@ def run():
     fill_bangladesh(cards)
     check([c["country"] for c in cards] == ["Bangladesh", "", "Singapore"],
           "only an empty country from a Bangladeshi paper becomes Bangladesh")
-    print("bangladesh:", "all passed" if ok else "failures above")
+    post = ("The New York Times. . A New York Times investigation found that A.I. has quietly revolutionized the "
+            "world of cybercrime, making attacks more efficient, pernicious and personal. Reporting this out meant "
+            "speaking directly with cyberattackers. https://nytimes.visitlink.me/nVEe4T")
+    check(tidy_title(post).startswith("A New York Times investigation found that A.I. has quietly")
+          and tidy_title(post).endswith("personal.") and "http" not in tidy_title(post), "a social post becomes one sentence")
+    real = "AI cyberattacks can be stopped by . . . playing Tetris? Here’s how"
+    check(tidy_title(real) == real, "a normal headline is never changed")
+    print("bangladesh and titles:", "all passed" if ok else "failures above")
     return ok
 
 

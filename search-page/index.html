@@ -71,7 +71,8 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s,background .15s}
   .card:hover{transform:translateY(-2px);border-color:#7fa2d6;background:#2f4a75}
-  .card h3{margin:0;font-size:1rem;line-height:1.35;font-weight:700}
+  .card h3{margin:0;font-size:1rem;line-height:1.35;font-weight:700;
+           display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}  /* at most 3 lines */
   .card h3 a{color:var(--ink);text-decoration:none}
   .card h3 a:hover{text-decoration:underline}
   .tags{display:flex;flex-wrap:wrap;gap:4px 14px}
