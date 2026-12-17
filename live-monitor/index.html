@@ -33,6 +33,14 @@ a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid va
 .trig{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
 .trig .st{width:16px;flex:none;font-weight:800}
 .trig small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+details.trig-d summary{list-style:none;cursor:pointer}
+details.trig-d summary::-webkit-details-marker{display:none}
+.trig .more{margin-left:auto;flex:none;color:var(--cyan);font-size:12px;white-space:nowrap}
+.tlist{margin:4px 0 8px;padding-left:44px;font-size:13px;line-height:1.5}
+.tlist li{margin-bottom:6px}
+.tlist a{color:var(--cyan);text-decoration:none}
+.tlist a:hover{text-decoration:underline}
+.tlist .when{display:block;color:var(--muted);font-size:12px}
 .item{display:flex;gap:10px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
 .item time{color:var(--cyan);flex:none;width:52px}
 .item .c{color:var(--yellow);flex:none;width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -102,6 +110,16 @@ const hhmm = iso => iso ? new Date(iso).toLocaleTimeString('en-GB', { timeZone: 
 const pct = (v, max) => max ? Math.round(Math.min(100, v / max * 100)) : 0;
 const setW = (id, p) => { document.getElementById(id).style.width = p + '%'; };
 const setT = (id, t) => { document.getElementById(id).textContent = t; };
+// Story time: the news date when it is earlier than the day we found it (old news found late), else the time we found it.
+const MONIDX = {Jan:'01',Feb:'02',Mar:'03',Apr:'04',May:'05',Jun:'06',Jul:'07',Aug:'08',Sep:'09',Oct:'10',Nov:'11',Dec:'12'};
+function effIso(x) {
+  const f = x.found_iso || '';
+  const m = /^(\d{1,2}) (\w{3}) (\d{4})$/.exec((x.date || '').trim());
+  if (!m || !MONIDX[m[2]]) return f;
+  const day = m[3] + '-' + MONIDX[m[2]] + '-' + m[1].padStart(2, '0');
+  if (!f || day < dayKey(f)) return day + 'T23:59:59+06:00';
+  return f;
+}
 
 function tickClock() {
   const n = new Date();
@@ -127,9 +145,9 @@ function alertCheck(inc, adv){
   const now = Date.now();
   const dayAgo = now - 24 * 3600 * 1000;
   const seen = new Set(JSON.parse(localStorage.getItem(ALERT_KEY) || '[]'));
-  const recent = inc.filter(i => i.found_iso && Date.parse(i.found_iso) >= dayAgo);
+  const recent = inc.filter(i => effIso(i) && Date.parse(effIso(i)) >= dayAgo);
   const bdInc = recent.filter(i => BD_RE.test((i.country || '') + ' ' + (i.title || '')));
-  const bdAdv = adv.filter(a => a.found_iso && Date.parse(a.found_iso) >= dayAgo && (a.bangladesh || BD_RE.test(a.title || '')));
+  const bdAdv = adv.filter(a => effIso(a) && Date.parse(effIso(a)) >= dayAgo && (a.bangladesh || BD_RE.test(a.title || '')));
   const fresh = bdInc.concat(bdAdv).filter(x => !seen.has(x.found_iso + '|' + (x.title || '')));
   const newest = inc.reduce((m, i) => Math.max(m, Date.parse(i.found_iso) || 0), 0);
   const ageMin = newest ? Math.round((now - newest) / 60000) : null;
@@ -238,12 +256,12 @@ function load() { return Promise.all([
   const days = [];
   for (let k = 6; k >= 0; k--) days.push(dayKey(new Date(Date.now() - k * 86400000).toISOString()));
   const today = days[6];
-  const inDay = d => inc.filter(i => dayKey(i.found_iso) === d);
-  const advDay = d => adv.filter(a => dayKey(a.found_iso) === d);
+  const inDay = d => inc.filter(i => dayKey(effIso(i)) === d);
+  const advDay = d => adv.filter(a => dayKey(effIso(a)) === d);
   const perDay = days.map(d => inDay(d).length);
   const warnPerDay = days.map(d => advDay(d).length);
   const todayInc = inDay(today);
-  const week = inc.filter(i => days.includes(dayKey(i.found_iso)));
+  const week = inc.filter(i => days.includes(dayKey(effIso(i))));
 
   // KPI cards
   const conf = todayInc.filter(i => (i.source_count || 0) >= 2).length;
@@ -330,24 +348,26 @@ function load() { return Promise.all([
   const ageOf = iso => iso ? nowMs - Date.parse(iso) : Infinity;
   const latestIso = inc.reduce((m, i) => (i.found_iso > m ? i.found_iso : m), '');
   const ageMin = latestIso ? Math.round(ageOf(latestIso) / 60000) : null;
-  const hourInc = inc.filter(i => ageOf(i.found_iso) <= HOUR);
-  const day24 = inc.filter(i => ageOf(i.found_iso) <= DAY);
-  const adv24 = adv.filter(a => ageOf(a.found_iso) <= DAY);
+  const hourInc = inc.filter(i => ageOf(effIso(i)) <= HOUR);
+  const day24 = inc.filter(i => ageOf(effIso(i)) <= DAY);
+  const adv24 = adv.filter(a => ageOf(effIso(a)) <= DAY);
   const avgPrev = perDay.slice(0, 6).reduce((a, b) => a + b, 0) / 6;
   const bdToday = todayInc.filter(i => countryOf(i) === 'Bangladesh').length;
-  const bd24 = day24.filter(i => countryOf(i) === 'Bangladesh').length;
-  const bdAdv24 = adv24.filter(a => a.bangladesh || BD_RE.test(a.title || '')).length;
-  const confHour = hourInc.filter(i => (i.source_count || 0) >= 2).length;
-  const govHit = day24.filter(i => sectorOf(i) === 'Government & military').length;
-  const critHit = day24.filter(i => CRITICAL.includes(sectorOf(i))).length;
-  const certHit = adv24.filter(a => ['CERT-In', 'BGD e-GOV CIRT', 'NCSC'].includes(issuerOf(a))).length;
+  const bdList = day24.filter(i => countryOf(i) === 'Bangladesh');
+  const bdAdvList = adv24.filter(a => a.bangladesh || BD_RE.test(a.title || ''));
+  const confList = hourInc.filter(i => (i.source_count || 0) >= 2);
+  const govList = day24.filter(i => sectorOf(i) === 'Government & military');
+  const critList = day24.filter(i => CRITICAL.includes(sectorOf(i)));
+  const certList = adv24.filter(a => ['CERT-In', 'BGD e-GOV CIRT', 'NCSC'].includes(issuerOf(a)));
+  const bd24 = bdList.length, bdAdv24 = bdAdvList.length, confHour = confList.length;
+  const govHit = govList.length, critHit = critList.length, certHit = certList.length;
   const TRIG = [
-    { n: 'Bangladesh item in last 24h', sev: 'high', on: bd24 + bdAdv24 > 0, d: (bd24 + bdAdv24) + ' item(s)' },
-    { n: 'Confirmed by 2+ sources: 3 or more in last hour', sev: 'high', on: confHour >= 3, d: confHour + ' item(s) in last hour' },
-    { n: 'Government or military target: 5 or more in last 24h', sev: 'high', on: govHit >= 5, d: govHit + ' item(s) in last 24h' },
-    { n: 'Today above 1.5× the 6-day average (min 5)', sev: 'medium', on: todayInc.length >= 5 && todayInc.length > 1.5 * avgPrev, d: todayInc.length + ' today vs avg ' + avgPrev.toFixed(1) },
-    { n: 'Finance, health, energy, telecom or transport: 10 or more in last 24h', sev: 'medium', on: critHit >= 10, d: critHit + ' item(s) in last 24h' },
-    { n: 'CERT-In, NCSC or BGD e-GOV advisory, last 24h', sev: 'medium', on: certHit > 0, d: certHit + ' advisory' },
+    { n: 'Bangladesh item in last 24h', sev: 'high', on: bd24 + bdAdv24 > 0, d: (bd24 + bdAdv24) + ' item(s)', items: bdList.concat(bdAdvList) },
+    { n: 'Confirmed by 2+ sources: 3 or more in last hour', sev: 'high', on: confHour >= 3, d: confHour + ' item(s) in last hour', items: confList },
+    { n: 'Government or military target: 5 or more in last 24h', sev: 'high', on: govHit >= 5, d: govHit + ' item(s) in last 24h', items: govList },
+    { n: 'Today above 1.5× the 6-day average (min 5)', sev: 'medium', on: todayInc.length >= 5 && todayInc.length > 1.5 * avgPrev, d: todayInc.length + ' today vs avg ' + avgPrev.toFixed(1), items: todayInc },
+    { n: 'Finance, health, energy, telecom or transport: 10 or more in last 24h', sev: 'medium', on: critHit >= 10, d: critHit + ' item(s) in last 24h', items: critList },
+    { n: 'CERT-In, NCSC or BGD e-GOV advisory, last 24h', sev: 'medium', on: certHit > 0, d: certHit + ' advisory', items: certList },
     { n: 'Data older than 15 minutes', sev: 'low', on: ageMin !== null && ageMin > 15, d: ageMin === null ? 'no data' : ageMin + ' min old' }
   ];
   const fired = TRIG.filter(t => t.on);
@@ -366,10 +386,21 @@ function load() { return Promise.all([
   document.getElementById('trigSum').innerHTML = fired.length
     ? '<b style="color:' + lvlColor + '">' + lvl + '</b> — ' + fired.length + ' trigger(s) fired'
     : '<b style="color:var(--green)">LOW</b> — no trigger fired now';
-  document.getElementById('triggers').innerHTML = TRIG.map(t =>
-    '<div class="trig"><span class="st" style="color:' + (t.on ? SEV_COLOR[t.sev] : 'var(--muted)') + '">' + (t.on ? '●' : '○') + '</span><div>' + esc(t.n) +
-    '<small>' + (t.on ? esc(t.d) + ' · ' + t.sev : 'not fired') + '</small></div></div>'
-  ).join('');
+  const openTrig = new Set([...document.querySelectorAll('#triggers details[open]')].map(d => d.dataset.k));
+  const fmtDay = iso => iso ? new Date(iso).toLocaleDateString('en-GB', { timeZone: TZ, day: '2-digit', month: 'short' }) : '';
+  const trigItem = x => {
+    const title = esc(x.title || 'Untitled');
+    const link = /^https?:\/\//i.test(x.source || '') ? '<a href="' + esc(x.source) + '" target="_blank" rel="noopener">' + title + '</a>' : title;
+    return '<li>' + link + '<span class="when">News: ' + esc(x.date || '—') + ' · Found: ' + esc(fmtDay(x.found_iso) + ' ' + hhmm(x.found_iso)) + '</span></li>';
+  };
+  document.getElementById('triggers').innerHTML = TRIG.map((t, k) => {
+    const head = '<span class="st" style="color:' + (t.on ? SEV_COLOR[t.sev] : 'var(--muted)') + '">' + (t.on ? '●' : '○') + '</span><div>' + esc(t.n) +
+      '<small>' + (t.on ? esc(t.d) + ' · ' + t.sev : 'not fired') + '</small></div>';
+    const items = (t.items || []).slice().sort((a, b) => effIso(b).localeCompare(effIso(a)));
+    if (!items.length) return '<div class="trig">' + head + '</div>';
+    return '<details class="trig-d" data-k="' + k + '"' + (openTrig.has(String(k)) ? ' open' : '') + '><summary class="trig">' + head + '<span class="more">Show ' + Math.min(items.length, 5) + ' ▾</span></summary><ol class="tlist">' +
+      items.slice(0, 5).map(trigItem).join('') + '</ol></details>';
+  }).join('');
 
   // Active groups (7 days)
   const gc = {};
