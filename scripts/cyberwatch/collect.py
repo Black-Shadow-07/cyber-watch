@@ -14,9 +14,11 @@ from .classify import WARN_RE, advisory_issuer, classify_headline
 from .extract import extract_fields
 from .article import fetch_article
 from .reading import article_fields, full_fields
-from .merge import add_link, collapse, different_places, distinct_tokens, link_id, same_story, set_sources
+from .merge import (add_link, card_ids, card_links, collapse, different_places, distinct_tokens, link_id,
+                    publisher_key, same_story, set_sources)
 from .dates import publish_date
-from .store import KEEP_SEEN_DAYS, archive_old, known_ids, load_seen, load_store, save_store, window_days
+from .store import (KEEP_SEEN_DAYS, archive_files, archive_old, known_ids, load_json, load_seen, load_store, save_store,
+                    window_days, write_archive_index, write_json)
 
 
 # Full articles read per run. A new card that is not read keeps its headline-based fields.
@@ -47,6 +49,21 @@ def fill_bangladesh(cards):
             c["country"] = "Bangladesh"
 
 
+def tidy_archive_sources():
+    """Archived months saved before outlets were counted: one link per outlet and the count fixed, once."""
+    changed = False
+    for path in archive_files():
+        month = load_json(path, {"incidents": []})
+        old = [c for c in month.get("incidents", []) if c.get("publishers") is None]
+        for c in old:
+            set_sources(c, card_links(c), card_ids(c))
+        if old:
+            write_json(path, month)
+            changed = True
+    if changed:
+        write_archive_index()
+
+
 def use_publisher_link(rec, url, publisher):
     """Show the publisher's own link instead of the Google News one.
 
@@ -54,7 +71,7 @@ def use_publisher_link(rec, url, publisher):
     already in the seen list, so that link cannot bring the same report back as a new card either.
     """
     rec["source"] = url
-    set_sources(rec, [url], {link_id(url)}, {url: publisher} if publisher else None)
+    set_sources(rec, [url], {link_id(url)}, {url: publisher} if publisher else None, publishers=set())
 
 
 def main():
@@ -176,6 +193,7 @@ def main():
             "sources": [item["link"]] if item["link"] else [],
             "source_names": {item["link"]: item["publisher"]} if item["link"] and item.get("publisher") else {},
             "link_ids": [link_id(item["link"])] if item["link"] else [],
+            "publishers": [publisher_key(item["link"], item.get("publisher", ""))] if item["link"] else [],
             "source_count": 1,
             "status": "Reported",
             "lang": item.get("lang", "en"),
@@ -217,6 +235,10 @@ def main():
     # Merge again with the new cards in, so a new report of a known story joins its card in this run.
     store["incidents"] = collapse(fresh + store["incidents"])
     fill_bangladesh(store["incidents"])
+    for c in store["incidents"]:  # one link per outlet; count outlets, not links (cards saved before this rule)
+        if c.get("publishers") is None:
+            set_sources(c, card_links(c), card_ids(c))
+    tidy_archive_sources()
     for c in store["incidents"]:  # cards saved before titles were tidied
         c["title"] = tidy_title(c.get("title", "")) or c.get("title", "")
     fresh = [c for c in store["incidents"] if (c.get("source"), c.get("title")) in fresh_keys]

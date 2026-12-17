@@ -69,14 +69,65 @@ def card_ids(card):
 MANUAL_STATUS = {"Claimed", "Verified"}
 
 
-def set_sources(card, links, ids, names=None):
-    """Up to 3 shown links, every counted link id, the count, the status, and the publisher of each shown link."""
-    card["sources"] = links[:3]
+_PUB_NOISE = re.compile(r"^(the|www)\s*|\.(com|net|org|co|io|in|uk|bd|au|ca)\b|[\W_]+")  # \W keeps letters of any script
+
+
+def is_google_link(link):
+    return "news.google.com" in (link or "")
+
+
+def publisher_key(link, name=""):
+    """One key per news outlet: its name ("BleepingComputer"), else its web address. A Google News link with
+    no publisher name cannot be matched to an outlet, so it counts on its own."""
+    if name and name.strip():
+        key = _PUB_NOISE.sub("", name.strip().lower())
+        if key:
+            return key
+    m = re.match(r"https?://(?:www\.)?([^/:?#]+)", link or "")
+    if m and not is_google_link(link):
+        return _PUB_NOISE.sub("", m.group(1).lower())
+    return "link:" + link_id(link or "")
+
+
+def card_publishers(card, links=None, names=None):
+    """The outlets counted for this card. Cards saved before outlets were counted get them worked out once:
+    one per outlet among their links, plus one for each counted link that is no longer shown (its outlet is unknown)."""
+    if card.get("publishers") is not None:
+        return set(card["publishers"])
     known = dict(card.get("source_names") or {})
     known.update(names or {})
+    links = [l for l in (links if links is not None else card_links(card)) if l]
+    pubs = {publisher_key(l, known.get(l, "")) for l in links}
+    shown_ids = {link_id(l) for l in links}
+    pubs |= {"id:" + i for i in (card.get("link_ids") or []) if i not in shown_ids}
+    return pubs
+
+
+def one_link_per_outlet(links, names):
+    """Keep one link per news outlet, in order; the outlet's own link wins over a Google News link."""
+    chosen = {}
+    for l in links:
+        if not l:
+            continue
+        k = publisher_key(l, names.get(l, ""))
+        if k not in chosen or (is_google_link(chosen[k]) and not is_google_link(l)):
+            chosen[k] = l
+    return list(chosen.values())
+
+
+def set_sources(card, links, ids, names=None, publishers=None):
+    """Up to 3 shown links (one per outlet), every counted link id, the outlets counted, the count, the status,
+    and the publisher of each shown link. The count is the number of different outlets, not of links."""
+    known = dict(card.get("source_names") or {})
+    known.update(names or {})
+    pubs = set(publishers) if publishers is not None else card_publishers(card, links, known)
+    pubs |= {publisher_key(l, known.get(l, "")) for l in links if l}
+    links = one_link_per_outlet(links, known)
+    card["sources"] = links[:3]
     card["source_names"] = {l: known[l] for l in card["sources"] if known.get(l)}
     card["link_ids"] = sorted(ids)
-    card["source_count"] = max(1, len(ids))
+    card["publishers"] = sorted(pubs)
+    card["source_count"] = max(1, len(pubs))
     if card.get("status") not in MANUAL_STATUS:
         card["status"] = f"Confirmed by {card['source_count']} sources" if card["source_count"] >= 2 else "Reported"
 
@@ -84,7 +135,9 @@ def set_sources(card, links, ids, names=None):
 def add_link(card, link, name=""):
     """Attach one more source report to an existing card (one incident, up to 3 links shown).
 
-    Returns True when the report was new for this card. A link already counted changes nothing.
+    Returns True when the report came from an outlet not yet counted for this card. A link already counted
+    changes nothing. A second link from an outlet already counted is remembered (so it is not added again)
+    but not shown or counted twice; if it is the outlet's own link, it replaces that outlet's Google News link.
     """
     if not link:
         return False
@@ -93,12 +146,14 @@ def add_link(card, link, name=""):
     if lid in ids:
         return False
     ids.add(lid)
+    pubs = card_publishers(card)
+    is_new_outlet = publisher_key(link, name) not in pubs
     links = card_links(card) + [link]
     # The publisher's own link goes first, ahead of a Google News link, so the card opens on the original report.
-    if "news.google.com" not in link and links[0] and "news.google.com" in links[0]:
+    if not is_google_link(link) and links[0] and is_google_link(links[0]):
         links = [link] + [l for l in links if l != link]
-    set_sources(card, links, ids, {link: name} if name else None)
-    return True
+    set_sources(card, links, ids, {link: name} if name else None, pubs)
+    return is_new_outlet
 
 
 # Fields a merged card takes from the other card when its own value is empty.
@@ -113,7 +168,8 @@ def merge_card(keep, other):
     for l in card_links(other):
         if l and l not in links:
             links.append(l)
-    set_sources(keep, links, card_ids(keep) | card_ids(other), other.get("source_names"))
+    pubs = card_publishers(keep) | card_publishers(other)
+    set_sources(keep, links, card_ids(keep) | card_ids(other), other.get("source_names"), pubs)
 
 
 # Large vendors, agencies and security researchers appear in many unrelated headlines at once,
