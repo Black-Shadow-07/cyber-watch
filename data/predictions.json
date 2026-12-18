@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-18T17:24:04+06:00",
+  "generated_at": "2026-12-18T18:01:01+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6399
+    "reports": 6404
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6399,
-      "events": 6399,
+      "reports": 6404,
+      "events": 6404,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         409,
         468,
         432,
-        2238
+        2243
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1384,
+              "last_3_months": 1387,
               "previous_3_months": 481,
               "change_pct": 188,
               "direction": "rising",
@@ -62,9 +62,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 383,
+              "last_3_months": 384,
               "previous_3_months": 72,
-              "change_pct": 432,
+              "change_pct": 433,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 583,
+              "last_3_months": 584,
               "previous_3_months": 223,
-              "change_pct": 161,
+              "change_pct": 162,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 345,
+              "last_3_months": 347,
               "previous_3_months": 58,
-              "change_pct": 495,
+              "change_pct": 498,
               "direction": "rising",
               "precaution": ""
             },
@@ -224,9 +224,9 @@
             },
             {
               "name": "Email addresses",
-              "last_3_months": 65,
+              "last_3_months": 67,
               "previous_3_months": 11,
-              "change_pct": 491,
+              "change_pct": 509,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6399 events over 12 months, but collection is uneven (fewest 397, most 2238 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6404 events over 12 months, but collection is uneven (fewest 397, most 2243 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6399 events over 12 months, but collection is uneven (fewest 397, most 2238 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6404 events over 12 months, but collection is uneven (fewest 397, most 2243 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3138,
+        "last_3_months": 3143,
         "previous_3_months": 1251,
         "change_pct": 151
       }
