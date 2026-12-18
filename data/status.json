@@ -1,8 +1,7 @@
 {
-  "last_run": "18 Dec 2026, 09:12 (Dhaka)",
-  "last_new_count": 18,
+  "last_run": "18 Dec 2026, 09:56 (Dhaka)",
+  "last_new_count": 12,
   "runs": [
-    "2026-12-08T09:13:35.632007+00:00",
     "2026-12-08T12:55:50.043268+00:00",
     "2026-12-08T14:06:12.199650+00:00",
     "2026-12-08T15:49:21.515177+00:00",
@@ -201,7 +200,8 @@
     "2026-12-18T00:54:36.991921+00:00",
     "2026-12-18T01:43:24.921219+00:00",
     "2026-12-18T02:26:01.521770+00:00",
-    "2026-12-18T03:12:43.598764+00:00"
+    "2026-12-18T03:12:43.598764+00:00",
+    "2026-12-18T03:56:55.434406+00:00"
   ],
   "feed_stats": {
     "www.bleepingcomputer.com": {
@@ -260,18 +260,18 @@
       "error": ""
     },
     "GN government cyberattack": {
-      "items": 50,
-      "new": 9,
+      "items": 53,
+      "new": 5,
       "error": ""
     },
     "GN ministry hacked": {
       "items": 2,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "GN military cyberattack": {
-      "items": 0,
-      "new": 0,
+      "items": 1,
+      "new": 1,
       "error": ""
     },
     "GN defence ministry hackers": {
@@ -280,13 +280,13 @@
       "error": ""
     },
     "GN government website hacked": {
-      "items": 1,
-      "new": 0,
+      "items": 2,
+      "new": 1,
       "error": ""
     },
     "GN hackers target government": {
-      "items": 14,
-      "new": 1,
+      "items": 15,
+      "new": 2,
       "error": ""
     },
     "GN army hacked": {
@@ -297,7 +297,7 @@
     "GN navy cyberattack": {
       "items": 0,
       "new": 0,
-      "error": ""
+      "error": "HTTP Error 429: Too Many Requests"
     },
     "GN air force hackers": {
       "items": 0,
@@ -317,40 +317,40 @@
     "GN Pakistan government hackers": {
       "items": 0,
       "new": 0,
-      "error": ""
+      "error": "HTTP Error 429: Too Many Requests"
     },
     "GN Ukraine government cyberattack": {
-      "items": 7,
-      "new": 2,
+      "items": 6,
+      "new": 0,
       "error": ""
     },
     "GN Ukraine military hackers": {
-      "items": 2,
+      "items": 1,
       "new": 0,
       "error": ""
     },
     "GN cyberattack": {
       "items": 100,
-      "new": 18,
+      "new": 16,
       "error": ""
     },
     "GN data breach": {
       "items": 79,
-      "new": 26,
+      "new": 15,
       "error": ""
     },
     "GN ransomware attack": {
-      "items": 4,
-      "new": 0,
+      "items": 5,
+      "new": 2,
       "error": ""
     },
     "GN hackers breach": {
-      "items": 7,
+      "items": 8,
       "new": 1,
       "error": ""
     },
     "GN Bangladesh cyberattack": {
-      "items": 1,
+      "items": 0,
       "new": 0,
       "error": ""
     },
@@ -360,12 +360,12 @@
       "error": ""
     },
     "GN Bangladesh data breach": {
-      "items": 10,
+      "items": 9,
       "new": 0,
       "error": ""
     },
     "GN Dhaka cyberattack": {
-      "items": 1,
+      "items": 0,
       "new": 0,
       "error": ""
     },
@@ -405,12 +405,12 @@
       "error": ""
     },
     "GN Bangladesh phishing": {
-      "items": 1,
+      "items": 0,
       "new": 0,
       "error": ""
     },
     "GN gov.bd hacked": {
-      "items": 7,
+      "items": 8,
       "new": 0,
       "error": ""
     },
@@ -467,25 +467,25 @@
     "GN Myanmar website hacked": {
       "items": 0,
       "new": 0,
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    "ADV FBI warns cyber": {
-      "items": 2,
-      "new": 0,
       "error": ""
     },
-    "ADV CISA warns": {
+    "ADV FBI warns cyber": {
       "items": 3,
       "new": 0,
       "error": ""
     },
+    "ADV CISA warns": {
+      "items": 4,
+      "new": 1,
+      "error": ""
+    },
     "ADV CISA advisory": {
-      "items": 5,
+      "items": 4,
       "new": 0,
       "error": ""
     },
     "ADV NCSC warns cyber": {
-      "items": 1,
+      "items": 0,
       "new": 0,
       "error": ""
     },
@@ -505,7 +505,7 @@
       "error": ""
     },
     "ADV cyber security alert government": {
-      "items": 37,
+      "items": 34,
       "new": 5,
       "error": ""
     }
