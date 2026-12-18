@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:29:05Z",
+ "updated": "2026-12-18T22:27:51Z",
  "countries": {
   "BD": {
    "portals": [
@@ -11,6 +11,11 @@
       {
        "title": "হামলার এক বছর সবাই বলছিল ‘ফোর্স আসছে’, এদিকে পুড়ছিল প্রথম আলো",
        "url": "https://www.prothomalo.com/bangladesh/oydbnxihbi",
+       "bd_mention": false
+      },
+      {
+       "title": "হামলার এক বছর প্রথম আলোয় হামলাকারীদের বেশির ভাগ শনাক্ত হয়নি",
+       "url": "https://www.prothomalo.com/bangladesh/bw2um4kfmr",
        "bd_mention": false
       },
       {
@@ -26,11 +31,6 @@
       {
        "title": "১৫ বছরের প্রেমের পর বিয়ে, ১০ মাসেই সব শেষ, ডায়েরিতে কষ্টের কথা লিখে যান অনোমা",
        "url": "https://www.prothomalo.com/bangladesh/yjzlg7wlhn",
-       "bd_mention": false
-      },
-      {
-       "title": "বেনাপোল সীমান্তে হেলিকপ্টার অবতরণ ঠেকাতে মাঠে বাঁশ পুঁতেছে বিজিবি",
-       "url": "https://www.prothomalo.com/bangladesh/district/rer6hippv8",
        "bd_mention": false
       }
      ]
@@ -193,8 +193,8 @@
        "bd_mention": false
       },
       {
-       "title": "Seabird recordings reveal a new way to detect untracked ships at sea",
-       "url": "https://timesofindia.indiatimes.com/science/discovery/seabirds-may-hold-the-clue-to-vessel-activity-that-goes-unnoticed-at-sea-recordings-from-three-species-reveal-a-new-way-to-monitor-ships-beyond-tracking-screens/articleshow/136840631.cms",
+       "title": "Sara Gonzales drops new investigation on H-1B scam, names Indian politician Kandi Srinivasa Reddy as mastermind",
+       "url": "https://timesofindia.indiatimes.com/world/us/sara-gonzales-drops-new-investigation-on-h-1b-scam-names-indian-politician-kandi-srinivasa-reddy-as-mastermind/articleshow/136862128.cms",
        "bd_mention": false
       }
      ]
@@ -380,6 +380,11 @@
        "bd_mention": false
       },
       {
+       "title": "Houthis claim fresh Saudi energy strikes as fighting spreads along Red Sea coast",
+       "url": "https://www.geo.tv/latest/695644-houthis-claim-fresh-saudi-energy-strikes-as-fighting-spreads-along-red-sea-coast",
+       "bd_mention": false
+      },
+      {
        "title": "KP Assembly to be restored after governor's rule ends, but not Afridi-led govt: minister",
        "url": "https://www.geo.tv/latest/695594-kp-assembly-to-be-restored-after-six-months-afridi-govt-not-to-return-minister",
        "bd_mention": false
@@ -392,11 +397,6 @@
       {
        "title": "Pakistan can't indefinitely bear consequences of Afghan Taliban regime's counter-terrorism failure: FO",
        "url": "https://www.geo.tv/latest/695598-pakistan-cant-indefinitely-bear-consequences-of-afghan-talibans-counter-terrorism-failure-fo",
-       "bd_mention": false
-      },
-      {
-       "title": "PCB chief dismisses 'fuss' over PSL's high-profile signings as IPL faces backlash",
-       "url": "https://www.geo.tv/latest/695581-pcb-chief-dismisses-fuss-over-psls-high-profile-signings-as-ipl-faces-backlash",
        "bd_mention": false
       }
      ]
@@ -480,23 +480,23 @@
        "bd_mention": false
       },
       {
-       "title": "Xi signs order to issue regulations on military healthcare",
-       "url": "https://english.news.cn/20261218/42c34299f9ce4b5280b46e5b0a8c6bd6/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Xi signs order to promulgate regulations on Chinese-foreign joint military training",
-       "url": "https://english.news.cn/20261218/40ce744dfe7f4a1bb3289bcc14fdabf1/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "China's fiscal revenue maintains steady growth in first 11 months",
-       "url": "https://english.news.cn/20261218/1b2a39721c1a4699ae5e3fca9cbd3c1f/c.html",
+       "title": "Xinhua Headlines: World's largest FTP further fueling China's opening-up drive",
+       "url": "https://english.news.cn/20261218/e3fce4696fd64d0fa503174e152f2005/c.html",
        "bd_mention": false
       },
       {
        "title": "China unveils standards roadmap for humanoid robot industry",
        "url": "https://english.news.cn/20261218/9171299853c441a3861531c68aea441a/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "China urges vigilance against Japan's remilitarization attempt",
+       "url": "https://english.news.cn/20261218/443356b9cdc44952b0feb5ea292ebfd4/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "China's sci-tech advances deliver tangible benefits to global partners",
+       "url": "https://english.news.cn/20261218/e014c881ded5468ba64bc58c812dbf06/c.html",
        "bd_mention": false
       }
      ]
@@ -529,8 +529,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "As it happened: Hundreds mourn as ‘modest cook’ Jacky Liang is laid to rest",
-       "url": "https://www.scmp.com/news/us/article/3378669/father-and-brother-family-prepares-bid-farewell-jacky-liang-jiecai?module=top_story&pgtype=homepage",
+       "title": "Jacky Liang is laid to rest as family and officials mourn his death",
+       "url": "https://www.scmp.com/news/china/diplomacy/article/3378681/jacky-liang-laid-rest-family-and-officials-mourn-his-death?module=top_story&pgtype=homepage",
+       "bd_mention": false
+      },
+      {
+       "title": "Co-founder of new Asean-linked Hong Kong trade centre embroiled in US fraud case",
+       "url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3378676/co-founder-new-asean-linked-hong-kong-trade-centre-previously-embroiled-us-fraud-case?module=top_story&pgtype=homepage",
        "bd_mention": false
       },
       {
@@ -539,18 +544,13 @@
        "bd_mention": false
       },
       {
+       "title": "Luigi Mangione sentenced to over 35 years for killing US health insurance CEO",
+       "url": "https://www.scmp.com/news/world/united-states-canada/article/3378682/luigi-mangione-sentenced-more-35-years-killing-us-health-insurance-ceo?module=top_story&pgtype=homepage",
+       "bd_mention": false
+      },
+      {
        "title": "Work begins on mother ship for underwater ‘space station’ in South China Sea",
        "url": "https://www.scmp.com/news/china/science/article/3378650/work-begins-mother-ship-underwater-space-station-south-china-sea?module=top_story&pgtype=homepage",
-       "bd_mention": false
-      },
-      {
-       "title": "An eye for an exam? Smart glasses banned from DSE, with violators disqualified",
-       "url": "https://www.scmp.com/news/hong-kong/society/article/3378661/eye-exam-smart-glasses-banned-dse-violators-disqualified?module=top_story&pgtype=homepage",
-       "bd_mention": false
-      },
-      {
-       "title": "China sent the world’s biggest umbrella antenna into space to warn of landslides",
-       "url": "https://www.scmp.com/news/china/science/article/3378571/china-sent-worlds-biggest-multifold-umbrella-antenna-space-warn-landslides?module=top_story&pgtype=homepage",
        "bd_mention": false
       }
      ]
@@ -793,7 +793,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Air Quality in Kathmandu: 138",
+       "title": "Air Quality in Kathmandu: 139",
        "url": "https://kathmandupost.com/airquality",
        "bd_mention": false
       },
@@ -1105,7 +1105,7 @@
        "bd_mention": false
       },
       {
-       "title": "• Live Updates Jane Rosenberg/Reuters",
+       "title": "• Live Updates Christine Cornell",
        "url": "https://edition.cnn.com/2026/12/18/us/live-news/luigi-mangione-federal-sentencing",
        "bd_mention": false
       },
@@ -1127,13 +1127,18 @@
      "status": "ok",
      "items": [
       {
-       "title": "BREAKING: Luigi Mangione sentenced to more than 35 years in killing of UnitedHealthcare CEO",
+       "title": "Luigi Mangione sentencing",
        "url": "https://www.nbcnews.com/news/us-news/luigi-mangione-sentenced-killing-unitedhealthcare-ceo-rcna614576",
        "bd_mention": false
       },
       {
-       "title": "Thompson’s wife denounces Luigi Mangione at sentencing",
+       "title": "Thompson’s wife denounces Mangione at sentencing",
        "url": "https://www.nbcnews.com/news/us-news/unitedhealthcare-ceos-widow-denounces-luigi-mangione-sentencing-rcna615381",
+       "bd_mention": false
+      },
+      {
+       "title": "NBC News’ Laura Jarrett on why the outcome is a win for Mangione",
+       "url": "https://www.nbcnews.com/video/luigi-mangione-sentenced-to-35-years-in-killing-of-unitedhealthcare-ceo-brian-thompson-275545669585",
        "bd_mention": false
       },
       {
@@ -1144,11 +1149,6 @@
       {
        "title": "‘We are Jacky’: Mourners pay tribute to immigrant chef beaten in NYC subway attack",
        "url": "https://www.nbcnews.com/news/us-news/funeral-held-liang-jacky-jie-cai-chinese-immigrant-fatally-beaten-new-rcna615181",
-       "bd_mention": false
-      },
-      {
-       "title": "15-year-old suspect charged in the attack is released",
-       "url": "https://www.nbcnews.com/news/us-news/15-year-old-suspect-jacky-liangs-fatal-beating-released-rcna615170",
        "bd_mention": false
       }
      ]
@@ -1191,7 +1191,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Luigi Mangione Tells Brian Thompson Family, ‘I Always Will Be’ in Pain",
+       "title": "LatestLuigi Mangione Avoids Life Sentence in UnitedHealthcare CEO Killing",
        "url": "https://www.newsweek.com/luigi-mangione-set-for-sentencing-in-killing-of-uhc-ceo-brian-thompson-12800162",
        "bd_mention": false
       },
@@ -1211,8 +1211,8 @@
        "bd_mention": false
       },
       {
-       "title": "Chuck Schumer Responds to Heir Apparent Brian Schatz Corruption Allegations",
-       "url": "https://www.newsweek.com/chuck-schumer-responds-heir-apparent-brian-schatz-corruption-allegations-12840972",
+       "title": "How AmericaFest Changed Following Charlie Kirk’s Death",
+       "url": "https://www.newsweek.com/turning-point-americafest-charlie-kirk-donald-trump-12841636",
        "bd_mention": false
       }
      ]
@@ -1232,23 +1232,23 @@
        "bd_mention": false
       },
       {
-       "title": "Mangione tells court his actions were 'weak' after victim's family urge judge to give life sentenceMangione admitted killing the UnitedHealthcare CEO in 2024. Brian Thompson's widow says he was \"the centre of our family\".",
+       "title": "Mangione sentenced to more than 35 years in prison for killing health insurance boss in New YorkMangione admitted killing the UnitedHealthcare CEO in a shooting in New York in 2024. Brian Thompson's widow says he was \"the centre of our family\".",
        "url": "https://www.bbc.com/news/live/crq5v18xj1qpt",
        "bd_mention": false
       },
       {
-       "title": "'A narcissistic spoiled kid' - Brian Thompson's tearful family address Mangione in courtThe family of the CEO, who was killed in New York in 2024, delivered emotional victim impact statements during a hearing on Friday.1 hr agoUS & Canada",
+       "title": "'A narcissistic spoiled kid' - Brian Thompson's tearful family address Mangione in courtThe family of the CEO, who was killed in New York in 2024, delivered emotional victim impact statements during a hearing on Friday.47 mins agoUS & Canada",
        "url": "https://www.bbc.com/news/articles/cqd010ej0977o",
        "bd_mention": false
       },
       {
-       "title": "US fans enjoy 'Dunesday' as blockbuster films released on same dayThe box office showdown pits Avengers: Doomsday against Dune: Part Three, in a clash reminiscent of 2023's 'Barbenheimer'.7 hrs agoCulture",
+       "title": "US fans enjoy 'Dunesday' as blockbuster films released on same dayThe box office showdown pits Avengers: Doomsday against Dune: Part Three, in a clash reminiscent of 2023's 'Barbenheimer'.8 hrs agoCulture",
        "url": "https://www.bbc.com/news/videos/cqzjrjyk3ze9o",
        "bd_mention": false
       },
       {
-       "title": "Justin Timberlake tells documentary he was abused as a toddlerA TV series about the pop star and actor says the abuse took place at a Baptist day care centre.9 hrs agoCulture",
-       "url": "https://www.bbc.com/news/articles/cw05334vvlv8o",
+       "title": "Chile firefighters and forestry workers get long jail terms for starting deadly blazesSeven defendants are each jailed to between 20 and 38 years for starting fires that killed 138 people in 2024.1 hr agoLatin America",
+       "url": "https://www.bbc.com/news/articles/cw7v2vep53yvo",
        "bd_mention": false
       }
      ]
@@ -1264,23 +1264,23 @@
        "bd_mention": false
       },
       {
-       "title": "A courtroom sketch of Luigi Mangione, on the right",
-       "url": "https://www.theguardian.com/us-news/live/2026/dec/18/luigi-mangione-sentencing-updates",
-       "bd_mention": false
-      },
-      {
-       "title": "USLuigi Mangione appears in Manhattan federal court for sentencing",
-       "url": "https://www.theguardian.com/us-news/2026/dec/18/luigi-mangione-sentencing",
-       "bd_mention": false
-      },
-      {
        "title": "GazaPalestinian woman with terminal cancer held by Israel for two months for carrying headphones",
        "url": "https://www.theguardian.com/world/2026/dec/18/palestinian-woman-with-terminal-cancer-held-by-israel-for-two-months-for-carrying-headphones",
        "bd_mention": false
       },
       {
-       "title": "Trump administrationEleven former officials sue Trump administration for revoking security clearances",
-       "url": "https://www.theguardian.com/us-news/2026/dec/18/trump-administration-security-clearances-lawsuit",
+       "title": "Epstein files bill‘Embarrassingly dumb’: Republicans rebuke Trump veto of Epstein files bill",
+       "url": "https://www.theguardian.com/us-news/2026/dec/18/republican-response-trump-epstein-files-transparency-act-ii",
+       "bd_mention": false
+      },
+      {
+       "title": "US immigrationJudge rules Trump broke US law by sending migrants to Guantánamo Bay",
+       "url": "https://www.theguardian.com/us-news/2026/dec/18/guantanamo-bay-migrants-judge-trump",
+       "bd_mention": false
+      },
+      {
+       "title": "UK politicsUK senate to replace unelected House of Lords would have 400 members, says PM as he vows to consult King Charles",
+       "url": "https://www.theguardian.com/politics/2026/dec/18/burnham-proposes-400-member-uk-senate-consult-king-charles-lords",
        "bd_mention": false
       }
      ]
@@ -1291,28 +1291,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Luigi Mangione blasts idea he is a ‘hero’ for shooting healthcare CEO as he addresses judge before sentencing",
+       "title": "Luigi Mangione says he's not a hero for killing healthcare CEO as judge delivers prison sentence",
        "url": "https://www.independent.co.uk/news/world/americas/crime/luigi-mangione-sentencing-updates-b3105243.html",
        "bd_mention": false
       },
       {
-       "title": "Timeline: From Ivy League student to facing life in prison for killing a CEO",
-       "url": "https://www.independent.co.uk/news/world/americas/crime/luigi-mangione-brian-thompson-sentencing-b3105038.html",
+       "title": "Trump claims Republicans called to apologize for overriding his Epstein files veto",
+       "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-epstein-files-veto-republicans-b3105553.html",
        "bd_mention": false
       },
       {
-       "title": "‘Bags of money’ unaccounted for from Kristi Noem’s $900M DHS self-deport contract: whistleblower",
-       "url": "https://www.independent.co.uk/news/world/americas/us-politics/kristi-noem-whistleblower-self-deport-contract-b3105501.html",
+       "title": "A missing plane and escape to Russia: Hacker’s attempt to avoid US grand jury takes spy-like turn",
+       "url": "https://www.independent.co.uk/news/world/americas/crime/andrew-mahn-missing-new-hampshire-pilot-russia-b3105523.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Majority of US adults support government-run healthcare for the first time, poll finds",
+       "url": "https://www.independent.co.uk/news/health/us-government-healthcare-gallup-poll-b3105439.html",
        "bd_mention": false
       },
       {
        "title": "Nearly half of restaurants saw customer increases in 2026 as Americans love to dine out",
        "url": "https://www.independent.co.uk/us/money/restaurant-industry-traffic-inflation-b3105458.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Democrats lay out ambitious agenda for first 100 hours of the new Congress",
-       "url": "https://www.independent.co.uk/news/world/americas/us-politics/congress-first-100-hours-trump-medicaid-iran-war-tariffs-b3105516.html",
        "bd_mention": false
       }
      ]
@@ -1355,8 +1355,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "BREAKING NEWSLuigi Mangione breaks down in tears as he speaks for the first time about CEO killing: 'I am not a hero... I am weak'",
-       "url": "https://www.dailymail.co.uk/news/article-16377169/luigi-mangione-trial-sentencing-brian-thompson-shooting.html",
+       "title": "BREAKING NEWSLuigi Mangione escapes life sentence: CEO killer learns his fate as judge say his crime was 'deep moral evil'… but not terrorism",
+       "url": "https://www.dailymail.co.uk/news/article-16380563/luigi-mangione-sentence-killing-unitedhealthcare-ceo-brian-thompson.html",
        "bd_mention": false
       },
       {
@@ -1365,8 +1365,8 @@
        "bd_mention": false
       },
       {
-       "title": "America's banks under attack as cyber threats spark 'DEFCON 1' alarms",
-       "url": "https://www.dailymail.co.uk/sciencetech/article-16379971/americas-banks-cyberattack-china-russia.html",
+       "title": "Healthcare CEO Brian Thompson's devastated family react as judge gives Luigi Mangione 35 year sentence and says: 'Two lives were destroyed'",
+       "url": "https://www.dailymail.co.uk/news/article-16377169/luigi-mangione-trial-sentencing-brian-thompson-shooting.html",
        "bd_mention": false
       },
       {
@@ -1375,8 +1375,8 @@
        "bd_mention": false
       },
       {
-       "title": "Miami's billionaire boom reaches new heights as new 100-story skyscraper officially becomes Florida's tallest building",
-       "url": "https://www.dailymail.co.uk/real-estate/article-16376499/Miamis-billionaire-boom-reaches-new-heights-new-100-story-skyscraper-officially-Floridas-tallest-building.html",
+       "title": "America's banks under attack as cyber threats spark 'DEFCON 1' alarms",
+       "url": "https://www.dailymail.co.uk/sciencetech/article-16379971/americas-banks-cyberattack-china-russia.html",
        "bd_mention": false
       }
      ]
@@ -1492,23 +1492,23 @@
        "bd_mention": false
       },
       {
-       "title": "Выпуск газеты №235В архив",
-       "url": "https://www.kommersant.ru/daily/166556",
+       "title": "Выпуск газеты №236В архив",
+       "url": "https://www.kommersant.ru/daily/166557",
        "bd_mention": false
       },
       {
-       "title": "Еврокомиссия рекомендовала перепроверить выданные россиянам визы",
-       "url": "https://www.kommersant.ru/doc/9203115",
+       "title": "Убийцу главы UnitedHealthcare приговорили к более 35 годам тюрьмы",
+       "url": "https://www.kommersant.ru/doc/9203430",
        "bd_mention": false
       },
       {
-       "title": "В Сахалинской области объявляли угрозу цунами",
-       "url": "https://www.kommersant.ru/doc/9203113",
+       "title": "17-летний Лев Лазарев выиграл чемпионат России по фигурному катанию",
+       "url": "https://www.kommersant.ru/doc/9203119",
        "bd_mention": false
       },
       {
-       "title": "Кремль предостерег ЕС от попыток ограничить морскую торговлю России",
-       "url": "https://www.kommersant.ru/doc/9203107",
+       "title": "Умерла канадская актриса Женевьев Бюжо",
+       "url": "https://www.kommersant.ru/doc/9203118",
        "bd_mention": false
       }
      ]
@@ -1651,18 +1651,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "Lebanon:Security Council sets deadline for UNIFIL's permanent withdrawalUN Security Council approves resolution permanently ending UNIFIL's mandate on December 31, with its withdrawal from southern Lebanon to be completed in 2027.Elad Benari, Canada20:06",
+       "title": "Lebanon:Security Council sets deadline for UNIFIL's permanent withdrawalUN Security Council approves resolution permanently ending UNIFIL's mandate on December 31, with its withdrawal from southern Lebanon to be completed in 2027.Elad Benari, CanadaYesterday",
        "url": "https://www.israelnationalnews.com/news/439000",
-       "bd_mention": false
-      },
-      {
-       "title": "El Al cancellations strand hundreds in US over ShabbatTwo El Al flights due to land in Israel before Shabbat were canceled after aircraft malfunctions left the airline without replacement planes in Boston and Newark.Israel National News14:26",
-       "url": "https://www.israelnationalnews.com/news/438995",
-       "bd_mention": false
-      },
-      {
-       "title": "New review could lead to ban on far-right AfDGermany's upper house approves a commission to examine whether the far-right AfD can be banned, following the party's rise to power in Saxony-Anhalt.Elad Benari, Canada22:30",
-       "url": "https://www.israelnationalnews.com/news/439004",
        "bd_mention": false
       },
       {
@@ -1671,7 +1661,17 @@
        "bd_mention": false
       },
       {
-       "title": "Bennett slams new government: What a lie, what a deceptionBennett sharply criticizes the emerging military service exemption framework and agreements with haredi parties, calling them \"national suicide and a devastating blow to those who serve.\"Israel National News20:54",
+       "title": "New review could lead to ban on far-right AfDGermany's upper house approves a commission to examine whether the far-right AfD can be banned, following the party's rise to power in Saxony-Anhalt.Elad Benari, CanadaYesterday",
+       "url": "https://www.israelnationalnews.com/news/439004",
+       "bd_mention": false
+      },
+      {
+       "title": "El Al cancellations strand hundreds in US over ShabbatTwo El Al flights due to land in Israel before Shabbat were canceled after aircraft malfunctions left the airline without replacement planes in Boston and Newark.Israel National NewsYesterday",
+       "url": "https://www.israelnationalnews.com/news/438995",
+       "bd_mention": false
+      },
+      {
+       "title": "Bennett slams new government: What a lie, what a deceptionBennett sharply criticizes the emerging military service exemption framework and agreements with haredi parties, calling them \"national suicide and a devastating blow to those who serve.\"Israel National NewsYesterday",
        "url": "https://www.israelnationalnews.com/news/439001",
        "bd_mention": false
       }
@@ -1683,7 +1683,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "UN Security Council adopts French-drafted resolution on the gradual withdrawal of UNIFIL peacekeepers from Lebanon",
+       "title": "Palestinians report 2 teens killed in Gaza strike, IDF says it targeted suspects who crossed the Yellow Line",
        "url": "https://www.i24news.tv/en/news/international/asia-pacific/artc-bondi-hanukkah-massacre-inquiry-finds-no-intelligence-failure-faults-gun-licensing-process-live-blog",
        "bd_mention": false
       },
@@ -1815,13 +1815,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "رییس اداره ارشاد زیرکوه و ۳ تن دیگر در تیراندازی در محل برگزاری نماز جمعه کشته شدند",
-       "url": "https://www.iranintl.com/202612183393",
-       "bd_mention": false
-      },
-      {
-       "title": "آمریکا شبکه‌ای از شرکت‌ها و افراد را در شش کشور به اتهام دور زدن تحریم‌های نفتی ایران تحریم کرد",
-       "url": "https://www.iranintl.com/fa/liveblog/iran-conflict-december18",
+       "title": "ترامپ: به بودجه‌ای برای «تمام کردن کار با ایران» نیاز داریم",
+       "url": "https://www.iranintl.com/fa/liveblog/iran-conflict-december19",
        "bd_mention": false
       },
       {
@@ -1837,6 +1832,11 @@
       {
        "title": "دادگاه آمریکا یک شهروند ایرانی‌تبار محکوم به نقض تحریم‌ها را از حبس بیشتر معاف کرد",
        "url": "https://www.iranintl.com/202612174898",
+       "bd_mention": false
+      },
+      {
+       "title": "محسن هاشمی پس از حدود ۱۰ سال، بار دیگر روایت رسمی مرگ پدرش را زیر سوال برد",
+       "url": "https://www.iranintl.com/202612182388",
        "bd_mention": false
       }
      ]
@@ -1867,6 +1867,11 @@
        "bd_mention": false
       },
       {
+       "title": "France provides Ukraine with over 100,000 doses of flu vaccine for military personnel",
+       "url": "https://www.ukrinform.net/rubric-society/4196549-france-provides-ukraine-with-over-100000-doses-of-flu-vaccine-for-military-personnel.html",
+       "bd_mention": false
+      },
+      {
        "title": "Russian strike on Zhytomyr residential buildings injures four, including child",
        "url": "https://www.ukrinform.net/rubric-ato/4196882-russian-strike-on-zhytomyr-residential-buildings-injures-four-including-child.html",
        "bd_mention": false
@@ -1874,11 +1879,6 @@
       {
        "title": "Russian attack on Dnipro damages college building, leaves one person injured",
        "url": "https://www.ukrinform.net/rubric-ato/4196878-russian-attack-on-dnipro-damages-college-building-leaves-one-person-injured.html",
-       "bd_mention": false
-      },
-      {
-       "title": "President’s Office denies Zaluzhnyi has submitted resignation as Ukraine’s Ambassador to UK",
-       "url": "https://www.ukrinform.net/rubric-polytics/4196873-presidents-office-denies-zaluzhnyi-has-submitted-resignation-as-ukraines-ambassador-to-uk.html",
        "bd_mention": false
       }
      ]
@@ -1921,8 +1921,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "Ukraine Plans State Grain Fleet as 3 Vessels Hit Near Romania’s Sulina Port",
-       "url": "https://www.kyivpost.com/post/93413",
+       "title": "Russia Hits College in Dnipro, Teenager Among 2 Wounded",
+       "url": "https://www.kyivpost.com/post/93415",
        "bd_mention": false
       },
       {
@@ -2100,8 +2100,8 @@
        "bd_mention": false
       },
       {
-       "title": "Serbia factory blast death toll rises to 16",
-       "url": "https://www.aa.com.tr/en/europe/serbia-factory-blast-death-toll-rises-to-16-/4164071",
+       "title": "Trump says US to discuss future of troop presence in South Korea",
+       "url": "https://www.aa.com.tr/en/americas/trump-says-us-to-discuss-future-of-troop-presence-in-south-korea/4164307",
        "bd_mention": false
       },
       {
@@ -2185,28 +2185,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "R4 foreign ministers pledge stronger coordination to bolster regional security",
+       "title": "R4 and E4 foreign ministers call for urgent regional de-escalation, stronger maritime security",
+       "url": "https://saudigazette.com.sa/article/667074/saudi-arabia/r4-and-e4-foreign-ministers-call-for-urgent-regional-de-escalation-stronger-maritime-security",
+       "bd_mention": false
+      },
+      {
+       "title": "SAUDI ARABIA Houthis attack second power station in Jazan 1 h ago",
+       "url": "https://saudigazette.com.sa/article/667073/saudi-arabia/houthis-attack-second-power-station-in-jazan",
+       "bd_mention": false
+      },
+      {
+       "title": "SAUDI ARABIA R4 foreign ministers pledge stronger coordination to bolster regional security 7 h ago",
        "url": "https://saudigazette.com.sa/article/667067/saudi-arabia/r4-foreign-ministers-pledge-stronger-coordination-to-bolster-regional-security",
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Khalid bin Salman, Miliband underscore Saudi-British strategic ties 9 h ago",
-       "url": "https://saudigazette.com.sa/article/667063/saudi-arabia/khalid-bin-salman-miliband-underscore-saudi-british-strategic-ties",
+       "title": "SAUDI ARABIA Saudi, British defense ministers discuss enhancing military cooperation 10 h ago",
+       "url": "https://saudigazette.com.sa/article/667062/saudi-arabia/saudi-british-defense-ministers-discuss-enhancing-military-cooperation",
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Germany affirms full solidarity with Saudi Arabia in confronting Houthi attacks 10 h ago",
-       "url": "https://saudigazette.com.sa/article/667061/saudi-arabia/germany-affirms-full-solidarity-with-saudi-arabia-in-confronting-houthi-attacks",
-       "bd_mention": false
-      },
-      {
-       "title": "World Ukraine strikes landmark bridge connecting Russia to Crimea 7 h ago",
-       "url": "https://saudigazette.com.sa/article/667064/world/ukraine-strikes-landmark-bridge-connecting-russia-to-crimea",
-       "bd_mention": false
-      },
-      {
-       "title": "Houthis attack second power station in Jazan 12 m ago",
-       "url": "https://saudigazette.com.sa/article/667073/saudi-arabia/houthis-attack-second-power-station-in-jazan",
+       "title": "Uzbekistan signs Participation Contract for Expo 2030 Riyadh 5 h ago",
+       "url": "https://saudigazette.com.sa/article/667071/saudi-arabia/uzbekistan-signs-participation-contract-for-expo-2030-riyadh",
        "bd_mention": false
       }
      ]
@@ -2249,28 +2249,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "الزيدي أول رئيس وزراء عراقي في «جرف الصخر» منذ 2014",
-       "url": "https://www.okaz.com.sa/live/2281317",
+       "title": "8 دول من برلين: إدانة هجمات الحوثي ورفض تعطيل الممرات البحرية",
+       "url": "https://www.okaz.com.sa/local/saudi-arabia/2281370",
        "bd_mention": false
       },
       {
-       "title": "بمشاركة السعودية.. 8 دول تبحث تأمين الملاحة واحتواء التصعيد في الشرق الأوسط",
-       "url": "https://www.okaz.com.sa/live/2281306",
+       "title": "مجلس الأمن يطوي صفحة «اليونيفيل».. وأمن لبنان مسؤولية حكومته وحدها",
+       "url": "https://www.okaz.com.sa/politics/na/2281367",
        "bd_mention": false
       },
       {
-       "title": "جمرك الحديثة يحبط تهريب أكثر من 142 ألف حبة مخدرة ويضبط مستقبليها",
-       "url": "https://www.okaz.com.sa/local/na/2281309",
+       "title": "مصدر مسؤول بوزارة الطاقة: استهداف محطة بجازان يؤثر على عدد محدود من المشتركين",
+       "url": "https://www.okaz.com.sa/local/saudi-arabia/2281390",
        "bd_mention": false
       },
       {
-       "title": "هيفاء القحطاني: الرموز الثقافية شركاء في صناعة المستقبل",
-       "url": "https://www.okaz.com.sa/culture/culture/2281397",
+       "title": "سلسلة اللاهزيمة مستمرة.. لاتسيو يقهر فروزينوني بسداسية",
+       "url": "https://www.okaz.com.sa/sport/international/2281401",
        "bd_mention": false
       },
       {
-       "title": "«من خزامى نجد إلى بادية الشام».. أمسية تحتفي بالشعر السعودي والسوري",
-       "url": "https://www.okaz.com.sa/culture/culture/2281396",
+       "title": "داخل أحشاء بطتين.. بائعة دواجن تعثر على كنز من الذهب في فيتنام",
+       "url": "https://www.okaz.com.sa/variety/na/2281400",
        "bd_mention": false
       }
      ]
