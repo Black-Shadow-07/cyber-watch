@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-20T03:15:04+06:00",
+  "generated_at": "2026-12-20T03:44:45+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6775
+    "reports": 6776
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6775,
-      "events": 6775,
+      "reports": 6776,
+      "events": 6776,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         406,
         468,
         432,
-        2617
+        2618
       ],
       "status": "ok",
       "trends": [
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6775 events over 12 months, but collection is uneven (fewest 397, most 2617 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6776 events over 12 months, but collection is uneven (fewest 397, most 2618 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6775 events over 12 months, but collection is uneven (fewest 397, most 2617 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6776 events over 12 months, but collection is uneven (fewest 397, most 2618 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3517,
+        "last_3_months": 3518,
         "previous_3_months": 1248,
         "change_pct": 182
       }
