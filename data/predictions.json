@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-19T05:42:02+06:00",
+  "generated_at": "2026-12-19T06:11:34+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6603
+    "reports": 6608
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6603,
-      "events": 6603,
+      "reports": 6608,
+      "events": 6608,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         409,
         468,
         432,
-        2442
+        2447
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1490,
+              "last_3_months": 1493,
               "previous_3_months": 481,
               "change_pct": 210,
               "direction": "rising",
@@ -70,9 +70,9 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 278,
+              "last_3_months": 280,
               "previous_3_months": 188,
-              "change_pct": 48,
+              "change_pct": 49,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 617,
+              "last_3_months": 619,
               "previous_3_months": 223,
-              "change_pct": 177,
+              "change_pct": 178,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 411,
+              "last_3_months": 413,
               "previous_3_months": 58,
-              "change_pct": 609,
+              "change_pct": 612,
               "direction": "rising",
               "precaution": ""
             },
@@ -200,9 +200,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 100,
+              "last_3_months": 101,
               "previous_3_months": 26,
-              "change_pct": 285,
+              "change_pct": 288,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6603 events over 12 months, but collection is uneven (fewest 397, most 2442 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6608 events over 12 months, but collection is uneven (fewest 397, most 2447 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6603 events over 12 months, but collection is uneven (fewest 397, most 2442 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6608 events over 12 months, but collection is uneven (fewest 397, most 2447 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3342,
+        "last_3_months": 3347,
         "previous_3_months": 1251,
-        "change_pct": 167
+        "change_pct": 168
       }
     },
     "bangladesh": {
