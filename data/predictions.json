@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-19T21:14:35+06:00",
+  "generated_at": "2026-12-19T21:44:44+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6724
+    "reports": 6729
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6724,
-      "events": 6724,
+      "reports": 6729,
+      "events": 6729,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         406,
         468,
         432,
-        2566
+        2571
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1549,
+              "last_3_months": 1550,
               "previous_3_months": 480,
               "change_pct": 223,
               "direction": "rising",
@@ -62,9 +62,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 460,
+              "last_3_months": 461,
               "previous_3_months": 72,
-              "change_pct": 539,
+              "change_pct": 540,
               "direction": "rising",
               "precaution": ""
             },
@@ -78,17 +78,17 @@
             },
             {
               "name": "Malware",
-              "last_3_months": 72,
+              "last_3_months": 73,
               "previous_3_months": 24,
-              "change_pct": 200,
+              "change_pct": 204,
               "direction": "rising",
               "precaution": "Install updates and avoid unknown attachments and links."
             },
             {
               "name": "Intrusion / account takeover",
-              "last_3_months": 42,
+              "last_3_months": 43,
               "previous_3_months": 1,
-              "change_pct": 4100,
+              "change_pct": 4200,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 446,
+              "last_3_months": 447,
               "previous_3_months": 58,
-              "change_pct": 669,
+              "change_pct": 671,
               "direction": "rising",
               "precaution": ""
             },
@@ -200,9 +200,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 108,
+              "last_3_months": 109,
               "previous_3_months": 26,
-              "change_pct": 315,
+              "change_pct": 319,
               "direction": "rising",
               "precaution": ""
             },
@@ -216,9 +216,9 @@
             },
             {
               "name": "Email addresses",
-              "last_3_months": 87,
+              "last_3_months": 88,
               "previous_3_months": 11,
-              "change_pct": 691,
+              "change_pct": 700,
               "direction": "rising",
               "precaution": ""
             },
@@ -240,20 +240,20 @@
             },
             {
               "name": "Source code & system data",
-              "last_3_months": 37,
+              "last_3_months": 38,
               "previous_3_months": 11,
-              "change_pct": 236,
+              "change_pct": 245,
               "direction": "rising",
               "precaution": ""
             }
           ]
         }
       ],
-      "note": "Confidence: Medium (6724 events over 12 months, but collection is uneven (fewest 397, most 2566 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6729 events over 12 months, but collection is uneven (fewest 397, most 2571 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6724 events over 12 months, but collection is uneven (fewest 397, most 2566 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6729 events over 12 months, but collection is uneven (fewest 397, most 2571 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3466,
+        "last_3_months": 3471,
         "previous_3_months": 1248,
         "change_pct": 178
       }
