@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-20T00:10:14+06:00",
+  "generated_at": "2026-12-20T00:46:21+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6748
+    "reports": 6750
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6748,
-      "events": 6748,
+      "reports": 6750,
+      "events": 6750,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         406,
         468,
         432,
-        2590
+        2592
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1563,
+              "last_3_months": 1564,
               "previous_3_months": 480,
               "change_pct": 226,
               "direction": "rising",
@@ -70,7 +70,7 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 285,
+              "last_3_months": 286,
               "previous_3_months": 188,
               "change_pct": 52,
               "direction": "rising",
@@ -131,9 +131,9 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 210,
+              "last_3_months": 211,
               "previous_3_months": 9,
-              "change_pct": 2233,
+              "change_pct": 2244,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 456,
+              "last_3_months": 457,
               "previous_3_months": 58,
-              "change_pct": 686,
+              "change_pct": 688,
               "direction": "rising",
               "precaution": ""
             },
@@ -216,9 +216,9 @@
             },
             {
               "name": "Email addresses",
-              "last_3_months": 91,
+              "last_3_months": 92,
               "previous_3_months": 11,
-              "change_pct": 727,
+              "change_pct": 736,
               "direction": "rising",
               "precaution": ""
             },
@@ -232,9 +232,9 @@
             },
             {
               "name": "Phone numbers",
-              "last_3_months": 44,
+              "last_3_months": 45,
               "previous_3_months": 1,
-              "change_pct": 4300,
+              "change_pct": 4400,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6748 events over 12 months, but collection is uneven (fewest 397, most 2590 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6750 events over 12 months, but collection is uneven (fewest 397, most 2592 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6748 events over 12 months, but collection is uneven (fewest 397, most 2590 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6750 events over 12 months, but collection is uneven (fewest 397, most 2592 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3490,
+        "last_3_months": 3492,
         "previous_3_months": 1248,
         "change_pct": 180
       }
@@ -423,8 +423,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 62,
-      "events": 62,
+      "reports": 63,
+      "events": 63,
       "months": [
         "2026-01",
         "2026-02",
@@ -451,7 +451,7 @@
         2,
         4,
         2,
-        27
+        28
       ],
       "status": "ok",
       "trends": [
@@ -468,7 +468,7 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 5,
+              "last_3_months": 6,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
@@ -647,13 +647,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (62 events over 12 months, but collection is uneven (fewest 2, most 27 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (63 events over 12 months, but collection is uneven (fewest 2, most 28 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "62 events over 12 months, but collection is uneven (fewest 2, most 27 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "63 events over 12 months, but collection is uneven (fewest 2, most 28 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 33,
+        "last_3_months": 34,
         "previous_3_months": 13,
-        "change_pct": 154
+        "change_pct": 162
       }
     },
     "myanmar": {
