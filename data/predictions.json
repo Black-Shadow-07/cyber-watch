@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-19T19:45:23+06:00",
+  "generated_at": "2026-12-19T20:14:20+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6713
+    "reports": 6715
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6713,
-      "events": 6713,
+      "reports": 6715,
+      "events": 6715,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         406,
         468,
         432,
-        2555
+        2557
       ],
       "status": "ok",
       "trends": [
@@ -46,15 +46,15 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1542,
+              "last_3_months": 1544,
               "previous_3_months": 480,
-              "change_pct": 221,
+              "change_pct": 222,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 491,
+              "last_3_months": 492,
               "previous_3_months": 128,
               "change_pct": 284,
               "direction": "rising",
@@ -62,9 +62,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 458,
+              "last_3_months": 459,
               "previous_3_months": 72,
-              "change_pct": 536,
+              "change_pct": 538,
               "direction": "rising",
               "precaution": ""
             },
@@ -86,9 +86,9 @@
             },
             {
               "name": "Intrusion / account takeover",
-              "last_3_months": 41,
+              "last_3_months": 42,
               "previous_3_months": 1,
-              "change_pct": 4000,
+              "change_pct": 4100,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,17 +184,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 443,
+              "last_3_months": 444,
               "previous_3_months": 58,
-              "change_pct": 664,
+              "change_pct": 666,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 269,
+              "last_3_months": 270,
               "previous_3_months": 29,
-              "change_pct": 828,
+              "change_pct": 831,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6713 events over 12 months, but collection is uneven (fewest 397, most 2555 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6715 events over 12 months, but collection is uneven (fewest 397, most 2557 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6713 events over 12 months, but collection is uneven (fewest 397, most 2555 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6715 events over 12 months, but collection is uneven (fewest 397, most 2557 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3455,
+        "last_3_months": 3457,
         "previous_3_months": 1248,
         "change_pct": 177
       }
@@ -460,9 +460,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 18,
+              "last_3_months": 19,
               "previous_3_months": 6,
-              "change_pct": 200,
+              "change_pct": 217,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -475,15 +475,15 @@
               "precaution": "Keep offline backups and apply system updates on time."
             },
             {
-              "name": "AI-assisted attack",
-              "last_3_months": 4,
+              "name": "Service disruption",
+              "last_3_months": 5,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
               "precaution": ""
             },
             {
-              "name": "Service disruption",
+              "name": "AI-assisted attack",
               "last_3_months": 4,
               "previous_3_months": 0,
               "change_pct": null,
@@ -590,17 +590,17 @@
           "rows": [
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 6,
+              "last_3_months": 7,
               "previous_3_months": 1,
-              "change_pct": 500,
+              "change_pct": 600,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Personal information",
-              "last_3_months": 6,
+              "last_3_months": 7,
               "previous_3_months": 1,
-              "change_pct": 500,
+              "change_pct": 600,
               "direction": "rising",
               "precaution": ""
             },
