@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-19T20:45:40+06:00",
+  "generated_at": "2026-12-19T21:14:35+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6721
+    "reports": 6724
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6721,
-      "events": 6721,
+      "reports": 6724,
+      "events": 6724,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         406,
         468,
         432,
-        2563
+        2566
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1548,
+              "last_3_months": 1549,
               "previous_3_months": 480,
-              "change_pct": 222,
+              "change_pct": 223,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -155,17 +155,17 @@
             },
             {
               "name": "Education",
-              "last_3_months": 98,
+              "last_3_months": 99,
               "previous_3_months": 31,
-              "change_pct": 216,
+              "change_pct": 219,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Transport & logistics",
-              "last_3_months": 53,
+              "last_3_months": 54,
               "previous_3_months": 26,
-              "change_pct": 104,
+              "change_pct": 108,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 445,
+              "last_3_months": 446,
               "previous_3_months": 58,
-              "change_pct": 667,
+              "change_pct": 669,
               "direction": "rising",
               "precaution": ""
             },
@@ -200,9 +200,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 107,
+              "last_3_months": 108,
               "previous_3_months": 26,
-              "change_pct": 312,
+              "change_pct": 315,
               "direction": "rising",
               "precaution": ""
             },
@@ -216,9 +216,9 @@
             },
             {
               "name": "Email addresses",
-              "last_3_months": 86,
+              "last_3_months": 87,
               "previous_3_months": 11,
-              "change_pct": 682,
+              "change_pct": 691,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6721 events over 12 months, but collection is uneven (fewest 397, most 2563 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6724 events over 12 months, but collection is uneven (fewest 397, most 2566 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6721 events over 12 months, but collection is uneven (fewest 397, most 2563 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6724 events over 12 months, but collection is uneven (fewest 397, most 2566 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3463,
+        "last_3_months": 3466,
         "previous_3_months": 1248,
-        "change_pct": 177
+        "change_pct": 178
       }
     },
     "bangladesh": {
@@ -423,8 +423,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 61,
-      "events": 61,
+      "reports": 62,
+      "events": 62,
       "months": [
         "2026-01",
         "2026-02",
@@ -451,7 +451,7 @@
         2,
         4,
         2,
-        26
+        27
       ],
       "status": "ok",
       "trends": [
@@ -460,9 +460,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 19,
+              "last_3_months": 20,
               "previous_3_months": 6,
-              "change_pct": 217,
+              "change_pct": 233,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -544,6 +544,14 @@
               "precaution": ""
             },
             {
+              "name": "Education",
+              "last_3_months": 1,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
               "name": "Healthcare",
               "last_3_months": 1,
               "previous_3_months": 1,
@@ -589,6 +597,14 @@
           "group": "Data type",
           "rows": [
             {
+              "name": "Personal information",
+              "last_3_months": 8,
+              "previous_3_months": 1,
+              "change_pct": 700,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
               "name": "Payment / card / financial data",
               "last_3_months": 7,
               "previous_3_months": 1,
@@ -597,10 +613,10 @@
               "precaution": ""
             },
             {
-              "name": "Personal information",
-              "last_3_months": 7,
+              "name": "Documents & internal files",
+              "last_3_months": 3,
               "previous_3_months": 1,
-              "change_pct": 600,
+              "change_pct": 200,
               "direction": "rising",
               "precaution": ""
             },
@@ -613,10 +629,10 @@
               "precaution": ""
             },
             {
-              "name": "Documents & internal files",
-              "last_3_months": 2,
-              "previous_3_months": 1,
-              "change_pct": 100,
+              "name": "Email addresses",
+              "last_3_months": 1,
+              "previous_3_months": 0,
+              "change_pct": null,
               "direction": "rising",
               "precaution": ""
             },
@@ -631,13 +647,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (61 events over 12 months, but collection is uneven (fewest 2, most 26 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (62 events over 12 months, but collection is uneven (fewest 2, most 27 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "61 events over 12 months, but collection is uneven (fewest 2, most 26 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "62 events over 12 months, but collection is uneven (fewest 2, most 27 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 32,
+        "last_3_months": 33,
         "previous_3_months": 13,
-        "change_pct": 146
+        "change_pct": 154
       }
     },
     "myanmar": {
