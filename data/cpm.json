@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T04:33:54Z",
+ "updated": "2026-12-19T05:29:52Z",
  "countries": {
   "BD": {
    "portals": [
@@ -8,6 +8,11 @@
      "url": "https://www.prothomalo.com/",
      "status": "ok",
      "items": [
+      {
+       "title": "প্রথম আলোয় হামলার ১ বছর আগুনকে পরাস্ত করে এগিয়ে যাওয়া",
+       "url": "https://www.prothomalo.com/bangladesh/777bs84g7b",
+       "bd_mention": false
+      },
       {
        "title": "প্রথম আলোয় হামলার ১ বছর সেদিন পত্রিকা প্রেসে যায়নি",
        "url": "https://www.prothomalo.com/bangladesh/bjblhh8slq",
@@ -19,18 +24,13 @@
        "bd_mention": false
       },
       {
-       "title": "হামলার এক বছর প্রথম আলোয় হামলাকারীদের বেশির ভাগ শনাক্ত হয়নি",
-       "url": "https://www.prothomalo.com/bangladesh/bw2um4kfmr",
-       "bd_mention": false
-      },
-      {
        "title": "হামলার এক বছর সবাই বলছিল ‘ফোর্স আসছে’, এদিকে পুড়ছিল প্রথম আলো",
        "url": "https://www.prothomalo.com/bangladesh/oydbnxihbi",
        "bd_mention": false
       },
       {
-       "title": "প্রথম আলোয় হামলার ১ বছর হামলা ঠেকাতে আমাদের সমন্বয় ও নেতৃত্বের ঘাটতি ছিল: আসিফ নজরুল",
-       "url": "https://www.prothomalo.com/bangladesh/cl52v0g151",
+       "title": "হামলার এক বছর প্রথম আলোয় হামলাকারীদের বেশির ভাগ শনাক্ত হয়নি",
+       "url": "https://www.prothomalo.com/bangladesh/bw2um4kfmr",
        "bd_mention": false
       }
      ]
@@ -56,13 +56,13 @@
        "bd_mention": false
       },
       {
-       "title": "Head joins Williamson in rare Test feat",
-       "url": "https://www.thedailystar.net/sports/cricket/news/head-joins-williamson-rare-test-feat-4364471",
-       "bd_mention": false
+       "title": "Four arrested in Dhaka, Chattogram over alleged spy links",
+       "url": "https://www.thedailystar.net/news/crime-justice/news/four-arrested-dhaka-chattogram-over-alleged-spy-links-4364491",
+       "bd_mention": true
       },
       {
-       "title": "Interview / ‘Cannot always attribute injuries to workload’",
-       "url": "https://www.thedailystar.net/sports/cricket/news/cannot-always-attribute-injuries-workload-4364286",
+       "title": "Head joins Williamson in rare Test feat",
+       "url": "https://www.thedailystar.net/sports/cricket/news/head-joins-williamson-rare-test-feat-4364471",
        "bd_mention": false
       }
      ]
@@ -73,8 +73,18 @@
      "status": "ok",
      "items": [
       {
+       "title": "4 held over ‘foreign spy links’ Three Dhaka Detective Branch and a Chattogram Metropolitan Police teams make the arrests during overnight raids",
+       "url": "https://bdnews24.com/bangladesh/936jc0o73p",
+       "bd_mention": true
+      },
+      {
        "title": "Hopes fade for India coal mine blast survivors Rescue teams face lethal gases in the final push to reach the missing miners, authorities say",
        "url": "https://bdnews24.com/neighbours/i8bihztq4d",
+       "bd_mention": false
+      },
+      {
+       "title": "Anthropic tightens Claude AI research safeguards Under the new policy, Claude will refuse requests related to pretraining, the first stage of building large language models",
+       "url": "https://bdnews24.com/business/vrrjbpcze3",
        "bd_mention": false
       },
       {
@@ -83,19 +93,9 @@
        "bd_mention": false
       },
       {
-       "title": "Dhaka ‘sent Delhi proposals’ on PM visit, Ganges treaty India envoy Dinesh Trivedi is in New Delhi to discuss Dhaka’s proposals with Narendra Modi and other officials, ANI says",
+       "title": "Dhaka ‘sent Delhi proposals’ on PM visit, Ganges treaty",
        "url": "https://bdnews24.com/bangladesh/jquj7vq6va",
        "bd_mention": true
-      },
-      {
-       "title": "Rapid secretary reshuffles 'disrupt administration'",
-       "url": "https://bdnews24.com/bangladesh/gsi7ragp9l",
-       "bd_mention": false
-      },
-      {
-       "title": "Govt sets new pay scale for judges",
-       "url": "https://bdnews24.com/bangladesh/um13bzt1k1",
-       "bd_mention": false
       }
      ]
     },
@@ -110,6 +110,11 @@
        "bd_mention": false
       },
       {
+       "title": "PM seeks faster progress on Dhaka's two waste-to-energy projects",
+       "url": "https://www.tbsnews.net/bangladesh/pm-seeks-faster-progress-dhakas-two-waste-energy-projects-1486101",
+       "bd_mention": true
+      },
+      {
        "title": "Indigenous workers help overcome labour shortage at Mirsarai industrial zone",
        "url": "https://www.tbsnews.net/economy/indigenous-workers-help-overcome-labour-shortage-mirsarai-industrial-zone-1636921",
        "bd_mention": false
@@ -120,13 +125,8 @@
        "bd_mention": true
       },
       {
-       "title": "Cenbank dissolves Padma Bank board, appoints administrator",
-       "url": "https://www.tbsnews.net/economy/banking/cenbank-dissolves-padma-bank-board-appoints-administrator-1636846",
-       "bd_mention": false
-      },
-      {
-       "title": "PM Tarique likely to visit India early next year: ANI",
-       "url": "https://www.tbsnews.net/bangladesh/pm-tarique-likely-visit-india-early-next-year-ani-1636571",
+       "title": "Saturday Analysis | Inflation eases, but rising health costs deepen household burden",
+       "url": "https://www.tbsnews.net/economy/inflation-eases-rising-health-costs-deepen-household-burden-1636976",
        "bd_mention": false
       }
      ]
@@ -275,7 +275,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "A dove’s agenda does no good. India has paid a heavy price for peace route with Pakistan",
+       "title": "Here’s a dove’s agenda. Military muscle will ensure peace with Pakistan, not cricket or culture",
        "url": "https://theprint.in/national-interest/a-doves-agenda-does-no-good-india-has-paid-a-heavy-price-for-peace-route-with-pakistan/3130849/",
        "bd_mention": false
       },
@@ -375,6 +375,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "Pakistan commits to IMF against fuel, cross-subsidies",
+       "url": "https://www.geo.tv/latest/695662-pakistan-commits-to-imf-against-fuel-cross-subsidies",
+       "bd_mention": false
+      },
+      {
        "title": "Pakistan, Turkiye, Egypt, Saudi Arabia stress ‘sustained dialogue' for peace, stability",
        "url": "https://www.geo.tv/latest/695610-pakistan-turkiye-egypt-saudi-arabia-stress-sustained-dialogue-for-peace-stability",
        "bd_mention": false
@@ -393,11 +398,6 @@
        "title": "KP Assembly to be restored after governor's rule ends, but not Afridi-led govt: minister",
        "url": "https://www.geo.tv/latest/695594-kp-assembly-to-be-restored-after-six-months-afridi-govt-not-to-return-minister",
        "bd_mention": false
-      },
-      {
-       "title": "Govt keeps petrol, diesel prices unchanged",
-       "url": "https://www.geo.tv/latest/673967-petroleum-rates-in-pakistan-today",
-       "bd_mention": false
       }
      ]
     },
@@ -407,28 +407,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "R4, E4 blocs stress need to safeguard freedom of navigation to protect supply chains, energy security in Berlin meeting",
-       "url": "https://tribune.com.pk/story/2646229/r4-foreign-ministers-call-for-regional-dialogue-amid-middle-east-tensions",
+       "title": "Hormuz shipping comes under at least 200 attacks since Iran war",
+       "url": "https://tribune.com.pk/story/2646344/hormuz-shipping-comes-under-at-least-200-attacks-since-iran-war",
        "bd_mention": false
       },
       {
-       "title": "Tariq Fazal says debate on new provinces will not enter Parliament at this stage",
-       "url": "https://tribune.com.pk/story/2646222/new-provinces-debate-asad-umar-calls-for-constitutional-amendments-to-empower-local-govts",
+       "title": "PM panel to review cane price",
+       "url": "https://tribune.com.pk/story/2646272/pm-panel-to-review-cane-price",
        "bd_mention": false
       },
       {
-       "title": "Clean-air gains prove short-lived as pollution rebounds in Lahore",
-       "url": "https://tribune.com.pk/story/2646241/clean-air-gains-prove-short-lived-as-pollution-rebounds-in-lahore",
+       "title": "Businessmen demand PQA plots allocation",
+       "url": "https://tribune.com.pk/story/2646274/businessmen-demand-pqa-plots-allocation",
        "bd_mention": false
       },
       {
-       "title": "Govt keeps petrol price cut of Rs5 per litre until Dec 21",
-       "url": "https://tribune.com.pk/story/2646245/govt-keeps-petrol-diesel-unchanged-till-dec-21",
+       "title": "LPG, flour drive 8.8% annual rise in SPI",
+       "url": "https://tribune.com.pk/story/2646275/lpg-flour-drive-88-annual-rise-in-spi",
        "bd_mention": false
       },
       {
-       "title": "PM Shehbaz accepts Huzaifa Rehman's resignation amid criticism over wealth claims",
-       "url": "https://tribune.com.pk/story/2646192/pm-shehbaz-accepts-huzaifa-rehmans-resignation-amid-criticism-over-wealth-claims",
+       "title": "Pakistan, ADB sign $750m reform loans",
+       "url": "https://tribune.com.pk/story/2646273/pakistan-adb-sign-750m-reform-loans",
        "bd_mention": false
       }
      ]
@@ -529,8 +529,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "Taiwan debates security vigilance after street filming row",
-       "url": "https://www.scmp.com/news/china/politics/article/3378659/taiwan-live-streamer-row-prompts-debate-over-witch-hunt-mentality-and-security?module=top_story&pgtype=homepage",
+       "title": "China to start issuing zero-carbon certificates for nuclear power in 2027",
+       "url": "https://www.scmp.com/economy/china-economy/article/3378664/china-start-issuing-zero-carbon-certificates-nuclear-power-2027?module=top_story&pgtype=homepage",
        "bd_mention": false
       },
       {
@@ -544,8 +544,8 @@
        "bd_mention": false
       },
       {
-       "title": "From missile subs to the Pacific: what Japan’s military overhaul means for China",
-       "url": "https://www.scmp.com/news/china/military/article/3378665/missile-subs-pacific-defence-how-japans-military-overhaul-could-challenge-china?module=top_story&pgtype=homepage",
+       "title": "Taiwan debates security vigilance after street filming row",
+       "url": "https://www.scmp.com/news/china/politics/article/3378659/taiwan-live-streamer-row-prompts-debate-over-witch-hunt-mentality-and-security?module=top_story&pgtype=homepage",
        "bd_mention": false
       },
       {
@@ -658,8 +658,34 @@
     {
      "name": "Myanmar Now",
      "url": "https://myanmar-now.org/",
-     "status": "no_headlines",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "Behind military lines: A secret journey through Myanmar’s northern borderlands",
+       "url": "https://myanmar-now.org/news/behind-military-lines-a-secret-journey-through-myanmars-northern-borderlands/",
+       "bd_mention": false
+      },
+      {
+       "title": "341 journalists imprisoned worldwide in 2026: press rights group",
+       "url": "https://myanmar-now.org/news/341-journalists-imprisoned-worldwide-in-2026-press-rights-group/",
+       "bd_mention": false
+      },
+      {
+       "title": "Myanmar junta has yet to invite KIA, AA to planned February peace conference",
+       "url": "https://myanmar-now.org/news/myanmar-junta-has-yet-to-invite-kia-aa-to-planned-february-peace-conference/",
+       "bd_mention": false
+      },
+      {
+       "title": "EU parliament calls for more Myanmar sanctions after genocide verdict",
+       "url": "https://myanmar-now.org/news/eu-parliament-calls-for-more-myanmar-sanctions-after-genocide-verdict/",
+       "bd_mention": false
+      },
+      {
+       "title": "US sanctions Laos-based internet provider supporting Myanmar scam compounds",
+       "url": "https://myanmar-now.org/news/us-sanctions-laos-based-internet-provider-supporting-myanmar-scam-compounds/",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "DVB",
@@ -767,7 +793,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Air Quality in Kathmandu: 168",
+       "title": "Air Quality in Kathmandu: 163",
        "url": "https://kathmandupost.com/airquality",
        "bd_mention": false
       },
@@ -831,23 +857,23 @@
      "status": "ok",
      "items": [
       {
+       "title": "Green tea compound may help counter inflammation linked to Alzheimer's: study Green tea compound may help counter inflammation linked to Alzheimer's: study",
+       "url": "https://myrepublica.nagariknetwork.com/news/green-tea-compound-may-help-counter-inflammation-linked-to-alzheimers-study-86-21.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Plastic and tobacco products banned in Tilaurakot Plastic and tobacco products banned in Tilaurakot",
+       "url": "https://myrepublica.nagariknetwork.com/news/plastic-and-tobacco-products-banned-in-tilaurakot-72-12.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Obesity linked to most common form of stomach cancer: study Obesity linked to most common form of stomach cancer: study",
+       "url": "https://myrepublica.nagariknetwork.com/news/obesity-linked-to-most-common-form-of-stomach-cancer-study-60-32.html",
+       "bd_mention": false
+      },
+      {
        "title": "Siddhartha Highway to remain closed for seven hours daily Siddhartha Highway to remain closed for seven hours daily",
        "url": "https://myrepublica.nagariknetwork.com/news/siddhartha-highway-to-remain-closed-for-seven-hours-daily-69-96.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Khokana dispute over fast-track project nears resolution as govt proposes new route Khokana dispute over fast-track project nears resolution as govt proposes new route",
-       "url": "https://myrepublica.nagariknetwork.com/news/khokana-dispute-over-fast-track-project-nears-resolution-as-govt-proposes-n-68-15.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Housing crisis pushes more Australians into homelessness: report Housing crisis pushes more Australians into homelessness: report",
-       "url": "https://myrepublica.nagariknetwork.com/news/housing-crisis-pushes-more-australians-into-homelessness-report-58-92.html",
-       "bd_mention": false
-      },
-      {
-       "title": "OPMCM makes weekly progress report public OPMCM makes weekly progress report public",
-       "url": "https://myrepublica.nagariknetwork.com/news/opmcm-makes-weekly-progress-report-public-30-57.html",
        "bd_mention": false
       },
       {
@@ -1206,23 +1232,23 @@
        "bd_mention": false
       },
       {
-       "title": "Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEOBefore the sentence, Brian Thompson's family offered tearful testimony and Mangione gave a detailed apology in the targeted killing.5 hrs agoUS & Canada",
+       "title": "Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEOBefore the sentence, Brian Thompson's family offered tearful testimony and Mangione gave a detailed apology in the targeted killing.6 hrs agoUS & Canada",
        "url": "https://www.bbc.com/news/articles/ck1l00re22gyo",
        "bd_mention": false
       },
       {
-       "title": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencingLuigi Mangione was sentenced to more than 35 years in prison after admitting to killing healthcare boss Brian Thompson in New York in 2024.4 hrs agoUS & Canada",
+       "title": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencingLuigi Mangione was sentenced to more than 35 years in prison after admitting to killing healthcare boss Brian Thompson in New York in 2024.5 hrs agoUS & Canada",
        "url": "https://www.bbc.com/news/videos/c68x0x8pp517o",
        "bd_mention": false
       },
       {
-       "title": "Ukraine strikes Russian bridge to Crimea, Russia saysTrain services were temporarily suspended, Russia's transport ministry said, but the extent of the damage is unclear.7 hrs agoEurope",
+       "title": "Ukraine strikes Russian bridge to Crimea, Russia saysTrain services were temporarily suspended, Russia's transport ministry said, but the extent of the damage is unclear.15 mins agoEurope",
        "url": "https://www.bbc.com/news/articles/cvglrr7804rro",
        "bd_mention": false
       },
       {
-       "title": "Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial\"We are standing here, not because of hatred but because of love,\" his cousin told the crowd, which included immigrants and people who'd never met \"Jacky\".9 hrs agoUS & Canada",
-       "url": "https://www.bbc.com/news/articles/c6greryl1xlvo",
+       "title": "Cambridge chancellor denies misconduct towards students after university investigationThe university says it has investigated Labour peer Lord Chris Smith over \"inappropriate staff-student relationships\", claims he denies.2 hrs agoUK",
+       "url": "https://www.bbc.com/news/articles/c60747znxpkro",
        "bd_mention": false
       }
      ]
@@ -1248,13 +1274,13 @@
        "bd_mention": false
       },
       {
-       "title": "ReportI went undercover at a Chinese-owned warehouse in the UK. This is what I saw",
-       "url": "https://www.theguardian.com/business/2026/dec/18/shifts-pay-uk-chinese-warehouses",
+       "title": "MusicThe 50 best albums of 2026: No 1 – Tinashe: Popstar",
+       "url": "https://www.theguardian.com/music/2026/dec/18/the-50-best-albums-of-2026-no-1-tinashe-popstar",
        "bd_mention": false
       },
       {
-       "title": "MusicThe 50 best albums of 2026: No 1 – Tinashe: Popstar",
-       "url": "https://www.theguardian.com/music/2026/dec/18/the-50-best-albums-of-2026-no-1-tinashe-popstar",
+       "title": "Films of the yearBest movies of 2026 in the US: No 1 – Minotaur",
+       "url": "https://www.theguardian.com/film/2026/dec/18/best-movies-of-2026-in-the-us-no-1-minotaur",
        "bd_mention": false
       }
      ]
@@ -1339,6 +1365,11 @@
        "bd_mention": false
       },
       {
+       "title": "Google risks ridicule with first redesign of its iconic logo in more than a decade",
+       "url": "https://www.dailymail.co.uk/news/article-16381497/Google-risks-ridicule-redesign-iconic-logo-decade.html",
+       "bd_mention": false
+      },
+      {
        "title": "Luigi Mangione escapes life sentence: CEO killer learns his fate as judge say his crime was 'deep moral evil'… but not terrorism",
        "url": "https://www.dailymail.co.uk/news/article-16380563/luigi-mangione-sentence-killing-unitedhealthcare-ceo-brian-thompson.html",
        "bd_mention": false
@@ -1346,11 +1377,6 @@
       {
        "title": "Luigi Mangione's courtroom meltdown: Dramatic unseen moment assassin's mask slipped as he learned his fate… and unhinged final insult to victim's family, as seen from front-row by DAN BATES",
        "url": "https://www.dailymail.co.uk/crime-desk/article-16380083/Luigi-Mangione-sentenced-UnitedHealthcare-Brian-Thompson.html",
-       "bd_mention": false
-      },
-      {
-       "title": "House Ethics Committee refers GOP Rep Cory Mills for criminal probe over $450,000 in unexplained cash deposits",
-       "url": "https://www.dailymail.co.uk/news/article-16381393/House-Ethics-Committee-refers-GOP-Rep-Cory-Mills-criminal-probe-450-000-unexplained-cash-deposits.html",
        "bd_mention": false
       }
      ]
@@ -1370,23 +1396,18 @@
        "bd_mention": false
       },
       {
-       "title": "US military prepares for possible military operation in Cuba — CNN",
-       "url": "https://tass.com/world/2238221",
+       "title": "Military operation in Ukraine",
+       "url": "https://tass.com/military-operation-in-ukraine",
        "bd_mention": false
       },
       {
-       "title": "Guyanese diplomat Catherine Pollard may become acting UN head — source",
-       "url": "https://tass.com/world/2238223",
+       "title": "Russian troops deliver 14 precision strikes on Ukrainian military sites over week",
+       "url": "https://tass.com/politics/2237751",
        "bd_mention": false
       },
       {
-       "title": "UK government rushes to send Zelensky’s replacement to Ukraine — Dmitriev",
-       "url": "https://tass.com/politics/2238213",
-       "bd_mention": false
-      },
-      {
-       "title": "Three vessels attacked by drones in Romania’s territorial waters — interior ministry",
-       "url": "https://tass.com/world/2238207",
+       "title": "Russia's defense industry",
+       "url": "https://tass.com/military-defense",
        "bd_mention": false
       }
      ]
@@ -1397,8 +1418,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "БПЛА атаковали многоквартирные дома в Ростове-на-Дону01:55",
-       "url": "https://ria.ru/20261219/rostov-2139655067.html",
+       "title": "Российские военные поразили украинские энергетические объекты08:03",
+       "url": "https://ria.ru/20261219/podstantsiya-2139673134.html",
+       "bd_mention": false
+      },
+      {
+       "title": "В Ростовской области при атаке БПЛА пострадали три человека07:32",
+       "url": "https://ria.ru/20261219/ataka-2139669549.html",
        "bd_mention": false
       },
       {
@@ -1414,11 +1440,6 @@
       {
        "title": "США перебросят морпехов на базу Гуантанамо для давления на Кубу, утверждает WSJ06:31",
        "url": "https://ria.ru/20261219/ssha-2139666289.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Путин назвал главные задачи на 2027 годВчера, 14:43",
-       "url": "https://ria.ru/20261218/putin-2139489114.html",
        "bd_mention": false
       }
      ]
@@ -1471,18 +1492,18 @@
        "bd_mention": false
       },
       {
-       "title": "Путин 22 декабря примет участие в заседании ВЕЭС в Петербурге",
-       "url": "https://www.kommersant.ru/doc/9203449",
+       "title": "Новак: Россия экспортирует дизель только при условии профицита",
+       "url": "https://www.kommersant.ru/doc/9203463",
        "bd_mention": false
       },
       {
-       "title": "Главные новости к утру 19 декабря",
-       "url": "https://www.kommersant.ru/doc/9203447",
+       "title": "Контракты на ремонт сетей попали в арбитражные и уголовные дела",
+       "url": "https://www.kommersant.ru/doc/9203003",
        "bd_mention": false
       },
       {
-       "title": "В семи префектурах Японии ввели предупреждение о мегаземлетрясении",
-       "url": "https://www.kommersant.ru/doc/9203446",
+       "title": "Четыре партии Германии выдвинули Айгнер на пост президента",
+       "url": "https://www.kommersant.ru/doc/9203458",
        "bd_mention": false
       }
      ]
@@ -1581,8 +1602,8 @@
        "bd_mention": false
       },
       {
-       "title": "Inside the Israeli-backed militias working with Israel to rid Gaza of Hamas",
-       "url": "https://www.jpost.com/middle-east/article-918666",
+       "title": "Defense officials: Israel will reoccupy Gaza if needed to disarm Hamas",
+       "url": "https://www.jpost.com/israel-news/defense-news/article-918681",
        "bd_mention": false
       }
      ]
@@ -1905,8 +1926,8 @@
        "bd_mention": false
       },
       {
-       "title": "Russian Strike Sets Zaporizhzhia Apartment Building Ablaze, Injures Two",
-       "url": "https://www.kyivpost.com/post/93418",
+       "title": "Zaluzhnyi Reportedly Submits Resignation as Ukraine’s Ambassador to UK",
+       "url": "https://www.kyivpost.com/post/93398",
        "bd_mention": false
       },
       {
@@ -1915,8 +1936,8 @@
        "bd_mention": false
       },
       {
-       "title": "Zaluzhnyi Reportedly Submits Resignation as Ukraine’s Ambassador to UK",
-       "url": "https://www.kyivpost.com/post/93398",
+       "title": "ANALYSIS: Drones, Sabotage and Grain – Russia’s Black Sea War at NATO’s Doorstep",
+       "url": "https://www.kyivpost.com/post/93423",
        "bd_mention": false
       }
      ]
@@ -2096,7 +2117,7 @@
        "bd_mention": false
       },
       {
-       "title": "UNSC condemns Israeli strike that killed 4 Nepali peacekeepers in Syria",
+       "title": "UNSC condemns Israeli strike that killed four Nepali peacekeepers in Syria",
        "url": "https://www.trtworld.com/live/69a2a1d4e4ba8e89ecd092dc/",
        "bd_mention": false
       },
@@ -2164,22 +2185,22 @@
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Houthis attack second power station in Jazan 7 h ago",
+       "title": "SAUDI ARABIA Houthis attack second power station in Jazan 8 h ago",
        "url": "https://saudigazette.com.sa/article/667073/saudi-arabia/houthis-attack-second-power-station-in-jazan",
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA R4 foreign ministers pledge stronger coordination to bolster regional security 13 h ago",
+       "title": "SAUDI ARABIA R4 foreign ministers pledge stronger coordination to bolster regional security 14 h ago",
        "url": "https://saudigazette.com.sa/article/667067/saudi-arabia/r4-foreign-ministers-pledge-stronger-coordination-to-bolster-regional-security",
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Saudi, British defense ministers discuss enhancing military cooperation 16 h ago",
+       "title": "SAUDI ARABIA Saudi, British defense ministers discuss enhancing military cooperation 17 h ago",
        "url": "https://saudigazette.com.sa/article/667062/saudi-arabia/saudi-british-defense-ministers-discuss-enhancing-military-cooperation",
        "bd_mention": false
       },
       {
-       "title": "Uzbekistan signs Participation Contract for Expo 2030 Riyadh 11 h ago",
+       "title": "Uzbekistan signs Participation Contract for Expo 2030 Riyadh 12 h ago",
        "url": "https://saudigazette.com.sa/article/667071/saudi-arabia/uzbekistan-signs-participation-contract-for-expo-2030-riyadh",
        "bd_mention": false
       }
@@ -2238,13 +2259,13 @@
        "bd_mention": false
       },
       {
-       "title": "من غاندي وتشابلن إلى الإخلاء.. مطعم هندي عريق يودّع لندن بعد 100 عام",
-       "url": "https://www.okaz.com.sa/variety/na/2281421",
+       "title": "72 عاما معا.. جمعتهما الحياة وفرقهما الموت بفارق ساعات!",
+       "url": "https://www.okaz.com.sa/variety/na/2281422",
        "bd_mention": false
       },
       {
-       "title": "الحرارة دون الصفر.. صقيع يهدد 4 مناطق وغبار يمتد إلى مناطق عدة",
-       "url": "https://www.okaz.com.sa/local/na/2281420",
+       "title": "من غاندي وتشابلن إلى الإخلاء.. مطعم هندي عريق يودّع لندن بعد 100 عام",
+       "url": "https://www.okaz.com.sa/variety/na/2281421",
        "bd_mention": false
       }
      ]
