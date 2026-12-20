@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-20T05:56:30+06:00",
+  "generated_at": "2026-12-20T06:26:28+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6788
+    "reports": 6789
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6788,
-      "events": 6788,
+      "reports": 6789,
+      "events": 6789,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         406,
         468,
         432,
-        2630
+        2631
       ],
       "status": "ok",
       "trends": [
@@ -54,17 +54,17 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 504,
+              "last_3_months": 505,
               "previous_3_months": 128,
-              "change_pct": 294,
+              "change_pct": 295,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 474,
+              "last_3_months": 475,
               "previous_3_months": 72,
-              "change_pct": 558,
+              "change_pct": 560,
               "direction": "rising",
               "precaution": ""
             },
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 438,
+              "last_3_months": 439,
               "previous_3_months": 51,
-              "change_pct": 759,
+              "change_pct": 761,
               "direction": "rising",
               "precaution": ""
             },
@@ -139,17 +139,17 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 175,
+              "last_3_months": 176,
               "previous_3_months": 103,
-              "change_pct": 70,
+              "change_pct": 71,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 107,
+              "last_3_months": 108,
               "previous_3_months": 37,
-              "change_pct": 189,
+              "change_pct": 192,
               "direction": "rising",
               "precaution": ""
             },
@@ -224,9 +224,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 81,
+              "last_3_months": 82,
               "previous_3_months": 56,
-              "change_pct": 45,
+              "change_pct": 46,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6788 events over 12 months, but collection is uneven (fewest 397, most 2630 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6789 events over 12 months, but collection is uneven (fewest 397, most 2631 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6788 events over 12 months, but collection is uneven (fewest 397, most 2630 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6789 events over 12 months, but collection is uneven (fewest 397, most 2631 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3530,
+        "last_3_months": 3531,
         "previous_3_months": 1248,
         "change_pct": 183
       }
