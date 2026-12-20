@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-20T07:26:01+06:00",
+  "generated_at": "2026-12-20T08:02:06+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6793
+    "reports": 6799
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6793,
-      "events": 6793,
+      "reports": 6799,
+      "events": 6799,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         406,
         468,
         432,
-        2635
+        2641
       ],
       "status": "ok",
       "trends": [
@@ -46,25 +46,25 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1585,
+              "last_3_months": 1587,
               "previous_3_months": 480,
-              "change_pct": 230,
+              "change_pct": 231,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 504,
+              "last_3_months": 505,
               "previous_3_months": 128,
-              "change_pct": 294,
+              "change_pct": 295,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Service disruption",
-              "last_3_months": 478,
+              "last_3_months": 480,
               "previous_3_months": 72,
-              "change_pct": 564,
+              "change_pct": 567,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 471,
+              "last_3_months": 472,
               "previous_3_months": 58,
-              "change_pct": 712,
+              "change_pct": 714,
               "direction": "rising",
               "precaution": ""
             },
@@ -232,9 +232,9 @@
             },
             {
               "name": "Phone numbers",
-              "last_3_months": 48,
+              "last_3_months": 49,
               "previous_3_months": 1,
-              "change_pct": 4700,
+              "change_pct": 4800,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (6793 events over 12 months, but collection is uneven (fewest 397, most 2635 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6799 events over 12 months, but collection is uneven (fewest 397, most 2641 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6793 events over 12 months, but collection is uneven (fewest 397, most 2635 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6799 events over 12 months, but collection is uneven (fewest 397, most 2641 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3535,
+        "last_3_months": 3541,
         "previous_3_months": 1248,
-        "change_pct": 183
+        "change_pct": 184
       }
     },
     "bangladesh": {
