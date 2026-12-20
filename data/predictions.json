@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-20T16:11:35+06:00",
+  "generated_at": "2026-12-20T16:41:23+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 6886
+    "reports": 6887
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 6886,
-      "events": 6886,
+      "reports": 6887,
+      "events": 6887,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         406,
         468,
         432,
-        2728
+        2729
       ],
       "status": "ok",
       "trends": [
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 503,
+              "last_3_months": 504,
               "previous_3_months": 58,
-              "change_pct": 767,
+              "change_pct": 769,
               "direction": "rising",
               "precaution": ""
             },
@@ -200,9 +200,9 @@
             },
             {
               "name": "Login credentials",
-              "last_3_months": 125,
+              "last_3_months": 126,
               "previous_3_months": 14,
-              "change_pct": 793,
+              "change_pct": 800,
               "direction": "rising",
               "precaution": ""
             },
@@ -240,20 +240,20 @@
             },
             {
               "name": "Source code & system data",
-              "last_3_months": 43,
+              "last_3_months": 44,
               "previous_3_months": 11,
-              "change_pct": 291,
+              "change_pct": 300,
               "direction": "rising",
               "precaution": ""
             }
           ]
         }
       ],
-      "note": "Confidence: Medium (6886 events over 12 months, but collection is uneven (fewest 397, most 2728 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (6887 events over 12 months, but collection is uneven (fewest 397, most 2729 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "6886 events over 12 months, but collection is uneven (fewest 397, most 2728 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "6887 events over 12 months, but collection is uneven (fewest 397, most 2729 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3628,
+        "last_3_months": 3629,
         "previous_3_months": 1248,
         "change_pct": 191
       }
