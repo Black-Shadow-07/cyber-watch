@@ -324,3 +324,26 @@ select option{background:#2f4a75}
 .ltable td{border-bottom:0;padding:4px 14px}
 .ltable td::before{content:attr(data-label);display:block;font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.3px}
 .ltable td.lt-num::before{content:none}.ltable td.lt-num{font-weight:800;color:#ffc857}}
+
+/* Picture of a Latest table card (Copy as image / Share): fixed desktop layout, no faded text. */
+.export-shot .report{margin:0;border-radius:0}
+.export-shot .ltable{table-layout:fixed;display:table}
+.export-shot .ltable colgroup{display:table-column-group}
+.export-shot .ltable tbody{display:table-row-group}
+.export-shot .ltable tr{display:table-row;border:0;padding:0}
+.export-shot .ltable tr.lt-hd{display:table-row}
+.export-shot .ltable th,.export-shot .ltable td{display:table-cell;width:auto}
+.export-shot .ltable td::before{content:none}
+.export-shot .ltable th{color:#fff;font-size:17px;font-weight:800}
+.export-shot .ltable td{color:#fff;font-size:20px;font-weight:600;line-height:1.45;padding:12px 10px;overflow-wrap:break-word;word-break:normal;hyphens:none}
+.export-shot .ltable .lt-head{font-weight:800}
+.export-shot .ltable .lt-num,.export-shot .ltable .lt-col{color:#fff;opacity:1}
+.export-shot .ltable .lt-col{font-size:16px;font-weight:600}
+.export-shot .ltable .lt-how{color:#d9c2ff;font-weight:700}
+.export-shot .ltable .lt-src a{color:#fff;font-weight:700}
+.export-shot .ltable tr:nth-child(odd) td{background:#2f4a78}
+.export-shot .report-head,.export-shot .report-head span{color:#fff;font-size:20px;font-weight:700}
+/* In the picture, Country gets a little more room so "Not confirmed" never breaks inside a word. */
+.export-shot .ltable col:nth-child(3){width:19%!important}
+.export-shot .ltable col:nth-child(4){width:10%!important}
+.export-shot .ltable col:nth-child(5){width:11%!important}

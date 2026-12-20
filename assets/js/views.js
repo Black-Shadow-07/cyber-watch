@@ -29,19 +29,39 @@ document.getElementById('reports').addEventListener('click', async e => {
   try {
     // The buttons sit in a block right after their card, so take the card from there.
     const sec = t.parentElement.previousElementSibling;
-    const canvas = await html2canvas(sec, {backgroundColor:'#1f3354', scale:2});
-    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    const blob = await cardImage(sec);
     await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
     t.textContent = 'Image copied ✓';
   } catch (err) { t.textContent = 'Image copy blocked here'; }
 });
 
+// Picture of a card for Copy as image and Share. A Latest table card is drawn at one fixed width
+// (EXPORT_WIDTH, the desktop layout) with brighter, bolder text, so the picture is the same size and as
+// clear from a phone, a laptop or a large screen. Other cards are pictured as they appear.
+const EXPORT_WIDTH = 1400;
+async function cardImage(sec){
+  let target = sec, host = null;
+  if (sec.querySelector('.ltable')) {
+    host = document.createElement('div');
+    host.className = 'export-shot';
+    host.style.cssText = 'position:fixed;left:-10000px;top:0;width:' + EXPORT_WIDTH + 'px';
+    host.appendChild(sec.cloneNode(true));
+    document.body.appendChild(host);
+    target = host.firstChild;
+  }
+  try {
+    const canvas = await html2canvas(target, {backgroundColor:'#1f3354', scale:2, windowWidth: host ? EXPORT_WIDTH + 100 : undefined});
+    return await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error('png')), 'image/png'));
+  } finally {
+    if (host) host.remove();
+  }
+}
+
 // Share: on phones this opens the system share sheet with the card image (WhatsApp, Telegram, etc.).
 // Where file sharing is not supported, the image is downloaded instead.
 async function shareCardImage(t, item){
   const sec = t.parentElement.previousElementSibling;
-  const canvas = await html2canvas(sec, {backgroundColor:'#1f3354', scale:2});
-  const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+  const blob = await cardImage(sec);
   const file = new File([blob], 'cyber-watch-' + (item.date || 'report').replace(/\s+/g, '-') + '.png', {type:'image/png'});
   if (navigator.canShare && navigator.canShare({files:[file]})) {
     try { await navigator.share({files:[file], title:'Cyber Watch', text:'Cyber Watch'}); t.textContent = 'Shared ✓'; }

@@ -199,7 +199,7 @@ let dailyItems = [];
 
 // Daily → Latest: news in table cards, LATEST_PER_CARD rows each, LATEST_CARDS cards per page.
 // Only the Latest button uses this layout; every other view keeps the one-news cards above.
-const LATEST_PER_CARD = 5;
+const LATEST_PER_CARD = 4;
 const LATEST_CARDS = 4;
 const LATEST_IMPACT_MAX = 240;  // characters of the impact shown in a table row
 // The impact text can end with "Way in: <flaw>"; the table shows that part under Hacked by.
