@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "Cyber Watch"
           git config user.email "cyber-watch@users.noreply.github.com"
-          git add data/cpm.json data/cpm_archive.json
+          git add data/cpm.json
           if git diff --cached --quiet; then
             echo "No change in cpm.json"
             exit 0

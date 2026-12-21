@@ -2,9 +2,7 @@
 """CPM crawler: reads each portal's news page.
 
 - data/cpm.json: the top 5 headlines per portal (display), plus each country's
-  Bangladesh coverage: the latest items from the archive (or nothing = "Not found").
-- data/cpm_archive.json: every headline seen on a portal's page, kept for ARCHIVE_DAYS
-  days, so a story does not vanish when it leaves the top 5.
+  Bangladesh coverage: up to 5 of today's items, else the previous run's items, else empty ("Not found").
 
 Standard library only. A portal that blocks us, times out or has no URL yet is recorded
 with its status; one failing portal never stops the others.
@@ -22,11 +20,9 @@ from urllib.parse import urljoin, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "cpm.json"
-ARCHIVE = ROOT / "data" / "cpm_archive.json"
 DHAKA = timezone(timedelta(hours=6))
-ARCHIVE_DAYS = 30      # archive keeps this many days, then drops older items (size limit for GitHub)
-MAX_SCAN = 60          # headlines read per portal page for the archive (display still uses TOP_N)
-BD_COVERAGE_MAX = 10   # newest Bangladesh coverage items shown per country
+MAX_SCAN = 60          # headlines read per portal page (Bangladesh items are picked from these)
+BD_COVERAGE_MAX = 5    # Bangladesh coverage items shown per country
 UA = "Mozilla/5.0 (X11; Linux x86_64) CyberWatchCPM/1.0"
 TIMEOUT = 25
 MAX_BYTES = 5_000_000  # a news home page is well under this; stops a broken server from filling memory
@@ -123,7 +119,7 @@ def top_headlines(page_url, html, limit=TOP_N):
         if absolute in seen or absolute.rstrip("/") == page_url.rstrip("/"):
             continue
         seen.add(absolute)
-        items.append({"title": text, "url": absolute, "bd_mention": bool(BD_RE.search(text))})
+        items.append({"title": text, "url": absolute, "bd_mention": mentions_bangladesh(text)})
         if len(items) == limit:
             break
     return items
@@ -142,56 +138,26 @@ def crawl_portal(name, url):
     return {"name": name, "url": url, "status": status, "items": scanned[:TOP_N], "scanned": scanned}
 
 
-def load_archive():
-    if ARCHIVE.exists():
-        try:
-            return json.loads(ARCHIVE.read_text(encoding="utf-8")).get("items", [])
-        except (ValueError, OSError):
-            return []
-    return []
+def bd_coverage(code, countries, previous, today):
+    """Up to BD_COVERAGE_MAX Bangladesh headlines for a country.
 
-
-def update_archive(old_items, countries, now_dt):
-    """Add newly seen Bangladesh-related headlines, keep the first seen time, drop items older than ARCHIVE_DAYS."""
-    by_key = {(it["country"], it["url"]): it for it in old_items}
-    now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    for code, country in countries.items():
-        for portal in country["portals"]:
-            for it in portal.get("scanned", []):
-                is_bd = True if code == "BD" else mentions_bangladesh(it["title"])
-                if not is_bd:
-                    continue  # the archive keeps only Bangladesh-related headlines
-                key = (code, it["url"])
-                if key in by_key:
-                    by_key[key]["title"] = it["title"]  # title may be corrected on the site
-                    by_key[key]["bd_mention"] = True if code == "BD" else mentions_bangladesh(it["title"])
-                    continue
-                seen_day = now_dt.astimezone(DHAKA).strftime("%Y-%m-%d")
-                by_key[key] = {
-                    "country": code,
-                    "portal": portal["name"],
-                    "title": it["title"],
-                    "url": it["url"],
-                    "bd_mention": is_bd,
-                    "seen": now_iso,
-                    "day": seen_day,
-                }
-    cutoff = (now_dt.astimezone(DHAKA) - timedelta(days=ARCHIVE_DAYS)).strftime("%Y-%m-%d")
-    for it in by_key.values():  # re-check every stored title with the current rule
-        if it["country"] != "BD":
-            it["bd_mention"] = mentions_bangladesh(it["title"])
-    kept = [it for it in by_key.values() if it["day"] >= cutoff and it["bd_mention"]]
-    kept.sort(key=lambda it: it["seen"], reverse=True)
-    return kept
-
-
-def bd_coverage(code, archive):
-    """Newest Bangladesh coverage for a country. Empty list means "Not found"."""
-    items = [it for it in archive if it["country"] == code and it.get("bd_mention")]
-    items = items[:BD_COVERAGE_MAX]
+    1. Today's headlines from this run (portal order, newest first on each page).
+    2. If none today, the previous run's items (keeps the day they were seen).
+    3. If still none, empty list, shown as "Not found".
+    """
+    current = []
+    for portal in countries[code]["portals"]:
+        for it in portal.get("scanned", []):
+            if it.get("bd_mention") or code == "BD":
+                current.append({"title": it["title"], "url": it["url"], "portal": portal["name"], "day": today})
+    if current:
+        items = current[:BD_COVERAGE_MAX]
+    else:
+        old = (previous.get("countries", {}).get(code, {}).get("bd_coverage", {}) or {}).get("items", [])
+        items = old[:BD_COVERAGE_MAX]
     return {
         "latest_day": items[0]["day"] if items else None,
-        "items": [{"title": it["title"], "url": it["url"], "portal": it["portal"], "day": it["day"]} for it in items],
+        "items": items,
     }
 
 
@@ -206,19 +172,22 @@ def main():
     for code, country in countries.items():
         print(code, ", ".join(f"{p['name']}: {p['status']} ({len(p['items'])})" for p in country["portals"]))
     now_dt = datetime.now(timezone.utc)
-    archive = update_archive(load_archive(), countries, now_dt)
+    today = now_dt.astimezone(DHAKA).strftime("%Y-%m-%d")
+    previous = {}
+    if OUT.exists():
+        try:
+            previous = json.loads(OUT.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            previous = {}
     for code, country in countries.items():
-        country["bd_coverage"] = bd_coverage(code, archive)
+        country["bd_coverage"] = bd_coverage(code, countries, previous, today)
         for portal in country["portals"]:
-            portal.pop("scanned", None)  # archive holds the full list; cpm.json keeps the top 5
+            portal.pop("scanned", None)  # cpm.json keeps the top 5 per portal only
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".json.tmp")
     tmp.write_text(json.dumps({"updated": now, "countries": countries}, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(OUT)
-    tmp_a = ARCHIVE.with_suffix(".json.tmp")
-    tmp_a.write_text(json.dumps({"updated": now, "items": archive}, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp_a.replace(ARCHIVE)
-    print("wrote", OUT, "and", ARCHIVE, "at", now)
+    print("wrote", OUT, "at", now)
     return 0
 
 
