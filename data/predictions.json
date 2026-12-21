@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-21T22:17:54+06:00",
+  "generated_at": "2026-12-21T23:01:36+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7235
+    "reports": 7248
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7235,
-      "events": 7235,
+      "reports": 7248,
+      "events": 7248,
       "months": [
         "2026-01",
         "2026-02",
@@ -36,8 +36,8 @@
         445,
         406,
         468,
-        431,
-        3078
+        430,
+        3092
       ],
       "status": "ok",
       "trends": [
@@ -46,17 +46,17 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1790,
+              "last_3_months": 1793,
               "previous_3_months": 480,
-              "change_pct": 273,
+              "change_pct": 274,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "Service disruption",
-              "last_3_months": 592,
+              "last_3_months": 599,
               "previous_3_months": 72,
-              "change_pct": 722,
+              "change_pct": 732,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 714,
+              "last_3_months": 715,
               "previous_3_months": 222,
               "change_pct": 222,
               "direction": "rising",
@@ -123,33 +123,33 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 602,
+              "last_3_months": 609,
               "previous_3_months": 51,
-              "change_pct": 1080,
+              "change_pct": 1094,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 261,
+              "last_3_months": 262,
               "previous_3_months": 9,
-              "change_pct": 2800,
+              "change_pct": 2811,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Healthcare",
-              "last_3_months": 199,
+              "last_3_months": 201,
               "previous_3_months": 103,
-              "change_pct": 93,
+              "change_pct": 95,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 117,
+              "last_3_months": 118,
               "previous_3_months": 37,
-              "change_pct": 216,
+              "change_pct": 219,
               "direction": "rising",
               "precaution": ""
             },
@@ -163,9 +163,9 @@
             },
             {
               "name": "Transport & logistics",
-              "last_3_months": 68,
+              "last_3_months": 69,
               "previous_3_months": 26,
-              "change_pct": 162,
+              "change_pct": 165,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,25 +184,25 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 605,
+              "last_3_months": 607,
               "previous_3_months": 58,
-              "change_pct": 943,
+              "change_pct": 947,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 371,
+              "last_3_months": 374,
               "previous_3_months": 29,
-              "change_pct": 1179,
+              "change_pct": 1190,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Login credentials",
-              "last_3_months": 154,
+              "last_3_months": 155,
               "previous_3_months": 14,
-              "change_pct": 1000,
+              "change_pct": 1007,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,19 +249,19 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7235 events over 12 months, but collection is uneven (fewest 397, most 3078 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7248 events over 12 months, but collection is uneven (fewest 397, most 3092 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7235 events over 12 months, but collection is uneven (fewest 397, most 3078 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7248 events over 12 months, but collection is uneven (fewest 397, most 3092 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 3977,
+        "last_3_months": 3990,
         "previous_3_months": 1248,
-        "change_pct": 219
+        "change_pct": 220
       }
     },
     "bangladesh": {
       "label": "Bangladesh",
-      "reports": 75,
-      "events": 75,
+      "reports": 77,
+      "events": 77,
       "months": [
         "2026-01",
         "2026-02",
@@ -288,7 +288,7 @@
         9,
         14,
         8,
-        36
+        38
       ],
       "status": "ok",
       "trends": [
@@ -305,7 +305,7 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 17,
+              "last_3_months": 18,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
@@ -358,9 +358,9 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 31,
+              "last_3_months": 33,
               "previous_3_months": 1,
-              "change_pct": 3000,
+              "change_pct": 3200,
               "direction": "rising",
               "precaution": ""
             },
@@ -436,19 +436,19 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (75 events over 12 months, but collection is uneven (fewest 1, most 36 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (77 events over 12 months, but collection is uneven (fewest 1, most 38 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "75 events over 12 months, but collection is uneven (fewest 1, most 36 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "77 events over 12 months, but collection is uneven (fewest 1, most 38 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 58,
+        "last_3_months": 60,
         "previous_3_months": 12,
-        "change_pct": 383
+        "change_pct": 400
       }
     },
     "india": {
       "label": "India",
-      "reports": 93,
-      "events": 93,
+      "reports": 94,
+      "events": 94,
       "months": [
         "2026-01",
         "2026-02",
@@ -475,7 +475,7 @@
         2,
         4,
         2,
-        58
+        59
       ],
       "status": "ok",
       "trends": [
@@ -492,7 +492,7 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 9,
+              "last_3_months": 10,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
@@ -569,7 +569,7 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 2,
+              "last_3_months": 3,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
@@ -671,13 +671,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (93 events over 12 months, but collection is uneven (fewest 2, most 58 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (94 events over 12 months, but collection is uneven (fewest 2, most 59 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "93 events over 12 months, but collection is uneven (fewest 2, most 58 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "94 events over 12 months, but collection is uneven (fewest 2, most 59 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 64,
+        "last_3_months": 65,
         "previous_3_months": 13,
-        "change_pct": 392
+        "change_pct": 400
       }
     },
     "myanmar": {
