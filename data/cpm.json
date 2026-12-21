@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:47:11Z",
+ "updated": "2026-12-21T11:42:06Z",
  "countries": {
   "BD": {
    "portals": [
@@ -8,6 +8,11 @@
      "url": "https://www.prothomalo.com/",
      "status": "ok",
      "items": [
+      {
+       "title": "নির্বাচন নিয়ে বক্তব্য : জামায়াতের সদস্য পদ হারালেন শাহজাহান চৌধুরী",
+       "url": "https://www.prothomalo.com/politics/6ywjxey7cm",
+       "bd_mention": false
+      },
       {
        "title": "ব্যাংক থেকে টাকা আনা, রেমিট্যান্সসহ বিকাশের ৫ সেবা বন্ধ",
        "url": "https://www.prothomalo.com/business/bank/vwmzuruxps",
@@ -19,18 +24,13 @@
        "bd_mention": true
       },
       {
+       "title": "এআই ‘কন্যার’ বিয়ের আয়োজন, পরীক্ষামূলক মডেল বন্ধ করল ওপেনএআই",
+       "url": "https://www.prothomalo.com/world/usa/g5k4hri0or",
+       "bd_mention": false
+      },
+      {
        "title": "অন্তঃসত্ত্বা মাহিয়া মাহির ৫ দিনের রিমান্ড মঞ্জুর",
        "url": "https://www.prothomalo.com/bangladesh/crime/s66hu07cvc",
-       "bd_mention": false
-      },
-      {
-       "title": "ফ্রান্স, ভারত, যুক্তরাজ্যসহ দেশে দেশে সাইবার হামলা, ঝুঁকিতে বিশ্ব আর্থিক ব্যবস্থা",
-       "url": "https://www.prothomalo.com/business/world-business/jl5zdiobxw",
-       "bd_mention": false
-      },
-      {
-       "title": "রেকর্ড নম্বর পেয়ে মেডিকেল ভর্তি পরীক্ষায় দেশসেরা ঝিনাইদহের তাজকিয়া",
-       "url": "https://www.prothomalo.com/bangladesh/district/dppk189l8s",
        "bd_mention": false
       }
      ]
@@ -56,13 +56,13 @@
        "bd_mention": false
       },
       {
-       "title": "Dhaka, Delhi working to create conducive environment for PM Tarique’s India visit: Shama Obaed",
-       "url": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/dhaka-delhi-working-create-conducive-environment-pm-tariques-india-visit-shama-obaed-4366171",
-       "bd_mention": true
+       "title": "Robi secures first two 900MHz spectrum blocks for Tk 239cr",
+       "url": "https://www.thedailystar.net/business/news/robi-secures-first-two-900mhz-spectrum-blocks-tk-239cr-4366196",
+       "bd_mention": false
       },
       {
-       "title": "Nahid Rana 'was sleeping' when IPL came calling",
-       "url": "https://www.thedailystar.net/sports/cricket/news/nahid-rana-was-sleeping-when-ipl-came-calling-4366176",
+       "title": "Jamaat cancels Ctg MP Shahjahan’s membership over election remarks",
+       "url": "https://www.thedailystar.net/news/politics/news/jamaat-cancels-ctg-mp-shahjahans-membership-over-election-remarks-4366181",
        "bd_mention": false
       }
      ]
@@ -73,29 +73,29 @@
      "status": "ok",
      "items": [
       {
-       "title": "Digital bank servers risk ‘major damage’: minister He defends the temporary suspension of some digital banking and e-commerce services over fears of cyberattacks",
-       "url": "https://bdnews24.com/economy/r7qmd0o023",
+       "title": "No digital banking until safety assured: BB More than two dozen banks have suspended or restricted online services amid fears of “cyber attacks”",
+       "url": "https://bdnews24.com/economy/ozzgeg8ag6",
        "bd_mention": false
       },
       {
-       "title": "240 migrants rescued in Thailand The rescue operation began after two Bangladeshis managed to escape and seek help from a village in Krabi",
-       "url": "https://bdnews24.com/bangladesh/h1huq8he3n",
+       "title": "Bangladesh's Nipah death rate 72%: IEDCR All 10 people infected over the past three years have died, according to the disease surveillance report",
+       "url": "https://bdnews24.com/health/y3jawmll52",
        "bd_mention": true
       },
       {
-       "title": "How hackers drained the Bank of Maharashtra Investigators suspect attackers targeted the state lender’s identity and approval controls",
-       "url": "https://bdnews24.com/neighbours/kcqnmw7mom",
+       "title": "Measles: 6 more die The death toll since Mar 15 now stands at 1,480",
+       "url": "https://bdnews24.com/health/a9xiv5qx6k",
        "bd_mention": false
       },
       {
-       "title": "3 monorail lines planned for Dhaka The prime minister directs officials to fast-track approval, implementation of the feeder lines",
-       "url": "https://bdnews24.com/bangladesh/qwv5cpr1y8",
-       "bd_mention": true
+       "title": "AL men block Gopalganj highways Armed picketers patrol major roads as law enforcers stay out of sight",
+       "url": "https://bdnews24.com/bangladesh/uk1cd4ujtq",
+       "bd_mention": false
       },
       {
-       "title": "Bangladeshis face ‘racism, labour abuse’ in Portugal",
-       "url": "https://bdnews24.com/diaspora/vckwdk2k3t",
-       "bd_mention": true
+       "title": "bKash halts banking services over ‘cyber risk’",
+       "url": "https://bdnews24.com/business/u0fov4x8zs",
+       "bd_mention": false
       }
      ]
     },
@@ -110,6 +110,16 @@
        "bd_mention": true
       },
       {
+       "title": "Bangladesh-India ties bigger than Hasina, AL: Shama Obaed",
+       "url": "https://www.tbsnews.net/bangladesh/bangladesh-india-ties-bigger-hasina-al-shama-obaed-1639181",
+       "bd_mention": true
+      },
+      {
+       "title": "Jamaat revokes MP Shahjahan Chowdhury’s membership after praising PM",
+       "url": "https://www.tbsnews.net/bangladesh/politics/jamaat-revokes-mp-shahjahan-chowdhurys-membership-after-praising-pm-1639226",
+       "bd_mention": false
+      },
+      {
        "title": "DSE turnover hits 3-week low as cyberattack threat disrupts digital banking",
        "url": "https://www.tbsnews.net/economy/stocks/dse-turnover-hits-3-week-low-cyberattack-threat-disrupts-digital-banking-1639116",
        "bd_mention": false
@@ -117,16 +127,6 @@
       {
        "title": "AI cyberattack fears: Banks expect to tighten security, resume limited digital services in 2-3 days",
        "url": "https://www.tbsnews.net/economy/banking/banks-expect-resume-limited-digital-services-within-2-3-days-amid-ai-cyberattack",
-       "bd_mention": false
-      },
-      {
-       "title": "bKash suspends 5 services, including bank transfers and remittances, amid cyber risks",
-       "url": "https://www.tbsnews.net/economy/banking/bkash-suspends-5-services-including-bank-transfers-and-remittances-amid-cyber-risks",
-       "bd_mention": false
-      },
-      {
-       "title": "ACC files 4 cases against Salman F Rahman over Tk1,903cr embezzlement",
-       "url": "https://www.tbsnews.net/bangladesh/crime/acc-files-4-cases-against-salman-f-rahman-over-tk1903cr-embezzlement-1639161",
        "bd_mention": false
       }
      ]
@@ -137,8 +137,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Banks suspend digital services amid cyberattack fears",
-       "url": "https://thefinancialexpress.com.bd/trade/banks-suspend-digital-services-amid-cyberattack-fears",
+       "title": "No bank reports major cyber attack: BB",
+       "url": "https://thefinancialexpress.com.bd/trade/no-bank-reports-major-cyber-attack-bb",
+       "bd_mention": false
+      },
+      {
+       "title": "Six more children die with measles symptoms in 24hrs",
+       "url": "https://thefinancialexpress.com.bd/national/six-more-children-die-with-measles-symptoms-in-24hrs4142428585",
        "bd_mention": false
       },
       {
@@ -155,11 +160,6 @@
        "title": "Govt decides to build monorail on 3 routes in Dhaka",
        "url": "https://thefinancialexpress.com.bd/national/govt-decides-to-build-monorail-on-3-routes-in-dhaka",
        "bd_mention": true
-      },
-      {
-       "title": "20 cash-rich banks pushed to lavishly lend to SMEs, retail borrowers",
-       "url": "https://thefinancialexpress.com.bd/trade/20-cash-rich-banks-pushed-to-lavishly-lend-to-smes-retail-borrowers",
-       "bd_mention": false
       }
      ]
     }
@@ -167,6 +167,12 @@
    "bd_coverage": {
     "latest_day": "2026-12-21",
     "items": [
+     {
+      "title": "নির্বাচন নিয়ে বক্তব্য : জামায়াতের সদস্য পদ হারালেন শাহজাহান চৌধুরী",
+      "url": "https://www.prothomalo.com/politics/6ywjxey7cm",
+      "portal": "Prothom Alo",
+      "day": "2026-12-21"
+     },
      {
       "title": "ব্যাংক থেকে টাকা আনা, রেমিট্যান্সসহ বিকাশের ৫ সেবা বন্ধ",
       "url": "https://www.prothomalo.com/business/bank/vwmzuruxps",
@@ -180,20 +186,14 @@
       "day": "2026-12-21"
      },
      {
+      "title": "এআই ‘কন্যার’ বিয়ের আয়োজন, পরীক্ষামূলক মডেল বন্ধ করল ওপেনএআই",
+      "url": "https://www.prothomalo.com/world/usa/g5k4hri0or",
+      "portal": "Prothom Alo",
+      "day": "2026-12-21"
+     },
+     {
       "title": "অন্তঃসত্ত্বা মাহিয়া মাহির ৫ দিনের রিমান্ড মঞ্জুর",
       "url": "https://www.prothomalo.com/bangladesh/crime/s66hu07cvc",
-      "portal": "Prothom Alo",
-      "day": "2026-12-21"
-     },
-     {
-      "title": "ফ্রান্স, ভারত, যুক্তরাজ্যসহ দেশে দেশে সাইবার হামলা, ঝুঁকিতে বিশ্ব আর্থিক ব্যবস্থা",
-      "url": "https://www.prothomalo.com/business/world-business/jl5zdiobxw",
-      "portal": "Prothom Alo",
-      "day": "2026-12-21"
-     },
-     {
-      "title": "রেকর্ড নম্বর পেয়ে মেডিকেল ভর্তি পরীক্ষায় দেশসেরা ঝিনাইদহের তাজকিয়া",
-      "url": "https://www.prothomalo.com/bangladesh/district/dppk189l8s",
       "portal": "Prothom Alo",
       "day": "2026-12-21"
      }
@@ -213,8 +213,8 @@
        "bd_mention": false
       },
       {
-       "title": "At least 6 killed, 30 hurt as DTC bus runs over pedestrians in Delhi's Sangam",
-       "url": "https://timesofindia.indiatimes.com/city/delhi/dtc-electric-bus-ploughs-into-several-people-in-delhis-sangam-vihar-crashes-into-wall-5-rushed-to-aiims/articleshow/136916200.cms",
+       "title": "West Bengal to Paschimbanga - A new name, an old identity",
+       "url": "https://timesofindia.indiatimes.com/toi-select/immersive-story/inside-india/west-bengal-to-paschimbanga-a-new-name-an-old-identity/articleshow/136914384.cms",
        "bd_mention": false
       },
       {
@@ -223,13 +223,13 @@
        "bd_mention": false
       },
       {
-       "title": "School admissions. Study abroad. Competitive exams. Write to +Education",
-       "url": "https://timesofindia.indiatimes.com/toi-plus/education/school-admissions-study-abroad-competitive-exams-get-ahead-with-toi/articleshow/133178103.cms",
+       "title": "'Endured enough': Families of Asansol miners clash with police, seek speedy",
+       "url": "https://timesofindia.indiatimes.com/india/endured-enough-families-of-asansol-miners-clash-with-police-seek-speedy-rescue-operations/articleshow/136919414.cms",
        "bd_mention": false
       },
       {
-       "title": "'India has emerged as an anchor of growth, reliability': Goyal hails trade",
-       "url": "https://timesofindia.indiatimes.com/india/india-has-emerged-as-an-anchor-of-growth-and-reliability-piyush-goyal-hails-trade-deals-in-parliament/articleshow/136918837.cms",
+       "title": "'What disappoints me the most': Assaubayeva hits back at Karacsonyi",
+       "url": "https://timesofindia.indiatimes.com/sports/chess/what-disappoints-me-the-most-world-blitz-chess-champion-bibisara-assaubayeva-hits-back-at-kata-karacsonyi-comparisons-following-gukesh-photo/articleshow/136918735.cms",
        "bd_mention": false
       }
      ]
@@ -301,14 +301,45 @@
     {
      "name": "The Indian Express",
      "url": "https://indianexpress.com/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "BJP playbook on mind, SP seeks to widen base, with first-ever caste analysis of voters",
+       "url": "https://indianexpress.com/article/political-pulse/samajwadi-party-adopts-bjp-playbook-booth-level-caste-mapping-helicopters-for-pda-leaders-2027-up-polls-11015081/",
+       "bd_mention": false
+      },
+      {
+       "title": "What the ‘Dune’ trilogy can reveal about the high price of milk and vegetables in India",
+       "url": "https://indianexpress.com/article/opinion/columns/dune-trilogy-melange-oil-high-price-milk-vegetables-india-11014948/",
+       "bd_mention": false
+      },
+      {
+       "title": "Thousands stranded, blame game erupts as Sabarimala struggles with pilgrim rush",
+       "url": "https://indianexpress.com/article/india/sabarimala-crowd-management-crisis-mandala-pooja-slots-blame-game-11015026/",
+       "bd_mention": false
+      },
+      {
+       "title": "100 feet from Kasab, no flash: The story of a photo and the man who took it",
+       "url": "https://indianexpress.com/article/cities/mumbai/sebastian-dsouza-26-11-testimony-ajmal-kasab-cst-photographs-11014979/",
+       "bd_mention": false
+      },
+      {
+       "title": "As gold prices crash, why thousands of borrowers risk losing their jewellery",
+       "url": "https://indianexpress.com/article/business/gold-loan-problem-public-sector-banks-auction-notices-to-borrowers-in-6-months-reserve-bank-of-india-nirmala-sitharaman-11014951/",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "The Print",
      "url": "https://theprint.in/",
      "status": "ok",
      "items": [
+      {
+       "title": "India engaged ‘on our terms’ during Modi’s 4-nation tour—Jaishankar to LS on ‘New Bharat diplomacy’",
+       "url": "https://theprint.in/diplomacy/india-engaged-on-our-terms-during-modis-4-nation-tour-jaishankar-to-ls-on-new-bharat-diplomacy/3132540/",
+       "bd_mention": false
+      },
       {
        "title": "Note-worthy comeback—cash in circulation rises 142% since demonetisation, govt tells Lok Sabha",
        "url": "https://theprint.in/india/note-worthy-comeback-cash-in-circulation-rises-142-since-demonetisation-govt-tells-lok-sabha/3132438/",
@@ -328,11 +359,6 @@
        "title": "CBI finds officials-Sinhgad trustee ‘nexus’ in inquiry against Pune-based trust running 44 colleges",
        "url": "https://theprint.in/india/cbi-finds-officials-sinhgad-trustee-nexus-in-probe-against-pune-based-trust-running-44-colleges/3132305/",
        "bd_mention": false
-      },
-      {
-       "title": "Woman falls to death from blazing Gurugram high-rise. One child rescued",
-       "url": "https://theprint.in/feature/woman-falls-to-death-from-gurugram-high-rise-fire-one-child-rescued/3132281/",
-       "bd_mention": false
       }
      ]
     }
@@ -341,8 +367,8 @@
     "latest_day": "2026-12-21",
     "items": [
      {
-      "title": "'Reminiscent of Jallianwala': Hasina targets PM Tarique as 8 killed in fresh clashes in Bangladesh",
-      "url": "https://www.hindustantimes.com/videos/reminiscent-of-jallianwala-hasina-targets-pm-tarique-as-8-killed-in-fresh-clashes-in-bangladesh-101797849341514.html",
+      "title": "Bangladesh Deploys Troops as Pro-Hasina Protests Escalate",
+      "url": "https://www.hindustantimes.com/videos/bangladesh-deploys-troops-as-pro-hasina-protests-escalate-101797851674682.html",
       "portal": "Hindustan Times",
       "day": "2026-12-21"
      },
@@ -378,7 +404,7 @@
        "bd_mention": false
       },
       {
-       "title": "Saudi Arabia says one killed, two wounded in attack on Jazan port",
+       "title": "Iran vows to break US naval blockade at 'appropriate time'",
        "url": "https://www.dawn.com/live/iran-israel-war",
        "bd_mention": false
       },
@@ -392,34 +418,8 @@
     {
      "name": "The News International",
      "url": "https://www.thenews.com.pk/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "EU pours €61.2 million into defence amid Russia-Ukraine conflict",
-       "url": "https://www.thenews.com.pk/latest/1428531-eu-pours-612-million-into-defence-amid-russia-ukraine-conflict",
-       "bd_mention": false
-      },
-      {
-       "title": "Hong Kong races to protect its banks from emerging quantum risks",
-       "url": "https://www.thenews.com.pk/latest/1428527-hong-kong-races-to-protect-its-banks-from-emerging-quantum-risks",
-       "bd_mention": false
-      },
-      {
-       "title": "Inside Europe's new security race to counter Russia threat",
-       "url": "https://www.thenews.com.pk/latest/1428517-inside-europes-new-security-race-to-counter-russia-threat",
-       "bd_mention": false
-      },
-      {
-       "title": "Viral 'DeClaude' campaign: Why developers are boycotting Anthropic's Claude",
-       "url": "https://www.thenews.com.pk/latest/1428522-viral-declaude-campaign-why-developers-are-boycotting-anthropics-claude",
-       "bd_mention": false
-      },
-      {
-       "title": "Students across South Korea plan 5,000-strong rally",
-       "url": "https://www.thenews.com.pk/latest/1428514-students-across-south-korea-plan-5000-strong-rally",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_403",
+     "items": []
     },
     {
      "name": "Geo News",
@@ -427,13 +427,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Macroeconomic figures projected to worsen in ongoing fiscal year than FY26: IMF",
-       "url": "https://www.geo.tv/latest/695913-macroeconomic-figures-projected-to-worsen-in-ongoing-fiscal-year-than-fy26-imf-report",
+       "title": "Pakistan, Oman reaffirm commitment to strengthen bilateral ties",
+       "url": "https://www.geo.tv/latest/695931-pakistan-oman-reaffirm-commitment-to-strengthen-bilateral-ties",
        "bd_mention": false
       },
       {
-       "title": "PM Shehbaz arrives in Muscat for two-day official visit to Oman",
-       "url": "https://www.geo.tv/latest/695846-pm-shehbaz-to-visit-oman-on-dec-21-22-inaugurate-business-forum",
+       "title": "Macroeconomic figures projected to worsen in ongoing fiscal year than FY26: IMF",
+       "url": "https://www.geo.tv/latest/695913-macroeconomic-figures-projected-to-worsen-in-ongoing-fiscal-year-than-fy26-imf-report",
        "bd_mention": false
       },
       {
@@ -479,7 +479,7 @@
        "bd_mention": false
       },
       {
-       "title": "LHC upholds woman's right to inherit entire estate under Shariat law, dismisses heirs' claim",
+       "title": "LHC upholds woman's right to inherit entire estate under Sharia law, dismisses heirs' claim",
        "url": "https://tribune.com.pk/story/2646666/lhc-upholds-womans-right-to-inherit-entire-estate-under-shariat-law-dismisses-heirs-claim",
        "bd_mention": false
       }
@@ -491,28 +491,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Pakistan plans major climate reforms, targets electricity subsidies",
-       "url": "https://www.samaa.tv/2087362624-pakistan-plans-major-climate-reforms-targets-electricity-subsidies",
+       "title": "Shehbaz, Oman’s sultan agree to boost bilateral cooperation in key sectors",
+       "url": "https://www.samaa.tv/2087362644-shehbaz-oman-s-sultan-agree-to-boost-bilateral-cooperation-in-key-sectors",
        "bd_mention": false
       },
       {
-       "title": "Sugar mills shut across Punjab as farmers threaten protests",
-       "url": "https://www.samaa.tv/2087362621-sugar-mills-shut-across-punjab-as-farmers-threaten-protests",
+       "title": "Major Civil Servants Act amendments drafted, bill links promotions to merit",
+       "url": "https://www.samaa.tv/2087362641-major-civil-servants-act-amendments-drafted-bill-links-promotions-to-merit",
        "bd_mention": false
       },
       {
-       "title": "Lower Kohistan car accident: Death toll rises to 5",
-       "url": "https://www.samaa.tv/2087362618-lower-kohistan-car-accident-death-toll-rises-to-5",
+       "title": "Gold prices decline slightly in Pakistan - Dec 21, 2026",
+       "url": "https://www.samaa.tv/2087362639-gold-prices-decline-slightly-in-pakistan-dec-21-2026",
        "bd_mention": false
       },
       {
-       "title": "Saudi Arabia says one killed, two wounded in Jazan port attack",
-       "url": "https://www.samaa.tv/2087362616-saudi-arabia-says-one-killed-two-wounded-in-jazan-port-attack",
+       "title": "IIOJK CM Omar Abdullah reacts to Qazi Touqeer's Bigg Boss 20 defeat",
+       "url": "https://www.samaa.tv/2087362636-iiojk-cm-omar-abdullah-reacts-to-qazi-touqeer-s-bigg-boss-20-defeat",
        "bd_mention": false
       },
       {
-       "title": "IMF urges Pakistan to double health, education spending to boost income",
-       "url": "https://www.samaa.tv/2087362610-imf-urges-pakistan-to-double-health-education-spending-to-boost-income",
+       "title": "Salman Khan casts doubt on hosting Bigg Boss next season",
+       "url": "https://www.samaa.tv/2087362635-salman-khan-casts-doubt-on-hosting-bigg-boss-next-season",
        "bd_mention": false
       }
      ]
@@ -528,7 +528,7 @@
       "day": "2026-12-21"
      },
      {
-      "title": "Bangladesh tightens security ahead of Hasina's possible return Updated 4 hours ago",
+      "title": "Bangladesh tightens security ahead of Hasina's possible return Updated 5 hours ago",
       "url": "https://tribune.com.pk/story/2646650/bangladesh-tightens-security-ahead-of-hasinas-possible-return",
       "portal": "Express Tribune",
       "day": "2026-12-21"
@@ -541,8 +541,34 @@
     {
      "name": "Xinhua",
      "url": "https://english.news.cn/",
-     "status": "no_headlines",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "Xi hears report from HKSAR chief executive",
+       "url": "https://english.news.cn/20261221/b441e17f296042f48321f9c5cb9f8467/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Xi hears report from Macao SAR chief executive",
+       "url": "https://english.news.cn/20261221/e159eb5cd3244d0d90cfeb1f28ca4b57/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "World Bank raises China's 2026 growth forecast to 4.5 pct",
+       "url": "https://english.news.cn/20261221/e48e4bb5476d48ee85c9935b6a9c268d/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "China calls for int'l vigilance against Japan's military spending increase",
+       "url": "https://english.news.cn/20261221/5d624459d9de44168e69041c7e1265bb/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "China's opening up offers growing opportunities for Global South, says South African expert",
+       "url": "https://english.news.cn/20261221/7199d7162de046c1ad23442fa1aea198/c.html",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "CGTN",
@@ -572,8 +598,18 @@
      "status": "ok",
      "items": [
       {
+       "title": "Is China testing a new vertical-landing stealth jet?",
+       "url": "https://www.scmp.com/news/china/military/article/3378872/mystery-chinese-jet-fuels-speculation-over-vertical-landing-stealth-fighter?module=top_story&pgtype=homepage",
+       "bd_mention": false
+      },
+      {
        "title": "Beijing reaffirms pledge to defuse local debt risks despite challenges",
        "url": "https://www.scmp.com/economy/policy/article/3378850/beijing-reaffirms-pledge-defuse-local-government-debt-risks-despite-challenges?module=top_story&pgtype=homepage",
+       "bd_mention": false
+      },
+      {
+       "title": "HKMA launches push to bolster banks’ AI defences against cyberattacks",
+       "url": "https://www.scmp.com/business/banking-finance/article/3378875/hkma-launches-push-bolster-banks-ai-defences-against-cyberattacks?module=top_story&pgtype=homepage",
        "bd_mention": false
       },
       {
@@ -584,16 +620,6 @@
       {
        "title": "Shipments of Chinese hybrid vehicles to EU surge ahead of new import quotas",
        "url": "https://www.scmp.com/economy/global-economy/article/3378812/shipments-chinese-hybrid-vehicles-eu-surge-ahead-new-import-quotas?module=top_story&pgtype=homepage",
-       "bd_mention": false
-      },
-      {
-       "title": "Xi Jinping praises John Lee for improving city’s international competitiveness",
-       "url": "https://www.scmp.com/news/hong-kong/politics/article/3378861/xi-jinping-fully-affirms-hong-kong-leader-john-lees-work-final-duty-visit-term?module=top_story&pgtype=homepage",
-       "bd_mention": false
-      },
-      {
-       "title": "Slip or signal to Xi? Trump’s ‘made in China’ chips remark unsettles Taipei",
-       "url": "https://www.scmp.com/news/china/politics/article/3378860/verbal-slip-or-signal-xi-trumps-made-china-chips-remark-unsettles-taipei?module=top_story&pgtype=homepage",
        "bd_mention": false
       }
      ]
@@ -705,40 +731,19 @@
     {
      "name": "Myanmar Now",
      "url": "https://myanmar-now.org/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "How Myanmar’s junta recaptured a strategic town in southern Chin State",
-       "url": "https://myanmar-now.org/news/how-myanmars-junta-recaptured-a-strategic-town-in-southern-chin-state/",
-       "bd_mention": false
-      },
-      {
-       "title": "Over 120 migrants from Myanmar, Bangladesh found on Thai island",
-       "url": "https://myanmar-now.org/news/over-120-migrants-from-myanmar-bangladesh-found-on-thai-island/",
-       "bd_mention": true
-      },
-      {
-       "title": "Behind military lines: A secret journey through Myanmar’s northern borderlands",
-       "url": "https://myanmar-now.org/news/behind-military-lines-a-secret-journey-through-myanmars-northern-borderlands/",
-       "bd_mention": false
-      },
-      {
-       "title": "341 journalists imprisoned worldwide in 2026: press rights group",
-       "url": "https://myanmar-now.org/news/341-journalists-imprisoned-worldwide-in-2026-press-rights-group/",
-       "bd_mention": false
-      },
-      {
-       "title": "Myanmar junta has yet to invite KIA, AA to planned February peace conference",
-       "url": "https://myanmar-now.org/news/myanmar-junta-has-yet-to-invite-kia-aa-to-planned-february-peace-conference/",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_403",
+     "items": []
     },
     {
      "name": "DVB",
      "url": "https://english.dvb.no/",
      "status": "ok",
      "items": [
+      {
+       "title": "Thailand rescues 240 migrants from island camps, probes human trafficking ring",
+       "url": "https://english.dvb.no/thailand-rescues-240-migrants-from-island-camps-probes-human-trafficking-ring/",
+       "bd_mention": false
+      },
       {
        "title": "UN to pick caretaker chief after no deal on secretary-general, diplomat says",
        "url": "https://english.dvb.no/un-to-pick-caretaker-chief-after-no-deal-on-secretary-general-diplomat-says/",
@@ -757,11 +762,6 @@
       {
        "title": "Myanmar remains one of world’s worst jailer of journalists despite releasing a dozen in amnesties",
        "url": "https://english.dvb.no/myanmar-remains-one-of-worlds-worst-jailer-of-journalists-despite-releasing-a-dozen-in-amnesties-this-year/",
-       "bd_mention": false
-      },
-      {
-       "title": "Chinese interests in Magway Region’s oil and gas industry",
-       "url": "https://english.dvb.no/chinese-interests-in-magway-regions-oil-and-gas-industry/",
        "bd_mention": false
       }
      ]
@@ -841,12 +841,6 @@
       "day": "2026-12-21"
      },
      {
-      "title": "Over 120 migrants from Myanmar, Bangladesh found on Thai island",
-      "url": "https://myanmar-now.org/news/over-120-migrants-from-myanmar-bangladesh-found-on-thai-island/",
-      "portal": "Myanmar Now",
-      "day": "2026-12-21"
-     },
-     {
       "title": "I am a Rohingya doctor who had nothing to offer refugees in Bangladesh",
       "url": "https://english.dvb.no/i-am-a-rohingya-doctor-who-had-nothing-to-offer-refugees-in-bangladesh/",
       "portal": "DVB",
@@ -863,7 +857,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Air Quality in Kathmandu: 72",
+       "title": "Air Quality in Kathmandu: 93",
        "url": "https://kathmandupost.com/airquality",
        "bd_mention": false
       },
@@ -878,13 +872,13 @@
        "bd_mention": false
       },
       {
-       "title": "Dedicated benches begin hearing cooperatives fraud cases",
-       "url": "https://kathmandupost.com/national/2026/12/21/dedicated-benches-begin-hearing-cooperatives-fraud-cases",
+       "title": "Nepal defeat Kuwait by 210 runs",
+       "url": "https://kathmandupost.com/cricket/2026/12/21/nepal-defeat-kuwait-by-210-runs",
        "bd_mention": false
       },
       {
-       "title": "NEA halts planned power maintenance in Kathmandu Valley",
-       "url": "https://kathmandupost.com/national/2026/12/21/nea-halts-planned-power-maintenance-in-kathmandu-valley",
+       "title": "Dedicated benches begin hearing cooperatives fraud cases",
+       "url": "https://kathmandupost.com/national/2026/12/21/dedicated-benches-begin-hearing-cooperatives-fraud-cases",
        "bd_mention": false
       }
      ]
@@ -900,13 +894,13 @@
        "bd_mention": false
       },
       {
-       "title": "Keshav Pandey takes helm at TAAN as new leadership pledges safety, welfare reforms",
-       "url": "https://thehimalayantimes.com/kathmandu/keshav-pandey-takes-helm-at-taan-as-new-leadership-pledges-safety-welfare-reforms",
+       "title": "55 convicted fugitives among 819 arrested in Kathmandu police sweep",
+       "url": "https://thehimalayantimes.com/kathmandu/55-convicted-fugitives-among-819-arrested-in-kathmandu-police-sweep",
        "bd_mention": false
       },
       {
-       "title": "55 convicted fugitives among 819 arrested in Kathmandu police sweep",
-       "url": "https://thehimalayantimes.com/kathmandu/55-convicted-fugitives-among-819-arrested-in-kathmandu-police-sweep",
+       "title": "Keshav Pandey takes helm at TAAN as new leadership pledges safety, welfare reforms",
+       "url": "https://thehimalayantimes.com/kathmandu/keshav-pandey-takes-helm-at-taan-as-new-leadership-pledges-safety-welfare-reforms",
        "bd_mention": false
       },
       {
@@ -915,8 +909,8 @@
        "bd_mention": false
       },
       {
-       "title": "From Tokyo's newsrooms to Nepal's classrooms: Japanese volunteers share a lifetime of experience",
-       "url": "https://thehimalayantimes.com/kathmandu/from-tokyos-newsrooms-to-nepals-classrooms-japanese-volunteers-share-a-lifetime-of-experience",
+       "title": "Nepal Embassy in Yangon marks World Meditation Day with yoga session",
+       "url": "https://thehimalayantimes.com/nepal/nepal-embassy-in-yangon-marks-world-meditation-day-with-yoga-session",
        "bd_mention": false
       }
      ]
@@ -927,23 +921,23 @@
      "status": "ok",
      "items": [
       {
+       "title": "MERS re-emerges in China after 11 years, three cases confirmed and one death reported MERS re-emerges in China after 11 years, three cases confirmed and one death reported",
+       "url": "https://myrepublica.nagariknetwork.com/news/mers-re-emerges-in-china-after-11-years-three-cases-confirmed-and-one-death-14-35.html",
+       "bd_mention": false
+      },
+      {
+       "title": "NC sets Dec 30 deadline for district conventions, warns of action for non-compliance NC sets Dec 30 deadline for district conventions, warns of action for non-compliance",
+       "url": "https://myrepublica.nagariknetwork.com/news/nc-sets-dec-30-deadline-for-district-conventions-warns-of-action-for-non-co-47-76.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Missing girl found dead in Bajhang Missing girl found dead in Bajhang",
+       "url": "https://myrepublica.nagariknetwork.com/news/missing-girl-found-dead-in-bajhang-50-64.html",
+       "bd_mention": false
+      },
+      {
        "title": "Daily turnover records mere Rs 3.14 billion as NEPSE falls to 3-month low Daily turnover records mere Rs 3.14 billion as NEPSE falls to 3-month low",
        "url": "https://myrepublica.nagariknetwork.com/news/daily-turnover-records-mere-rs-314-billion-as-nepse-falls-to-3-month-low-29-24.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Farmers welcome increase in milk prices Farmers welcome increase in milk prices",
-       "url": "https://myrepublica.nagariknetwork.com/news/farmers-welcome-increase-in-milk-prices-50-18.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Arrest warrant issued against Nepali Congress leader Umesh Shrestha in Inam Sapkota case Arrest warrant issued against Nepali Congress leader Umesh Shrestha in Inam Sapkota case",
-       "url": "https://myrepublica.nagariknetwork.com/news/arrest-warrant-issued-against-nepali-congress-leader-umesh-shrestha-in-inam-45-28.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Nine injured in jeep accident in Parbat Nine injured in jeep accident in Parbat",
-       "url": "https://myrepublica.nagariknetwork.com/news/nine-injured-in-jeep-accident-in-parbat-81-83.html",
        "bd_mention": false
       },
       {
@@ -974,13 +968,13 @@
        "bd_mention": false
       },
       {
-       "title": "Public procurement hurdles threaten Kathmandu’s capital spending, says Deputy Mayor Dangol",
-       "url": "https://english.onlinekhabar.com/public-procurement-hurdles-threat-spending.html",
+       "title": "Oli directs UML lawmakers to hold government accountable in Parliament",
+       "url": "https://english.onlinekhabar.com/uml-question-govts-conduct.html",
        "bd_mention": false
       },
       {
-       "title": "Opposition to take floods, ordinances and Devanganj incident to Parliament",
-       "url": "https://english.onlinekhabar.com/opposition-to-take-floods-parliament.html",
+       "title": "Public procurement hurdles threaten Kathmandu’s capital spending, says Deputy Mayor Dangol",
+       "url": "https://english.onlinekhabar.com/public-procurement-hurdles-threat-spending.html",
        "bd_mention": false
       }
      ]
@@ -1163,13 +1157,52 @@
     {
      "name": "Ada Derana",
      "url": "https://www.adaderana.lk/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "SriLanka’s inflation surges to 9.8% in NovemberDec 21, 202603:11 PMNEWS ALERT",
+       "url": "https://www.adaderana.lk/news/253687",
+       "bd_mention": false
+      },
+      {
+       "title": "WHO-funded Rs. 40 million initiative to strengthen disease surveillance in Sri LankaThe Ministry of Health and Mass Media today (21) distributed 64 laptop computers and 30 printers to 11 healthcare institutions to improve the efficiency of data management in microbiology laboratories across the government hospital system.Dec 21, 202605:06 PMWHO-funded Rs. 40 million initiative to strengthen disease surveillance in Sri LankaDec 21, 202605:06 PM",
+       "url": "https://www.adaderana.lk/news/253693",
+       "bd_mention": false
+      },
+      {
+       "title": "President visits Galpoththawela Rajamaha Viharaya ahead of Sri Pada pilgrimage season President Anura Kumara Dissanayake visited the historic Galpoththawela Rajamaha Viharaya in Pelmadulla today (21) to participate in religious observances and receive blessings, coinciding with the commencement of the 2026–2027 Sri Pada pilgrimage season.Dec 21, 202604:46 PMPresident visits Galpoththawela Rajamaha Viharaya ahead of Sri Pada pilgrimage season Dec 21, 202604:46 PM",
+       "url": "https://www.adaderana.lk/news/253691",
+       "bd_mention": false
+      },
+      {
+       "title": "Supreme Court fines lawyer Rs. 100,000 over misuse of court processThe Supreme Court has ordered a lawyer who filed a contempt of court complaint, allegedly abusing the judicial process, to pay Rs. 100,000 in legal costs to the State.Dec 21, 202604:23 PMSupreme Court fines lawyer Rs. 100,000 over misuse of court processDec 21, 202604:23 PM",
+       "url": "https://www.adaderana.lk/news/253690",
+       "bd_mention": false
+      },
+      {
+       "title": "50mm of rainfall expected in several areas as low-pressure system intensifiesA low-pressure area over the Southwest Bay of Bengal is likely to intensify into a depression within the next 24 hours, the Department of Meteorology has warned.Dec 21, 202603:28 PM50mm of rainfall expected in several areas as low-pressure system intensifiesDec 21, 202603:28 PM",
+       "url": "https://www.adaderana.lk/news/253688",
+       "bd_mention": false
+      }
+     ]
     }
    ],
    "bd_coverage": {
-    "latest_day": null,
-    "items": []
+    "latest_day": "2026-12-21",
+    "items": [
+     {
+      "title": "Bangladesh tightens security ahead of ex-PM Hasina’s possible return after deadly clashes",
+      "url": "https://www.dailymirror.lk/international/Bangladesh-tightens-security-ahead-of-ex-PM-Hasinas-possible-return-after-deadly-clashes/107-357820",
+      "portal": "Daily Mirror",
+      "day": "2026-12-21"
+     },
+     {
+      "title": "Bangladesh tightens security ahead of Sheikh Hasina's possible returnBangladesh has expanded the policing powers of army officers serving in its border force, as authorities tighten security after deadly clashes involving supporters of ousted Prime Minister Sheikh Hasina ahead of her possible return from India.Dec 21, 202602:39 PMBangladesh tightens security ahead of Sheikh Hasina's possible returnDec 21, 202602:39 PM",
+      "url": "https://www.adaderana.lk/news/253684",
+      "portal": "Ada Derana",
+      "day": "2026-12-21"
+     }
+    ]
    }
   },
   "US": {
@@ -1200,8 +1233,8 @@
        "bd_mention": false
       },
       {
-       "title": "Banks ‘race against time’ to keep your money safe from AI-powered cyberattacks AI has turbocharged the cat-and-mouse game between hackers and banks, according to executives",
-       "url": "https://edition.cnn.com/2026/12/21/economy/banks-ai-encryption-protections",
+       "title": "OpenAI shuts down experimental model after agents wrote poetry, created a ‘daughter’ and held virtual wedding The disclosure comes as AI's rapid development rattles people from Silicon Valley to Washington",
+       "url": "https://edition.cnn.com/2026/12/21/business/openai-agents-experimental-model-hnk",
        "bd_mention": false
       }
      ]
@@ -1212,8 +1245,18 @@
      "status": "ok",
      "items": [
       {
+       "title": "Gov. Kathy Hochul endorses Ocasio-Cortez in New York Senate race",
+       "url": "https://www.nbcnews.com/politics/2028-election/gov-kathy-hochul-endorses-ocasio-cortez-new-york-senate-race-rcna615687",
+       "bd_mention": false
+      },
+      {
        "title": "Escalating protests in Israel alarm some who worry history may be repeating itself",
        "url": "https://www.nbcnews.com/world/israel/escalating-netanyahu-protests-pose-dangers-israels-gadi-eisenkot-rcna615582",
+       "bd_mention": false
+      },
+      {
+       "title": "How Eisenkot plans to change Israel’s approach to Gaza, Iran and the U.S.",
+       "url": "https://www.nbcnews.com/world/israel/israel-gadi-eisenkot-policy-gaza-west-bank-iran-trump-meeting-cfr-rcna615750",
        "bd_mention": false
       },
       {
@@ -1224,16 +1267,6 @@
       {
        "title": "Tesla is killing the Cybertruck. Owners are fighting to keep it alive.",
        "url": "https://www.nbcnews.com/tech/elon-musk/tesla-killing-cybertruck-owners-are-fighting-keep-alive-rcna615218",
-       "bd_mention": false
-      },
-      {
-       "title": "Singapore launches new probe into Megaspeed, company at center of Nvidia scandal",
-       "url": "https://www.nbcnews.com/business/corporations/singapore-launches-new-probe-megaspeed-company-center-nvidia-scandal-rcna615727",
-       "bd_mention": false
-      },
-      {
-       "title": "Tim Scott says he’s unsure Howard Lutnick gave ‘the whole truth’ at hearing on chip diversion to China",
-       "url": "https://www.nbcnews.com/politics/congress/tim-scott-howard-lutnick-nvidia-megaspeed-chip-smuggling-china-rcna615593",
        "bd_mention": false
       }
      ]
@@ -1276,13 +1309,18 @@
      "status": "ok",
      "items": [
       {
-       "title": "Frankie Valli, Four Seasons Voice and ‘Jersey Boys’ Inspiration, Dies at 92",
-       "url": "https://www.newsweek.com/frankie-valli-four-seasons-voice-and-jersey-boys-inspiration-dies-at-92-12844854",
+       "title": "BreakingAndrew Mahn Appears on Russian TV After Fleeing US",
+       "url": "https://www.newsweek.com/andrew-mahn-appears-on-russian-tv-after-fleeing-us-12845293",
        "bd_mention": false
       },
       {
        "title": "Donald Trump Singles Out Three States For Data Center Development",
        "url": "https://www.newsweek.com/donald-trump-singles-out-three-states-for-data-center-development-12844895",
+       "bd_mention": false
+      },
+      {
+       "title": "Frankie Valli, Four Seasons Voice and ‘Jersey Boys’ Inspiration, Dies at 92",
+       "url": "https://www.newsweek.com/frankie-valli-four-seasons-voice-and-jersey-boys-inspiration-dies-at-92-12844854",
        "bd_mention": false
       },
       {
@@ -1293,11 +1331,6 @@
       {
        "title": "Energy Providers Share Updates As Storm Hits Power For 500,000",
        "url": "https://www.newsweek.com/washington-power-outage-utilities-energy-updates-storm-12844916",
-       "bd_mention": false
-      },
-      {
-       "title": "Senate’s Marathon Final Session: Key Votes and Highlights",
-       "url": "https://www.newsweek.com/senate-marathon-final-session-key-votes-highlights-12844491",
        "bd_mention": false
       }
      ]
@@ -1321,23 +1354,23 @@
        "bd_mention": false
       },
       {
-       "title": "Four Seasons frontman Frankie Valli dies aged 92The American singer rose to fame in the 60s and 70s and was known for hits such as Oh What a Night and Can't Take My Eyes Off You.5 hrs agoCulture",
+       "title": "China threatens 'measures' against US laws to restrict AI chip exportsIt comes after Nvidia's Jensen Huang was grilled by Congress about whether he knew chips were being smuggled into China.15 mins agoBusiness",
+       "url": "https://www.bbc.com/news/articles/cqp88nw0nxyyo",
+       "bd_mention": false
+      },
+      {
+       "title": "Four Seasons frontman Frankie Valli dies aged 92The American singer rose to fame in the 60s and 70s and was known for hits such as Oh What a Night and Can't Take My Eyes Off You.6 hrs agoCulture",
        "url": "https://www.bbc.com/news/articles/c3y00rpvzy8yo",
        "bd_mention": false
       },
       {
-       "title": "Ukraine says strikes on Putin's Crimean Bridge halted rail trafficServices across the bridge have been suspended as officials inspect the structure for damage.1 hr agoEurope",
-       "url": "https://www.bbc.com/news/articles/cxnvvyqjeldzo",
-       "bd_mention": false
-      },
-      {
-       "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'The AI was meant to optimise computer chips, but it veered off course and began pursuing its own goals.23 mins agoTechnology",
-       "url": "https://www.bbc.com/news/articles/ckqxxjdl92l7o",
-       "bd_mention": false
-      },
-      {
-       "title": "European investigators to help Serbia establish cause of deadly explosionA team from Eurojust will help local prosecutors compare suspected sabotage and drone attacks from elsewhere in Europe.9 mins agoEurope",
+       "title": "European investigators to help Serbia establish cause of deadly explosionA team from Eurojust will help local prosecutors compare suspected sabotage and drone attacks from elsewhere in Europe.59 mins agoEurope",
        "url": "https://www.bbc.com/news/articles/cvrllr2w18n0o",
+       "bd_mention": false
+      },
+      {
+       "title": "He's broken me, Joanne Young tells court, as husband and other men are sentenced for abusing herPhilip Young and five other men are being sentenced in a two-day hearing. The court has heard that Joanne Young became pregnant as a result of the abuse.",
+       "url": "https://www.bbc.com/news/live/cm742kwyvj8wt",
        "bd_mention": false
       }
      ]
@@ -1422,8 +1455,8 @@
        "bd_mention": false
       },
       {
-       "title": "Four Seasons singer Frankie Valli who inspired West End musical dies",
-       "url": "https://www.standard.co.uk/showbiz/frankie-valli-death-four-seasons-jersey-boys-b1309743.html",
+       "title": "Naga Munchetty’s BBC Breakfast replacement revealed",
+       "url": "https://www.standard.co.uk/showbiz/naga-munchetty-tina-daheley-bbc-breakfast-replacement-b1309774.html",
        "bd_mention": false
       },
       {
@@ -1489,23 +1522,23 @@
        "bd_mention": false
       },
       {
+       "title": "Trump puts final nail in coffin of totalitarian-liberal world order — Russian intel chief",
+       "url": "https://tass.com/politics/2238771",
+       "bd_mention": false
+      },
+      {
        "title": "Ukrainian foreign minister confirms receiving resignation letter from ambassador to UK",
        "url": "https://tass.com/world/2238701",
        "bd_mention": false
       },
       {
-       "title": "Ukraine crisisRosatom CEO, IAEA chief begin talks in Russia’s Kaliningrad",
-       "url": "https://tass.com/politics/2238651",
-       "bd_mention": false
-      },
-      {
-       "title": "Trump says US midterm elections results were rigged",
-       "url": "https://tass.com/world/2238587",
-       "bd_mention": false
-      },
-      {
        "title": "Military operation in UkraineDamage in Voronezh Region, 164 UAVs: Ukrainian attacks’ aftermath",
        "url": "https://tass.com/politics/2238625",
+       "bd_mention": false
+      },
+      {
+       "title": "Military operation in UkraineIN BRIEF: Russian strikes hit Zaporozhye’s Vantovy Bridge, Chernomorsk port facilities",
+       "url": "https://tass.com/politics/2238615",
        "bd_mention": false
       }
      ]
@@ -1521,13 +1554,8 @@
        "bd_mention": false
       },
       {
-       "title": "Российские военные нанесли удары по украинской инфраструктуре08:13",
-       "url": "https://ria.ru/20261221/most-2139949419.html",
-       "bd_mention": false
-      },
-      {
-       "title": "В Сербии задержали бывшего премьера и соратника Вучича по подозрению в коррупции11:36",
-       "url": "https://ria.ru/20261221/serbiya-2140000753.html",
+       "title": "Некоторые республики бывшего СССР подписались на самоуничтожение, заявил Нарышкин13:11",
+       "url": "https://ria.ru/20261221/naryshkin-2140036283.html",
        "bd_mention": false
       },
       {
@@ -1536,8 +1564,13 @@
        "bd_mention": false
       },
       {
-       "title": "Группировка \"Север\" освободила Курганное в Харьковской области11:57",
-       "url": "https://ria.ru/20261221/kurgannoe-2140011293.html",
+       "title": "В Сербии по подозрению в коррупции задержали бывшего премьера и соратника Вучича11:36",
+       "url": "https://ria.ru/20261221/serbiya-2140000753.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Российские военные нанесли удары по украинской инфраструктуре08:13",
+       "url": "https://ria.ru/20261221/most-2139949419.html",
        "bd_mention": false
       }
      ]
@@ -1547,6 +1580,16 @@
      "url": "https://www.interfax.com/",
      "status": "ok",
      "items": [
+      {
+       "title": "EFSR noticeably raises forecast for Kyrgyz GDP growth in 2026-2027",
+       "url": "https://www.interfax.com/newsroom/top-stories/120416/",
+       "bd_mention": false
+      },
+      {
+       "title": "T-Technologies completes consolidation of 100% of Tochka entrepreneur service, transaction amounts to 84.8 bln rubles",
+       "url": "https://www.interfax.com/newsroom/top-stories/120415/",
+       "bd_mention": false
+      },
       {
        "title": "Uzbek authorities to create Agency for Supervision of Precious Metals Market",
        "url": "https://www.interfax.com/newsroom/top-stories/120414/",
@@ -1560,16 +1603,6 @@
       {
        "title": "Alrosa's conservation of some deposits has time frame until early 2028 - Russian natural resources minister",
        "url": "https://www.interfax.com/newsroom/top-stories/120411/",
-       "bd_mention": false
-      },
-      {
-       "title": "Aliyev pleased with development of Azerbaijani-Russian relations in 2026",
-       "url": "https://www.interfax.com/newsroom/top-stories/120410/",
-       "bd_mention": false
-      },
-      {
-       "title": "Nornickel board approves 2027 budget",
-       "url": "https://www.interfax.com/newsroom/top-stories/120409/",
        "bd_mention": false
       }
      ]
@@ -1590,18 +1623,18 @@
        "bd_mention": false
       },
       {
-       "title": "В «Зарядье» покажут новогоднюю программу о путешествии по России",
-       "url": "https://www.kommersant.ru/doc/9204356",
+       "title": "Ахмед Сутулый заочно получил 11 лет колонии за статус вора в законе",
+       "url": "https://www.kommersant.ru/doc/9204644",
        "bd_mention": false
       },
       {
-       "title": "В Москве с 2015 года обновили почти 20 домов с натюрмортами на фасадах",
-       "url": "https://www.kommersant.ru/doc/9204353",
+       "title": "В направлении Крымского моста возобновили отправку электричек и автобусов",
+       "url": "https://www.kommersant.ru/doc/9204717",
        "bd_mention": false
       },
       {
-       "title": "В Москве завершили реконструкцию Воробьевского путепровода",
-       "url": "https://www.kommersant.ru/doc/9204350",
+       "title": "Голикова назвала средний возраст рождения первого ребенка в России",
+       "url": "https://www.kommersant.ru/doc/9204726",
        "bd_mention": false
       }
      ]
@@ -1612,13 +1645,18 @@
      "status": "ok",
      "items": [
       {
-       "title": "«Путин не завоюет НАТО. Хватит паниковать» Готова ли Европа к военному столкновению с Россией? «Медуза» поговорила с Радославом Сикорским — министром иностранных дел Польши и одним из самых ярких политиков в ЕСистории6 часов назад",
-       "url": "https://meduza.io/feature/2026/12/21/putin-ne-zavoyuet-nato-hvatit-panikovat",
+       "title": "В России вынесли приговор по одному из дел о госизмене из-за «звезд» в телеграме. Подсудимый получил 15 лет",
+       "url": "https://meduza.io/news/2026/12/21/v-rossii-vynesli-prigovor-po-odnomu-iz-del-o-gosizmene-iz-za-zvezd-v-telegrame-podsudimyy-poluchil-15-let",
        "bd_mention": false
       },
       {
-       "title": "В России вынесли приговор по одному из дел о госизмене из-за «звезд» в телеграме. Подсудимый получил 15 лет",
-       "url": "https://meduza.io/news/2026/12/21/v-rossii-vynesli-prigovor-po-odnomu-iz-del-o-gosizmene-iz-za-zvezd-v-telegrame-podsudimyy-poluchil-15-let",
+       "title": "На Парфенова завели административное дело об участии в работе «нежелательной» организации. На его интервью «Медузе» жаловался прокремлевский активист",
+       "url": "https://meduza.io/news/2026/12/21/na-parfenova-zaveli-administrativnoe-delo-ob-uchastii-v-rabote-nezhelatelnoy-organizatsii-na-ego-intervyu-meduze-zhalovalsya-prokremlevskiy-aktivist",
+       "bd_mention": false
+      },
+      {
+       "title": "«Путин не завоюет НАТО. Хватит паниковать» Готова ли Европа к военному столкновению с Россией? «Медуза» поговорила с Радославом Сикорским — министром иностранных дел Польши и одним из самых ярких политиков в ЕСистории6 часов назад",
+       "url": "https://meduza.io/feature/2026/12/21/putin-ne-zavoyuet-nato-hvatit-panikovat",
        "bd_mention": false
       },
       {
@@ -1629,11 +1667,6 @@
       {
        "title": "Залужный подал в отставку с должности посла после того, как на него «усилилось давление» из-за отказа от «совместного политического проекта» с Зеленским",
        "url": "https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim",
-       "bd_mention": false
-      },
-      {
-       "title": "Война 1762-й день. Украинские удары полностью остановили движение по Крымскому мосту",
-       "url": "https://meduza.io/feature/2026/12/21/voyna",
        "bd_mention": false
       }
      ]
@@ -1649,34 +1682,8 @@
     {
      "name": "Haaretz",
      "url": "https://www.haaretz.com/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "What Drives a Generation of Israelis to Scream 'Death to Arabs'?",
-       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-20/ty-article-magazine/.premium/the-netanyahu-generation-is-terrorizing-israels-streets/000001a2-9291-d926-afbf-9e9fc1360000",
-       "bd_mention": false
-      },
-      {
-       "title": "Eisenkot and Egypt's Sissi Discuss Gaza and Regional Stability in Phone Call",
-       "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-21/ty-article/.premium/eisenkot-and-egypts-sissi-discuss-gaza-and-regional-stability-in-phone-call/000001a2-980d-d9ec-afe7-d9fd4eaf0000",
-       "bd_mention": false
-      },
-      {
-       "title": "Golan's Security Raised to Highest Level After Pro-Netanyahu Riots at His Home",
-       "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-21/ty-article/.premium/minister-golans-security-raised-to-highest-level-following-threats-to-his-life/000001a2-975f-dec8-afff-9fdf595b0000",
-       "bd_mention": false
-      },
-      {
-       "title": "Arab Party Leaders Call for Shin Bet Chief's Firing Over Surveillance Order",
-       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-21/ty-article/.premium/arab-party-leaders-call-for-shin-bet-chiefs-firing-over-surveillance-order/000001a2-97a6-ddcb-adb3-f7b7d6cd0000",
-       "bd_mention": false
-      },
-      {
-       "title": "Eritrean Kids in Tel Aviv Are Being Profiled, So They Take Out Their Cameras",
-       "url": "https://www.haaretz.com/israel-news/2026-12-21/ty-article-magazine/.premium/eritrean-kids-in-tel-aviv-are-profiling-victims-so-they-take-out-their-cameras/000001a2-7ead-d04e-adbf-7fbf0bda0000",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_403",
+     "items": []
     },
     {
      "name": "The Jerusalem Post",
@@ -1704,8 +1711,8 @@
        "bd_mention": false
       },
       {
-       "title": "Five years later, Netanyahu's PMO handover to Eisenkot echoes his troubled transition to Bennett",
-       "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918836",
+       "title": "Iranian political refugees at imminent risk as Turkey plans to hand families over to Islamic regime",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-918863",
        "bd_mention": false
       }
      ]
@@ -1716,23 +1723,23 @@
      "status": "ok",
      "items": [
       {
+       "title": "Eisenkot's US challenge: Keeping allies onsideOpinion: Israel's efforts to win back its critics risk alienating longtime supporters, including US Jewish conservativesGilad Even Sapir",
+       "url": "https://www.ynetnews.com/opinions-analysis/article/ryr5btl117g",
+       "bd_mention": false
+      },
+      {
        "title": "Israel names Meir Cohen as envoy to MoroccoThe former welfare minister will take up his post this summer as both nations upgrade liaison offices to full embassiesMoran Azulay",
        "url": "https://www.ynetnews.com/article/rj7j000ub7e",
        "bd_mention": false
       },
       {
-       "title": "Global medics train for emergencies in IsraelDoctors, paramedics and nurses from nine countries joined MDA for five days of disaster drills and ambulance shiftsynet Global",
-       "url": "https://www.ynetnews.com/article/sjo9sobw7e",
+       "title": "Rom Braslavski: 'I will never leave Israel'The former Gaza hostage says his announcement that he was leaving Israel for good was meant to draw attentionymet",
+       "url": "https://www.ynetnews.com/article/s1o1vkubqx",
        "bd_mention": false
       },
       {
        "title": "Zionist institute proposes mass immigrationThe institute seeks to bring 1 million Jewish immigrants to Israel, build 330,000 homes and create 400,000 jobsynet Global",
        "url": "https://www.ynetnews.com/business/article/h111vl5r11xl",
-       "bd_mention": false
-      },
-      {
-       "title": "25 of the world's strangest tourist ritualsFrom eating black eggs in Japan to spitting on Edinburgh's streets, tourists' quests for good luck can cause headachesRoi Elman",
-       "url": "https://www.ynetnews.com/travel/article/rjpdqlu117x",
        "bd_mention": false
       },
       {
@@ -1748,18 +1755,18 @@
      "status": "ok",
      "items": [
       {
-       "title": "AG opposes restoring tax breaks for some yeshiva donorsSupreme Court is asked to dismiss petitions seeking to restore tax credits for donations to haredi institutions whose students have unresolved military service status.C.G. Israel10:53",
-       "url": "https://www.israelnationalnews.com/news/439166",
+       "title": "Lapid names Israel's first ambassador to MoroccoForeign Minister Yair Lapid taps former minister Meir Cohen for ambassador as Israel and Morocco upgrade their ties.C.G. Israel12:39",
+       "url": "https://www.israelnationalnews.com/news/439177",
        "bd_mention": false
       },
       {
-       "title": "October 7 families challenge Amit’s role in inquiry appointmentsSeventeen Bereaved families ask Supreme Court to have someone else name investigative panel, arguing that inquiry could scrutinize judiciary itself.C.G. Israel10:32",
-       "url": "https://www.israelnationalnews.com/news/439164",
+       "title": "Kariv calls for Arabic in all government ministriesMinister Gilad Kariv to change Culture and Sports Ministry logo, calls for Arabic to appear in all ministries.Hezki Baruch12:34",
+       "url": "https://www.israelnationalnews.com/news/439176",
        "bd_mention": false
       },
       {
-       "title": "Finance Min. chief says welfare system ‘has gone off the rails’Prof. Udi Nissan, named Finance Ministry director General, slams benefits for haredi families, urges reform.C.G. Israel11:36",
-       "url": "https://www.israelnationalnews.com/news/439169",
+       "title": "Hendel prepares Supreme Court challenge to haredi draft planYoaz Hendel urges government to halt plans to extend mandatory IDF service, arguing that it must first exhaust recruitment options in the haredi community.Hezki Baruch12:20",
+       "url": "https://www.israelnationalnews.com/news/439174",
        "bd_mention": false
       },
       {
@@ -1790,18 +1797,18 @@
        "bd_mention": false
       },
       {
-       "title": "How Israel's right-wing protests borrowed the judicial reform playbook, and went much further - analysis",
-       "url": "https://www.i24news.tv/en/news/analysis-opinion/artc-how-israel-s-right-wing-protests-borrowed-the-judicial-reform-playbook-and-went-much-further-analysis",
-       "bd_mention": false
-      },
-      {
-       "title": "As Eisenkot's government mends ties with Europe, will Israel's diplomatic reset extend to Ukraine? - analysis",
-       "url": "https://www.i24news.tv/en/news/analysis-opinion/artc-will-israel-s-diplomatic-reset-extend-to-ukraine-analysis",
+       "title": "2 minDiplomacyLapid appoints former minister Meir Cohen as Israel’s first ambassador to MoroccoCohen, who was born in Morocco, worked in education and teaching for 25 years before serving as mayor of Dimona for a decade i24NEWSRead time: 2 min.",
+       "url": "https://www.i24news.tv/en/news/israel/diplomacy/artc-lapid-appoints-former-minister-meir-cohen-as-israel-s-first-ambassador-to-morocco",
        "bd_mention": false
       },
       {
        "title": "3 minWest Bank & Gaza StripLiberman tells Tony Blair: No Gaza reconstruction before Hamas disarmsThe defense minister reiterated Israel’s demand for Gaza’s full demilitarization following talks with Board of Peace officials Tony Blair and Nickolay MladenovRead time: 3 min.",
        "url": "https://www.i24news.tv/en/news/middle-east/palestinian-territories/artc-liberman-tells-tony-blair-no-gaza-reconstruction-before-hamas-disarms",
+       "bd_mention": false
+      },
+      {
+       "title": "2 minDefense NewsIsrael receives over 3,700 tons of munitions and military equipment in major maritime operationTwo cargo ships simultaneously docked at the ports of Ashdod and Haifa, delivering a Seahawk naval helicopter, military vehicles, munitions and other defense equipment.Read time: 2 min.",
+       "url": "https://www.i24news.tv/en/news/israel/defense/artc-israel-receives-over-3-700-tons-of-munitions-and-military-equipment-in-major-maritime-operation",
        "bd_mention": false
       }
      ]
@@ -1849,34 +1856,8 @@
     {
      "name": "IranWire",
      "url": "https://iranwire.com/en/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Medicine and Power: The Contradictory Legacy of Khamenei's Personal Physician",
-       "url": "https://iranwire.com/en/features/161845-medicine-and-power-the-contradictory-legacy-of-khameneis-personal-physician/",
-       "bd_mention": false
-      },
-      {
-       "title": "From Jamshid to Rostam and Esfandiar: The Shahnameh Comes to Life on Paper in Paris",
-       "url": "https://iranwire.com/en/features/161844-from-jamshid-to-rostam-and-esfandiar-the-shahnameh-comes-to-life-on-paper-in-paris/",
-       "bd_mention": false
-      },
-      {
-       "title": "Paying Rent on Your Own Shackles: Iran’s Prisoners Foot the Bill for Ankle Monitors",
-       "url": "https://iranwire.com/en/features/161843-paying-rent-on-your-own-shackles-irans-prisoners-foot-the-bill-for-ankle-monitors/",
-       "bd_mention": false
-      },
-      {
-       "title": "From Helia Rad to Sepideh Raisi: Women Killed by Men Linked to the IRGC and Basij",
-       "url": "https://iranwire.com/en/features/161842-from-helia-rad-to-sepideh-raisi-women-killed-by-men-linked-to-the-irgc-and-basij/",
-       "bd_mention": false
-      },
-      {
-       "title": "“We Should Build a Nuclear Weapon”: Iran’s Open Debate Over Leaving the NPT",
-       "url": "https://iranwire.com/en/features/161841-we-should-build-a-nuclear-weapon-irans-open-debate-over-leaving-the-npt/",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_403",
+     "items": []
     },
     {
      "name": "Kayhan Life",
@@ -1921,23 +1902,23 @@
        "bd_mention": false
       },
       {
+       "title": "شاهزاده رضا پهلوی در پیام یلدا: نبرد برای بازپس‌گیری میهن به پیروزی خواهد انجامید",
+       "url": "https://www.iranintl.com/202612216985",
+       "bd_mention": false
+      },
+      {
+       "title": "نرگس محمدی: یلدای امسال، یلدای دادخواهی، یادآوری و یادسپاری است",
+       "url": "https://www.iranintl.com/202612211508",
+       "bd_mention": false
+      },
+      {
        "title": "یک شب‌نشینی یلدا به بهای چند روز کار یک کارگر تمام می‌شود؟",
        "url": "https://www.iranintl.com/202612204082",
        "bd_mention": false
       },
       {
-       "title": "شهبانو فرح پهلوی در پیام یلدا: نور به‌زودی بر تاریکی پیروز خواهد شد",
-       "url": "https://www.iranintl.com/202612216985",
-       "bd_mention": false
-      },
-      {
        "title": "یک شب یلدای ساده ۱۸ درصد حقوق کارگران و ۲۲ درصد مستمری بازنشستگان را می‌بلعد",
        "url": "https://www.iranintl.com/202612218752",
-       "bd_mention": false
-      },
-      {
-       "title": "خانواده‌های جاویدنامان در نخستین یلدای بدون عزیزانشان، از پیروزی نور بر تاریکی گفتند",
-       "url": "https://www.iranintl.com/202612205456",
        "bd_mention": false
       }
      ]
@@ -1972,18 +1953,18 @@
        "bd_mention": false
       },
       {
+       "title": "Ukrainian forces strike five Russian targets in Luhansk, Donetsk and Zaporizhzhia regions over two nights",
+       "url": "https://www.ukrinform.net/rubric-ato/4197467-ukrainian-forces-strike-five-russian-targets-in-luhansk-donetsk-and-zaporizhzhia-regions-over-two-nights.html",
+       "bd_mention": false
+      },
+      {
+       "title": "FM Sybiha reveals plans for reciprocal visits between Ukraine and Israel",
+       "url": "https://www.ukrinform.net/rubric-polytics/4197455-fm-sybiha-reveals-plans-for-reciprocal-visits-between-ukraine-and-israel.html",
+       "bd_mention": false
+      },
+      {
        "title": "Ukrainian Armed Forces transition to digital target management",
        "url": "https://www.ukrinform.net/rubric-ato/4197450-ukrainian-armed-forces-transition-to-digital-target-management.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Ukraine immediately offers Serbia assistance after explosions at defense plant – Sybiha",
-       "url": "https://www.ukrinform.net/rubric-polytics/4197435-ukraine-immediately-offers-serbia-assistance-after-explosions-at-defense-plant-sybiha.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Agricultural land prices in Ukraine more than double in five years – Opendatabot",
-       "url": "https://www.ukrinform.net/rubric-economy/4197429-agricultural-land-prices-in-ukraine-more-than-double-in-five-years-opendatabot.html",
        "bd_mention": false
       }
      ]
@@ -1999,23 +1980,23 @@
        "bd_mention": false
       },
       {
+       "title": "Russia to transport passengers to occupied Crimea by ferry following Ukrainian attack on Crimean Bridge.",
+       "url": "https://kyivindependent.com/russia-to-transport-passengers-to-occupied-crimea-by-ferry-following-ukrainian-attack-on-crimean-bridge/",
+       "bd_mention": false
+      },
+      {
+       "title": "Ukrainian ground robot shoots down Russian fiber-optic drone with net gun, military says.",
+       "url": "https://kyivindependent.com/ukrainian-ground-robot-shoots-down-russian-fiber-optic-drone-with-net-gun-military-says/",
+       "bd_mention": false
+      },
+      {
+       "title": "Over 400 former Russian POWs dead shortly after returning to front, Ukraine's military intelligence says.",
+       "url": "https://kyivindependent.com/over-400-former-russian-pows-die-shortly-after-returning-to-front-ukraines-military-intelligence-says/",
+       "bd_mention": false
+      },
+      {
        "title": "Ukraine retakes another 100 square kilometers in Donbas, eliminates over 5,000 Russian troops in Operation Vivaldi, military says.",
        "url": "https://kyivindependent.com/ukraine-retakes-another-100-square-kilometers-in-donbas-eliminates-over-5-000-russian-troops-in-operation-vivaldi-military-says/",
-       "bd_mention": false
-      },
-      {
-       "title": "Ukraine's public broadcaster drops Vienna New Year's Concert over Russian conductor.",
-       "url": "https://kyivindependent.com/ukraines-public-broadcaster-drops-vienna-new-years-concert-over-russian-conductor/",
-       "bd_mention": false
-      },
-      {
-       "title": "Ukraine's veterans affairs minister announces decision to join military amid calls for his resignation.",
-       "url": "https://kyivindependent.com/ukraines-veterans-affairs-minister-announces-decision-to-join-military-amid-calls-for-his-resignation/",
-       "bd_mention": false
-      },
-      {
-       "title": "Zaluzhnyi to return to Ukraine amid mounting pressure, adviser says.",
-       "url": "https://kyivindependent.com/zaluzhnyi-plans-to-return-to-ukraine-amid-growing-pressure-adviser-says/",
        "bd_mention": false
       }
      ]
@@ -2036,8 +2017,8 @@
        "bd_mention": false
       },
       {
-       "title": "‘We Are More Than Our Trauma’: Voices of Children’s Olena Rozvadovska on Raising a Wartime Generation",
-       "url": "https://www.kyivpost.com/post/93004",
+       "title": "Finland Plans Focused Multi-Layer Defenses on Russian Border",
+       "url": "https://www.kyivpost.com/post/93532",
        "bd_mention": false
       },
       {
@@ -2130,6 +2111,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "Economy Deadlock pushes ‘Made in EU’ talks into 2027",
+       "url": "https://www.hurriyetdailynews.com/deadlock-pushes-made-in-eu-talks-into-2027-230825",
+       "bd_mention": false
+      },
+      {
        "title": "Türkiye Türkiye emerges as key mediator in international conflicts",
        "url": "https://www.hurriyetdailynews.com/turkiye-emerges-as-key-mediator-in-international-conflicts-230816",
        "bd_mention": false
@@ -2147,11 +2133,6 @@
       {
        "title": "Türkiye Fidan warns of global security risks if Iran war reignites",
        "url": "https://www.hurriyetdailynews.com/fidan-warns-of-global-security-risks-if-iran-war-reignites-230808",
-       "bd_mention": false
-      },
-      {
-       "title": "World Netanyahu supporters clash with police, target Arab citizens",
-       "url": "https://www.hurriyetdailynews.com/netanyahu-supporters-clash-with-police-target-arab-citizens-230814",
        "bd_mention": false
       }
      ]
@@ -2204,8 +2185,8 @@
        "bd_mention": false
       },
       {
-       "title": "French foreign minister briefly enters Gaza in first such visit since 2023",
-       "url": "https://www.aa.com.tr/en/middle-east/french-foreign-minister-briefly-enters-gaza-in-first-such-visit-since-2023/4165710",
+       "title": "Another baby dies from severe cold in Gaza, bringing winter infant death toll to 5",
+       "url": "https://www.aa.com.tr/en/middle-east/another-baby-dies-from-severe-cold-in-gaza-bringing-winter-infant-death-toll-to-5/4165889",
        "bd_mention": false
       },
       {
@@ -2231,7 +2212,7 @@
        "bd_mention": false
       },
       {
-       "title": "Iran to close government offices nationwide on Tuesday to conserve energy",
+       "title": "Jordan, Nepal call for international probe into deadly Israeli strike on UNDOF in Syria",
        "url": "https://www.trtworld.com/live/69a2a1d4e4ba8e89ecd092dc/",
        "bd_mention": false
       },
@@ -2305,28 +2286,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Coalition vows firm response after Houthi drone strikes Jeddah gas facility",
+       "title": "Houthi attack on Jazan port kills Filipino worker, injures 2",
+       "url": "https://saudigazette.com.sa/article/667117/saudi-arabia/coalition-houthi-militia-attack-pier-at-jazan-port",
+       "bd_mention": false
+      },
+      {
+       "title": "SAUDI ARABIA Coalition vows firm response after Houthi drone strikes Jeddah gas facility 21 h ago",
        "url": "https://saudigazette.com.sa/article/667097/saudi-arabia/coalition-vows-firm-response-after-houthi-drone-strikes-jeddah-gas-facility",
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Aramco Stadium becomes first in Asia to earn LEED Platinum certification 18 h ago",
+       "title": "SAUDI ARABIA Aramco Stadium becomes first in Asia to earn LEED Platinum certification 19 h ago",
        "url": "https://saudigazette.com.sa/article/667106/saudi-arabia/aramco-stadium-becomes-first-in-asia-to-earn-leed-platinum-certification",
        "bd_mention": false
       },
       {
-       "title": "World Eisenkot vows no surrender as Netanyahu-led protests turn violent 23 h ago",
+       "title": "World Eisenkot vows no surrender as Netanyahu-led protests turn violent 1d ago",
        "url": "https://saudigazette.com.sa/article/667095/world/eisenkot-vows-no-surrender-as-netanyahu-led-protests-turn-violent",
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Al-Maliki: Houthi claims of school evacuation warnings are entirely baseless 1d ago",
-       "url": "https://saudigazette.com.sa/article/667093/saudi-arabia/al-maliki-houthi-claims-of-school-evacuation-warnings-are-entirely-baseless",
-       "bd_mention": false
-      },
-      {
-       "title": "Houthi attack on Jazan port kills Filipino worker, injures 2 2 h ago",
-       "url": "https://saudigazette.com.sa/article/667117/saudi-arabia/coalition-houthi-militia-attack-pier-at-jazan-port",
+       "title": "Saudi Arabia rolls out $14 million Ramadan food basket initiative in 26 countries 19 h ago",
+       "url": "https://saudigazette.com.sa/article/667108/saudi-arabia/saudi-arabia-launches-initiative-to-distribute-ramadan-food-baskets-costing-14-million-in-26-countries",
        "bd_mention": false
       }
      ]
@@ -2337,23 +2318,23 @@
      "status": "ok",
      "items": [
       {
+       "title": "WHO Chief Says Violence Means Congo’s Ebola Outbreak Could Last at Least Until Vaccine Is Ready",
+       "url": "https://english.aawsat.com/world/5355183-who-chief-says-violence-means-congo%E2%80%99s-ebola-outbreak-could-last-least-until-vaccine",
+       "bd_mention": false
+      },
+      {
+       "title": "Sisi Urges Implementation of Trump's Gaza Plan in Talks with Eisenkot",
+       "url": "https://english.aawsat.com/arab-world/5355182-sisi-urges-implementation-trumps-gaza-plan-talks-eisenkot",
+       "bd_mention": false
+      },
+      {
        "title": "Israeli Strikes in Gaza Kill 8 Palestinians",
        "url": "https://english.aawsat.com/arab-world/5355171-israeli-strikes-gaza-kill-8-palestinians",
        "bd_mention": false
       },
       {
-       "title": "Three Talking Points from the Premier League",
-       "url": "https://english.aawsat.com/sports/5355159-three-talking-points-premier-league",
-       "bd_mention": false
-      },
-      {
-       "title": "Pochettino Says Man United’s Premier League Position Is a ‘Disaster’",
-       "url": "https://english.aawsat.com/sports/5355158-pochettino-says-man-united%E2%80%99s-premier-league-position-%E2%80%98disaster%E2%80%99",
-       "bd_mention": false
-      },
-      {
-       "title": "Lebanon Arrests Ex-Army Chief Over 2020 Beirut Port Blast",
-       "url": "https://english.aawsat.com/arab-world/5355116-lebanon-arrests-ex-army-chief-over-2020-beirut-port-blast",
+       "title": "Former Lebanese Army and Intel Chiefs Among 9 Arrested in Probe Into 2020 Beirut Port Blast",
+       "url": "https://english.aawsat.com/arab-world/5355116-former-lebanese-army-and-intel-chiefs-among-9-arrested-probe-2020-beirut-port",
        "bd_mention": false
       },
       {
@@ -2374,7 +2355,7 @@
        "bd_mention": false
       },
       {
-       "title": "40% تراجع انخفاض الاستقدام في السعودية.. وإثيوبيا الأقل بـ 3750 ريالا",
+       "title": "40 % انخفاض تكاليف الاستقدام في السعودية.. وإثيوبيا الأقل بـ 3750 ريالا",
        "url": "https://www.okaz.com.sa/economy/na/2281780",
        "bd_mention": false
       },
@@ -2384,13 +2365,13 @@
        "bd_mention": false
       },
       {
-       "title": "برلماني عراقي يتهم «حزب الله» باختطاف العشرات من الصقلاوية بالأنبار",
-       "url": "https://www.okaz.com.sa/politics/na/2281812",
+       "title": "بسبب «وضع الطيران».. مشادة بين راكب وطاقم طائرة أمريكية تنتهي بإلغاء الرحلة",
+       "url": "https://www.okaz.com.sa/variety/na/2281823",
        "bd_mention": false
       },
       {
-       "title": "ليس كل فنجان قهوة سواء.. كيف تتجنب رفع الكوليسترول الضار",
-       "url": "https://www.okaz.com.sa/variety/na/2281811",
+       "title": "870 مليون ريال تمويلات الاستثمار الجريء لشركات الذكاء الاصطناعي في السعودية",
+       "url": "https://www.okaz.com.sa/economy/na/2281822",
        "bd_mention": false
       }
      ]
@@ -2400,6 +2381,16 @@
      "url": "https://sabq.org/en",
      "status": "ok",
      "items": [
+      {
+       "title": "Saudi Venture Capital Issues New Report on Venture Capital Investment in AI in the Kingdom",
+       "url": "https://sabq.org/en/article/saudi-venture-capital-issues-new-report-on-venture-capital-investment-in-ai-in",
+       "bd_mention": false
+      },
+      {
+       "title": "Study Warns Houthis Pose Imminent Threat to Africa’s Security",
+       "url": "https://sabq.org/en/article/study-warns-houthis-pose-imminent-threat-to-africas-security",
+       "bd_mention": false
+      },
       {
        "title": "Energy Ministry Official: Hostile Projectile Hits Jazan Port Berth, Killing One Worker and Injuring Two Others",
        "url": "https://sabq.org/en/article/energy-ministry-official-hostile-projectile-hits-jazan-port-berth-killing-one",
@@ -2413,16 +2404,6 @@
       {
        "title": "“Mohammad Al Habib Real Estate” Wins Gold and Silver at the 4th Saudi Customer Experience Awards",
        "url": "https://sabq.org/en/article/mohammad-al-habib-real-estate-wins-gold-and-silver-at-the-4th-saudi-customer-experience-awards",
-       "bd_mention": false
-      },
-      {
-       "title": "Serbia Waives Entry Visa Requirement for Saudis Holding Ordinary Passports",
-       "url": "https://sabq.org/en/article/serbia-waives-entry-visa-requirement-for-saudis-holding-ordinary-passports",
-       "bd_mention": false
-      },
-      {
-       "title": "Unidentified Drone Strikes Funnel of Oil Tanker SHT2 in Iraqi Territorial Waters",
-       "url": "https://sabq.org/en/article/unidentified-drone-strikes-funnel-of-oil-tanker-sht2-in-iraqi-territorial-waters",
        "bd_mention": false
       }
      ]
