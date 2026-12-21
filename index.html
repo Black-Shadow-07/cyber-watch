@@ -325,7 +325,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     var cov = data && data.bd_coverage ? data.bd_coverage : { latest_day: null, items: [] };
     var bd = cov.items || [];
     var bdBox = document.getElementById('cpmBd');
-    document.getElementById('cpmBdHead').textContent = 'Bangladesh Coverage (' + bd.length + ')';
+    document.getElementById('cpmBdHead').textContent = 'Bangladesh Coverage';
     if (!data) bdBox.textContent = 'No news data yet.';
     else if (!bd.length) bdBox.textContent = 'Not found';
     else bdBox.innerHTML = '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;word-break:normal;overflow-wrap:break-word">' + bd.slice(0, 5).map(function (it) {
