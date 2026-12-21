@@ -34,6 +34,23 @@ WORKERS = 8            # portals read at the same time (each is a different webs
 TOP_N = 5
 MIN_TITLE_CHARS = 25
 BD_RE = re.compile(r"bangladesh|বাংলাদেশ|dhaka|ঢাকা", re.I)
+CITY_RE = re.compile(r"dhaka|ঢাকা", re.I)
+# A capitalised word right before "Dhaka" is usually a person's name (e.g. "Rina Dhaka"),
+# unless it is a common English word that comes before a place name ("in Dhaka").
+PLACE_BEFORE = {"in", "of", "from", "at", "to", "near", "across", "inside", "outside", "and", "for", "about", "over", "after", "before", "into", "on", "the"}
+
+
+def mentions_bangladesh(text):
+    """True if the headline is about Bangladesh. Skips "Dhaka" used as a person's name."""
+    if re.search(r"bangladesh|বাংলাদেশ", text, re.I):
+        return True
+    for m in CITY_RE.finditer(text):
+        prev = re.search(r"([A-Za-z]+)\s+$", text[:m.start()])
+        if prev is None or prev.group(1).lower() in PLACE_BEFORE or prev.group(1).islower():
+            return True
+        if not prev.group(1)[0].isupper():
+            return True
+    return False
 
 # country code -> list of (portal name shown on the page, news page URL or None if not set yet)
 SOURCES = {
@@ -141,12 +158,13 @@ def update_archive(old_items, countries, now_dt):
     for code, country in countries.items():
         for portal in country["portals"]:
             for it in portal.get("scanned", []):
-                is_bd = True if code == "BD" else bool(it.get("bd_mention"))
+                is_bd = True if code == "BD" else mentions_bangladesh(it["title"])
                 if not is_bd:
                     continue  # the archive keeps only Bangladesh-related headlines
                 key = (code, it["url"])
                 if key in by_key:
                     by_key[key]["title"] = it["title"]  # title may be corrected on the site
+                    by_key[key]["bd_mention"] = True if code == "BD" else mentions_bangladesh(it["title"])
                     continue
                 seen_day = now_dt.astimezone(DHAKA).strftime("%Y-%m-%d")
                 by_key[key] = {
@@ -159,7 +177,10 @@ def update_archive(old_items, countries, now_dt):
                     "day": seen_day,
                 }
     cutoff = (now_dt.astimezone(DHAKA) - timedelta(days=ARCHIVE_DAYS)).strftime("%Y-%m-%d")
-    kept = [it for it in by_key.values() if it["day"] >= cutoff]
+    for it in by_key.values():  # re-check every stored title with the current rule
+        if it["country"] != "BD":
+            it["bd_mention"] = mentions_bangladesh(it["title"])
+    kept = [it for it in by_key.values() if it["day"] >= cutoff and it["bd_mention"]]
     kept.sort(key=lambda it: it["seen"], reverse=True)
     return kept
 
