@@ -322,14 +322,14 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
       }).join('') + '</div>';
     }).join('');
     document.getElementById('cpmNews').innerHTML = lines || '<div class="cpm-n">No news data yet</div>';
-    var bd = [];
-    portals.forEach(function (p) { p.items.forEach(function (it) { if (it.bd_mention) bd.push(it); }); });
+    var cov = data && data.bd_coverage ? data.bd_coverage : { latest_day: null, items: [] };
+    var bd = cov.items || [];
     var bdBox = document.getElementById('cpmBd');
     document.getElementById('cpmBdHead').textContent = 'Bangladesh Coverage (' + bd.length + ')';
     if (!data) bdBox.textContent = 'No news data yet.';
-    else if (!bd.length) bdBox.textContent = 'No';
-    else bdBox.innerHTML = '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;word-break:normal;overflow-wrap:break-word">' + bd.slice(0, 5).map(function (it) {
-      return '<li>' + link(it) + '</li>';
+    else if (!bd.length) bdBox.textContent = 'Not found';
+    else bdBox.innerHTML = '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;word-break:normal;overflow-wrap:break-word">' + bd.slice(0, 10).map(function (it) {
+      return '<li><span style="opacity:.8;font-size:13px">' + esc(it.day || '') + ' · ' + esc(it.portal || '') + '</span><br>' + link(it) + '</li>';
     }).join('') + '</ul>';
   }
   function link(it) {
