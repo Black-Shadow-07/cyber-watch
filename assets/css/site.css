@@ -318,7 +318,11 @@ select option{background:#2f4a75}
 .ltable .lt-how{display:block;color:#c9a7ff;font-size:.82rem;margin-top:4px}
 .ltable .lt-src .tag{display:inline-block;margin-bottom:6px}
 .ltable .lt-src a{display:block;margin-top:4px}
-@media(max-width:900px){.ltable{table-layout:auto}.ltable colgroup{display:none}.ltable tr.lt-hd{display:none}
+/* Below 900px this already stacked into labeled blocks; the fixed % column widths above that
+   (3%-24% of the viewport) turn into very few actual pixels on a tablet window, so long AI-written
+   text in the narrow columns (Target, Hacked by) was wrapping one word per line. Raised to 1100px
+   so a tablet-size window gets the same readable stacked layout as a phone. */
+@media(max-width:1100px){.ltable{table-layout:auto}.ltable colgroup{display:none}.ltable tr.lt-hd{display:none}
 .ltable,.ltable tbody,.ltable tr,.ltable td{display:block;width:100%}
 .ltable tr{border-bottom:2px solid var(--line);padding:6px 0}
 .ltable td{border-bottom:0;padding:4px 14px}

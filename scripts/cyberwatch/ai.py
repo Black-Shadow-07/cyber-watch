@@ -178,13 +178,48 @@ def _ask_claude(model, key, prompt):
 ASK = {"openai": _ask_openai, "gemini": _ask_gemini, "claude": _ask_claude}
 
 # Estimated $ per million tokens (input, output), for the small/cheap model each provider defaults to
-# (settings_store.py's _default_model). A costlier model chosen by hand will cost more than this estimate.
-PRICES = {"openai": (0.25, 2.00), "gemini": (0.10, 0.40), "claude": (0.10, 0.50)}
+# (settings_store.py's _default_model). A costlier model chosen by hand costs more than this estimate.
+PRICES = {"openai": (0.25, 2.00), "gemini": (0.10, 0.40)}
+
+# Claude: priced per the exact model actually selected, not one flat rate, since Fable costs many
+# times what Haiku does. $ per million tokens (input, output). Source: platform.claude.com/docs/en/
+# about-claude/pricing, checked December 2026.
+CLAUDE_PRICES = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-haiku-4-5-20251001": (1.00, 5.00),
+    "claude-sonnet-5-6": (2.00, 10.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-sonnet-5": (2.00, 10.00),
+    "claude-sonnet-4-6": (3.00, 15.00),
+    "claude-opus-5-6": (4.00, 20.00),
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-opus-5": (5.00, 25.00),
+    "claude-opus-4-8": (5.00, 25.00),
+    "claude-opus-4-7": (5.00, 25.00),
+    "claude-opus-4-6": (5.00, 25.00),
+    "claude-opus-4-5-20251101": (5.00, 25.00),
+    "claude-fable-5-2": (8.00, 40.00),
+    "claude-fable-5-1": (10.00, 50.00),
+    "claude-fable-5": (10.00, 50.00),
+}
 
 
-def estimate_cost(provider, prompt, raw_response):
-    """Rough $ cost of one call: about 4 characters per token, at this provider's cheap-model rate."""
-    price_in, price_out = PRICES.get(provider, (0.20, 1.00))
+def _claude_price(model):
+    """The exact model's rate if known; else its family's rate; else the Opus rate (a safe
+    overestimate, so an unrecognised model still can't quietly blow past the monthly limit)."""
+    if model in CLAUDE_PRICES:
+        return CLAUDE_PRICES[model]
+    m = (model or "").lower()
+    for family, rate in (("fable", (10.00, 50.00)), ("opus", (5.00, 25.00)),
+                         ("sonnet", (2.00, 10.00)), ("haiku", (0.10, 0.50))):
+        if family in m:
+            return rate
+    return (4.00, 20.00)
+
+
+def estimate_cost(provider, model, prompt, raw_response):
+    """Rough $ cost of one call: about 4 characters per token."""
+    price_in, price_out = _claude_price(model) if provider == "claude" else PRICES.get(provider, (0.20, 1.00))
     in_tokens, out_tokens = len(prompt) / 4, len(raw_response or "") / 4
     return (in_tokens / 1_000_000) * price_in + (out_tokens / 1_000_000) * price_out
 
@@ -220,7 +255,7 @@ def describe(title, text):
     _calls += 1
     try:
         raw = ASK[provider](model, key, prompt)
-        _record_spend(estimate_cost(provider, prompt, raw))
+        _record_spend(estimate_cost(provider, model, prompt, raw))
         data = json.loads(raw)
     except urllib.error.HTTPError as e:
         if e.code in (401, 403, 429):  # bad key or no quota left: stop asking for the rest of this run
