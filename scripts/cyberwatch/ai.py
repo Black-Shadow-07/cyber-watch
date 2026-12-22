@@ -109,6 +109,29 @@ def _ask_claude(model, key, prompt):
 
 ASK = {"openai": _ask_openai, "gemini": _ask_gemini, "claude": _ask_claude}
 
+# Estimated $ per million tokens (input, output), for the small/cheap model each provider defaults to
+# (settings_store.py's _default_model). A costlier model chosen by hand will cost more than this estimate.
+PRICES = {"openai": (0.25, 2.00), "gemini": (0.10, 0.40), "claude": (0.10, 0.50)}
+
+
+def estimate_cost(provider, prompt, raw_response):
+    """Rough $ cost of one call: about 4 characters per token, at this provider's cheap-model rate."""
+    price_in, price_out = PRICES.get(provider, (0.20, 1.00))
+    in_tokens, out_tokens = len(prompt) / 4, len(raw_response or "") / 4
+    return (in_tokens / 1_000_000) * price_in + (out_tokens / 1_000_000) * price_out
+
+
+def _record_spend(usd):
+    """Add one call's estimated cost to this month's running total. PC only; does nothing on GitHub."""
+    try:
+        root = str(_site_root())
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        import settings_store
+        settings_store.ai_add_spend(usd)
+    except Exception:
+        pass
+
 
 def _clean(value, words=FIELD_WORDS):
     v = re.sub(r"\s+", " ", str(value or "")).strip()
@@ -129,6 +152,7 @@ def describe(title, text):
     _calls += 1
     try:
         raw = ASK[provider](model, key, prompt)
+        _record_spend(estimate_cost(provider, prompt, raw))
         data = json.loads(raw)
     except urllib.error.HTTPError as e:
         if e.code in (401, 403, 429):  # bad key or no quota left: stop asking for the rest of this run

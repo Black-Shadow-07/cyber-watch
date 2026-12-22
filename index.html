@@ -134,8 +134,15 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="setPaid" class="cw-check"> <span id="setPaidLabel">Off</span></label>
 </div>
 <div id="aiBox" style="padding:12px 0;border-top:1px solid #3d5582">
-<div class="set-row"><div><b>AI writing (OpenAI / Gemini / Claude)</b><div id="aiNote" style="font-size:13px;color:#dbe6f7"></div></div>
-<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="aiOn" class="cw-check"> <span id="aiOnLabel">Off</span></label></div>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;justify-content:space-between">
+<div style="flex:1;min-width:200px"><b>AI writing (OpenAI / Gemini / Claude)</b><div id="aiNote" style="font-size:13px;color:#dbe6f7"></div></div>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="aiOn" class="cw-check"> <span id="aiOnLabel">Off</span></label>
+<label style="display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap">Monthly limit: $<input id="aiLimit" type="number" min="0" step="0.5" placeholder="0 = no limit" style="width:80px;background:#1f3354;color:#fff;border:1px solid #3d5582;border-radius:6px;padding:4px 6px;font:inherit"></label>
+<button class="ai-btn" id="aiLimitSave">Save limit</button>
+</div>
+</div>
+<div id="aiSpend" style="margin-top:6px;font-size:13px;color:#dbe6f7"></div>
 <div style="margin-top:10px;padding:10px 12px;border:1px solid #3d5582;border-radius:8px">
 <div style="font-size:14px;font-weight:700;margin-bottom:6px">Add or replace an API key</div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -515,6 +522,14 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
       ? '<span class="st-ok">On.</span> New news cards are written by ' + esc(P[ai.provider].name) + ' (' + esc(P[ai.provider].model) + ').'
       : (saved.length ? 'Off. Choose the active key below and turn on. Off makes no calls and costs nothing.'
                       : '<span class="st-warn">No key saved.</span> Paste an API key below and press Connect.');
+    var limitEl = document.getElementById('aiLimit');
+    if (document.activeElement !== limitEl) limitEl.value = ai.monthly_limit ? ai.monthly_limit : '';
+    var spendEl = document.getElementById('aiSpend'), spend = ai.spend_usd || 0;
+    spendEl.innerHTML = ai.monthly_limit
+      ? 'Used this month: <b class="' + (ai.over_limit ? 'st-warn' : 'st-ok') + '">$' + spend.toFixed(2) + '</b> of $' + ai.monthly_limit.toFixed(2) +
+        (ai.over_limit ? ' — <span class="st-warn">limit reached, AI writing is paused until next month.</span>' : '') +
+        ' <span style="color:#8fa3c4">(estimated, resets on the 1st, Dhaka time)</span>'
+      : (spend ? 'Used this month: $' + spend.toFixed(2) + ' <span style="color:#8fa3c4">(no limit set — estimated)</span>' : '');
     document.getElementById('aiProviders').innerHTML = ORDER.map(function (p) {
       var x = P[p]; if (!x) return '';
       var active = ai.provider === p;
@@ -593,6 +608,12 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     var act = document.querySelector('.ai-active:checked');
     send({ action: 'switch', on: e.target.checked, provider: act ? act.value : '' });
   });
+  function saveAiLimit() {
+    var v = document.getElementById('aiLimit').value;
+    send({ action: 'limit', usd: v === '' ? 0 : Number(v) });
+  }
+  document.getElementById('aiLimitSave').addEventListener('click', saveAiLimit);
+  document.getElementById('aiLimit').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveAiLimit(); });
   var sb = document.getElementById('btnSettings');
   if (sb) sb.addEventListener('click', load);
 })();
