@@ -126,6 +126,15 @@ SOFT_NOT_NEWS_RE = re.compile(
     r"\bmust be\b|\bsteps up\b|\bfocus on\b", re.I)  # opinion and "bank steps up its security" items
 
 
+# A person/company talking about fighting cyberattacks in general ("X says Y needs Z to fight
+# AI-powered cyberattacks") is commentary, not a report that a specific attack happened. Works for
+# any speaker, country or organisation; dropped below only when no victim or HAPPENED_RE word is present.
+OPINION_FIGHT_RE = re.compile(
+    r"\b(?:says?|said|argues?|believes?|warns?|calls? for)\b.{0,100}\b(?:needs?|should|must|could|has to|have to)\b.{0,80}"
+    r"\b(?:fight|combat|counter|stop|prevent|defend(?:s|ed)?(?: against)?|tackle|address|curb)\w*\b.{0,50}"
+    r"\b(?:cyber ?attacks?|cybercrime|hackers?|ransomware|hacking|cyber ?threats?)\b", re.I)
+
+
 # Words that show a specific attack happened (used to tell an incident from a general warning).
 HAPPENED_RE = re.compile(
     r"\b(?:hit|hits|struck|breached|stole|stolen|steal|steals|stealing|leaked|leaks|exposed|exposes|defaced|disrupt\w*|"
@@ -188,6 +197,8 @@ def classify_headline(title):
     if SOFT_NOT_NEWS_RE.search(t) and not (named or SPECIFIC_RE.search(t) or re.search(
             r"\b(?:hacked|breached|confirms?|ransomware attack on|cyber ?attack on)\b|"
             r"\b(?:after|following) (?:a |the )?(?:[\w-]+ ){0,3}(?:cyber\w*|ransomware|hack\w*|data breach)", t, re.I)):
+        return ""
+    if OPINION_FIGHT_RE.search(t) and not (named or SPECIFIC_RE.search(t) or HAPPENED_RE.search(t)):
         return ""
     if VULN_RE.search(t) and not re.search(r"\bbreach\w*|\bstole|\bstolen|\bleak\w*|\bdata of\b|\bcustomers?\b|\bhacked\b", t, re.I):
         return "advisory"

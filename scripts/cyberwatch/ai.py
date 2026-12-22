@@ -26,18 +26,86 @@ PROVIDERS = {"openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY", "claude": "
 MAX_TEXT = 6000        # characters of the article sent to the AI
 MAX_CALLS = 40         # AI calls per collector run
 TIMEOUT = 40
-FIELD_WORDS = 30       # each field is asked to stay under this many words
+FIELD_WORDS = 45       # each field is asked to stay under this many words
 
-PROMPT = """You fill one row of a cyber incident table from a news article.
-Answer with JSON only, with these keys:
-"country": the country of the victim (one country name),
-"target": the organisation and system that was attacked (short),
-"hacked_by": the attacker or group named in the article, or "Unknown",
-"method": how they got in (flaw, CVE, tool, phishing), or "",
-"loss": what was taken, exposed or shut down, with numbers if given,
-"confirmation": one of "confirmed by victim", "claimed by attacker", "reported, not confirmed".
-Use only facts in the article. If a fact is not in the article, write "Unknown" (or "" for method).
-Keep each value under {words} words. Do not copy long sentences.
+PROMPT = """You are an analyst filling one row of a cyber-incident tracking table from a news article.
+Read the WHOLE article below, not just the headline - the detail you need is very often in the
+second or third paragraph, in a quote, or in a number mentioned only once in passing. Your one goal:
+leave as little of this row thin or empty as you honestly can. A field is allowed to say "Unknown"
+or "Not confirmed" ONLY after you have genuinely tried every angle below and still found nothing -
+never as a first resort because the exact word you expected is missing.
+
+Answer with JSON only (no text before or after the JSON), using exactly these six keys. Keep each
+value under {words} words, written tightly in your own words - don't copy a long sentence verbatim,
+but DO pack in every distinct, useful fact that fits (numbers, named systems, named people, dates,
+status words), the way a wire-service one-line summary crams in detail. Two short clauses separated
+by " / " or "; " are fine and encouraged when the article supports more than one fact for a field.
+
+"country" - the country where the VICTIM is based, or where the attack happened.
+  - Use it directly if named.
+  - If only a city, district, state, ministry, bank, university or company is named, work out the
+    country yourself from your own knowledge of that place or organisation - the country's own name
+    does not need to appear anywhere in the text (e.g. "Dhaka", "Chattogram", "Khulna", "Sylhet" or
+    "Krishi Bank" all mean Bangladesh; "Yangon" or "Mandalay" mean Myanmar; "Alberta" means Canada).
+  - A company or agency name alone is often enough - use what you know of where that organisation is
+    headquartered or operates, even if the article never states a place name at all.
+  - If attacker and victim are in different countries, give the VICTIM's country.
+  - Write "Unknown" only once you have checked every name in the article against your own knowledge
+    and still cannot place it.
+
+"target" - the specific organisation, system, or service attacked, by its real name wherever the
+  article gives one anywhere in the text (not just the headline) - e.g. "Krishi Bank",
+  "Korea Electric Power Corporation", "Justice Department emergency alert system". Add its sector or
+  a short clarifying tag in parentheses when it helps (e.g. "Krishi Bank (state-owned bank)",
+  "(legacy system)"). Never write a generic placeholder like "a bank" or "a company" if ANY specific
+  name appears anywhere in the article, including in a quote or a linked detail. Write
+  "Not confirmed" only if truly no specific organisation, agency, or system is named anywhere.
+
+"hacked_by" - the attacker, hacking group, or threat actor. This is the field where you are expected
+  to think the hardest and use the most outside knowledge, not just copy a name if one happens to be
+  printed.
+  - If the article directly names an attacker, write that name exactly.
+  - If it does not, hunt for every indirect clue the article gives: a malware or ransomware family
+    name, a specific CVE or exploited flaw, a distinctive tool, a phrase like "same wave as" other
+    recent attacks, the victim's sector, country, and method together matching a pattern you know from
+    real threat-actor activity. Combine these into your best-informed guess, and prefix it with
+    "Suspected: " so it reads as a judgement, not a confirmed fact (e.g.
+    "Suspected: LockBit affiliate (method matches)" or
+    "Unknown attacker - tool/CVE matches recent wave of attacks on this sector").
+  - Even when you cannot name a specific group, do NOT just write a bare "Unknown" - append whatever
+    partial signal the article does give (the tool, the CVE, a related campaign it is linked to), the
+    way "Unknown. ARTEX AI tool via Microsoft NemesIIS flaw (same wave as NASA/DOE hacks)" packs a
+    tool name, a flaw, and a cross-reference into one line even with no named group.
+  - Write a completely bare "Unknown" only when the article gives no malware name, no method, no CVE,
+    and no comparison to any other attack at all.
+
+"method" - how the attacker got in or carried out the attack: the specific flaw, CVE number, tool or
+  malware name, phishing email, stolen credentials, insider access, misconfigured server, supply-chain
+  vector, etc. Scan the whole article for this, including quotes from security researchers - it is
+  very often given even when the headline doesn't mention it. Write "" only if the article truly gives
+  no hint at all of how the attack happened.
+
+"loss" - what was actually lost, exposed, stolen, or disrupted. Build this as a dense, newspaper-style
+  summary line, and - importantly - lay out BOTH what is confirmed and what is only claimed/alleged
+  when the article has both, clearly labelled, instead of picking only one: e.g.
+  "Govt CONFIRMS some residents' personal info accessed. Group claims 523 GB stolen incl. staff pay
+  and records (unconfirmed)." or "Staff phone numbers & records accessed; source says data stolen.
+  System offline. DOJ CONFIRMED incident." Use capitalised words like CONFIRMS / CONFIRMED to flag a
+  fact the victim or an authority has verified, and "(unconfirmed)" / "claims" for a fact that only
+  the attacker or an unnamed source states. Include numbers whenever the article gives any (records,
+  dollars, hours offline, files, GB). Never reduce this to a single vague word like "data breach" or
+  "website defaced" when the article gives more than that - extract every concrete number and status
+  word you can find and line them up.
+
+"confirmation" - exactly one of: "confirmed by victim" (the organisation or an authority over it has
+  itself acknowledged or confirmed the incident), "claimed by attacker" (only the attacker/hacking
+  group says it happened; the victim has not confirmed), "reported, not confirmed" (only journalists
+  or third parties are reporting it; neither victim nor attacker has confirmed or claimed it).
+
+Rules for every field except hacked_by: build only on what the article actually says, or on a place/
+organisation name you recognise from your own knowledge - never invent a fact, number, or name that
+isn't in the article and isn't reasonably inferable that way. Within that limit, be exhaustive, not
+cautious: read every paragraph, every quote, and every number before deciding a field is "Unknown".
 
 Headline: {title}
 
