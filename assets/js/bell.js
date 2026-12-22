@@ -60,9 +60,11 @@ function bellIsBD(i){
   return i.country === 'Bangladesh' || /\b(bangladesh\w*|dhaka|chattogram|chittagong|bkash|nagad|gov\.bd)\b/i.test(i.title || '');
 }
 // High-level alert: government, military, critical infrastructure, big harmful attacks
+// Rare, emergency-level alert only: military / defence / national-security-agency attacks.
+// (Hospitals, banks, telecom, airports, elections, power grid etc. do NOT trigger HIGH any more.)
 function bellIsHigh(i){
   const txt = [i.title, i.target, i.impact, i.group].join(' ');
-  return /\b(government|military|defense|defence|ministry|parliament|central\s*bank|army|navy|air\s*force|intelligence|embassy|critical\s*infrastructure|power\s*grid|water\s*supply|nuclear|hospital|airport|telecom|election|classified|state[\s-]*sponsored|APT\d*|nation[\s-]*state|SCADA|ICS)\b/i.test(txt);
+  return /\b(military|army|navy|air\s*force|armed\s*forces|defen[cs]e\s*(ministry|department)|ministry\s*of\s*defen[cs]e|national\s*security\s*agency|intelligence\s*agency)\b/i.test(txt);
 }
 // Decide the highest alert level among new items
 function bellAlertLevel(items){
