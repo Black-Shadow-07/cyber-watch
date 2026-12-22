@@ -3,7 +3,7 @@
    and the same drop-and-say rule when nothing matches. Works on the static search-index.json. */
 (function (root) {
   'use strict';
-  var DATA = {"countries": {"Bangladesh": ["bangladesh", "bangladeshi", "bangla", "বাংলাদেশ", "বাংলাদেশি", "বাংলাদেশের", "বাংলাদেশে"], "Canada": ["canada", "canadian", "কানাডা", "কানাডার", "কানাডায়", "কানাডিয়ান"], "US": ["us", "usa", "u.s.", "united states", "america", "american", "যুক্তরাষ্ট্র", "আমেরিকা", "মার্কিন", "আমেরিকান"], "UK": ["uk", "u.k.", "britain", "british", "england", "যুক্তরাজ্য", "ব্রিটেন", "বৃটেন", "ব্রিটিশ"], "Australia": ["australia", "australian", "অস্ট্রেলিয়া", "অস্ট্রেলিয়ার", "অস্ট্রেলিয়ান"], "Russia": ["russia", "russian", "রাশিয়া", "রাশিয়ার", "রুশ"], "Ukraine": ["ukraine", "ukrainian", "ইউক্রেন", "ইউক্রেনের", "ইউক্রেনীয়"], "China": ["china", "chinese", "চীন", "চীনের", "চায়না"], "India": ["india", "indian", "ভারত", "ভারতের", "ইন্ডিয়া"], "Iran": ["iran", "iranian", "ইরান", "ইরানের"], "Israel": ["israel", "israeli", "ইসরায়েল", "ইসরায়েলের", "ইসরাইল"], "Pakistan": ["pakistan", "pakistani", "পাকিস্তান", "পাকিস্তানের"], "Japan": ["japan", "japanese", "জাপান", "জাপানের"], "South Korea": ["south korea", "korea", "সাউথ কোরিয়া", "দক্ষিণ কোরিয়া"], "North Korea": ["north korea", "dprk", "উত্তর কোরিয়া"], "Germany": ["germany", "german", "জার্মানি", "জার্মানির"], "France": ["france", "french", "ফ্রান্স", "ফ্রান্সের"], "Italy": ["italy", "italian", "ইতালি", "ইতালির"], "Spain": ["spain", "spanish", "স্পেন"], "Turkey": ["turkey", "turkish", "তুরস্ক", "তুরস্কের"], "Netherlands": ["netherlands", "dutch", "নেদারল্যান্ডস"], "Singapore": ["singapore", "সিঙ্গাপুর"], "Malaysia": ["malaysia", "malaysian", "মালয়েশিয়া"], "Indonesia": ["indonesia", "indonesian", "ইন্দোনেশিয়া"], "Thailand": ["thailand", "thai", "থাইল্যান্ড"], "Myanmar": ["myanmar", "burma", "মিয়ানমার"], "Nepal": ["nepal", "নেপাল"], "Taiwan": ["taiwan", "তাইওয়ান"], "Egypt": ["egypt", "মিশর"], "Nigeria": ["nigeria", "নাইজেরিয়া"], "Kenya": ["kenya", "কেনিয়া"], "South Africa": ["south africa", "সাউথ আফ্রিকা", "দক্ষিণ আফ্রিকা"], "Mexico": ["mexico", "মেক্সিকো"], "Poland": ["poland", "polish", "পোল্যান্ড"], "Sweden": ["sweden", "swedish", "সুইডেন"], "Norway": ["norway", "নরওয়ে"], "Denmark": ["denmark", "danish", "ডেনমার্ক"], "Greece": ["greece", "গ্রিস", "গ্রীস"], "Belarus": ["belarus", "বেলারুশ"], "Yemen": ["yemen", "ইয়েমেন"], "Syria": ["syria", "সিরিয়া"], "Jordan": ["jordan", "জর্ডান"], "New Zealand": ["new zealand", "নিউজিল্যান্ড"], "Ireland": ["ireland", "আয়ারল্যান্ড"], "Portugal": ["portugal", "পর্তুগাল"], "Romania": ["romania", "রোমানিয়া"], "Belgium": ["belgium", "বেলজিয়াম"], "Switzerland": ["switzerland", "সুইজারল্যান্ড"], "Austria": ["austria", "অস্ট্রিয়া"], "Georgia": ["georgia", "জর্জিয়া"], "Ghana": ["ghana", "ঘানা"], "Moldova": ["moldova", "মলদোভা"], "Latvia": ["latvia", "লাটভিয়া"], "Lithuania": ["lithuania", "লিথুয়ানিয়া"], "Azerbaijan": ["azerbaijan", "আজারবাইজান"], "Bulgaria": ["bulgaria", "বুলগেরিয়া"]}, "concepts": {"attack": ["attack", "attacks", "attacked", "cyberattack", "cyber attack", "cyberattacks", "hack", "hacked", "hacking", "hackers", "breach", "breached", "intrusion", "compromise", "অ্যাটাক", "অ্যাটাকের", "অ্যাটাকগুলো", "অ্যাটাকটি", "আক্রমণ", "আক্রমণের", "হ্যাক", "হ্যাকার", "হ্যাকিং", "হামলা", "হামলার"], "ransomware": ["ransomware", "ransom", "ransomeware", "র‍্যানসমওয়্যার", "র্যানসমওয়্যার", "মুক্তিপণ"], "data": ["data", "leak", "leaked", "leaks", "exposed", "exposure", "stolen", "dump", "ডাটা", "ডেটা", "তথ্য", "ফাঁস"], "bank": ["bank", "banks", "banking", "bank's", "finance", "financial", "fintech", "crypto exchange", "ব্যাংক", "ব্যাঙ্ক", "ব্যাংকের", "ব্যাংকে", "ব্যাঙ্কের", "আর্থিক", "অর্থনৈতিক", "ব্যাংকিং"], "military": ["military", "army", "navy", "air force", "defence", "defense", "defence force", "defense force", "pentagon", "soldier", "soldiers", "সামরিক", "সেনা", "সেনাবাহিনী", "বাহিনী", "বিমানবাহিনী", "নৌবাহিনী", "মিলিটারি", "প্রতিরক্ষা", "প্রতিরক্ষার", "সামরিক বাহিনী"], "government": ["government", "govt", "gov", "ministry", "ministries", "agency", "agencies", "police", "parliament", "সরকার", "সরকারি", "সরকারের", "গভর্নমেন্ট", "মন্ত্রণালয়", "মন্ত্রণালয়ের", "পুলিশ", "সংসদ"], "hospital": ["hospital", "hospitals", "health", "healthcare", "clinic", "medical", "patient", "patients", "হাসপাতাল", "স্বাস্থ্য", "চিকিৎসা", "ক্লিনিক"], "university": ["university", "universities", "college", "school", "education", "students", "বিশ্ববিদ্যালয়", "বিশ্ববিদ্যালয়ের", "কলেজ", "শিক্ষা", "স্কুল"], "energy": ["energy", "power", "electricity", "oil", "gas", "pipeline", "grid", "জ্বালানি", "বিদ্যুৎ", "তেল", "গ্যাস"], "telecom": ["telecom", "telecommunications", "telco", "mobile operator", "টেলিকম", "টেলিযোগাযোগ"], "election": ["election", "elections", "voting", "vote", "নির্বাচন", "ভোট"], "airline": ["airline", "airlines", "airport", "aviation", "বিমানবন্দর", "এয়ারলাইন্স", "বিমান"], "crypto": ["crypto", "cryptocurrency", "bitcoin", "binance", "wallet", "ক্রিপ্টো", "বিটকয়েন"], "phishing": ["phishing", "phish", "scam", "scams", "fraud", "ফিশিং", "প্রতারণা", "জালিয়াতি"], "ddos": ["ddos", "denial of service", "denial-of-service", "ডিডস"], "malware": ["malware", "virus", "trojan", "spyware", "botnet", "ম্যালওয়্যার", "ভাইরাস"]}, "stopwords": ["a", "about", "all", "an", "and", "any", "are", "at", "been", "by", "did", "do", "does", "for", "from", "give", "happen", "happened", "has", "have", "how", "in", "is", "latest", "list", "many", "me", "news", "news?", "of", "on", "or", "recent", "show", "tell", "that", "the", "there", "this", "to", "was", "were", "what", "which", "with", "আজ", "আর", "এ", "এখন", "এবং", "এর", "ও", "কটি", "কত", "কয়", "কয়টি", "কি", "কী", "কী কী", "কোন", "কোনো", "খবর", "খুঁজে", "গতকাল", "চাই", "জানতে", "তারিখ", "তারিখে", "তালিকা", "তে", "থেকে", "দাও", "দাও।", "দেখাও", "দেখাবে", "নিউজ", "পর্যন্ত", "বিষয়", "বিষয়ে", "মধ্যে", "র", "রিসেন্ট", "লিস্ট", "সংবাদ", "সকল", "সব", "সমস্ত", "সম্পর্কে", "সাম্প্রতিক", "হয়", "হয়েছিল", "হয়েছিলো", "হয়েছে", "হয়েছে?", "হয়েছে।", "ের"], "months_en": {"jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3, "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7, "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9, "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12}, "months_bn": {"জানুয়ারি": 1, "জানুয়ারী": 1, "ফেব্রুয়ারি": 2, "ফেব্রুয়ারী": 2, "মার্চ": 3, "এপ্রিল": 4, "মে": 5, "জুন": 6, "জুলাই": 7, "আগস্ট": 8, "সেপ্টেম্বর": 9, "অক্টোবর": 10, "নভেম্বর": 11, "ডিসেম্বর": 12}};
+  var DATA = {"countries": {"Bangladesh": ["bangladesh", "bangladeshi", "bangla", "bd", "বাংলাদেশ", "বাংলাদেশি", "বাংলাদেশের", "বাংলাদেশে", "বিডি"], "Canada": ["canada", "canadian", "কানাডা", "কানাডার", "কানাডায়", "কানাডিয়ান"], "US": ["us", "usa", "u.s.", "united states", "america", "american", "যুক্তরাষ্ট্র", "আমেরিকা", "মার্কিন", "আমেরিকান"], "UK": ["uk", "u.k.", "britain", "british", "england", "যুক্তরাজ্য", "ব্রিটেন", "বৃটেন", "ব্রিটিশ"], "Australia": ["australia", "australian", "অস্ট্রেলিয়া", "অস্ট্রেলিয়ার", "অস্ট্রেলিয়ান"], "Russia": ["russia", "russian", "রাশিয়া", "রাশিয়ার", "রুশ"], "Ukraine": ["ukraine", "ukrainian", "ইউক্রেন", "ইউক্রেনের", "ইউক্রেনীয়"], "China": ["china", "chinese", "চীন", "চীনের", "চায়না"], "India": ["india", "indian", "ভারত", "ভারতের", "ইন্ডিয়া"], "Iran": ["iran", "iranian", "ইরান", "ইরানের"], "Israel": ["israel", "israeli", "ইসরায়েল", "ইসরায়েলের", "ইসরাইল"], "Pakistan": ["pakistan", "pakistani", "পাকিস্তান", "পাকিস্তানের"], "Japan": ["japan", "japanese", "জাপান", "জাপানের"], "South Korea": ["south korea", "korea", "সাউথ কোরিয়া", "দক্ষিণ কোরিয়া"], "North Korea": ["north korea", "dprk", "উত্তর কোরিয়া"], "Germany": ["germany", "german", "জার্মানি", "জার্মানির"], "France": ["france", "french", "ফ্রান্স", "ফ্রান্সের"], "Italy": ["italy", "italian", "ইতালি", "ইতালির"], "Spain": ["spain", "spanish", "স্পেন"], "Turkey": ["turkey", "turkish", "তুরস্ক", "তুরস্কের"], "Netherlands": ["netherlands", "dutch", "নেদারল্যান্ডস"], "Singapore": ["singapore", "সিঙ্গাপুর"], "Malaysia": ["malaysia", "malaysian", "মালয়েশিয়া"], "Indonesia": ["indonesia", "indonesian", "ইন্দোনেশিয়া"], "Thailand": ["thailand", "thai", "থাইল্যান্ড"], "Myanmar": ["myanmar", "burma", "মিয়ানমার"], "Nepal": ["nepal", "নেপাল"], "Taiwan": ["taiwan", "তাইওয়ান"], "Egypt": ["egypt", "মিশর"], "Nigeria": ["nigeria", "নাইজেরিয়া"], "Kenya": ["kenya", "কেনিয়া"], "South Africa": ["south africa", "সাউথ আফ্রিকা", "দক্ষিণ আফ্রিকা"], "Mexico": ["mexico", "মেক্সিকো"], "Poland": ["poland", "polish", "পোল্যান্ড"], "Sweden": ["sweden", "swedish", "সুইডেন"], "Norway": ["norway", "নরওয়ে"], "Denmark": ["denmark", "danish", "ডেনমার্ক"], "Greece": ["greece", "গ্রিস", "গ্রীস"], "Belarus": ["belarus", "বেলারুশ"], "Yemen": ["yemen", "ইয়েমেন"], "Syria": ["syria", "সিরিয়া"], "Jordan": ["jordan", "জর্ডান"], "New Zealand": ["new zealand", "নিউজিল্যান্ড"], "Ireland": ["ireland", "আয়ারল্যান্ড"], "Portugal": ["portugal", "পর্তুগাল"], "Romania": ["romania", "রোমানিয়া"], "Belgium": ["belgium", "বেলজিয়াম"], "Switzerland": ["switzerland", "সুইজারল্যান্ড"], "Austria": ["austria", "অস্ট্রিয়া"], "Georgia": ["georgia", "জর্জিয়া"], "Ghana": ["ghana", "ঘানা"], "Moldova": ["moldova", "মলদোভা"], "Latvia": ["latvia", "লাটভিয়া"], "Lithuania": ["lithuania", "লিথুয়ানিয়া"], "Azerbaijan": ["azerbaijan", "আজারবাইজান"], "Bulgaria": ["bulgaria", "বুলগেরিয়া"]}, "concepts": {"attack": ["attack", "attacks", "attacked", "cyberattack", "cyber attack", "cyberattacks", "hack", "hacked", "hacking", "hackers", "breach", "breached", "intrusion", "compromise", "অ্যাটাক", "অ্যাটাকের", "অ্যাটাকগুলো", "অ্যাটাকটি", "আক্রমণ", "আক্রমণের", "হ্যাক", "হ্যাকার", "হ্যাকিং", "হামলা", "হামলার"], "ransomware": ["ransomware", "ransom", "ransomeware", "র‍্যানসমওয়্যার", "র্যানসমওয়্যার", "মুক্তিপণ"], "data": ["data", "leak", "leaked", "leaks", "exposed", "exposure", "stolen", "dump", "ডাটা", "ডেটা", "তথ্য", "ফাঁস"], "bank": ["bank", "banks", "banking", "bank's", "finance", "financial", "fintech", "crypto exchange", "ব্যাংক", "ব্যাঙ্ক", "ব্যাংকের", "ব্যাংকে", "ব্যাঙ্কের", "আর্থিক", "অর্থনৈতিক", "ব্যাংকিং"], "military": ["military", "army", "navy", "air force", "defence", "defense", "defence force", "defense force", "pentagon", "soldier", "soldiers", "সামরিক", "সেনা", "সেনাবাহিনী", "বাহিনী", "বিমানবাহিনী", "নৌবাহিনী", "মিলিটারি", "প্রতিরক্ষা", "প্রতিরক্ষার", "সামরিক বাহিনী"], "government": ["government", "govt", "gov", "ministry", "ministries", "agency", "agencies", "police", "parliament", "সরকার", "সরকারি", "সরকারের", "গভর্নমেন্ট", "মন্ত্রণালয়", "মন্ত্রণালয়ের", "পুলিশ", "সংসদ"], "hospital": ["hospital", "hospitals", "health", "healthcare", "clinic", "medical", "patient", "patients", "হাসপাতাল", "স্বাস্থ্য", "চিকিৎসা", "ক্লিনিক"], "university": ["university", "universities", "college", "school", "education", "students", "বিশ্ববিদ্যালয়", "বিশ্ববিদ্যালয়ের", "কলেজ", "শিক্ষা", "স্কুল"], "energy": ["energy", "power", "electricity", "oil", "gas", "pipeline", "grid", "জ্বালানি", "বিদ্যুৎ", "তেল", "গ্যাস"], "telecom": ["telecom", "telecommunications", "telco", "mobile operator", "টেলিকম", "টেলিযোগাযোগ"], "election": ["election", "elections", "voting", "vote", "নির্বাচন", "ভোট"], "airline": ["airline", "airlines", "airport", "aviation", "বিমানবন্দর", "এয়ারলাইন্স", "বিমান"], "crypto": ["crypto", "cryptocurrency", "bitcoin", "binance", "wallet", "ক্রিপ্টো", "বিটকয়েন"], "phishing": ["phishing", "phish", "scam", "scams", "fraud", "ফিশিং", "প্রতারণা", "জালিয়াতি"], "ddos": ["ddos", "denial of service", "denial-of-service", "ডিডস"], "malware": ["malware", "virus", "trojan", "spyware", "botnet", "ম্যালওয়্যার", "ভাইরাস"]}, "stopwords": ["a", "about", "all", "an", "and", "any", "are", "at", "been", "by", "did", "do", "does", "for", "from", "give", "happen", "happened", "has", "have", "how", "in", "is", "latest", "list", "many", "me", "news", "news?", "of", "on", "or", "recent", "show", "tell", "that", "the", "there", "this", "to", "was", "were", "what", "which", "with", "আজ", "আর", "এ", "এখন", "এবং", "এর", "ও", "কটি", "কত", "কয়", "কয়টি", "কি", "কী", "কী কী", "কোন", "কোনো", "খবর", "খুঁজে", "গতকাল", "চাই", "জানতে", "তারিখ", "তারিখে", "তালিকা", "তে", "থেকে", "দাও", "দাও।", "দেখাও", "দেখাবে", "নিউজ", "পর্যন্ত", "বিষয়", "বিষয়ে", "মধ্যে", "র", "রিসেন্ট", "লিস্ট", "সংবাদ", "সকল", "সব", "সমস্ত", "সম্পর্কে", "সাম্প্রতিক", "হয়", "হয়েছিল", "হয়েছিলো", "হয়েছে", "হয়েছে?", "হয়েছে।", "ের"], "months_en": {"jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3, "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7, "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9, "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12}, "months_bn": {"জানুয়ারি": 1, "জানুয়ারী": 1, "ফেব্রুয়ারি": 2, "ফেব্রুয়ারী": 2, "মার্চ": 3, "এপ্রিল": 4, "মে": 5, "জুন": 6, "জুলাই": 7, "আগস্ট": 8, "সেপ্টেম্বর": 9, "অক্টোবর": 10, "নভেম্বর": 11, "ডিসেম্বর": 12}};
   var COUNTRIES = DATA.countries, CONCEPTS = DATA.concepts;
   var STOP = {}; DATA.stopwords.forEach(function (w) { STOP[w] = true; });
   var MEN = DATA.months_en, MBN = DATA.months_bn;
@@ -33,6 +33,102 @@
   function findPhrases(text, phrases) {
     return phrases.filter(function (p) { return p.indexOf(' ') !== -1 && text.indexOf(p) !== -1; })
       .sort(function (a, b) { return b.length - a.length; });
+  }
+
+  // ---------- fuzzy / typo-tolerant matching (static, no AI) ----------
+  // Mirrors search_core.py exactly, so the public site and the local admin search behave the
+  // same way: "bd news", "bangldesh", typo'd topic words, and a misspelled free word all still
+  // find the right records, instead of needing the exact spelling the alias list happens to have.
+
+  function levenshtein(a, b) {
+    // Insert/delete/substitute cost 1; swapping two adjacent letters also costs 1 (the most
+    // common real typo, e.g. "indai" for "india") instead of 2.
+    if (a === b) return 0;
+    var la = a.length, lb = b.length;
+    if (la === 0) return lb;
+    if (lb === 0) return la;
+    var prev2 = new Array(lb + 1).fill(0);
+    var prev = []; for (var j = 0; j <= lb; j++) prev.push(j);
+    for (var i = 1; i <= la; i++) {
+      var cur = [i]; for (j = 1; j <= lb; j++) cur.push(0);
+      var ai = a[i - 1];
+      for (j = 1; j <= lb; j++) {
+        var cost = ai === b[j - 1] ? 0 : 1;
+        var best = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (i > 1 && j > 1 && ai === b[j - 2] && a[i - 2] === b[j - 1]) {
+          best = Math.min(best, prev2[j - 2] + 1);
+        }
+        cur[j] = best;
+      }
+      prev2 = prev; prev = cur;
+    }
+    return prev[lb];
+  }
+
+  function fuzzyThreshold(word) {
+    var n = word.length;
+    if (n <= 3) return 0;
+    if (n <= 6) return 1;
+    return 2;
+  }
+
+  function fuzzyPickAlias(tok, catalogue) {
+    // catalogue: [[canonicalName, [aliases]], ...]. Returns [canonical, alias] only when exactly
+    // one bucket is the closest match within the typo budget; ambiguous ties return null.
+    var threshold = fuzzyThreshold(tok);
+    if (threshold === 0) return null;
+    var tokIsBn = isBangla(tok);
+    var bestDist = threshold + 1, hits = [];
+    for (var ci = 0; ci < catalogue.length; ci++) {
+      var canon = catalogue[ci][0], aliases = catalogue[ci][1];
+      for (var ai = 0; ai < aliases.length; ai++) {
+        var alias = aliases[ai];
+        if (alias.indexOf(' ') !== -1 || isBangla(alias) !== tokIsBn) continue;
+        if (Math.abs(alias.length - tok.length) > threshold) continue;
+        if (alias === tok) return null; // exact match exists elsewhere - not fuzzy's job
+        var d = levenshtein(tok, alias);
+        if (d < bestDist) { bestDist = d; hits = [[canon, alias]]; }
+        else if (d === bestDist) { hits.push([canon, alias]); }
+      }
+    }
+    if (bestDist > threshold || !hits.length) return null;
+    var uniqueCanons = {}; hits.forEach(function (h) { uniqueCanons[h[0]] = true; });
+    if (Object.keys(uniqueCanons).length !== 1) return null; // ambiguous - don't guess
+    return hits[0];
+  }
+
+  var vocabCache = null, vocabCacheRows = null;
+  function vocabulary(rows) {
+    // Distinct words (>=3 letters) across title/country/attacker/group/target/impact, with how
+    // many records each appears in - used to spell-correct a free word that matched nothing.
+    if (vocabCacheRows === rows && vocabCache) return vocabCache;
+    var counts = {};
+    rows.forEach(function (r) {
+      var text = norm([r.title, r.country, r.attacker, r.group_name, r.target, r.impact].join(' '));
+      var seen = {};
+      (text.match(/[a-z0-9]+|[ঀ-৿]+/g) || []).forEach(function (w) { seen[w] = true; });
+      Object.keys(seen).forEach(function (w) {
+        if (w.length >= 3) counts[w] = (counts[w] || 0) + 1;
+      });
+    });
+    vocabCache = counts; vocabCacheRows = rows;
+    return counts;
+  }
+
+  function fuzzyCorrect(term, vocab) {
+    var threshold = fuzzyThreshold(term);
+    if (threshold === 0 || has(vocab, term)) return null;
+    var termIsBn = isBangla(term);
+    var bestWord = null, bestDist = threshold + 1, bestCount = 0;
+    Object.keys(vocab).forEach(function (word) {
+      if (vocab[word] < 2 || isBangla(word) !== termIsBn) return;
+      if (Math.abs(word.length - term.length) > threshold) return;
+      var d = levenshtein(term, word);
+      if (d < bestDist || (d === bestDist && vocab[word] > bestCount)) {
+        bestWord = word; bestDist = d; bestCount = vocab[word];
+      }
+    });
+    return bestDist <= threshold ? bestWord : null;
   }
   function monthNum(w) {
     if (has(MEN, w)) return MEN[w];
@@ -155,12 +251,12 @@
         break;
       }
     }
+    var countryToks = text.split(SPLIT).filter(function (t) { return t; });
     if (countryHit === null) {
-      var toks = text.split(SPLIT);
       for (canon of Object.keys(COUNTRIES)) {
         var singles = COUNTRIES[canon].filter(function (a) { return a.indexOf(' ') === -1; });
-        for (var t = 0; t < toks.length; t++) {
-          var tok = toks[t];
+        for (var t = 0; t < countryToks.length; t++) {
+          var tok = countryToks[t];
           if (tok && singles.some(function (a) { return tokenMatches(tok, a); })) {
             countryHit = canon;
             text = text.replace(new RegExp('(?<!\\S)' + esc(tok) + '(?!\\S)'), ' ');
@@ -170,7 +266,22 @@
         if (countryHit) break;
       }
     }
-    if (countryHit) { f.country = countryHit; explain.push('Country: ' + countryHit); }
+    var countryFuzzyNote = '';
+    if (countryHit === null) {
+      var countryCatalogue = Object.keys(COUNTRIES).map(function (c) { return [c, COUNTRIES[c]]; });
+      for (var ti = 0; ti < countryToks.length; ti++) {
+        var ctok = countryToks[ti];
+        if (!ctok || has(STOP, ctok)) continue;
+        var fuzzy = fuzzyPickAlias(ctok, countryCatalogue);
+        if (fuzzy) {
+          countryHit = fuzzy[0];
+          countryFuzzyNote = " (read '" + ctok + "' as '" + fuzzy[1] + "')";
+          text = text.replace(new RegExp('(?<!\\S)' + esc(ctok) + '(?!\\S)'), ' ');
+          break;
+        }
+      }
+    }
+    if (countryHit) { f.country = countryHit; explain.push('Country: ' + countryHit + countryFuzzyNote); }
 
     Object.keys(CONCEPTS).forEach(function (name) {
       var aliases = CONCEPTS[name];
@@ -180,6 +291,8 @@
         mt.forEach(function (p) { text = text.split(p).join(' '); });
       }
     });
+    var conceptCatalogue = Object.keys(CONCEPTS).map(function (c) { return [c, CONCEPTS[c]]; });
+    var fuzzyTopicNotes = {};
     allTokens(text).forEach(function (tok) {
       if (has(STOP, tok) || Array.from(tok).length <= 1) return;
       var hit = null;
@@ -189,6 +302,13 @@
           hit = name; break;
         }
       }
+      if (!hit) {
+        var fuzzy = fuzzyPickAlias(tok, conceptCatalogue);
+        if (fuzzy) {
+          hit = fuzzy[0];
+          fuzzyTopicNotes[hit] = " (read '" + tok + "' as '" + fuzzy[1] + "')";
+        }
+      }
       if (hit) {
         if (!concepts.some(function (c) { return c[0] === hit; })) concepts.push([hit, CONCEPTS[hit]]);
       } else {
@@ -196,7 +316,7 @@
       }
     });
 
-    concepts.forEach(function (c) { explain.push('Topic: ' + c[0]); });
+    concepts.forEach(function (c) { explain.push('Topic: ' + c[0] + (fuzzyTopicNotes[c[0]] || '')); });
     if (free.length) explain.push('Searching for: ' + free.join(', '));
     return { filters: f, concepts: concepts, free: free, explain: explain };
   }
@@ -279,12 +399,34 @@
     if (!has_any) return pack(question, parsed, candidates(rows, f), '', '', limit, offset);
 
     var matched = [];
-    var attempts = concepts.length + free.length + 1;
+    var vocab = null;
+    var triedFuzzy = {};
+    var attempts = 2 * free.length + concepts.length + 1;
     for (var i = 0; i < attempts; i++) {
       matched = candidates(rows, f).filter(function (r) { return rowMatches(r, f, concepts, free); });
       if (matched.length || (!concepts.length && !free.length)) break;
+      // Before dropping the weakest free word, see if it's just a typo/variant of a real word
+      // in the database, and search for that instead.
+      var corrected = false;
+      if (free.length) {
+        var idx = free.length - 1;
+        if (!triedFuzzy[idx]) {
+          triedFuzzy[idx] = true;
+          if (!vocab) vocab = vocabulary(rows);
+          var fix = fuzzyCorrect(free[idx], vocab);
+          if (fix) {
+            relaxed = "No exact match for '" + free[idx] + "', so it was read as '" + fix + "'.";
+            free[idx] = fix;
+            corrected = true;
+          }
+        }
+      }
+      if (corrected) continue;
       if (free.length) {
         relaxed = "No exact match, so the word '" + free.pop() + "' was dropped.";
+        var kept = {};
+        Object.keys(triedFuzzy).forEach(function (k) { if (+k < free.length) kept[k] = true; });
+        triedFuzzy = kept;
       } else if (concepts.length) {
         relaxed = "No exact match, so the topic '" + concepts.pop()[0] + "' was dropped.";
       } else {

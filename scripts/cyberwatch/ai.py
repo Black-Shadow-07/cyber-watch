@@ -303,6 +303,61 @@ def describe(title, text):
     return out
 
 
+SEARCH_PROMPT = """A person searched a Bangla/English cyber-incident database and got zero results for:
+"{question}"
+
+This may be a misspelling, an abbreviation, a word in a different script, or a word the database's
+own synonym list does not cover yet. Work out what they most likely meant.
+
+Known countries in this database (pick zero or one of these EXACT names, or leave blank):
+{countries}
+
+Known topics in this database (pick zero or more of these EXACT names, or leave blank):
+{topics}
+
+Answer with JSON only (no text before or after the JSON), using exactly these three keys:
+"country" - one exact name copied from the countries list above, or "" if none clearly fits
+"topics" - a list of zero or more exact names copied from the topics list above
+"terms" - a list of up to 3 corrected or standard-spelling search words (same language as the
+  original word) that are likely closer to what was meant, or an empty list if nothing is better
+  than what was typed
+
+Only answer from what the query text itself suggests. If genuinely unclear, return empty/blank
+values rather than a weak guess - a wrong suggestion is worse than none.
+"""
+
+
+def interpret_search_query(question, countries, topics):
+    """Used only by the local Search Center (never on GitHub, which has no AI key or server) as a
+    last resort when a search's own static word-matching still finds nothing. One call, asking
+    the AI which known country/topics the query probably meant, and for a couple of corrected
+    search words. Returns {"country", "topics", "terms"} or None (AI off, disconnected, over this
+    month's budget, nothing usable was returned, or the call failed) - same config()/budget check
+    as describe(), so this shares the one dollar cap, it does not add a second one."""
+    cfg = config()
+    if not cfg or not question:
+        return None
+    provider, model, key = cfg
+    prompt = SEARCH_PROMPT.format(question=question[:300], countries=", ".join(countries),
+                                  topics=", ".join(topics))
+    try:
+        raw = ASK[provider](model, key, prompt)
+        _record_spend(estimate_cost(provider, model, prompt, raw))
+        data = json.loads(raw)
+    except Exception:
+        return None
+    if not isinstance(data, dict):
+        return None
+    country = str(data.get("country") or "").strip()
+    topics_out = [t for t in (data.get("topics") or []) if isinstance(t, str) and t in topics]
+    terms = [str(t).strip() for t in (data.get("terms") or []) if isinstance(t, str) and str(t).strip()][:3]
+    if country and country not in countries:
+        country = ""
+    if not country and not topics_out and not terms:
+        return None
+    return {"country": country or None, "topics": topics_out, "terms": terms}
+
+
 def apply(rec, fields):
     """Put the AI's fields on a card. Empty AI values leave the card's own values in place."""
     if fields.get("country"):
