@@ -28,6 +28,27 @@ MAX_CALLS = 40         # AI calls per collector run
 TIMEOUT = 40
 FIELD_WORDS = 60       # a ceiling, not a target - most fields should read much shorter than this
 
+# Sector/victim-type buckets for the "target" field (Arif's spreadsheet, 22 Dec 2026): when no single
+# named organisation is given, the AI picks the closest bucket instead of defaulting to "Not confirmed".
+# Add a new bucket here (and push) whenever a real article's victim doesn't fit any of these.
+TARGET_CATEGORIES = [
+    "named organisation/company", "government/state agency", "country (no named org)",
+    "news/media outlet", "hospital/healthcare", "financial institution", "information/data company",
+    "education", "general public/individuals", "critical infrastructure", "NGO/non-profit",
+    "telecom/ISP", "energy/oil & gas", "transportation hub", "manufacturing/industrial",
+    "retail/e-commerce", "cloud/SaaS platform", "cryptocurrency platform", "law firm/legal",
+    "religious institution", "sports/entertainment org", "law enforcement/police",
+    "political party/campaign", "embassy/diplomatic mission", "named individual/public figure",
+    "supply chain/third-party vendor", "pharmaceutical/biotech", "food & beverage/agriculture",
+    "water utility", "hotel/hospitality", "real estate/property", "automotive", "airline",
+    "shipping/logistics", "construction", "mining", "trade union/labor org",
+    "international organisation", "military/armed forces", "intelligence agency",
+    "local government/municipality", "state-owned enterprise", "think tank/research institute",
+    "trade association/chamber of commerce", "social media/consumer tech platform", "gaming company",
+    "advertising/marketing agency", "call center/BPO", "prison/correctional facility",
+    "utility billing/metering company",
+]
+
 PROMPT = """You are an analyst filling one row of a cyber-incident tracking table from a news article.
 Read the WHOLE article below, not just the headline - the detail you need is very often in the
 second or third paragraph, in a quote, or in a number mentioned only once in passing. Your one goal:
@@ -59,8 +80,16 @@ because the limit allows more; a shorter, cleaner line beats a longer, denser on
   "Korea Electric Power Corporation", "Justice Department emergency alert system". Add its sector or
   a short clarifying tag in parentheses when it helps (e.g. "Krishi Bank (state-owned bank)",
   "(legacy system)"). Never write a generic placeholder like "a bank" or "a company" if ANY specific
-  name appears anywhere in the article, including in a quote or a linked detail. Write
-  "Not confirmed" only if truly no specific organisation, agency, or system is named anywhere.
+  name appears anywhere in the article, including in a quote or a linked detail.
+  - If NO specific organisation is named anywhere, do not jump straight to "Not confirmed" - work out
+    which victim-type bucket the article's wording fits, from this list: {target_categories}. Write
+    that bucket, prefixed "Suspected: " to mark it as inferred, not a confirmed name, e.g.
+    "Suspected: financial institution (payments context)" or "Suspected: local government/
+    municipality (city office context)". Use direct wording in the article (a sector word, a job
+    title, a type of system) and your own knowledge together to place it - don't require the sector
+    name to literally appear.
+  - Write a bare "Not confirmed" only when the article is too vague even for a bucket guess (truly no
+    sector, role, or system type is identifiable at all).
 
 "hacked_by" - the attacker, hacking group, or threat actor, written as a short name/tag, not a
   narrative description. This is the field where you are expected to think the hardest and use the
@@ -251,7 +280,8 @@ def describe(title, text):
     if not cfg or _stopped or _calls >= MAX_CALLS or not text:
         return None
     provider, model, key = cfg
-    prompt = PROMPT.format(words=FIELD_WORDS, title=title or "", text=text[:MAX_TEXT])
+    prompt = PROMPT.format(words=FIELD_WORDS, title=title or "", text=text[:MAX_TEXT],
+                            target_categories=", ".join(TARGET_CATEGORIES))
     _calls += 1
     try:
         raw = ASK[provider](model, key, prompt)
