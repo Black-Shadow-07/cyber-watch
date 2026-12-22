@@ -92,6 +92,11 @@ function snMarkUnlocked() {
 function snInitUnlockBtn() {
   const btn = document.getElementById('soundUnlockBtn');
   if (!btn) return;
+  // On the Cyber Watch PC (localhost/127.0.0.1), sound already worked fine without this button -
+  // it exists only for the public GitHub Pages site, where the index.html is the same file but a
+  // fresh visitor has never clicked anything yet. So never show it on the local copy.
+  const h = location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1' || h === '::1') return;
   // Show it only when sound is on and not yet unlocked for this page load - a fresh page load
   // always needs a new click, even if it was unlocked before an earlier reload.
   if (snPrefs.on && !snUnlocked) btn.classList.remove('hidden');
@@ -148,8 +153,10 @@ function snInitSettings() {
     document.getElementById('snOnTxt').textContent = snPrefs.on ? 'On' : 'Off';
     snSave();
     const btn = document.getElementById('soundUnlockBtn');
+    const h = location.hostname;
+    const isLocal = h === 'localhost' || h === '127.0.0.1' || h === '::1';
     if (btn) {
-      if (snPrefs.on && !snUnlocked) btn.classList.remove('hidden');
+      if (snPrefs.on && !snUnlocked && !isLocal) btn.classList.remove('hidden');
       else btn.classList.add('hidden');
     }
   });
