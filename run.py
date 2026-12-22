@@ -37,8 +37,23 @@ def collect():
     return ok
 
 
+# Page addresses the site changes to with history.replaceState. A refresh on these must return index.html.
+SITE_PAGE_PATHS = {"/settings", "/cpm", "/daily", "/timeline", "/weekly", "/monthly", "/all", "/report", "/country", "/predict"}
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        if path.rstrip("/") in SITE_PAGE_PATHS:
+            self.path = "/index.html" + ("?" + self.path.split("?", 1)[1] if "?" in self.path else "")
+        return super().do_GET()
+
+    def log_message(self, fmt, *args):
+        pass  # keep the console quiet
+
+
 def serve(port):
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    handler = functools.partial(Handler, directory=str(ROOT))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     url = f"http://127.0.0.1:{port}/"
     print(f"\n== Site: {url}  (press Ctrl+C to stop)")

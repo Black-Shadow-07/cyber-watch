@@ -58,6 +58,20 @@ function bellNums(text){
 function bellIsBD(i){
   return i.country === 'Bangladesh' || /\b(bangladesh\w*|dhaka|chattogram|chittagong|bkash|nagad|gov\.bd)\b/i.test(i.title || '');
 }
+// High-level alert: government, military, critical infrastructure, big harmful attacks
+function bellIsHigh(i){
+  const txt = [i.title, i.target, i.impact, i.group].join(' ');
+  return /\b(government|military|defense|defence|ministry|parliament|central\s*bank|army|navy|air\s*force|intelligence|embassy|critical\s*infrastructure|power\s*grid|water\s*supply|nuclear|hospital|airport|telecom|election|classified|state[\s-]*sponsored|APT\d*|nation[\s-]*state|SCADA|ICS)\b/i.test(txt);
+}
+// Decide the highest alert level among new items
+function bellAlertLevel(items){
+  let level = null;
+  for (const i of items) {
+    if (bellIsHigh(i)) return 'High';          // highest — stop immediately
+    if (bellIsBD(i) && level !== 'High') level = 'Medium';
+  }
+  return level;  // 'Medium' or null (no special match)
+}
 function bellLink(i){ return srcList(i)[0] || ''; }
 function bellKeyword(i){
   if (i.target) return i.target;
@@ -91,9 +105,33 @@ function renderBellPanel(){
   return h;
 }
 // Keep the bell live: reload data every 5 minutes and refresh the badge (and the open panel).
+// Also triggers notification sounds automatically:
+//   High  — government/military/critical infrastructure/big attack
+//   Medium — Bangladesh-related new items
+//   Low   — hourly ping (system alive)
+let bellFirstLoad = true;   // skip sound on initial page load
+let bellHourlyTick = 0;     // counts 5-min cycles; fires Low ping every 12 cycles (= 60 min)
 setInterval(async () => {
   try { await load(); } catch (e) { return; }
+  // --- Automatic notification sound ---
+  if (bellFirstLoad) { bellFirstLoad = false; }
+  else if (typeof soundOnNewAlerts === 'function') {
+    const fresh = bellNew();
+    if (fresh.length > 0) {
+      const lvl = bellAlertLevel(fresh);
+      if (lvl) soundOnNewAlerts(fresh.length, lvl);       // High or Medium
+      else     soundOnNewAlerts(fresh.length, 'Medium');   // new items, no special match → Medium
+    }
+  }
+  // --- Hourly Low ping (system alive) ---
+  bellHourlyTick++;
+  if (bellHourlyTick >= 12) {   // 12 × 5 min = 60 min
+    bellHourlyTick = 0;
+    if (typeof soundOnNewAlerts === 'function') soundOnNewAlerts(1, 'Low');
+  }
   updateBell();
+  // Redraw the open page with the new data (Daily, Timeline, Report, Country Watch). Dashboard is handled below.
+  if (typeof render === 'function' && typeof view !== 'undefined' && view !== 'predict') render();
   if (typeof dshRefreshNotify === 'function') dshRefreshNotify();
   // On the Dashboard, redraw everything so the dates (end of today) and the counts move on by themselves.
   // Each section keeps its own choice. Skipped while a dropdown is open, so it does not close under the reader.
