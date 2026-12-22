@@ -30,4 +30,5 @@ async function load(){
   lastNewCount = data.last_new_count || 0;
   updateLine();
   updateBell();
+  if (typeof alertCheck === 'function') alertCheck();
 }

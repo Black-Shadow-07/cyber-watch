@@ -46,7 +46,8 @@ function bellNew(){
   return all.filter(i => foundMs(i) > seenRunMs);
 }
 function updateBell(){
-  const n = bellNew().length;
+  const pending = typeof alPending === 'function' ? alPending().length : 0;
+  const n = pending || bellNew().length;
   const badge = document.getElementById('bellCount');
   badge.textContent = n > 99 ? '99+' : String(n);
   badge.classList.toggle('hidden', n === 0);
@@ -85,20 +86,29 @@ function bellLine(i){
   if (kw) parts.push(`<span class="rc2">${esc(kw)}</span>`);
   bellNums(i.impact).forEach(n => parts.push(`<span class="rc4"><b>${esc(n)}</b></span>`));
   const href = bellLink(i);
-  const inner = parts.join(' · ');
+  let inner = parts.join(' · ');
+  let cls = 'bn-item', attr = '';
+  const a = typeof alFind === 'function' ? alFind(i) : null;   // did this news ring the alarm?
+  if (a) {
+    cls += ` al-row al-${a.level}${a.ack ? ' al-done' : ''}`;
+    attr = ` data-alkey="${esc(a.key)}"`;
+    inner = `<span class="al-tag">${a.level === 'High' ? '🚨 HIGH' : '⚠️ BD'}</span>` + inner;
+  }
   return href
-    ? `<a class="bn-item bn-link" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`
-    : `<div class="bn-item">${inner}</div>`;
+    ? `<a class="${cls} bn-link"${attr} href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`
+    : `<div class="${cls}"${attr}>${inner}</div>`;
 }
 function renderBellPanel(){
   const newCount = bellNew().length;            // arrived since the panel was last read
   const sorted = [...all].sort((x, y) => foundMs(y) - foundMs(x));
   if (!sorted.length) return `<div class="bn-empty">No news yet.</div>`;
-  const bd = sorted.slice(0, 50).filter(bellIsBD);
-  let h = `<h4>Latest 10 items</h4>` + sorted.slice(0, 10).map(bellLine).join('');
+  const bd = sorted.filter(bellIsBD).filter((i, n) => n < 50 || (typeof alUnseen === 'function' && alUnseen(i)));
+  const order = typeof alOrder === 'function' ? alOrder : (items, n) => items.slice(0, n);
+  let h = typeof alPending === 'function' && alPending().length ? `<button type="button" class="al-all">Mark all as seen</button>` : '';
+  h += `<h4>Latest 10 items</h4>` + order(sorted, 10).map(bellLine).join('');
   h += `<h4>Bangladesh</h4>`;
   h += bd.length
-    ? bd.slice(0, 5).map(bellLine).join('')
+    ? order(bd, 5).map(bellLine).join('')
     : `<div class="bn-empty">Nothing recent about Bangladesh.</div>`;
   h += `<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${newCount}</b></span></div>`;
   if (bellSaveFailed) h += `<div class="bn-empty" style="margin-top:6px;color:#ffb36b">Browser storage is blocked, so the count may return after a refresh.</div>`;
@@ -109,25 +119,14 @@ function renderBellPanel(){
 //   High  — government/military/critical infrastructure/big attack
 //   Medium — Bangladesh-related new items
 //   Low   — hourly ping (system alive)
-let bellFirstLoad = true;   // skip sound on initial page load
 let bellHourlyTick = 0;     // counts 5-min cycles; fires Low ping every 12 cycles (= 60 min)
 setInterval(async () => {
-  try { await load(); } catch (e) { return; }
-  // --- Automatic notification sound ---
-  if (bellFirstLoad) { bellFirstLoad = false; }
-  else if (typeof soundOnNewAlerts === 'function') {
-    const fresh = bellNew();
-    if (fresh.length > 0) {
-      const lvl = bellAlertLevel(fresh);
-      if (lvl) soundOnNewAlerts(fresh.length, lvl);       // High or Medium
-      else     soundOnNewAlerts(fresh.length, 'Medium');   // new items, no special match → Medium
-    }
-  }
+  try { await load(); } catch (e) { return; }   // load() rings for new news (alerts.js)
   // --- Hourly Low ping (system alive) ---
   bellHourlyTick++;
   if (bellHourlyTick >= 12) {   // 12 × 5 min = 60 min
     bellHourlyTick = 0;
-    if (typeof soundOnNewAlerts === 'function') soundOnNewAlerts(1, 'Low');
+    if (typeof alertLow === 'function') alertLow();
   }
   updateBell();
   // Redraw the open page with the new data (Daily, Timeline, Report, Country Watch). Dashboard is handled below.
