@@ -345,7 +345,7 @@ def victims(title):
 
 class _Sig:
     """What collapse() compares, worked out once per card instead of once per pair of cards."""
-    __slots__ = ("card", "tokens", "places", "entities", "published", "victims")
+    __slots__ = ("card", "tokens", "places", "entities", "published", "victims", "target_key")
 
     def __init__(self, card):
         title = card.get("title", "")
@@ -355,6 +355,11 @@ class _Sig:
         self.entities = entities(title)
         self.published = publish_date(card)
         self.victims = victims(title)
+        # The organisation already picked out for this card (by AI or the word-rules), independent of
+        # headline wording. A headline often names its organisation past the first few words (or not at
+        # all, e.g. "Over Tk1 crore reportedly stolen from Krishi Bank"), where entities() cannot see it.
+        key = (card.get("target_key") or card.get("target") or "").strip().lower()
+        self.target_key = key if len(key) >= 3 else ""
 
     def same_story_as(self, other):
         # Rules in order: different countries never merge; then word overlap; then same organisation in a week.
@@ -371,6 +376,9 @@ class _Sig:
             return True
         if abs((self.published - other.published).days) > ENTITY_WINDOW_DAYS:
             return False
+        if (self.target_key and self.target_key == other.target_key
+                and self.card.get("country", "") == other.card.get("country", "")):
+            return True
         return shared_entity_match(self.entities, other.entities, self.tokens, other.tokens)
 
 
