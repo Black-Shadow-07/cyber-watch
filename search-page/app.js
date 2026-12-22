@@ -18,6 +18,26 @@ function cleanQuery(raw) {
   return { text: s, changed: before.trim() !== s };
 }
 
+// Code-like input (markup, script URLs, SQL, template or shell syntax). It is still searched as
+// plain text, but the user is clearly told this is not allowed. On the public site nothing is
+// logged to a server, because there is no server; the warning on screen is the notification.
+const CODE_PATTERNS = [
+  /[<>]/,                                   // markup or tags
+  /javascript\s*:|data\s*:|vbscript\s*:/i,  // script links
+  /\bon[a-z]+\s*=/i,                        // event handlers: onerror=
+  /\b(or|and)\s+\S+\s*=\s*\S+/i,            // 1=1 style logic
+  /\b\w+\s*=\s*\w+\b/,                   // bare comparisons like 1 = 2 or x=y
+  /\bunion\s+(all\s+)?select\b/i,           // SQL union
+  /\b(drop|delete|insert|update|alter|exec|truncate)\s+(table|from|into|database|set)\b/i,
+  /--|;|\/\*|\|\||&&/,                      // SQL comment, statement end, shell chaining
+  /\{\{|\}\}|\$\{|\$\(|`/,                  // template or command substitution
+  /%3c|%3e|%27|\\x[0-9a-f]{2}|&#x?\d+;/i,   // encoded tricks
+];
+function looksLikeCode(raw) {
+  const s = String(raw ?? '');
+  return CODE_PATTERNS.some(re => re.test(s));
+}
+
 // Links from the data are only opened if they are plain http(s) web addresses.
 // Anything else (javascript:, data:, relative tricks) is shown as text, not a link.
 function safeUrl(u) {
@@ -76,8 +96,10 @@ function load(reset) {
   renderUnderstood(data.understood);
   $('count').innerHTML = `<span>${data.total.toLocaleString('en-US')}</span> incidents found`;
   const relaxed = (data.understood || []).find(x => /No exact match/.test(x));
-  const cleanNote = state.cleanedNote
-    ? '<div class="notice">Some characters were removed. The search accepts plain words, names, dates and numbers only.</div>' : '';
+  const codeNote = state.codeNote
+    ? '<div class="notice warn" role="alert"><strong>Not allowed:</strong> this looks like code or a script. The search only accepts plain words, names, dates and numbers. Nothing was run.</div>' : '';
+  const cleanNote = codeNote || (state.cleanedNote
+    ? '<div class="notice">Some characters were removed. The search accepts plain words, names, dates and numbers only.</div>' : '');
   $('notice').innerHTML = cleanNote + (relaxed ? `<div class="notice">${esc(relaxed)}</div>` : '');
 
   const html = data.results.map(card).join('');
@@ -118,15 +140,17 @@ $('country').addEventListener('change', () => { state.country = $('country').val
 
 $('searchForm').addEventListener('submit', e => {
   e.preventDefault();
-  const cleaned = cleanQuery($('q').value);
+  const raw = $('q').value;
+  const cleaned = cleanQuery(raw);
   $('q').value = cleaned.text;
   state.q = cleaned.text;
   load(true);
   state.cleanedNote = cleaned.changed;
+  state.codeNote = looksLikeCode(raw);
 });
 
 document.querySelectorAll('.examples button').forEach(b => b.addEventListener('click', () => {
-  $('q').value = b.dataset.q; state.q = b.dataset.q; state.cleanedNote = false; load(true);
+  $('q').value = b.dataset.q; state.q = b.dataset.q; state.cleanedNote = false; state.codeNote = false; load(true);
 }));
 
 $('reset').addEventListener('click', () => {
