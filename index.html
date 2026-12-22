@@ -140,7 +140,7 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <div style="font-size:14px;font-weight:700;margin-bottom:6px">Add or replace an API key</div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
 <select id="aiKind" style="background:#1f3354;color:#fff;border:1px solid #3d5582;border-radius:6px;padding:6px 8px;font:inherit;min-width:150px"><option value="">Choose API</option><option value="openai">OpenAI</option><option value="gemini">Gemini</option><option value="claude">Claude</option></select>
-<input id="aiKey" type="password" placeholder="Paste the API key here" autocomplete="new-password" style="background:#1f3354;color:#fff;border:1px solid #3d5582;border-radius:6px;padding:6px 8px;font:inherit;flex:1;min-width:240px">
+<input id="aiKey" type="password" placeholder="Paste the API key here" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" name="cw-api-key-field" style="background:#1f3354;color:#fff;border:1px solid #3d5582;border-radius:6px;padding:6px 8px;font:inherit;flex:1;min-width:240px">
 <button class="ai-btn" id="aiConnect">Connect</button>
 <span id="aiModelBox" style="min-width:220px;font-size:13px;padding:6px 10px;border:1px solid #3d5582;border-radius:6px;color:#dbe6f7">Model: after connecting</span></div>
 <div id="aiDetect" class="st-off" style="margin-top:6px;font-size:13px">The provider is set automatically from the key.</div>
@@ -522,10 +522,12 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
       var models = (x.models && x.models.length ? x.models : [x.model]).map(function (m) {
         return '<option' + (m === x.model ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('');
       return '<div style="margin-top:8px;padding:10px 12px;border:1px solid ' + (active ? '#7ee8a0' : '#3d5582') + ';border-radius:8px">' +
-        '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">' +
-        '<label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="radio" name="aiActive" class="ai-active" value="' + p + '"' + (active ? ' checked' : '') + '> <b>' + esc(x.name) + '</b>' + (active ? ' <span class="st-ok">Active</span>' : '') + '</label>' +
-        '<span><span class="st-ok">Connected ✓</span> <span style="font-size:13px;color:#dbe6f7">key ' + esc(x.hint) + '</span> <button class="ai-btn" data-act="remove" data-p="' + p + '">Remove</button></span></div>' +
-        '<div style="margin-top:6px;font-size:13px">Model: <select class="ai-model" data-p="' + p + '" style="' + SEL + '">' + models + '</select></div></div>';
+        '<div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center">' +
+        '<label style="display:flex;gap:8px;align-items:center;cursor:pointer;flex:0 0 auto"><input type="radio" name="aiActive" class="ai-active" value="' + p + '"' + (active ? ' checked' : '') + '> <b>' + esc(x.name) + '</b>' + (active ? ' <span class="st-ok">Active</span>' : '') + '</label>' +
+        '<label style="display:flex;gap:8px;align-items:center;font-size:13px;flex:0 0 auto">Model: <select class="ai-model" data-p="' + p + '" style="' + SEL + '">' + models + '</select></label>' +
+        '<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto">' +
+        '<span class="st-ok">Connected ✓</span> <span style="font-size:13px;color:#dbe6f7;white-space:nowrap">key ' + esc(x.hint) + '</span> <button class="ai-btn" data-act="remove" data-p="' + p + '">Remove</button></span>' +
+        '</div></div>';
     }).join('');
     updateModelBox();
   }
