@@ -76,7 +76,7 @@ function snEnsureCtx() {
 // Browsers allow sound only after the visitor clicks something on the page. soundOnNewAlerts()
 // (bell.js, on auto-refresh) is NOT a click, so it can never unlock sound by itself - only a real
 // click, tap or key press on the page can. Every click anywhere already unlocks it (these listeners
-// are on document), so clicking any button on the page is enough; the banner below is only a visible
+// are on document), so clicking any button on the page is enough; the small button next to the bell icon is only a visible
 // reminder for a visitor who opens the page and leaves it sitting without clicking anything.
 document.addEventListener('click', snEnsureCtx, { once: false, passive: true });
 document.addEventListener('keydown', snEnsureCtx, { once: false, passive: true });
@@ -85,23 +85,19 @@ document.addEventListener('touchstart', snEnsureCtx, { once: false, passive: tru
 function snMarkUnlocked() {
   if (snUnlocked) return;
   snUnlocked = true;
-  const bar = document.getElementById('soundUnlockBar');
-  if (bar) bar.classList.add('hidden');
+  const btn = document.getElementById('soundUnlockBtn');
+  if (btn) btn.classList.add('hidden');
 }
 
-function snInitUnlockBar() {
-  const bar = document.getElementById('soundUnlockBar');
-  const close = document.getElementById('soundUnlockClose');
-  if (!bar) return;
+function snInitUnlockBtn() {
+  const btn = document.getElementById('soundUnlockBtn');
+  if (!btn) return;
   // Show it only when sound is on and not yet unlocked for this page load - a fresh page load
   // always needs a new click, even if it was unlocked before an earlier reload.
-  if (snPrefs.on && !snUnlocked) bar.classList.remove('hidden');
-  bar.addEventListener('click', snEnsureCtx);
-  if (close) {
-    close.addEventListener('click', (e) => { e.stopPropagation(); bar.classList.add('hidden'); });
-  }
+  if (snPrefs.on && !snUnlocked) btn.classList.remove('hidden');
+  btn.addEventListener('click', snEnsureCtx);
 }
-document.addEventListener('DOMContentLoaded', snInitUnlockBar);
+document.addEventListener('DOMContentLoaded', snInitUnlockBtn);
 
 // Volume for one alert level (0-100). Each level has its own.
 function snLevelVol(lvl) { return Number(snPrefs['vol' + lvl]) || 0; }
@@ -151,10 +147,10 @@ function snInitSettings() {
     snPrefs.on = on.checked;
     document.getElementById('snOnTxt').textContent = snPrefs.on ? 'On' : 'Off';
     snSave();
-    const bar = document.getElementById('soundUnlockBar');
-    if (bar) {
-      if (snPrefs.on && !snUnlocked) bar.classList.remove('hidden');
-      else bar.classList.add('hidden');
+    const btn = document.getElementById('soundUnlockBtn');
+    if (btn) {
+      if (snPrefs.on && !snUnlocked) btn.classList.remove('hidden');
+      else btn.classList.add('hidden');
     }
   });
 }

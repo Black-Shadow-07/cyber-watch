@@ -24,25 +24,19 @@
   button.sn-btn{justify-self:start;width:96px;text-align:center;background:#2f5597;color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
   button.sn-btn:hover{background:#3a64ad}
   button.sn-btn:focus-visible{outline:2px solid #7fa2d6;outline-offset:2px}
-  .sound-unlock-bar{display:flex;align-items:center;justify-content:center;gap:14px;background:#5b7fb8;color:#fff;
-    font-size:14px;font-weight:600;padding:10px 16px;cursor:pointer;text-align:center;border-bottom:1px solid #3d5582}
-  .sound-unlock-bar:hover{background:#4a6aa5}
-  .sound-unlock-bar button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;width:26px;height:26px;
-    font-size:16px;line-height:1;cursor:pointer;flex:none}
-  .sound-unlock-bar button:hover{background:rgba(255,255,255,.3)}
+  .sound-unlock-btn{display:flex;align-items:center;gap:6px;background:#5b7fb8;color:#fff;border:0;border-radius:16px;
+    padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;align-self:center;margin-right:12px;white-space:nowrap}
+  .sound-unlock-btn:hover{background:#4a6aa5}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div id="soundUnlockBar" class="sound-unlock-bar hidden" role="button" tabindex="0" aria-label="Click to enable alert sound">
-  <span>&#128276; এলার্ট সাউন্ড চালু করতে এখানে ক্লিক করুন (Click anywhere to enable alert sound)</span>
-  <button id="soundUnlockClose" aria-label="Dismiss">&times;</button>
-</div>
 <header>
 <div class="brand"><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2f5597" stroke="#ffffff" stroke-width="2.5"/><path d="M32 12 L48 18 V32 C48 42 41 49 32 53 C23 49 16 42 16 32 V18 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/></svg><h1>Cyber Watch</h1></div>
 <p>New Cyber Attacks Around the World</p>
 <div id="status" class="status-line"></div>
 <div class="bell-wrap">
+<button id="soundUnlockBtn" class="sound-unlock-btn hidden" title="Click to enable alert sound">&#128264; Enable alert sound</button>
 <button id="bellBtn" class="bell" aria-label="Notifications">&#128276;<span id="bellCount" class="bell-badge hidden">0</span></button>
 <div id="bellPanel" class="bell-panel hidden"></div>
 </div>
