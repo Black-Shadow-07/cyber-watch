@@ -2,19 +2,25 @@
 // Each news item rings only once. Kept in this browser only.
 const AL_SEEN_KEY = 'cw_alerted';   // items already checked
 const AL_LOG_KEY = 'cw_alert_marks';
+const AL_RUNG_KEY = 'cw_alert_rung';   // last time each organisation rang the sound
+const AL_COOLDOWN_MS = 24 * 3600 * 1000;   // one sound per organisation per 24h, however many articles cover it
 const AL_TITLE = document.title;
 let alSeen = null;                  // null = first visit in this browser
-let alLog = [];                     // {key, level, t, ack}
+let alLog = [];                     // {key, level, t, ack} — every matching card is marked, even during cooldown
+let alRung = {};                    // {groupKey: lastRungMs} — controls the SOUND only, not the marks
 
 function alRead(k){ try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-function alSync(){ alSeen = alRead(AL_SEEN_KEY) || alSeen; alLog = alRead(AL_LOG_KEY) || alLog; }
+function alSync(){ alSeen = alRead(AL_SEEN_KEY) || alSeen; alLog = alRead(AL_LOG_KEY) || alLog; alRung = alRead(AL_RUNG_KEY) || alRung; }
 function alSave(){
   try {
     localStorage.setItem(AL_SEEN_KEY, JSON.stringify(alSeen));
     localStorage.setItem(AL_LOG_KEY, JSON.stringify(alLog));
+    localStorage.setItem(AL_RUNG_KEY, JSON.stringify(alRung));
   } catch (e) {}
 }
 const alKey = i => i.title || srcList(i)[0] || [i.target, i.group, i.impact].join('|');
+// Same organisation + country = the same real-world story, even when many separate articles cover it.
+const alGroupKey = i => ((i.country || '') + '|' + (i.target || bellKeyword(i) || i.group || '')).toLowerCase().trim();
 const AL_RANK = { High: 2, Medium: 1 };
 // High = big / government / military attack. Medium = Bangladesh. Anything else does not ring.
 const alLevel = i => bellIsHigh(i) ? 'High' : (bellIsBD(i) ? 'Medium' : null);
@@ -27,8 +33,11 @@ function alertCheck(){
   alSync();
   if (!alSeen) {   // first visit: mark the latest run's alarm news, without sound
     const prevRun = runs.length >= 2 ? runs[runs.length - 2] : 0;
+    const startItems = all.filter(i => foundMs(i) > prevRun);
     alSeen = all.map(alKey);
-    alLog = alMarks(all.filter(i => foundMs(i) > prevRun)).slice(0, 200);
+    alLog = alMarks(startItems).slice(0, 200);
+    const now = Date.now();
+    all.filter(i => alLevel(i)).forEach(i => { alRung[alGroupKey(i)] = now; });   // don't ring for day-old coverage on first visit
     alSave(); alPaint(); return;
   }
   const known = new Set(alSeen);
@@ -37,8 +46,18 @@ function alertCheck(){
     alSeen = alSeen.concat(fresh.map(alKey)).slice(-5000);
     const added = alMarks(fresh.filter(i => foundMs(i) > Date.now() - 24 * 3600 * 1000));
     alLog = added.concat(alLog).slice(0, 200);
+    // Ring only for a group (organisation + country) that hasn't already rung within the cooldown —
+    // many articles about the same incident (e.g. "Bangladesh Krishi Bank") still ring just once.
+    const now = Date.now();
+    const toRing = added.filter(a => {
+      const src = fresh.find(i => alKey(i) === a.key);
+      const g = src ? alGroupKey(src) : a.key;
+      if (now - (alRung[g] || 0) < AL_COOLDOWN_MS) return false;
+      alRung[g] = now;
+      return true;
+    });
     alSave();
-    if (added.length && typeof soundOnNewAlerts === 'function') soundOnNewAlerts(added.length, added[0].level);  // one sound, highest level
+    if (toRing.length && typeof soundOnNewAlerts === 'function') soundOnNewAlerts(toRing.length, toRing[0].level);  // one sound, highest level
   }
   alPaint();
 }
