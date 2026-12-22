@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:44:43Z",
+ "updated": "2026-12-22T20:37:30Z",
  "countries": {
   "BD": {
    "portals": [
@@ -24,9 +24,9 @@
        "bd_mention": false
       },
       {
-       "title": "সাইবার হামলা ১৪ প্রতিষ্ঠান নিশ্চিতভাবে ক্ষতিগ্রস্ত হয়েছে বিষয়টি এমন নয়, বাংলাদেশ ব্যাংকের নতুন বিবৃতি",
-       "url": "https://www.prothomalo.com/business/bank/kjvhhm5at0",
-       "bd_mention": true
+       "title": "রামদা–ঢাল–সড়কি নিয়ে গোপালগঞ্জে আইনশৃঙ্খলা বাহিনীর টহল দলকে বাধা দিল কার্যক্রম নিষিদ্ধ আ.লীগ",
+       "url": "https://www.prothomalo.com/bangladesh/district/ksqdt3kht0",
+       "bd_mention": false
       },
       {
        "title": "প্রধানমন্ত্রী উপযুক্ত সময়ে ভারত সফরে যাবেন: হুমায়ুন কবির",
@@ -78,24 +78,24 @@
        "bd_mention": false
       },
       {
-       "title": "ECNEC approves 14 projects, raises costs of 4 The approved projects combined funds from government funding, project loans and implementing agencies",
-       "url": "https://bdnews24.com/bangladesh/dpy87d4zfd",
-       "bd_mention": false
-      },
-      {
        "title": "Bank cyberattacks stall digital payments, hit businesses A failed cash-on-delivery payment and hundreds of thousands of taka in delayed sales show how far the disruption has spread",
        "url": "https://bdnews24.com/business/q4kcylam7w",
        "bd_mention": false
       },
       {
-       "title": "30 fall ill after mosquito repellent sprayed at scout camp Children from 40 schools were attending the three-day Cub and scout rally when the incident occurred",
-       "url": "https://bdnews24.com/bangladesh/9vh7bbqgp8",
+       "title": "Several AL leaders ‘book flights’ to Dhaka Their travel plans coincide with renewed speculation over Hasina’s return, but their ability to enter Bangladesh remains uncertain",
+       "url": "https://bdnews24.com/bangladesh/j32zc7resq",
+       "bd_mention": true
+      },
+      {
+       "title": "BB names 14 cyberattack targets Some affected institutions have reported customer money being stolen, while the central bank has begun investigating 12 banks",
+       "url": "https://bdnews24.com/business/cs6uvih2fa",
        "bd_mention": false
       },
       {
-       "title": "Several AL leaders ‘book flights’ to Dhaka",
-       "url": "https://bdnews24.com/bangladesh/j32zc7resq",
-       "bd_mention": true
+       "title": "30 fall ill after mosquito repellent sprayed at scout camp",
+       "url": "https://bdnews24.com/bangladesh/9vh7bbqgp8",
+       "bd_mention": false
       }
      ]
     },
@@ -186,8 +186,8 @@
       "day": "2026-12-23"
      },
      {
-      "title": "সাইবার হামলা ১৪ প্রতিষ্ঠান নিশ্চিতভাবে ক্ষতিগ্রস্ত হয়েছে বিষয়টি এমন নয়, বাংলাদেশ ব্যাংকের নতুন বিবৃতি",
-      "url": "https://www.prothomalo.com/business/bank/kjvhhm5at0",
+      "title": "রামদা–ঢাল–সড়কি নিয়ে গোপালগঞ্জে আইনশৃঙ্খলা বাহিনীর টহল দলকে বাধা দিল কার্যক্রম নিষিদ্ধ আ.লীগ",
+      "url": "https://www.prothomalo.com/bangladesh/district/ksqdt3kht0",
       "portal": "Prothom Alo",
       "day": "2026-12-23"
      },
@@ -223,13 +223,13 @@
        "bd_mention": false
       },
       {
-       "title": "How a shortfall of dialysis centres, costs and poor access is killing Indians",
-       "url": "https://timesofindia.indiatimes.com/toi-plus/health/why-free-dialysis-is-still-out-of-reach-for-many-indians/articleshow/136824017.cms",
+       "title": "'Let bygones be bygones’ is not how judicial accountability works",
+       "url": "https://timesofindia.indiatimes.com/toi-plus/law/let-bygones-be-bygones-is-not-how-judicial-accountability-works/articleshow/136877222.cms",
        "bd_mention": false
       },
       {
-       "title": "'Once ahead of India': Pak PM's rare economic reality check, then goes delulu",
-       "url": "https://timesofindia.indiatimes.com/world/pakistan/we-were-once-ahead-of-india-shehbaz-sharifs-rare-admission-on-pakistans-economic-slide-then-a-no-ones-fault-defence/articleshow/136954189.cms",
+       "title": "20 years on, Supreme Court relief for man in gutka murder case",
+       "url": "https://timesofindia.indiatimes.com/india/20-years-on-supreme-court-relief-for-man-in-gutka-murder-case/articleshow/136962526.cms",
        "bd_mention": false
       }
      ]
@@ -447,8 +447,8 @@
        "bd_mention": false
       },
       {
-       "title": "IHC seeks CDA report on sealing of Fazlur Rehman's residence",
-       "url": "https://tribune.com.pk/story/2646867/ihc-seeks-cda-report-on-sealing-of-fazlur-rehmans-residence",
+       "title": "Pakistan rejects India's new delimitation legislation for IIOJK",
+       "url": "https://tribune.com.pk/story/2646909/pakistan-rejects-indias-new-delimitation-legislation-for-iiojk",
        "bd_mention": false
       }
      ]
@@ -503,8 +503,34 @@
     {
      "name": "Xinhua",
      "url": "https://english.news.cn/",
-     "status": "error_RemoteDisconnected",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "Xi chairs CPC leadership meeting to plan relief efforts after deadly earthquake in NW China",
+       "url": "https://english.news.cn/20261222/5d98c6eb91c84df0b9143414def5732c/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "China unveils plan to boost private participation in major national projects",
+       "url": "https://english.news.cn/20261222/90a3b82e677948b7b1d3082729670b17/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Xinhua Commentary: U.S. restrictions won't stop China's tech progress",
+       "url": "https://english.news.cn/20261222/fed0dcace4104c14814b1a346904671b/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "China upgrades transport links as passenger travel hits new highs",
+       "url": "https://english.news.cn/20261222/7d60890907014f7da5bb539c228fa9f1/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "China opposes U.S. groundless accusation against China, CPC: spokesperson",
+       "url": "https://english.news.cn/20261222/bac8a90ccad64302bea49e7fb037205c/c.html",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "CGTN",
@@ -735,27 +761,27 @@
      "items": [
       {
        "title": "Ministry of Electric Power and Energy draws up 20-year electricity generation mix plan to meet rising annual power demand",
-       "url": "https://elevenmyanmar.com/news/ministry-of-electric-power-and-energy-draws-up-20-year-electricity-generation-mix-plan-to-meet?language=en",
+       "url": "https://elevenmyanmar.com/news/ministry-of-electric-power-and-energy-draws-up-20-year-electricity-generation-mix-plan-to-meet",
        "bd_mention": false
       },
       {
        "title": "Myanmar-China Investment and Trade Fair records K186 B in total sales on fourth day, including K7.1 B in direct sales...",
-       "url": "https://elevenmyanmar.com/news/myanmar-china-investment-and-trade-fair-records-k186-b-in-total-sales-on-fourth-day-including?language=en",
+       "url": "https://elevenmyanmar.com/news/myanmar-china-investment-and-trade-fair-records-k186-b-in-total-sales-on-fourth-day-including",
        "bd_mention": false
       },
       {
        "title": "Myanmar-China Investment and Trade Fair records total sales of K12.7 B on second day, including over K9.28 B in direct...",
-       "url": "https://elevenmyanmar.com/news/myanmar-china-investment-and-trade-fair-records-total-sales-of-k127-b-on-second-day-including?language=en",
+       "url": "https://elevenmyanmar.com/news/myanmar-china-investment-and-trade-fair-records-total-sales-of-k127-b-on-second-day-including",
        "bd_mention": false
       },
       {
        "title": "Visitor numbers and purchases at Nay Pyi Taw Trade Fair decline on third day compared with previous days",
-       "url": "https://elevenmyanmar.com/news/visitor-numbers-and-purchases-at-nay-pyi-taw-trade-fair-decline-on-third-day-compared-with?language=en",
+       "url": "https://elevenmyanmar.com/news/visitor-numbers-and-purchases-at-nay-pyi-taw-trade-fair-decline-on-third-day-compared-with",
        "bd_mention": false
       },
       {
        "title": "MCITP says EV sales were unavailable during initial days of fair as sales policy is under review due to imbalanced...",
-       "url": "https://elevenmyanmar.com/news/mcitp-says-ev-sales-were-unavailable-during-initial-days-of-fair-as-sales-policy-is-under?language=en",
+       "url": "https://elevenmyanmar.com/news/mcitp-says-ev-sales-were-unavailable-during-initial-days-of-fair-as-sales-policy-is-under",
        "bd_mention": false
       }
      ]
@@ -825,7 +851,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Air Quality in Kathmandu: 169",
+       "title": "Air Quality in Kathmandu: 171",
        "url": "https://kathmandupost.com/airquality",
        "bd_mention": false
       },
@@ -867,13 +893,13 @@
        "bd_mention": false
       },
       {
-       "title": "Chandrapur staff launch pen-down protest, demand mayor's public apology",
-       "url": "https://thehimalayantimes.com/nepal/chandrapur-staff-launch-pen-down-protest-demand-mayors-public-apology",
+       "title": "Siddhartha Highway to close for seven hours nightly until January 20",
+       "url": "https://thehimalayantimes.com/nepal/siddhartha-highway-to-close-for-seven-hours-nightly-until-january-20",
        "bd_mention": false
       },
       {
-       "title": "Siddhartha Highway to close for seven hours nightly until January 20",
-       "url": "https://thehimalayantimes.com/nepal/siddhartha-highway-to-close-for-seven-hours-nightly-until-january-20",
+       "title": "Chandrapur staff launch pen-down protest, demand mayor's public apology",
+       "url": "https://thehimalayantimes.com/nepal/chandrapur-staff-launch-pen-down-protest-demand-mayors-public-apology",
        "bd_mention": false
       },
       {
@@ -963,7 +989,7 @@
        "bd_mention": false
       },
       {
-       "title": "NewsFinding the courage to stay in NepalCheated abroad, heavily indebted migrant worker returns to find ways not to leave again",
+       "title": "Diaspora DiariesFinding the courage to stay in NepalCheated abroad, heavily indebted migrant worker returns to find ways not to leave again",
        "url": "https://www.nepalitimes.com/finding-the-courage-to-stay-in-nepal",
        "bd_mention": false
       },
@@ -1149,23 +1175,23 @@
      "status": "ok",
      "items": [
       {
+       "title": "Breaking Newsa min ago SpaceX accomplishes mission that could revolutionize rocketry The company made the first full recovery of an orbital launch vehicle in history, returning both parts of the rocket to Earth intact",
+       "url": "https://edition.cnn.com/2026/12/21/science/live-news/spacex-starship-flight-16-double-catch-attempt",
+       "bd_mention": false
+      },
+      {
        "title": "Analysis How Putin is managing Russia’s losses on the battlefield in Ukraine Russian losses in Ukraine far eclipse the number of Soviet troops killed in Afghanistan in the 1980s. Yet Russian society does not seem to be at a tipping point.",
        "url": "https://edition.cnn.com/2026/12/22/europe/russia-ukraine-war-soldiers-deaths-putin-approach-intl",
        "bd_mention": false
       },
       {
-       "title": "Mandel Ngan/AFP/Getty Images",
-       "url": "https://edition.cnn.com/2026/12/22/politics/red-cross-sale-trump-library-white-house",
-       "bd_mention": false
-      },
-      {
-       "title": "Analysis Why Trump’s hostile takeover of the Red Cross building should ring corruption bells Donald Trump is now officially in the smash-and-grab portion of his presidency.",
+       "title": "• Analysis Anna Moneymaker/Getty Images",
        "url": "https://edition.cnn.com/2026/12/22/politics/trump-corruption-red-cross-sale",
        "bd_mention": false
       },
       {
-       "title": "Live Updatesa min ago SpaceX Starship heads toward home, aiming for the ‘holy grail’ of rocketry The mission is aiming to bring both the Super Heavy booster and the Starship spacecraft back to dry land after launch for the first time.",
-       "url": "https://edition.cnn.com/2026/12/21/science/live-news/spacex-starship-flight-16-double-catch-attempt",
+       "title": "Trump says he’s turning historic Red Cross HQ into a White House extension The president said he is doing this by selling the building to his library foundation. It’s not clear why it would have to leave the government’s possession.",
+       "url": "https://edition.cnn.com/2026/12/22/politics/red-cross-sale-trump-library-white-house",
        "bd_mention": false
       },
       {
@@ -1181,6 +1207,21 @@
      "status": "ok",
      "items": [
       {
+       "title": "Under Trump, U.S. lost measles elimination status. The CDC’s plan to regain it may take years.",
+       "url": "https://www.nbcnews.com/health/health-news/cdcs-measles-elimination-plan-short-details-long-time-rcna615938",
+       "bd_mention": false
+      },
+      {
+       "title": "Inside a measles ‘red zone,’ where the virus is ravaging an Amish community",
+       "url": "https://www.nbcnews.com/health/health-news/measles-epicenter-wisconsin-us-virus-outbreaks-vaccines-rcna614521",
+       "bd_mention": false
+      },
+      {
+       "title": "Dive deeper on America’s vaccine divide",
+       "url": "https://www.nbcnews.com/specials/vaccine-divide/index.html",
+       "bd_mention": false
+      },
+      {
        "title": "Trump says administration will sell Red Cross HQ to his presidential library foundation",
        "url": "https://www.nbcnews.com/politics/trump-administration/trump-administration-sell-red-cross-headquarters-presidents-library-rcna615951",
        "bd_mention": false
@@ -1188,21 +1229,6 @@
       {
        "title": "Ambitions were high for Trump Gold Card visas. Few have been approved.",
        "url": "https://www.nbcnews.com/politics/immigration/ambitions-high-trump-gold-card-visas-approved-rcna613971",
-       "bd_mention": false
-      },
-      {
-       "title": "Trump administration wants to pay some parents to stay at home with their children",
-       "url": "https://www.nbcnews.com/politics/trump-administration/trump-administration-hhs-pay-parents-stay-home-children-rcna615813",
-       "bd_mention": false
-      },
-      {
-       "title": "Jenna Schoenefeld for NBC News",
-       "url": "https://www.nbcnews.com/news/military/pentagon-contract-136-billion-botched-healthcare-tricare-us-military-rcna613379",
-       "bd_mention": false
-      },
-      {
-       "title": "Problems with the military’s healthcare system stretch nationwide, infuriating patients",
-       "url": "https://www.nbcnews.com/health/health-care/tricare-military-healthcare-system-problems-stretch-nationwide-rcna607060",
        "bd_mention": false
       }
      ]
@@ -1255,8 +1281,8 @@
        "bd_mention": false
       },
       {
-       "title": "Netanyahu Slams Eisenkot Hours Before New Israel PM’s Meeting With Trump",
-       "url": "https://www.newsweek.com/what-trump-has-said-about-new-israeli-pm-gadi-eisenkot-ahead-of-meeting-12847079",
+       "title": "Trump Targets Somali Refugees: How Welfare Rates Really Compare",
+       "url": "https://www.newsweek.com/trump-targets-somali-refugees-how-welfare-rates-really-compare-12853473",
        "bd_mention": false
       },
       {
@@ -1290,23 +1316,23 @@
        "bd_mention": false
       },
       {
-       "title": "Trump confirms deal to sell historic building near White House to his library foundationCritics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.34 mins agoUS & Canada",
+       "title": "Trump confirms deal to sell historic building near White House to his library foundationCritics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.45 mins agoUS & Canada",
        "url": "https://www.bbc.com/news/articles/ck5yy3p0py7qo",
        "bd_mention": false
       },
       {
-       "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefireThe strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.4 hrs agoEurope",
+       "title": "SpaceX completes first 'double catch' of booster rocket and starshipThe company has completed the first full recovery of booster rocket and starship, with the craft landing in Texas on Tuesday afternoon.",
+       "url": "https://www.bbc.com/news/live/c6y9948vyq7xt",
+       "bd_mention": false
+      },
+      {
+       "title": "What we know about Ukraine's new ballistic missilePresident Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.32 mins agoEurope",
+       "url": "https://www.bbc.com/news/videos/c9lyylzgen4xo",
+       "bd_mention": false
+      },
+      {
+       "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefireThe strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.5 hrs agoEurope",
        "url": "https://www.bbc.com/news/articles/cre33wvjq8qno",
-       "bd_mention": false
-      },
-      {
-       "title": "FTC sues Roblox and its CEO for 'empty promises' over child safety claimsThe US federal agency is accusing the gaming platform of prioritising revenue over child safety.8 hrs agoTechnology",
-       "url": "https://www.bbc.com/news/articles/c6zxxg4n80wvo",
-       "bd_mention": false
-      },
-      {
-       "title": "Top Democrat says a US invasion of Cuba would be an 'invitation to disaster'Military action, which some believe may happen soon, could lead to a costly occupation, the incoming chairman of the Senate Armed Services Committee tells the BBC.5 hrs agoUS & Canada",
-       "url": "https://www.bbc.com/news/articles/ckddd7d41nljo",
        "bd_mention": false
       }
      ]
@@ -1364,13 +1390,13 @@
        "bd_mention": false
       },
       {
-       "title": "US home prices just took a turn for the first time in 16 months - and its good news for buyers",
-       "url": "https://www.independent.co.uk/us/money/home-prices-decline-slow-housing-market-b3107252.html",
+       "title": "Six Flags allegedly failed to disclose injuries from popular rollercoaster – from brain bleeds to a leg amputation",
+       "url": "https://www.independent.co.uk/news/world/americas/sig-flags-magic-mountain-x2-severe-injuries-report-b3107161.html",
        "bd_mention": false
       },
       {
-       "title": "Feds move to sell Atlanta IRS building that was infested with rats",
-       "url": "https://www.independent.co.uk/news/world/americas/us-politics/irs-office-rat-infestation-atlanta-sale-b3107271.html",
+       "title": "Growing number of homeowners are getting fed up with their HOA and launching lawsuits",
+       "url": "https://www.independent.co.uk/news/world/americas/homeowners-hoa-lawsuits-complaints-b3107200.html",
        "bd_mention": false
       }
      ]
@@ -1418,18 +1444,18 @@
        "bd_mention": false
       },
       {
-       "title": "Jill Biden’s ex-husband’s murder case takes bizarre turn as all records are suddenly sealed in move that has left lawyers baffled",
-       "url": "https://www.dailymail.co.uk/news/article-16388201/Lawyers-baffled-records-Jill-Bidens-ex-husbands-murder-case-suddenly-sealed.html",
+       "title": "BREAKING NEWSNASA's ISS suffers alarming failure as astronauts lose critical safety system on aging space station",
+       "url": "https://www.dailymail.co.uk/sciencetech/article-16389293/nasa-iss-cooling-failure.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Beloved teacher, 24, dies on cruise vacation that his family begged him not to go on",
+       "url": "https://www.dailymail.co.uk/news/article-16388547/Beloved-teacher-24-dies-cruis-family-begged.html",
        "bd_mention": false
       },
       {
        "title": "Trump's secret AI memo delivers terrifying verdict on the technology threatening America's children, jobs, and security",
        "url": "https://www.dailymail.co.uk/news/article-16388449/Trumps-secret-AI-memo-delivers-terrifying-verdict-technology.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Storms and snow threaten to upend Christmas travel plans for millions of Americans",
-       "url": "https://www.dailymail.co.uk/news/article-16388209/us-weather-christmas-snowstorm-rain-flooding-travel-chaos.html",
        "bd_mention": false
       },
       {
@@ -1505,7 +1531,7 @@
        "bd_mention": false
       },
       {
-       "title": "Советница Залужного опровергла информацию о подаче им иска против Дурова*22:28",
+       "title": "Советница Залужного опровергла информацию о его иске против Дурова*22:28",
        "url": "https://ria.ru/20261222/zaluzhnyj-2140510561.html",
        "bd_mention": false
       }
@@ -1559,18 +1585,18 @@
        "bd_mention": false
       },
       {
-       "title": "Трамп заявил о попытках Нетаньяху саботировать работу правительства Израиля",
-       "url": "https://www.kommersant.ru/doc/9206375",
+       "title": "Росавиация сообщила о серьезном инциденте с частным самолетом под Екатеринбургом",
+       "url": "https://www.kommersant.ru/doc/9206457",
        "bd_mention": false
       },
       {
-       "title": "Умер клавишник группы «Мираж» Сергей Крылов",
-       "url": "https://www.kommersant.ru/doc/9206373",
+       "title": "Вблизи Москвы сбиты еще пять беспилотников",
+       "url": "https://www.kommersant.ru/doc/9206455",
        "bd_mention": false
       },
       {
-       "title": "В правительстве оценили ход восстановления Крымского моста",
-       "url": "https://www.kommersant.ru/doc/9206369",
+       "title": "Минобороны Италии отвергло данные о поставках истребителей Eurofighter Украине",
+       "url": "https://www.kommersant.ru/doc/9206378",
        "bd_mention": false
       }
      ]
@@ -1626,8 +1652,8 @@
        "bd_mention": false
       },
       {
-       "title": "'Stop, I'm Jewish!': Rioters Swarm Arab Driver's Cab Carrying Pregnant Woman",
-       "url": "https://www.haaretz.com/israel-news/2026-12-22/ty-article/.premium/stop-im-jewish-rioters-swarm-arab-drivers-cab-carrying-pregnant-woman/000001a2-9d79-dc6a-a5e6-fdfbc7be0000",
+       "title": "IDF Officials Plan to Scale Back Army's Presence in Southern Lebanon",
+       "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-22/ty-article/.premium/israeli-army-plans-to-scale-back-its-presence-in-southern-lebanon/000001a2-9f14-da8c-a9e3-dffe60e90000",
        "bd_mention": false
       },
       {
@@ -1636,7 +1662,7 @@
        "bd_mention": false
       },
       {
-       "title": "Right-Wing Protesters Rally Across Israel, Call Golan a 'Traitor'",
+       "title": "Pro-Netanyahu Unrest: Arab Drivers Targeted, Calls for Arab Lawmaker's Death",
        "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-22/ty-article/.premium/right-wing-protesters-rally-across-israel-call-golan-a-traitor/000001a2-9f14-da91-afeb-ff9fc4e30000",
        "bd_mention": false
       },
@@ -1663,8 +1689,8 @@
        "bd_mention": false
       },
       {
-       "title": "Trump: Netanyahu is ‘certainly trying to sabotage' gov’t, says he looks forward to seeing Eisenkot",
-       "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919048",
+       "title": "Iran, Gaza to top agenda as Eisenkot prepares for first meeting with Trump in Florida",
+       "url": "https://www.jpost.com/israel-news/article-919049",
        "bd_mention": false
       },
       {
@@ -1673,8 +1699,8 @@
        "bd_mention": false
       },
       {
-       "title": "Iran, Gaza to top agenda as Eisenkot prepares for first meeting with Trump in Florida",
-       "url": "https://www.jpost.com/israel-news/article-919049",
+       "title": "Trump: Netanyahu is ‘certainly trying to sabotage' gov’t, says he looks forward to seeing Eisenkot",
+       "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919048",
        "bd_mention": false
       }
      ]
@@ -1685,28 +1711,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Eisenkot’s personal gift to Trump honors sonSculpture, crafted from fragments of Hamas rockets and mounted on stone from Jabaliya, commemorates fallen son Itamar Eichner",
-       "url": "https://www.ynetnews.com/article/sylkgbd117x",
-       "bd_mention": false
-      },
-      {
        "title": "Anti-government protests continue across Israel Opposition supporters gather outside homes of government officials,at major junctions, with many teenagers among themMaya Cohen, Ilana Curiel, Eitan Glickman",
        "url": "https://www.ynetnews.com/article/bjanih0011mx",
        "bd_mention": false
       },
       {
-       "title": "Liberal American Jews feel closer to Israel, surveyJPPI survey finds 53% of strongly liberal US Jewish respondents feel closer to Israel following formation of new governmentItamar Eichner",
-       "url": "https://www.ynetnews.com/jewish-world/article/bjrbfm0011qg",
+       "title": "UN to have first female leader, but its temporaryCatherine Pollard, Guyanese accountant and UN official, will charge after world powers failed to agree on Guterres’ successorDaniel Edelson, New York",
+       "url": "https://www.ynetnews.com/article/bkh11jndz7x",
+       "bd_mention": false
+      },
+      {
+       "title": "Inside Trump’s Mar-a-Lago: ‘Winter White House’ It was bought for as little as $7 million and now valued at up to $500 million, as Eisenkot arrives for summit, a look at its historyynet Global",
+       "url": "https://www.ynetnews.com/magazine/article/syi2uvuzmg",
+       "bd_mention": false
+      },
+      {
+       "title": "Britney Spears defends Justin TimberlakeFollowing backlash over Justin Timberlake’s documentary: 'I wish people would leave him alone and stop hating him' Omer Daniel",
+       "url": "https://www.ynetnews.com/culture/article/ryt8knob7e",
        "bd_mention": false
       },
       {
        "title": "Netanyahu’s push to strike Iran before leaving office demands scrutiny",
        "url": "https://www.ynetnews.com/opinions-analysis/article/bymb5guz7e",
-       "bd_mention": false
-      },
-      {
-       "title": "Germany's outgoing president and the unlearned lessons of the Holocaust",
-       "url": "https://www.ynetnews.com/opinions-analysis/article/bk3udcwzmx",
        "bd_mention": false
       }
      ]
@@ -1722,18 +1748,18 @@
        "bd_mention": false
       },
       {
-       "title": "Eisenkot to give Trump moving tribute to son killed in GazaThe gift is an olive tree sculpture made from fragments of Hamas rockets, mounted on a stone brought from the site where Eisenkot’s son Gal fell while fighting to bring hostages home.Yoni Kempinski19:42",
-       "url": "https://www.israelnationalnews.com/news/439306",
+       "title": "“We’ll rebuild, again and again\"",
+       "url": "https://www.israelnationalnews.com/news/439313",
        "bd_mention": false
       },
       {
-       "title": "No Hamas rule, no concessions - Israel's message is clearYoni Kempinski tells ILTV that Eisenkot will deliver an uncompromising message on Gaza while seeking US-Israel unity against Iran: Hamas must be removed from power, or Israel will fight on.Yoni Kempinski21:04",
-       "url": "https://www.israelnationalnews.com/news/439310",
+       "title": "‘Investing for the Lazy’ author saves woman’s lifeTamir Mandowsky put his long-forgotten medic training to use when a woman collapsed in Ramat Gan, keeping her alive until emergency responders arrived.Itzik Brandwein22:28",
+       "url": "https://www.israelnationalnews.com/news/439316",
        "bd_mention": false
       },
       {
-       "title": "Right-wing protests reach homes of Yair Golan and Yaakov AsherActivists protest the coalition’s reliance on Arab parties and what they call an attempt to silence their demonstrations.Gary Willig21:15",
-       "url": "https://www.israelnationalnews.com/news/439311",
+       "title": "Mor urges Golan to end stun grenade use at protestsVeterans with PTSD report anxiety, flashbacks and nightmares after stun grenade blasts: “For the sake of our dear soldiers.\"Dvir Amar22:03",
+       "url": "https://www.israelnationalnews.com/news/439314",
        "bd_mention": false
       },
       {
@@ -1869,6 +1895,11 @@
        "bd_mention": false
       },
       {
+       "title": "خطای محاسباتی تهران؛ آیا آیزنکوت به دکترین بنت بازمی‌گردد؟",
+       "url": "https://www.iranintl.com/202612226232",
+       "bd_mention": false
+      },
+      {
        "title": "ایران و غزه در دستور کار نخستین دیدار ترامپ و آیزنکوت در فلوریدا",
        "url": "https://www.iranintl.com/2026122278230",
        "bd_mention": false
@@ -1876,11 +1907,6 @@
       {
        "title": "رادیو ارتش اسرائیل: زمیر با دستور نتانیاهو برای آمادگی حمله به ایران مخالفت کرده بود",
        "url": "https://www.iranintl.com/202612224905",
-       "bd_mention": false
-      },
-      {
-       "title": "مقام اسرائیلی: آیزنکوت به ترامپ خواهد گفت حملات هوایی برای سرنگونی جمهوری اسلامی کافی نیست",
-       "url": "https://www.iranintl.com/202612229840",
        "bd_mention": false
       }
      ]
@@ -1915,18 +1941,18 @@
        "bd_mention": false
       },
       {
-       "title": "Russian strikes on Zaporizhzhia’s Voznesenivskyi District kill three, injure three",
-       "url": "https://www.ukrinform.net/rubric-ato/4198025-russian-strikes-on-zaporizhzhias-voznesenivskyi-district-kill-three-injure-three.html",
+       "title": "Russian strikes on Zaporizhzhia leave six dead, nine injured",
+       "url": "https://www.ukrinform.net/rubric-ato/4198038-russian-strikes-on-zaporizhzhia-leave-six-dead-nine-injured.html",
        "bd_mention": false
       },
       {
-       "title": "Drone debris sparks fire at business center in Kyiv’s Pecherskyi district",
-       "url": "https://www.ukrinform.net/rubric-ato/4198019-drone-debris-sparks-fire-at-business-center-in-kyivs-pecherskyi-district.html",
+       "title": "Russian FPV drone strike on Zaporizhzhia apartment kills 55-year-old woman",
+       "url": "https://www.ukrinform.net/rubric-ato/4198036-russian-fpv-drone-strike-on-zaporizhzhia-apartment-kills-55yearold-woman.html",
        "bd_mention": false
       },
       {
-       "title": "Zaporizhzhia repairs bridges damaged by Russian strikes despite continued attacks",
-       "url": "https://www.ukrinform.net/rubric-ato/4198017-zaporizhzhia-repairs-bridges-damaged-by-russian-strikes-despite-continued-attacks.html",
+       "title": "Dutch defense firm trials unmanned systems alongside Ukrainian troops on the front line",
+       "url": "https://www.ukrinform.net/rubric-ato/4198034-dutch-defense-firm-trials-unmanned-systems-alongside-ukrainian-troops-on-the-front-line.html",
        "bd_mention": false
       }
      ]
@@ -1942,6 +1968,16 @@
        "bd_mention": false
       },
       {
+       "title": "Ukraine successfully uses domestically produced ballistic missile against Russian military target for 1st time, Zelensky says.",
+       "url": "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/",
+       "bd_mention": false
+      },
+      {
+       "title": "US investment fund launches $100 million real estate initiative in Ukraine.",
+       "url": "https://kyivindependent.com/us-investment-fund-launches-100-million-real-estate-initiative-in-ukraine/",
+       "bd_mention": false
+      },
+      {
        "title": "Trump's peace push is giving Putin more reasons to keep fighting",
        "url": "https://kyivindependent.com/how-trumps-ukraine-peace-push-gave-russia-more-room-to-wage-war/",
        "bd_mention": false
@@ -1949,16 +1985,6 @@
       {
        "title": "Ukraine war latest: Zaporizhzhia attacks intensify as Zelensky calls Trump for more air defense.",
        "url": "https://kyivindependent.com/ukraine-war-latest-zaporizhzhia-attacks-intensify-as-zelensky-calls-trump-for-more-air-defense/",
-       "bd_mention": false
-      },
-      {
-       "title": "Russian evening drone attack on Kyiv injures 3, residents rescued from building.",
-       "url": "https://kyivindependent.com/russian-evening-drone-attack-on-kyiv-injures-3-residents-rescued-from-building/",
-       "bd_mention": false
-      },
-      {
-       "title": "Ukraine must finish the judicial reforms Putin wants to derail",
-       "url": "https://kyivindependent.com/ukraine-must-finish-the-judicial-reforms-putin-wants-to-derail/",
        "bd_mention": false
       }
      ]
@@ -2142,23 +2168,23 @@
        "bd_mention": false
       },
       {
-       "title": "US Muslim group calls for hate crime probe into Illinois mosque attack",
-       "url": "https://www.aa.com.tr/en/americas/us-muslim-group-calls-for-hate-crime-probe-into-illinois-mosque-attack/4167780",
+       "title": "Trump’s refusal to join strikes among 4 factors that thwarted Israeli attack on Iran: Report",
+       "url": "https://www.aa.com.tr/en/world/trump-s-refusal-to-join-strikes-among-4-factors-that-thwarted-israeli-attack-on-iran-report/4167190",
        "bd_mention": false
       },
       {
-       "title": "Fenerbahce cruise past Besiktas 90-71 in EuroLeague's Istanbul derby",
-       "url": "https://www.aa.com.tr/en/sports/fenerbahce-cruise-past-besiktas-90-71-in-euroleagues-istanbul-derby/4167779",
+       "title": "US lawmakers seek to block UAE diplomat’s bid for UN helm",
+       "url": "https://www.aa.com.tr/en/americas/us-lawmakers-seek-to-block-uae-diplomat-s-bid-for-un-helm/4167705",
        "bd_mention": false
       },
       {
-       "title": "LNG carrier jointly owned by Qatar’s Nakilat hit by ‘unidentified object’ in Gulf",
-       "url": "https://www.aa.com.tr/en/middle-east/lng-carrier-jointly-owned-by-qatar-s-nakilat-hit-by-unidentified-object-in-gulf/4167778",
+       "title": "S&P cuts Nvidia’s credit rating over governance concerns, potential export control violations",
+       "url": "https://www.aa.com.tr/en/economy/sp-cuts-nvidia-s-credit-rating-over-governance-concerns-potential-export-control-violations/4167717",
        "bd_mention": false
       },
       {
-       "title": "Criticisms mount as Trump says his library foundation signed deal to buy Red Cross building",
-       "url": "https://www.aa.com.tr/en/americas/criticisms-mount-as-trump-says-his-library-foundation-signed-deal-to-buy-red-cross-building/4167775",
+       "title": "New Israeli Prime Minister Eisenkot lands in Florida for first meeting with Trump",
+       "url": "https://www.aa.com.tr/en/middle-east/new-israeli-prime-minister-eisenkot-lands-in-florida-for-first-meeting-with-trump/4167715",
        "bd_mention": false
       }
      ]
@@ -2259,22 +2285,22 @@
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Saudi air defenses intercept Houthi missile, drones launched toward Riyadh, eastern and western regions 8 h ago",
+       "title": "SAUDI ARABIA Saudi air defenses intercept Houthi missile, drones launched toward Riyadh, eastern and western regions 9 h ago",
        "url": "https://saudigazette.com.sa/article/667139/saudi-arabia/saudi-air-defenses-intercept-houthi-missile-drones-launched-toward-riyadh-eastern-and-western-regions",
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Saudi, Italian defense ministers discuss strengthening military cooperation 8 h ago",
+       "title": "SAUDI ARABIA Saudi, Italian defense ministers discuss strengthening military cooperation 9 h ago",
        "url": "https://saudigazette.com.sa/article/667140/saudi-arabia/saudi-italian-defense-ministers-discuss-strengthening-military-cooperation",
        "bd_mention": false
       },
       {
-       "title": "World Iran claims missile strike on US Patriot system in Kuwait after 'failed' American attack 14 h ago",
+       "title": "World Iran claims missile strike on US Patriot system in Kuwait after 'failed' American attack 15 h ago",
        "url": "https://saudigazette.com.sa/article/667137/world/iran-claims-missile-strike-on-us-patriot-system-in-kuwait-after-jask-attack",
        "bd_mention": false
       },
       {
-       "title": "AlUla becomes first Dark Sky Community in Middle East and Africa 2 h ago",
+       "title": "AlUla becomes first Dark Sky Community in Middle East and Africa 3 h ago",
        "url": "https://saudigazette.com.sa/article/667159/saudi-arabia/alula-becomes-first-dark-sky-community-in-middle-east-and-africa",
        "bd_mention": false
       }
@@ -2333,13 +2359,13 @@
        "bd_mention": false
       },
       {
-       "title": "وسط تصعيدها للاقتحامات في الضفة الغربية.. إسرائيل تغتال قيادياً في «حماس»",
-       "url": "https://www.okaz.com.sa/politics/na/2282116",
+       "title": "مباحثات سعودية روسية حول القضايا الإقليمية في موسكو",
+       "url": "https://www.okaz.com.sa/local/saudi-arabia/2282121",
        "bd_mention": false
       },
       {
-       "title": "انطلاق «وِرث 2026» للتعريف بفنون المملكة التقليدية في الرياض",
-       "url": "https://www.okaz.com.sa/culture/culture/2282115",
+       "title": "سياتل تحت وطأة الثلوج.. شلل جوي وطرقات مغلقة",
+       "url": "https://www.okaz.com.sa/variety/na/2282120",
        "bd_mention": false
       }
      ]
