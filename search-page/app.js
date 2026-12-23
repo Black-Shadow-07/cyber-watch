@@ -22,6 +22,8 @@ function cleanQuery(raw) {
 // plain text, but the user is clearly told this is not allowed. On the public site nothing is
 // logged to a server, because there is no server; the warning on screen is the notification.
 const CODE_PATTERNS = [
+  /\b(https?|ftp):\/\/|\bwww\.|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|tk|ru|link|click|online|site|ml|ga|cf)\b/i,  // links and web addresses (phishing)
+
   /[<>]/,                                   // markup or tags
   /javascript\s*:|data\s*:|vbscript\s*:/i,  // script links
   /\bon[a-z]+\s*=/i,                        // event handlers: onerror=
