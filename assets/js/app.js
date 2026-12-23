@@ -3,15 +3,6 @@
 
 function render(){
   setActive();
-  // Settings is a panel on this page. While it is open, the daily summary and the list stay hidden,
-  // even when a timer or the first data load redraws the page.
-  const setPanel = document.getElementById('settingsView');
-  if (setPanel && !setPanel.classList.contains('hidden')) {
-    ['statsLabel', 'stats', 'reports', 'foot', 'predictNote', 'disclaimer'].forEach(id => {
-      const el = document.getElementById(id); if (el) el.classList.add('hidden');
-    });
-    return;
-  }
   document.getElementById('searchBar').classList.toggle('hidden', !['weekly', 'monthly', 'all'].includes(view));
   const isPredict = view === 'predict';
   const isAnalysis = isPredict && predictMode === 'analysis';
