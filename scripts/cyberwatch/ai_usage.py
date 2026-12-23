@@ -34,6 +34,12 @@ def _lines():
     return out
 
 
+def first_day():
+    """Earliest date in the ledger (Dhaka), or None when nothing has been logged yet."""
+    days = [dt.datetime.fromisoformat(r["at"]).astimezone(DHAKA).date() for r in _lines() if r.get("at")]
+    return min(days) if days else None
+
+
 def summary(start, end):
     """start/end: dates (inclusive, Dhaka). Returns per-model rows and the grand total."""
     by_model = {}
