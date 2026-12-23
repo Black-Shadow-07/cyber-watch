@@ -52,6 +52,7 @@
 <button id="btnSearch">Search</button>
 <button id="btnPredict">Analysis</button>
 <button id="btnLiveMon">Live</button>
+<button id="btnSettings">Settings</button>
 </div>
 
 <div class="bar noshot hidden" id="dailyBar">
@@ -126,6 +127,58 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <div id="cpmBd" style="font-size:14px;line-height:1.6;word-break:normal;overflow-wrap:break-word"></div>
 </div>
 </div>
+</div>
+<div id="settingsView" class="hidden" style="margin:12px 0;padding:18px;border-radius:12px;background:#2a4068;color:#fff">
+<h2 style="margin:0 0 6px;font-size:20px">Settings</h2>
+<p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#dbe6f7">Paid services are off unless you turn them on. A switch that is off makes no calls and costs nothing. API keys are read from the local <b>.env</b> file, never shown here.</p>
+<div class="set-row" style="padding:12px 0;border-top:1px solid #3d5582">
+<div><b>Twitter/X API</b><div id="setTwNote" style="font-size:13px;color:#dbe6f7"></div></div>
+<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="setTw" class="cw-check"> <span id="setTwLabel">Off</span></label>
+</div>
+<div class="set-row" style="padding:12px 0;border-top:1px solid #3d5582">
+<div><b>Paid Translator</b><div id="setPaidNote" style="font-size:13px;color:#dbe6f7"></div></div>
+<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="setPaid" class="cw-check"> <span id="setPaidLabel">Off</span></label>
+</div>
+<div id="aiBox" style="padding:12px 0;border-top:1px solid #3d5582">
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;justify-content:space-between">
+<div style="flex:1;min-width:260px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<div><b>AI writing (OpenAI / Gemini / Claude)</b><div id="aiNote" style="font-size:13px;color:#dbe6f7"></div></div>
+<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="aiOn" class="cw-check"> <span id="aiOnLabel">Off</span></label>
+</div>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<span id="aiLimitSet" style="font-size:13px;color:#dbe6f7;white-space:nowrap">Set: no limit</span>
+<label style="display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap">Monthly limit: $<input id="aiLimit" type="number" min="0" step="0.5" placeholder="0 = no limit" style="width:80px;background:#1f3354;color:#fff;border:1px solid #3d5582;border-radius:6px;padding:4px 6px;font:inherit"></label>
+<button class="ai-btn" id="aiLimitSave">Save limit</button>
+</div>
+</div>
+<div id="aiSpend" style="margin-top:6px;font-size:13px;color:#dbe6f7"></div>
+<div style="margin-top:10px;padding:10px 12px;border:1px solid #3d5582;border-radius:8px">
+<div style="font-size:14px;font-weight:700;margin-bottom:6px">Add or replace an API key</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+<select id="aiKind" style="background:#1f3354;color:#fff;border:1px solid #3d5582;border-radius:6px;padding:6px 8px;font:inherit;min-width:150px"><option value="">Choose API</option><option value="openai">OpenAI</option><option value="gemini">Gemini</option><option value="claude">Claude</option></select>
+<input id="aiKey" type="password" placeholder="Paste the API key here" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" name="cw-api-key-field" style="background:#1f3354;color:#fff;border:1px solid #3d5582;border-radius:6px;padding:6px 8px;font:inherit;flex:1;min-width:240px">
+<button class="ai-btn" id="aiConnect">Connect</button>
+<span id="aiModelBox" style="min-width:220px;font-size:13px;padding:6px 10px;border:1px solid #3d5582;border-radius:6px;color:#dbe6f7">Model: after connecting</span></div>
+<div id="aiDetect" class="st-off" style="margin-top:6px;font-size:13px">The provider is set automatically from the key.</div>
+<div id="aiResult" style="margin-top:6px;font-size:13px;min-height:18px"></div>
+</div>
+<div id="aiProviders"></div>
+</div>
+<div class="set-row" style="padding:12px 0;border-top:1px solid #3d5582">
+<div><b>General Translator</b><div style="font-size:13px;color:#dbe6f7">Runs on local server.</div></div>
+<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="trOn" class="cw-check"> <span id="trOnLabel">On</span></label>
+<div id="setMsg" style="margin-top:12px;font-size:13px;color:#ffd58a;min-height:18px"></div>
+<div style="padding:12px 0;border-top:1px solid #3d5582">
+<div><b>Notification Sound</b><div style="font-size:13px;color:#dbe6f7">Plays when new alerts arrive. Saved in this browser only, and plays only while this page is open.</div></div>
+<label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" class="cw-check" id="snOn"> <span class="st-off" id="snOnTxt">On</span></label>
+<div style="display:grid;grid-template-columns:110px 240px 260px 96px;justify-content:start;gap:8px 10px;align-items:center;margin-top:10px;font-size:14px;color:#dbe6f7">
+<span>Low alert</span><select id="snLow" class="sn-sel"></select><span style="display:flex;gap:6px;align-items:center"><input type="range" id="snVolLow" min="0" max="100" value="60" style="width:150px;accent-color:#5b7fb8;cursor:pointer"> <span id="snVolLowTxt" style="min-width:40px">60%</span></span><button type="button" id="snTestLow" class="sn-btn">Listen</button>
+<span>Medium alert</span><select id="snMedium" class="sn-sel"></select><span style="display:flex;gap:6px;align-items:center"><input type="range" id="snVolMedium" min="0" max="100" value="60" style="width:150px;accent-color:#5b7fb8;cursor:pointer"> <span id="snVolMediumTxt" style="min-width:40px">60%</span></span><button type="button" id="snTestMedium" class="sn-btn">Listen</button>
+<span>High alert</span><select id="snHigh" class="sn-sel"></select><span style="display:flex;gap:6px;align-items:center"><input type="range" id="snVolHigh" min="0" max="100" value="60" style="width:150px;accent-color:#5b7fb8;cursor:pointer"> <span id="snVolHighTxt" style="min-width:40px">60%</span></span><button type="button" id="snTestHigh" class="sn-btn">Listen</button>
+</div>
+</div>
+</div>
+
 </div>
 <div class="plabel" id="statsLabel"></div>
 <div class="stats" id="stats">
@@ -206,7 +259,7 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 // Old #name links and the 404.html redirect (?/name) still open the right page.
 (function () {
   var map = { btnDaily: 'daily', btnTimeline: 'timeline', btnWeekly: 'weekly', btnMonthly: 'monthly', btnAll: 'all',
-              btnReport: 'report', btnCountry: 'country', btnPredict: 'analysis', btnSearch: 'search', btnCpm: 'cpm' };
+              btnReport: 'report', btnCountry: 'country', btnPredict: 'analysis', btnSearch: 'search', btnSettings: 'settings', btnCpm: 'cpm' };
   var rev = {};
   Object.keys(map).forEach(function (id) { rev[map[id]] = id; });
   rev['predict'] = 'btnPredict';   // old /predict address still opens Analysis
@@ -227,10 +280,36 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 })();
 </script>
 <script>
-// Timeline opens its Weekly / Monthly / Show all row.
+// Menu behaviour: Timeline opens its Weekly / Monthly / Show all row; Settings is a read-only panel here.
 (function () {
+  var mainIds = ['statsLabel', 'stats', 'reports', 'foot', 'predictNote', 'disclaimer'];
+  var subBarIds = ['timelineBar', 'dailyBar', 'reportBar', 'predictBar', 'countryBar', 'searchBar'];
+  var setBtn = document.getElementById('btnSettings'), setView = document.getElementById('settingsView');
+  var sView = document.getElementById('searchView');
+  function setVisible(ids, on) {
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle('hidden', !on); });
+  }
+  function closeSettings() {
+    if (!setView || setView.classList.contains('hidden')) return;
+    setView.classList.add('hidden');
+    setVisible(mainIds, true);
+    if (typeof setActive === 'function') setActive();
+  }
   var tlBtn = document.getElementById('btnTimeline');
   if (tlBtn) tlBtn.addEventListener('click', function () { go('weekly'); });
+  if (setBtn) setBtn.addEventListener('click', function () {
+    if (sView) sView.classList.add('hidden');
+    setVisible(subBarIds, false);
+    setVisible(mainIds, false);
+    setView.classList.remove('hidden');
+    history.replaceState(null, '', location.pathname.replace(/[^\/]*$/, '') + 'settings');
+  });
+  // Any other menu button closes Settings and shows the normal page again.
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.bar button, .sub-btn, .rpt-sub, #btnSearch') : null;
+    if (!b || b.id === 'btnSettings') return;
+    closeSettings();
+  }, true);
 })();
 </script>
 <script>
@@ -356,6 +435,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
   }
   btn.addEventListener('click', function () {
     var sv = document.getElementById('searchView'); if (sv) sv.classList.add('hidden');
+    var st = document.getElementById('settingsView'); if (st) st.classList.add('hidden');
     setVis(subBarIds, false);
     setVis(mainIds, false);
     view.classList.remove('hidden');
@@ -369,6 +449,186 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     if (!b || b.id === 'btnCpm') return;
     closeCpm();
   }, true);
+})();
+</script>
+<script>
+// Settings admin: paid switches read and saved through the local server (/api/settings).
+(function () {
+  function paintTranslator(state) {
+    var fr = state.free_translation || { on: true }, tr = document.getElementById('trOn'), trl = document.getElementById('trOnLabel');
+    if (!tr) return;
+    tr.checked = !!fr.on; trl.textContent = fr.on ? 'On' : 'Off'; trl.className = fr.on ? 'st-on' : 'st-off';
+  }
+  function paint(state) {
+    paintTranslator(state);
+    var paid = state.paid_translation, tw = state.twitter_api;
+    var pEl = document.getElementById('setPaid'), tEl = document.getElementById('setTw');
+    pEl.checked = paid.on; tEl.checked = tw.on;
+    pEl.disabled = !paid.key_set; tEl.disabled = !tw.key_set;
+    var pl = document.getElementById('setPaidLabel'), tl = document.getElementById('setTwLabel');
+    pl.textContent = paid.on ? 'On' : 'Off'; pl.className = paid.on ? 'st-on' : 'st-off';
+    tl.textContent = tw.on ? 'On' : 'Off'; tl.className = tw.on ? 'st-on' : 'st-off';
+    document.getElementById('setPaidNote').innerHTML = paid.key_set
+      ? '<span class="st-ok">Key found in .env.</span> Turn on to use it.' : '<span class="st-warn">No key.</span> Add PAID_TRANSLATE_KEY to the .env file first.';
+    document.getElementById('setTwNote').innerHTML = tw.key_set
+      ? '<span class="st-ok">Key found in .env.</span> Turn on to use it. Paid per request.' : '<span class="st-warn">No key.</span> Add TWITTERAPI_KEY to the .env file first.';
+  }
+  function loadSettings() {
+    fetch('/api/settings', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { paint(r.state || r); })
+      .catch(function () {
+        var m = document.getElementById('setMsg');
+        m.textContent = 'API settings need the local Cyber Watch server with Admin Login.';
+        var pEl = document.getElementById('setPaid'), tEl = document.getElementById('setTw'), trEl = document.getElementById('trOn');
+        if (pEl) pEl.disabled = true; if (tEl) tEl.disabled = true; if (trEl) trEl.disabled = true;
+      });
+  }
+  function saveSetting(name, value) {
+    var msg = document.getElementById('setMsg');
+    msg.textContent = '';
+    fetch('/api/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify((function () { var o = {}; o[name] = value; return o; })())
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) { msg.textContent = res.j.error || 'Could not save.'; loadSettings(); return; }
+        paint(res.j.state);
+      })
+      .catch(function () { msg.textContent = 'API settings need the local Cyber Watch server.'; });
+  }
+  var pEl = document.getElementById('setPaid'), tEl = document.getElementById('setTw');
+  if (pEl) pEl.addEventListener('change', function () { saveSetting('paid_translation', pEl.checked); });
+  if (tEl) tEl.addEventListener('change', function () { saveSetting('twitter_api', tEl.checked); });
+  var trEl = document.getElementById('trOn');
+  if (trEl) trEl.addEventListener('change', function () { saveSetting('free_translation', trEl.checked); });
+  var sb = document.getElementById('btnSettings');
+  if (sb) sb.addEventListener('click', function () { loadSettings(); });
+  window.cwPaintSettings = paint;
+})();
+</script>
+<script>
+// AI writing: save up to three API keys (OpenAI, Gemini, Claude), each checked with its company before it is
+// saved; one of them is active at a time. Works only after Admin Login. A key is never shown again (last 4 only).
+(function () {
+  var ORDER = ['openai', 'gemini', 'claude'];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var SEL = 'background:#1f3354;color:#fff;border:1px solid #3d5582;border-radius:6px;padding:4px 8px;font:inherit;max-width:100%';
+  var lastAi = null;
+  function updateModelBox() {
+    var box = document.getElementById('aiModelBox'); if (!box || !lastAi) return;
+    var sel = document.getElementById('aiKind').value || lastAi.provider, x = lastAi.providers[sel];
+    box.textContent = !sel ? 'Model: after connecting' : (x && x.connected ? 'Model: ' + x.model : 'Not connected');
+  }
+  function paintAi(state) {
+    var ai = state && state.ai;
+    if (!ai) return;
+    lastAi = ai;
+    var P = ai.providers, saved = ORDER.filter(function (p) { return P[p] && P[p].connected; });
+    var on = document.getElementById('aiOn'), lab = document.getElementById('aiOnLabel');
+    on.checked = ai.on; on.disabled = !saved.length;
+    lab.textContent = ai.on ? 'On' : 'Off'; lab.className = ai.on ? 'st-on' : 'st-off';
+    document.getElementById('aiNote').innerHTML = ai.on && P[ai.provider]
+      ? '<span class="st-ok">On.</span> New news cards are written by ' + esc(P[ai.provider].name) + ' (' + esc(P[ai.provider].model) + ').'
+      : (saved.length ? 'Off. Choose the active key below and turn on. Off makes no calls and costs nothing.'
+                      : '<span class="st-warn">No key saved.</span> Paste an API key below and press Connect.');
+    var limitEl = document.getElementById('aiLimit');
+    if (document.activeElement !== limitEl) limitEl.value = ai.monthly_limit ? ai.monthly_limit : '';
+    document.getElementById('aiLimitSet').textContent = ai.monthly_limit
+      ? 'Set: $' + ai.monthly_limit.toFixed(2) : 'Set: no limit';
+    var spendEl = document.getElementById('aiSpend'), spend = ai.spend_usd || 0;
+    spendEl.innerHTML = ai.monthly_limit
+      ? 'Used this month: <b class="' + (ai.over_limit ? 'st-warn' : 'st-ok') + '">$' + spend.toFixed(2) + '</b> of $' + ai.monthly_limit.toFixed(2) +
+        (ai.over_limit ? ' — <span class="st-warn">limit reached, AI writing is paused until next month.</span>' : '') +
+        ' <span style="color:#8fa3c4">(estimated, resets on the 1st, Dhaka time)</span>'
+      : (spend ? 'Used this month: $' + spend.toFixed(2) + ' <span style="color:#8fa3c4">(no limit set — estimated)</span>' : '');
+    document.getElementById('aiProviders').innerHTML = ORDER.map(function (p) {
+      var x = P[p]; if (!x) return '';
+      var active = ai.provider === p;
+      if (!x.connected) return '';   // only connected keys are listed
+      var models = (x.models && x.models.length ? x.models : [x.model]).map(function (m) {
+        return '<option' + (m === x.model ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('');
+      return '<div style="margin-top:8px;padding:10px 12px;border:1px solid ' + (active ? '#7ee8a0' : '#3d5582') + ';border-radius:8px">' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center">' +
+        '<label style="display:flex;gap:8px;align-items:center;cursor:pointer;flex:0 0 auto"><input type="radio" name="aiActive" class="ai-active" value="' + p + '"' + (active ? ' checked' : '') + '> <b>' + esc(x.name) + '</b>' + (active ? ' <span class="st-ok">Active</span>' : '') + '</label>' +
+        '<label style="display:flex;gap:8px;align-items:center;font-size:13px;flex:0 0 auto">Model: <select class="ai-model" data-p="' + p + '" style="' + SEL + '">' + models + '</select></label>' +
+        '<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto">' +
+        '<span class="st-ok">Connected ✓</span> <span style="font-size:13px;color:#dbe6f7;white-space:nowrap">key ' + esc(x.hint) + '</span> <button class="ai-btn" data-act="remove" data-p="' + p + '">Remove</button></span>' +
+        '</div></div>';
+    }).join('');
+    updateModelBox();
+  }
+  function send(body, resultEl) {
+    var msg = resultEl || document.getElementById('setMsg');
+    msg.textContent = ''; msg.style.color = '#ffd58a';
+    return fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) { msg.textContent = res.j.error || 'Could not save.'; msg.style.color = '#ff8f9b'; load(); return false; }
+        paintAi(res.j.state); return true;
+      })
+      .catch(function () { msg.textContent = 'Could not save. Is the server running?'; msg.style.color = '#ff8f9b'; return false; });
+  }
+  function load() {
+    fetch('/api/settings', { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (r) { paintAi(r.state || r); }).catch(function () {});
+  }
+  // Works out the provider from the key's start. No network call, so no cost.
+  function detectProvider(key) {
+    var k = String(key || '').trim();
+    if (/^sk-ant-/.test(k)) return 'claude';
+    if (/^AIza/.test(k)) return 'gemini';
+    if (/^sk-/.test(k)) return 'openai';
+    return '';
+  }
+  var NAMES = { openai: 'OpenAI', gemini: 'Gemini', claude: 'Claude' };
+  document.getElementById('aiKey').addEventListener('input', function () {
+    var d = detectProvider(this.value), lab = document.getElementById('aiDetect');
+    if (d) document.getElementById('aiKind').value = d;
+    updateModelBox();
+    lab.textContent = this.value.trim() ? (d ? 'Detected: ' + NAMES[d] + '. The dropdown is set to match.' : 'Unknown key type. Choose the provider yourself.') : 'The provider is set automatically from the key.';
+    lab.className = d ? 'st-ok' : 'st-off';
+  });
+  document.getElementById('aiConnect').addEventListener('click', function () {
+    var keyEl = document.getElementById('aiKey'), res = document.getElementById('aiResult'), btn = this;
+    var kindEl = document.getElementById('aiKind'), typed = detectProvider(keyEl.value), chosen = kindEl.value;
+    if (!keyEl.value.trim()) { res.textContent = 'Paste an API key first.'; res.style.color = '#ff8f9b'; return; }
+    if (chosen && typed && chosen !== typed) { res.textContent = 'This key is for ' + NAMES[typed] + ', but ' + NAMES[chosen] + ' is selected. Change one of them.'; res.style.color = '#ff8f9b'; return; }
+    var prov = chosen || typed;
+    if (!prov) { res.textContent = 'Choose an API, or paste a key this page can recognise.'; res.style.color = '#ff8f9b'; return; }
+    var body = { action: 'connect', key: keyEl.value, provider: prov };
+    keyEl.value = '';
+    btn.disabled = true; btn.textContent = 'Checking…';
+    send(body, res).then(function (ok) {
+      btn.disabled = false; btn.textContent = 'Connect';
+      if (ok) { res.textContent = 'Connected ✓ The key works and is saved.'; res.style.color = '#7ee8a0'; }
+    });
+  });
+  document.getElementById('aiProviders').addEventListener('click', function (e) {
+    var b = e.target.closest('.ai-btn'); if (!b || b.dataset.act !== 'remove') return;
+    var p = b.dataset.p;
+    if (!confirm('Remove this API key from this computer?')) return;
+    send({ action: 'remove', provider: p });
+  });
+  document.getElementById('aiProviders').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.classList.contains('ai-active')) send({ action: 'switch', on: document.getElementById('aiOn').checked, provider: t.value });
+    if (t.classList.contains('ai-model')) send({ action: 'model', provider: t.dataset.p, model: t.value });
+  });
+  document.getElementById('aiKind').addEventListener('change', updateModelBox);
+  document.getElementById('aiOn').addEventListener('change', function (e) {
+    var act = document.querySelector('.ai-active:checked');
+    send({ action: 'switch', on: e.target.checked, provider: act ? act.value : '' });
+  });
+  function saveAiLimit() {
+    var v = document.getElementById('aiLimit').value;
+    send({ action: 'limit', usd: v === '' ? 0 : Number(v) });
+  }
+  document.getElementById('aiLimitSave').addEventListener('click', saveAiLimit);
+  document.getElementById('aiLimit').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveAiLimit(); });
+  var sb = document.getElementById('btnSettings');
+  if (sb) sb.addEventListener('click', load);
 })();
 </script>
 </body>
