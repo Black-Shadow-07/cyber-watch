@@ -273,11 +273,25 @@ def _clean(value, words=FIELD_WORDS):
     return " ".join(w[:words]) + ("…" if len(w) > words else "")
 
 
+# Why the last describe() call gave no fields, so every card can say what happened to the AI step.
+last_status = ""
+
+
 def describe(title, text):
     """The AI's fields for one article, or None (AI off, run limit reached, or the call failed)."""
-    global _calls, _stopped
+    global _calls, _stopped, last_status
     cfg = config()
-    if not cfg or _stopped or _calls >= MAX_CALLS or not text:
+    if not cfg:
+        last_status = "ai off or no key"
+        return None
+    if _stopped:
+        last_status = f"stopped: {_stopped}"
+        return None
+    if _calls >= MAX_CALLS:
+        last_status = "run limit reached"
+        return None
+    if not text:
+        last_status = "no article text"
         return None
     provider, model, key = cfg
     prompt = PROMPT.format(words=FIELD_WORDS, title=title or "", text=text[:MAX_TEXT],
@@ -288,15 +302,25 @@ def describe(title, text):
         _record_spend(estimate_cost(provider, model, prompt, raw))
         data = json.loads(raw)
     except urllib.error.HTTPError as e:
+        last_status = f"{provider} {model} answered {e.code}"
         if e.code in (401, 403, 429):  # bad key or no quota left: stop asking for the rest of this run
             _stopped = f"{provider} answered {e.code}"
             print(f"  AI stopped for this run: {_stopped}")
+        else:
+            print(f"  AI error: {last_status}")
         return None
-    except Exception:  # timeout, network, an answer that is not JSON
+    except Exception as e:  # timeout, network, an answer that is not JSON
+        last_status = f"{provider} {model} failed: {type(e).__name__}"
+        print(f"  AI error: {last_status}")
         return None
     if not isinstance(data, dict):
+        last_status = f"{model} answer was not a JSON object"
         return None
     out = {k: _clean(data.get(k)) for k in ("country", "target", "hacked_by", "method", "loss")}
+    if not any(out.values()):
+        last_status = f"{model} answered with no fields"
+    else:
+        last_status = f"{model} ok"
     conf = _clean(data.get("confirmation"), 6).lower()
     out["confirmation"] = conf if conf in {"confirmed by victim", "claimed by attacker", "reported, not confirmed"} else ""
     out["provider"] = provider

@@ -102,6 +102,7 @@ def apply_article(rec, text, desc):
                 rec["group_key"] = v
     # AI writing (only when switched on in Settings and a key is set): it fills the card from the article.
     written = ai.describe(rec.get("title", ""), text)
+    rec["ai_status"] = ai.last_status  # why the AI step did or did not fill this card (shown in the data)
     if written:
         ai.apply(rec, written)
         told_loss = told_loss or bool(written.get("loss"))
