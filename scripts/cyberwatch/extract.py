@@ -96,6 +96,15 @@ ATTACKER_AFTER_RE = re.compile(
 VICTIM_CUE_RE = re.compile(r"(?:\bon|\bagainst|\bin|\bat|\bof|\btargeting|\btargets?|\bhits?|\bto)\s+(?:the\s+)?$", re.I)
 
 
+# Money amounts name a currency, not a country: "US$234 million" or "US dollars" must not make the
+# victim the US (an Australian firm hit for "US$234 million" was read as US).
+MONEY_RE = re.compile(r"(?:US\$|U\.S\.\$|USD|US\s?dollars?|U\.S\.\s?dollars?|US \$)\s?[\d.,]*\s*(?:million|billion|bn|m|k)?", re.I)
+
+
+def strip_money(text):
+    return MONEY_RE.sub(" ", text or "")
+
+
 def pick_country(text):
     """The victim country of a headline.
 
@@ -103,6 +112,8 @@ def pick_country(text):
     victim word ("on", "against", "in", "targeting") is preferred. Countries and nationalities
     are tried in text order, names before nationalities. Returns "" when only attackers are named.
     """
+    text = strip_money(text)
+
     def mentions(words):
         found = []
         for w in words:

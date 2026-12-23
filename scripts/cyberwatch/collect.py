@@ -11,7 +11,7 @@ from .places import BD_NAME_RE, MM_NAME_RE
 from .sources import month_windows, publisher_of
 from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MM_QUERIES,
                       bangladeshi_publisher, fetch, gn_url, normal_date, parse_items, tidy_title)
-from .classify import WARN_RE, advisory_issuer, classify_headline
+from .classify import WARN_RE, advisory_issuer, classify_incident
 from .extract import extract_fields
 from . import ai
 from .article import fetch_article
@@ -247,7 +247,7 @@ def main():
                                    and bangladeshi_publisher(item["publisher"], item["link"]))
                 place_ok = not ((feed in bd_feeds and not BD_NAME_RE.search(item["title"]) and not bd_by_publisher) or
                                 (feed in mm_feeds and not MM_NAME_RE.search(item["title"])))
-                kind = classify_headline(item["title"]) if place_ok else ""
+                kind = classify_incident(item["title"]) if place_ok else ""
                 if feed in adv_feeds and kind == "incident":
                     kind = "advisory" if WARN_RE.search(item["title"]) else kind
                 lid = link_id(k)

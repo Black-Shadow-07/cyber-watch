@@ -230,3 +230,70 @@ def is_attack(title):
     if re.search(r"\b(?:been|got|was|were|has been|have been|hacked by)\b.{0,12}\b(?:hacked|breached)\b|\bhacked by\b", t):
         return True
     return bool(CYBER_CONTEXT_RE.search(title))
+
+
+# ---- Rule set agreed 23 Dec 2026: a card is an incident only when an attack actually happened. ----
+# Statements, warnings, trends, descriptions and "could/may" talk are not incidents.
+
+# A specific attack that happened: past or present-perfect event verbs about a victim.
+EVENT_RE = re.compile(
+    r"\b(?:hit|hits|struck|hacked|breach|breached|breaches|affected|affects|attack on|attacks on|attacked|stole|stolen|steals?|encrypted|locked|leaked|leaks?|exposed|exposes|"
+    r"offline|shut down|shuts down|taken offline|disrupted|disrupts|defaced|compromised|wiped|sold|extorted|"
+    r"extortion|claimed responsibility|claims responsibility|claimed the attack|knocked out|crippled|paralysed|paralyzed|"
+    r"suspended|halted|went down|goes down|lost data|lost \$|accessed|hijacked|infected|scrambled|"
+    r"pound|pounds|pounded|hits|hacks|sting|stings|disruptions?|outage|outages|"
+    r"cyberattacks? (?:at|on|against|hits?)|cyber ?attacks? (?:at|on)|reveals cyber\w*|knocks|suffered|suffers|falls victim|fell victim|was attacked|were attacked|been attacked|has been hit|have been hit|"
+    r"after (?:a |an |the )?(?:cyber\w*|ransomware|hack\w*|data breach|attack))\b", re.I)
+
+# Statements, warnings, trends, descriptions, hypotheticals: a headline with these is not an incident.
+HEDGE_RE = re.compile(
+    r"\b(?:may|might|could|would|can|will|should|must|needs?|need to|expected|likely|threat of|"
+    r"warns?|warning|warned|urges?|urged|calls? for|calls on|advises?|advice|tips?|how to|what is|what are|why|"
+    r"rising|surge|surges|increase|increases|increasing|spike|spikes|trend|trends|on the rise|growing|grows|"
+    r"fears?|concerns?|preparing|prepare|readiness|plan|plans|strategy|policy|guidelines?|framework|"
+    r"argues|believes|predicts?|predicted|forecast|survey|study|report finds|research)\b", re.I)
+
+# Not news at all: loans, court cases, careers, education, research, products.
+NOT_INCIDENT_RE = re.compile(
+    r"\b(?:loan|funding|budget|earmark\w*|grant|sentenced|sentence|prison|jail|convicted|court|charged|trial|"
+    r"career|careers|jobs?|hiring|degree|phd|course|courses|training|certification|scholarship|student|students|"
+    r"university course|study|studies|lecture|conference|webinar|award|launch|unveils?|product|software|"
+    r"market|stocks?|shares|earnings|valuation|acquires?|acquisition|funds? raise|raises \$|"
+    r"sued|suing|sues|lawsuit|class action|settlement|settles|settled|attorneys general|complaint|"
+    r"what to know|how to|tips|guide|explained|is your|are you|should you|do you)\b", re.I)
+
+
+CLAIM_RE = re.compile(
+    r"\b(?:hackers?|attackers?|threat actors?|gang|group|ransomware gang|extortionists?)\b[^.]{0,50}\b(?:claim|claims|claimed|claiming)\b", re.I)
+
+
+def classify_incident(title):
+    """Return "incident", "advisory" (warning/trend/statement, for the Warnings page) or "" (drop)."""
+    t = title.strip()
+    if t.endswith("?") or "?" in t:
+        return "" if not (AUTHORITY_RE.search(t) and WARN_RE.search(t)) else "advisory"
+    if not t or re.search(r"[A-Z-]{8,}/?$", t) or re.search(r"\b(?:biggest|top|worst|best)\b.{0,30}\b(?:of|in) (?:19|20)\d\d\b|\bof 20\d\d\b", t):
+        return ""  # junk keys and year round-ups are not single incidents
+    cyber = bool(CYBER_STRONG_RE.search(t) or CYBER_WEAK_RE.search(t))
+    if not cyber:
+        return ""
+    # A named attacker claiming an attack is a single-source claim: it is an incident even in a lawsuit story.
+    if CLAIM_RE.search(t) and not re.search(r"\b(?:may|might|could|would|can|will|should|warns?)\b", t, re.I):
+        return "incident"
+    if NOT_INCIDENT_RE.search(t):
+        return ""
+    happened = bool(EVENT_RE.search(t))
+    hedged = bool(HEDGE_RE.search(t))
+    if happened and not hedged:
+        return "incident"
+    if happened and hedged:
+        # Only a past/present event with no future or warning wording stays an incident.
+        if re.search(r"\b(?:may|might|could|would|can|will|should|must|needs?|warns?|urges?|risks?)\b", t, re.I):
+            return "advisory" if (AUTHORITY_RE.search(t) or WARN_RE.search(t)) else ""
+        return "incident"
+    # No event verb: a warning from an authority or a general warning goes to the Warnings page; the rest is dropped.
+    if AUTHORITY_RE.search(t) and (WARN_RE.search(t) or HEDGE_RE.search(t)):
+        return "advisory"
+    if WARN_RE.search(t) or HEDGE_RE.search(t):
+        return "advisory"
+    return ""
