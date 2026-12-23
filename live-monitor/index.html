@@ -13,9 +13,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 h1{margin:0;font-size:22px}
 .sub{color:var(--muted);font-size:13px;margin-top:3px}
 #clock{font-size:22px;font-weight:700;color:var(--green)}
-a.back{display:inline-block;color:#fff;background:#5b7fb8;border:1px solid #5b7fb8;font-size:17px;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:6px;transition:background .15s,border-color .15s}
-a.back:hover{background:#4a6aa5;border-color:#7fa2d6}
-.arr{font-weight:900;font-size:22px;line-height:1;margin-right:4px}
+a.back{display:inline-flex;align-items:center;gap:8px;color:#eef4ff;background:#2a4068;border:1px solid #3d5582;font-size:17px;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:12px;transition:background .15s,border-color .15s}
+a.back:hover{background:#34507d;border-color:#5b7fb8}
+.arr{display:inline-flex;width:24px;height:24px}
+.arr svg{width:24px;height:24px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
@@ -74,7 +75,7 @@ details.trig-d summary::-webkit-details-marker{display:none}
 <header>
   <div><h1>Cyber Watch — Live Monitor</h1><div class="sub" id="upd">Loading…</div></div>
   <div id="clock"></div>
-  <a class="back" href="../index.html"><span class="arr">←</span> Main page</a>
+  <a class="back" href="../index.html"><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></span>Main page</a>
 </header>
 <div id="alertCard" class="alert hidden" role="status" aria-live="polite">
   <div class="ah"><span class="at" id="alertTitle"></span><button class="ax" id="alertClose" aria-label="Close">×</button></div>
