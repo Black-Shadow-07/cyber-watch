@@ -49,8 +49,8 @@
 <button id="btnReport">Report</button>
 <button id="btnCountry">Country Watch</button>
 <button id="btnCpm">CPM</button>
-<button id="btnPredict">Predictive Analysis</button>
 <button id="btnSearch">Search</button>
+<button id="btnPredict">Analysis</button>
 <button id="btnLiveMon">Live</button>
 </div>
 
@@ -206,9 +206,10 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 // Old #name links and the 404.html redirect (?/name) still open the right page.
 (function () {
   var map = { btnDaily: 'daily', btnTimeline: 'timeline', btnWeekly: 'weekly', btnMonthly: 'monthly', btnAll: 'all',
-              btnReport: 'report', btnCountry: 'country', btnPredict: 'predict', btnSearch: 'search', btnCpm: 'cpm' };
+              btnReport: 'report', btnCountry: 'country', btnPredict: 'analysis', btnSearch: 'search', btnCpm: 'cpm' };
   var rev = {};
   Object.keys(map).forEach(function (id) { rev[map[id]] = id; });
+  rev['predict'] = 'btnPredict';   // old /predict address still opens Analysis
   var base = location.pathname.replace(/[^\/]*$/, '');   // the folder of the site, e.g. /cyber-watch/
   var name = '';
   var fromRedirect = (location.search || '').match(/^\?\/([^&]*)/);

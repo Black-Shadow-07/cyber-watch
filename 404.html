@@ -8,7 +8,7 @@
 // Send the visitor to the main page and keep the path, so index.html opens the right view.
 // Works both in a sub-folder (GitHub Pages: /cyber-watch/timeline) and at the top of a domain (/timeline).
 (function () {
-  var PAGES = ['daily', 'timeline', 'weekly', 'monthly', 'all', 'report', 'country', 'predict', 'search', 'cpm'];
+  var PAGES = ['daily', 'timeline', 'weekly', 'monthly', 'all', 'report', 'country', 'predict', 'analysis', 'search', 'cpm'];
   var l = window.location;
   var parts = l.pathname.split('/').filter(Boolean);   // e.g. ['cyber-watch', 'timeline'] or ['timeline']
   var atTop = !parts.length || PAGES.indexOf(parts[0]) >= 0;
