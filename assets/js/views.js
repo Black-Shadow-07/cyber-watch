@@ -135,7 +135,12 @@ function renderAll(){
     shown = items;
     period = periodOfItems(items);
   }
-  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  // Links, web addresses and code are not searched: a red line under the box says so and the list is not filtered.
+  const rawQ = document.getElementById('q').value || '';
+  const qBlocked = !!(window.cwQueryBlocked && window.cwQueryBlocked(rawQ));
+  const qWarn = document.getElementById('qWarn');
+  if (qWarn) qWarn.classList.toggle('hidden', !qBlocked);
+  const q = qBlocked ? '' : rawQ.trim().toLowerCase();
   if (q) shown = shown.filter(i => [i.title, i.country, i.target, i.group, i.attacker, i.impact].join(' ').toLowerCase().includes(q));
   statsFor(shown, period);
 

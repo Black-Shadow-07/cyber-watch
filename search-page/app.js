@@ -21,24 +21,8 @@ function cleanQuery(raw) {
 // Code-like input (markup, script URLs, SQL, template or shell syntax). It is still searched as
 // plain text, but the user is clearly told this is not allowed. On the public site nothing is
 // logged to a server, because there is no server; the warning on screen is the notification.
-const CODE_PATTERNS = [
-  /\b(https?|ftp):\/\/|\bwww\.|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|tk|ru|link|click|online|site|ml|ga|cf)\b/i,  // links and web addresses (phishing)
-
-  /[<>]/,                                   // markup or tags
-  /javascript\s*:|data\s*:|vbscript\s*:/i,  // script links
-  /\bon[a-z]+\s*=/i,                        // event handlers: onerror=
-  /\b(or|and)\s+\S+\s*=\s*\S+/i,            // 1=1 style logic
-  /\b\w+\s*=\s*\w+\b/,                   // bare comparisons like 1 = 2 or x=y
-  /\bunion\s+(all\s+)?select\b/i,           // SQL union
-  /\b(drop|delete|insert|update|alter|exec|truncate)\s+(table|from|into|database|set)\b/i,
-  /--|;|\/\*|\|\||&&/,                      // SQL comment, statement end, shell chaining
-  /\{\{|\}\}|\$\{|\$\(|`/,                  // template or command substitution
-  /%3c|%3e|%27|\\x[0-9a-f]{2}|&#x?\d+;/i,   // encoded tricks
-];
-function looksLikeCode(raw) {
-  const s = String(raw ?? '');
-  return CODE_PATTERNS.some(re => re.test(s));
-}
+// The rule lives in assets/js/query-guard.js (shared with the Daily / Weekly / Monthly filter).
+const looksLikeCode = raw => window.cwQueryBlocked(raw);
 
 // Links from the data are only opened if they are plain http(s) web addresses.
 // Anything else (javascript:, data:, relative tricks) is shown as text, not a link.
