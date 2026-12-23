@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-23T07:44:21+06:00",
+  "generated_at": "2026-12-23T08:31:30+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7466
+    "reports": 7472
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7466,
-      "events": 7466,
+      "reports": 7472,
+      "events": 7472,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         464,
         419,
-        3328
+        3334
       ],
       "status": "ok",
       "trends": [
@@ -46,25 +46,25 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 1899,
+              "last_3_months": 1903,
               "previous_3_months": 477,
-              "change_pct": 298,
+              "change_pct": 299,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "Service disruption",
-              "last_3_months": 640,
+              "last_3_months": 641,
               "previous_3_months": 72,
-              "change_pct": 789,
+              "change_pct": 790,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 621,
+              "last_3_months": 623,
               "previous_3_months": 128,
-              "change_pct": 385,
+              "change_pct": 387,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,17 +115,17 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 719,
+              "last_3_months": 720,
               "previous_3_months": 221,
-              "change_pct": 225,
+              "change_pct": 226,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 610,
+              "last_3_months": 611,
               "previous_3_months": 51,
-              "change_pct": 1096,
+              "change_pct": 1098,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,17 +184,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 658,
+              "last_3_months": 661,
               "previous_3_months": 58,
-              "change_pct": 1034,
+              "change_pct": 1040,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 382,
+              "last_3_months": 383,
               "previous_3_months": 29,
-              "change_pct": 1217,
+              "change_pct": 1221,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7466 events over 12 months, but collection is uneven (fewest 397, most 3328 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7472 events over 12 months, but collection is uneven (fewest 397, most 3334 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7466 events over 12 months, but collection is uneven (fewest 397, most 3328 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7472 events over 12 months, but collection is uneven (fewest 397, most 3334 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4211,
+        "last_3_months": 4217,
         "previous_3_months": 1245,
-        "change_pct": 238
+        "change_pct": 239
       }
     },
     "bangladesh": {
