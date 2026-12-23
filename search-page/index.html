@@ -69,6 +69,8 @@
   .results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
   .count{font-size:1rem;font-weight:700}
   .count span{color:var(--cyan)}
+  .notice.warn{background:#4a1d22;border-color:#c0392b;color:#ffd6d6;font-weight:600}
+  .hint{margin:8px 0 0;font-size:13px;color:#dbe6f7}
   .notice{background:#3b2b1d;border:1px solid #8a5a2b;color:#ffd3a8;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.92rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s,background .15s}
@@ -119,6 +121,7 @@
     <input id="q" type="text" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Try: Canada attacks, bank cyberattacks, 10 Dec 2026, December 2026 ransomware" aria-label="Search">
     <button class="btn" type="submit">Search</button>
   </form>
+  <p class="hint">Plain words, names, dates and numbers only. Code, links, scripts and database commands are not allowed and are not searched.</p>
   <div class="examples">
     <button type="button" data-q="Canada attacks">Canada attacks</button>
     <button type="button" data-q="bank cyberattacks">Bank cyberattacks</button>

@@ -82,7 +82,7 @@ function card(x) {
           <div class="links">${links.join('')}</div></article>`;
 }
 
-function load(reset) {
+function load(reset, warnHtml) {
   if (reset) {
     state.offset = 0; state.loaded = 0;
     $('results').innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
@@ -96,11 +96,8 @@ function load(reset) {
   renderUnderstood(data.understood);
   $('count').innerHTML = `<span>${data.total.toLocaleString('en-US')}</span> incidents found`;
   const relaxed = (data.understood || []).find(x => /No exact match/.test(x));
-  const codeNote = state.codeNote
-    ? '<div class="notice warn" role="alert"><strong>Not allowed:</strong> this looks like code or a script. The search only accepts plain words, names, dates and numbers. Nothing was run.</div>' : '';
-  const cleanNote = codeNote || (state.cleanedNote
-    ? '<div class="notice">Some characters were removed. The search accepts plain words, names, dates and numbers only.</div>' : '');
-  $('notice').innerHTML = cleanNote + (relaxed ? `<div class="notice">${esc(relaxed)}</div>` : '');
+  // The warning for this search is passed in by the form; other page changes keep the notice as it is.
+  if (reset) $('notice').innerHTML = (warnHtml || '') + (relaxed ? `<div class="notice">${esc(relaxed)}</div>` : '');
 
   const html = data.results.map(card).join('');
   if (reset) {
@@ -138,19 +135,24 @@ document.querySelectorAll('#quick button').forEach(b => b.addEventListener('clic
 
 $('country').addEventListener('change', () => { state.country = $('country').value; load(true); });
 
+const WARN_CODE = '<div class="notice warn" role="alert"><strong>Not allowed:</strong> this looks like code, a script link or a database command. Nothing was searched. Type plain words, names, dates or numbers only, for example: Canada attacks, bank cyberattacks, 10 Dec 2026.</div>';
+const WARN_CLEAN = '<div class="notice">Some characters were removed. The search accepts plain words, names, dates and numbers only.</div>';
 $('searchForm').addEventListener('submit', e => {
   e.preventDefault();
   const raw = $('q').value;
+  // Code-like input is refused before any search runs: red warning, no results change.
+  if (looksLikeCode(raw)) {
+    $('notice').innerHTML = WARN_CODE;
+    return;
+  }
   const cleaned = cleanQuery(raw);
   $('q').value = cleaned.text;
   state.q = cleaned.text;
-  load(true);
-  state.cleanedNote = cleaned.changed;
-  state.codeNote = looksLikeCode(raw);
+  load(true, cleaned.changed ? WARN_CLEAN : '');
 });
 
 document.querySelectorAll('.examples button').forEach(b => b.addEventListener('click', () => {
-  $('q').value = b.dataset.q; state.q = b.dataset.q; state.cleanedNote = false; state.codeNote = false; load(true);
+  $('q').value = b.dataset.q; state.q = b.dataset.q; load(true);
 }));
 
 $('reset').addEventListener('click', () => {
