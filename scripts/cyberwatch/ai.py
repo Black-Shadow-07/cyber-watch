@@ -178,11 +178,18 @@ def _post(url, body, headers):
         return json.loads(r.read().decode("utf-8"))
 
 
+# Real token counts from the last answer: (input, output), or None when the provider gave none.
+last_usage = None
+
+
 def _ask_openai(model, key, prompt):
+    global last_usage
     j = _post("https://api.openai.com/v1/chat/completions",
               {"model": model, "messages": [{"role": "user", "content": prompt}],
                "response_format": {"type": "json_object"}},
               {"Authorization": "Bearer " + key})
+    u = j.get("usage") or {}
+    last_usage = (u.get("prompt_tokens"), u.get("completion_tokens"))
     return j["choices"][0]["message"]["content"]
 
 
@@ -192,13 +199,19 @@ def _ask_gemini(model, key, prompt):
     j = _post(url, {"contents": [{"parts": [{"text": prompt}]}],
                     "generationConfig": {"responseMimeType": "application/json"}},
               {"x-goog-api-key": key})
+    global last_usage
+    u = j.get("usageMetadata") or {}
+    last_usage = (u.get("promptTokenCount"), u.get("candidatesTokenCount"))
     return j["candidates"][0]["content"]["parts"][0]["text"]
 
 
 def _ask_claude(model, key, prompt):
+    global last_usage
     j = _post("https://api.anthropic.com/v1/messages",
               {"model": model, "max_tokens": 700, "messages": [{"role": "user", "content": prompt}]},
               {"x-api-key": key, "anthropic-version": "2023-06-01"})
+    u = j.get("usage") or {}
+    last_usage = (u.get("input_tokens"), u.get("output_tokens"))
     text = "".join(part.get("text", "") for part in j.get("content", []) if part.get("type") == "text")
     m = re.search(r"\{.*\}", text, re.S)  # the JSON object, without any words around it
     return m.group(0) if m else text
@@ -253,6 +266,29 @@ def estimate_cost(provider, model, prompt, raw_response):
     return (in_tokens / 1_000_000) * price_in + (out_tokens / 1_000_000) * price_out
 
 
+def _log_call(provider, model, prompt, raw):
+    """Count the call for the monthly limit and write it to the usage ledger (PC only)."""
+    global last_usage
+    est = estimate_cost(provider, model, prompt, raw)
+    _record_spend(est)
+    try:
+        from . import ai_usage
+        exact = bool(last_usage and last_usage[0] is not None and last_usage[1] is not None)
+        if exact:
+            pin, pout = last_usage
+        else:
+            pin, pout = len(prompt) / 4, len(raw or "") / 4
+        if provider == "claude":
+            price_in, price_out = _claude_price(model)
+        else:
+            price_in, price_out = PRICES.get(provider, (0.20, 1.00))
+        cost = (pin / 1_000_000) * price_in + (pout / 1_000_000) * price_out
+        ai_usage.record(provider, model, pin, pout, exact, cost)
+    except Exception:
+        pass  # the ledger must never stop a card from being written
+    last_usage = None
+
+
 def _record_spend(usd):
     """Add one call's estimated cost to this month's running total. PC only; does nothing on GitHub."""
     try:
@@ -299,7 +335,7 @@ def describe(title, text):
     _calls += 1
     try:
         raw = ASK[provider](model, key, prompt)
-        _record_spend(estimate_cost(provider, model, prompt, raw))
+        _log_call(provider, model, prompt, raw)
         data = json.loads(raw)
     except urllib.error.HTTPError as e:
         last_status = f"{provider} {model} answered {e.code}"
@@ -366,7 +402,7 @@ def interpret_search_query(question, countries, topics):
                                   topics=", ".join(topics))
     try:
         raw = ASK[provider](model, key, prompt)
-        _record_spend(estimate_cost(provider, model, prompt, raw))
+        _log_call(provider, model, prompt, raw)
         data = json.loads(raw)
     except Exception:
         return None
