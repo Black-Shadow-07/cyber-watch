@@ -43,17 +43,19 @@ def summary(start, end):
             continue
         m = by_model.setdefault(r["model"], {"provider": r["provider"], "model": r["model"], "calls": 0,
                                               "in": 0, "out": 0, "cost": 0.0, "exact_calls": 0})
-        m["calls"] += 1
+        if not r.get("carry_over"):  # one-off total of earlier usage, not a call
+            m["calls"] += 1
+            m["exact_calls"] += 1 if r["exact"] else 0
         m["in"] += r["in_tokens"]
         m["out"] += r["out_tokens"]
         m["cost"] += r["cost_usd"]
-        m["exact_calls"] += 1 if r["exact"] else 0
     rows = sorted(by_model.values(), key=lambda x: -x["cost"])
     total = round(sum(x["cost"] for x in rows), 4)
     return rows, total
 
 
 SERVICE_NAMES = {
+    "earlier": "Earlier usage (before 23 Dec 2026, estimated total)",
     "claude": "Claude (Anthropic)",
     "openai": "OpenAI",
     "gemini": "Google Gemini",
@@ -108,7 +110,7 @@ def report_pdf(start, end, path):
         body.append(Paragraph(SERVICE_NAMES.get(prov, prov), h2))
         data = [["Model", "Calls", "Input tokens", "Output tokens", "Cost (USD)", "Basis"]]
         for x in items:
-            basis = "exact" if x["exact_calls"] == x["calls"] else ("mixed" if x["exact_calls"] else "estimated")
+            basis = "estimated" if x["calls"] == 0 else "exact" if x["exact_calls"] == x["calls"] else ("mixed" if x["exact_calls"] else "estimated")
             data.append([x["model"], x["calls"], f"{x['in']:,}", f"{x['out']:,}", f"${x['cost']:.4f}", basis])
         sub = sum(x["cost"] for x in items)
         data.append(["Subtotal", sum(x["calls"] for x in items), f"{sum(x['in'] for x in items):,}",
@@ -134,7 +136,8 @@ def report_pdf(start, end, path):
              Spacer(1, 12),
              Paragraph("<b>Note.</b> Exact = token counts reported by the provider. Estimated = about 4 characters "
                        "per token, used for calls made before exact counting was added. Services with no usage "
-                       "in the period are not listed.", small)]
+                       "in the period are not listed. Earlier usage is one total taken from the Settings counter, because "
+                       "individual calls before 23 Dec 2026 were not logged.", small)]
     SimpleDocTemplate(str(path), pagesize=A4, leftMargin=40, rightMargin=40,
                       topMargin=64, bottomMargin=44).build(body, onFirstPage=on_page, onLaterPages=on_page)
     return total
