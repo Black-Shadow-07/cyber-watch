@@ -14,6 +14,10 @@ function render(){
   // On Analysis the disclaimer and "Last update" line are hidden (as before); Dashboard and Warnings keep them.
   document.getElementById('disclaimer').classList.toggle('hidden', isAnalysis);
   document.getElementById('status').classList.toggle('hidden', isAnalysis);
+  if (isPredict && predictMode === 'risk') {
+    document.getElementById('reports').innerHTML = '<div class="cw-box"><h3 style="margin:14px 0 6px">Risk Forecast</h3><p style="margin:0">Coming soon. This page will show the forecast built from the database.</p></div>';
+    return;
+  }
   if (isPredict && predictMode === 'dashboard') { renderDashboard(); return; }
   if (isPredict && predictMode === 'warnings') { renderWarnings(); return; }
   if (isAnalysis){
