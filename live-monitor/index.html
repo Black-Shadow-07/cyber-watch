@@ -13,7 +13,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 h1{margin:0;font-size:22px}
 .sub{color:var(--muted);font-size:13px;margin-top:3px}
 #clock{font-size:22px;font-weight:700;color:var(--green)}
-a.back{color:var(--cyan);font-size:14px;text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:8px}
+a.back{display:inline-block;color:#fff;background:#5b7fb8;border:1px solid #5b7fb8;font-size:17px;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:6px;transition:background .15s,border-color .15s}
+a.back:hover{background:#4a6aa5;border-color:#7fa2d6}
+.arr{font-weight:900;font-size:22px;line-height:1;margin-right:4px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
@@ -72,7 +74,7 @@ details.trig-d summary::-webkit-details-marker{display:none}
 <header>
   <div><h1>Cyber Watch — Live Monitor</h1><div class="sub" id="upd">Loading…</div></div>
   <div id="clock"></div>
-  <a class="back" href="../index.html">← Main page</a>
+  <a class="back" href="../index.html"><span class="arr">←</span> Main page</a>
 </header>
 <div id="alertCard" class="alert hidden" role="status" aria-live="polite">
   <div class="ah"><span class="at" id="alertTitle"></span><button class="ax" id="alertClose" aria-label="Close">×</button></div>
