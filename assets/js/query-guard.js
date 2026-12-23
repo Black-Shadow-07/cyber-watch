@@ -16,6 +16,9 @@
     /\{\{|\}\}|\$\{|\$\(|`/,
     /%3c|%3e|%27|\\x[0-9a-f]{2}|&#x?\d+;/i
   ];
+  // The one message shown everywhere a link, code, script or attack syntax is typed.
+  window.cwNotAllowedHtml = '<strong>&#9888; Not allowed.</strong> This looks like a link, web address, code, script or database command. ' +
+    'It was not searched and nothing was run. Type plain words, names, dates or numbers only.';
   window.cwQueryBlocked = function (raw) {
     var s = String(raw == null ? '' : raw);
     return PATTERNS.some(function (re) { return re.test(s); });

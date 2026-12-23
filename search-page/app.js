@@ -121,7 +121,7 @@ document.querySelectorAll('#quick button').forEach(b => b.addEventListener('clic
 
 $('country').addEventListener('change', () => { state.country = $('country').value; load(true); });
 
-const WARN_CODE = '<div class="notice warn" role="alert"><strong>Not allowed:</strong> this looks like code, a script link or a database command. Nothing was searched. Type plain words, names, dates or numbers only, for example: Canada attacks, bank cyberattacks, 10 Dec 2026.</div>';
+const WARN_CODE = '<div class="notice warn" role="alert">' + window.cwNotAllowedHtml + '</div>';
 const WARN_CLEAN = '<div class="notice">Some characters were removed. The search accepts plain words, names, dates and numbers only.</div>';
 $('searchForm').addEventListener('submit', e => {
   e.preventDefault();

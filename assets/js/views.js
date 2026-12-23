@@ -139,7 +139,7 @@ function renderAll(){
   const rawQ = document.getElementById('q').value || '';
   const qBlocked = !!(window.cwQueryBlocked && window.cwQueryBlocked(rawQ));
   const qWarn = document.getElementById('qWarn');
-  if (qWarn) qWarn.classList.toggle('hidden', !qBlocked);
+  if (qWarn) { if (!qWarn.innerHTML) qWarn.innerHTML = window.cwNotAllowedHtml || ''; qWarn.classList.toggle('hidden', !qBlocked); }
   const q = qBlocked ? '' : rawQ.trim().toLowerCase();
   if (q) shown = shown.filter(i => [i.title, i.country, i.target, i.group, i.attacker, i.impact].join(' ').toLowerCase().includes(q));
   statsFor(shown, period);
