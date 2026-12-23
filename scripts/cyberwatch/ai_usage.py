@@ -1,8 +1,8 @@
-"""AI token usage ledger and billing report (PC only).
+"""AI token usage ledger and billing report.
 
-Every AI call writes one line to local_data/ai_usage.jsonl. That folder is in .gitignore, so usage
-and bills never go to GitHub. A line keeps the provider's real token counts when the answer carried
-them; otherwise it keeps the rough estimate and says so.
+Every AI call writes one line to local_data/ai_usage.jsonl. That folder is git-ignored: the raw
+ledger stays on the PC. The bill PDF (reports/ai-bill.pdf) is made from it and holds totals only
+(no keys, no raw call lines), so it is kept in the PC folder and in git.
 """
 import datetime as dt
 import json
@@ -41,8 +41,8 @@ def summary(start, end):
         day = dt.datetime.fromisoformat(r["at"]).astimezone(DHAKA).date()
         if not (start <= day <= end):
             continue
-        m = by_model.setdefault(r["model"], {"model": r["model"], "calls": 0, "in": 0, "out": 0,
-                                              "cost": 0.0, "exact_calls": 0})
+        m = by_model.setdefault(r["model"], {"provider": r["provider"], "model": r["model"], "calls": 0,
+                                              "in": 0, "out": 0, "cost": 0.0, "exact_calls": 0})
         m["calls"] += 1
         m["in"] += r["in_tokens"]
         m["out"] += r["out_tokens"]
@@ -53,38 +53,90 @@ def summary(start, end):
     return rows, total
 
 
+SERVICE_NAMES = {
+    "claude": "Claude (Anthropic)",
+    "openai": "OpenAI",
+    "gemini": "Google Gemini",
+    "translator": "Paid Translator",
+    "twitter": "Twitter/X API",
+}
+NAVY = "#1e2b47"
+BAND = "#334e7d"
+
+
 def report_pdf(start, end, path):
+    """English-only bill. A service appears only if it has usage in the period (so it can be shown later)."""
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
-    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     rows, total = summary(start, end)
     st = getSampleStyleSheet()
-    body = [Paragraph("Cyber Watch - AI usage and bill", st["Title"]),
-            Paragraph(f"Period: {start:%d %b %Y} to {end:%d %b %Y} (Dhaka time)", st["Normal"]),
-            Paragraph(f"Generated: {dt.datetime.now(DHAKA):%d %b %Y, %H:%M} (Dhaka)", st["Normal"]),
-            Spacer(1, 12)]
-    data = [["Model", "Calls", "Input tokens", "Output tokens", "Cost (USD)", "Basis"]]
+    title = ParagraphStyle("t", parent=st["Title"], textColor=colors.HexColor(NAVY), fontSize=20, spaceAfter=4)
+    h2 = ParagraphStyle("h2", parent=st["Heading2"], textColor=colors.HexColor(NAVY), spaceBefore=10)
+    small = ParagraphStyle("s", parent=st["Normal"], fontSize=8.5, textColor=colors.HexColor("#444444"))
+
+    def on_page(canvas, doc):
+        w, h = A4
+        canvas.saveState()
+        canvas.setFillColor(colors.HexColor(NAVY))
+        canvas.rect(0, h - 46, w, 46, stroke=0, fill=1)
+        canvas.setFillColor(colors.white)
+        canvas.setFont("Helvetica-Bold", 13)
+        canvas.drawString(40, h - 29, "Cyber Watch")
+        canvas.setFont("Helvetica", 9)
+        canvas.drawRightString(w - 40, h - 29, "AI Usage Bill")
+        canvas.setFillColor(colors.HexColor("#666666"))
+        canvas.setFont("Helvetica", 8)
+        canvas.drawString(40, 24, "Cyber Watch - AI usage bill")
+        canvas.drawRightString(w - 40, 24, f"Page {doc.page}")
+        canvas.restoreState()
+
+    body = [Paragraph("AI Usage Bill", title),
+            Paragraph(f"<b>Period:</b> {start:%d %b %Y} to {end:%d %b %Y} (Dhaka time)", st["Normal"]),
+            Paragraph(f"<b>Generated:</b> {dt.datetime.now(DHAKA):%d %b %Y, %H:%M} (Dhaka)", st["Normal"]),
+            Spacer(1, 6)]
+
+    grouped = {}
     for x in rows:
-        basis = "exact" if x["exact_calls"] == x["calls"] else (
-            "mixed" if x["exact_calls"] else "estimated")
-        data.append([x["model"], x["calls"], f"{x['in']:,}", f"{x['out']:,}", f"${x['cost']:.4f}", basis])
-    if not rows:
-        data.append(["No AI calls in this period", "", "", "", "", ""])
-    data.append(["TOTAL", sum(x["calls"] for x in rows), f"{sum(x['in'] for x in rows):,}",
-                 f"{sum(x['out'] for x in rows):,}", f"${total:.4f}", ""])
-    t = Table(data, repeatRows=1)
-    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#334e7d")),
-                           ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-                           ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
-                           ("FONTNAME", (0, -1), (-1, -1), "Helvetica-Bold"),
-                           ("FONTSIZE", (0, 0), (-1, -1), 9)]))
-    body += [t, Spacer(1, 12),
-             Paragraph("Exact = token counts returned by the provider. Estimated = roughly 4 characters per "
-                       "token, used only for calls made before exact counting was added.", st["Normal"])]
+        grouped.setdefault(x["provider"], []).append(x)
+    if not grouped:
+        body.append(Paragraph("No AI usage in this period.", st["Normal"]))
+    for prov in [p for p in SERVICE_NAMES if p in grouped] + [p for p in grouped if p not in SERVICE_NAMES]:
+        items = grouped[prov]
+        body.append(Paragraph(SERVICE_NAMES.get(prov, prov), h2))
+        data = [["Model", "Calls", "Input tokens", "Output tokens", "Cost (USD)", "Basis"]]
+        for x in items:
+            basis = "exact" if x["exact_calls"] == x["calls"] else ("mixed" if x["exact_calls"] else "estimated")
+            data.append([x["model"], x["calls"], f"{x['in']:,}", f"{x['out']:,}", f"${x['cost']:.4f}", basis])
+        sub = sum(x["cost"] for x in items)
+        data.append(["Subtotal", sum(x["calls"] for x in items), f"{sum(x['in'] for x in items):,}",
+                     f"{sum(x['out'] for x in items):,}", f"${sub:.4f}", ""])
+        t = Table(data, repeatRows=1)
+        t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(BAND)),
+                               ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                               ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                               ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#b8c2d6")),
+                               ("FONTNAME", (0, -1), (-1, -1), "Helvetica-Bold"),
+                               ("FONTSIZE", (0, 0), (-1, -1), 8.5)]))
+        body.append(t)
+
+    body += [Spacer(1, 14),
+             Table([["GRAND TOTAL", f"${total:.4f} USD"]], colWidths=[300, 175],
+                   style=TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(NAVY)),
+                                     ("TEXTCOLOR", (0, 0), (-1, -1), colors.white),
+                                     ("FONTNAME", (0, 0), (-1, -1), "Helvetica-Bold"),
+                                     ("FONTSIZE", (0, 0), (-1, -1), 11),
+                                     ("ALIGN", (1, 0), (1, 0), "RIGHT"),
+                                     ("TOPPADDING", (0, 0), (-1, -1), 8),
+                                     ("BOTTOMPADDING", (0, 0), (-1, -1), 8)])),
+             Spacer(1, 12),
+             Paragraph("<b>Note.</b> Exact = token counts reported by the provider. Estimated = about 4 characters "
+                       "per token, used for calls made before exact counting was added. Services with no usage "
+                       "in the period are not listed.", small)]
     SimpleDocTemplate(str(path), pagesize=A4, leftMargin=40, rightMargin=40,
-                      topMargin=40, bottomMargin=40).build(body)
+                      topMargin=64, bottomMargin=44).build(body, onFirstPage=on_page, onLaterPages=on_page)
     return total
 
 
@@ -93,7 +145,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--from", dest="start", required=True)
     p.add_argument("--to", dest="end", required=True)
-    p.add_argument("--out", required=True)
+    p.add_argument("--out", default=str(ROOT / "reports" / "ai-bill.pdf"))
     a = p.parse_args()
     total = report_pdf(dt.date.fromisoformat(a.start), dt.date.fromisoformat(a.end), a.out)
     print(f"wrote {a.out}, total ${total:.4f}")
