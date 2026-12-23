@@ -14,11 +14,14 @@
     /\b(drop|delete|insert|update|alter|exec|truncate)\s+(table|from|into|database|set)\b/i,
     /--|;|\/\*|\|\||&&/,
     /\{\{|\}\}|\$\{|\$\(|`/,
-    /%3c|%3e|%27|\\x[0-9a-f]{2}|&#x?\d+;/i
+    /%3c|%3e|%27|\\x[0-9a-f]{2}|&#x?\d+;/i,
+    // Restricted words: script and phishing terms. Ordinary cyber words (ransomware, breach,
+    // attack, hack) are NOT here, because they are what the news search is for.
+    /\b(script|javascript|vbscript|onerror|onload|onclick|iframe|eval|xp_cmdshell|document\.cookie|bit\.ly|tinyurl)\b/i,
+    /\b(phishing\s+(link|site|page|url)|fake\s+(login|bank|page)|verify[-\s]?(your\s+)?account|secure[-\s]?login|wallet[-\s]?connect)\b/i
   ];
   // The one message shown everywhere a link, code, script or attack syntax is typed.
-  window.cwNotAllowedHtml = '<strong>&#9888; Not allowed.</strong> This looks like a link, web address, code, script or database command. ' +
-    'It was not searched and nothing was run. Type plain words, names, dates or numbers only.';
+  window.cwNotAllowedHtml = '<strong>&#9888; Not allowed.</strong> Link, code or restricted word.';
   window.cwQueryBlocked = function (raw) {
     var s = String(raw == null ? '' : raw);
     return PATTERNS.some(function (re) { return re.test(s); });
