@@ -29,9 +29,14 @@ a.back:hover{background:#34507d;border-color:#5b7fb8}
 .meter span{display:block;height:100%;width:0;border-radius:6px;transition:width .6s}
 .chartbox{position:relative;height:250px}
 .row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
-.row b{width:120px;flex:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row b{width:165px;flex:none;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .row .meter{flex:1;margin:0}
-.row em{font-style:normal;color:var(--muted);width:40px;text-align:right}
+.row em{font-style:normal;font-weight:700;font-size:15px;color:var(--ink);width:48px;text-align:right}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:6px}
+.key button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink)}
+.key button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.key button.off{text-decoration:line-through;color:var(--muted)}
+.key i{width:22px;height:11px;flex:none}
 .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
 .trig{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
 .trig .st{width:16px;flex:none;font-weight:800}
@@ -54,7 +59,7 @@ details.trig-d summary::-webkit-details-marker{display:none}
 .item a:hover{color:var(--cyan);text-decoration:underline}
 @media(max-width:1100px){.c3{grid-column:span 6}}
 @media(max-width:900px){.c3,.c4,.c6,.c8,.c12{grid-column:span 12}}
-@media(max-width:600px){body{padding:14px 24px}.big{font-size:30px}.chartbox{height:220px}.item .c,.item .p{width:80px}}
+@media(max-width:600px){body{padding:14px 24px}.row b{width:112px}.big{font-size:30px}.chartbox{height:220px}.item .c,.item .p{width:80px}}
 
 .alert{position:relative;width:auto;margin:0 0 16px;background:#1f3354;border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);border:1px solid #ff5c6c}
 .alert.stale{border-color:#9fb2d4}
@@ -93,8 +98,8 @@ details.trig-d summary::-webkit-details-marker{display:none}
   <div class="card c4"><div class="label">Threat level</div><div class="lvl" id="kLvl">–</div><div class="note">HIGH if any high trigger fires; MEDIUM if any medium trigger fires; otherwise LOW.</div></div>
   <div class="card c4"><div class="label">New in the last hour</div><div class="big" id="kHour">–</div><div class="meter"><span id="mHour" style="background:var(--yellow)"></span></div><div class="note" id="nHour"></div></div>
 
-  <div class="card c8 sec"><div class="label ct" style="color:#7fd1ff">7-day trend</div><div class="chartbox"><canvas id="cTrend"></canvas></div></div>
-  <div class="card c4 sec"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox"><canvas id="cSector"></canvas></div><div class="note">Sector comes from the target. If the target is empty, it is guessed from the headline.</div></div>
+  <div class="card c8 sec"><div class="label ct" style="color:#7fd1ff">7-day trend</div><div class="chartbox" style="height:310px"><canvas id="cTrend"></canvas></div></div>
+  <div class="card c4 sec"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox" style="height:232px"><canvas id="cSector"></canvas></div><div id="sectorKey" class="key"></div><div class="note">Sector comes from the target. If the target is empty, it is guessed from the headline.</div></div>
 
   <div class="card c6 sec"><div class="label ct" style="color:#ff8fa3">Incidents by country (7 days)</div><div id="bars"></div><div class="note" id="ctyNote"></div></div>
   <div class="card c6 sec"><div class="label ct" style="color:#9ee6a0">Warning sources</div><div class="chartbox"><canvas id="cIssuer"></canvas></div><div class="note">Issuer comes from the advisory. If it is "Other", it is guessed from the headline.</div></div>
@@ -137,6 +142,40 @@ const GREY = '#6b7fa3';
 // Re-create a chart on each refresh (destroy the old one first)
 const mk = (id, cfg) => { const el = document.getElementById(id); const old = Chart.getChart(el); if (old) old.destroy(); return new Chart(el, cfg); };
 
+
+// Numbers written on the charts, so nobody has to hover to read them.
+function chartText(ctx, text, x, y, color, align, halo) {
+  ctx.save();
+  ctx.font = 'bold 13px system-ui, "Segoe UI", sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+  if (halo) { ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = '#2a4068'; ctx.strokeText(text, x, y); }
+  ctx.fillStyle = color; ctx.fillText(text, x, y); ctx.restore();
+}
+// Lines: the count beside every point. On each day the higher line has its number above, the lower one below.
+const pointValues = { id: 'pointValues', afterDatasetsDraw(ch) {
+  const last = ch.data.labels.length - 1, sets = ch.data.datasets.map((d, k) => k).filter(k => ch.isDatasetVisible(k));
+  for (let n = 0; n <= last; n++) {
+    const order = sets.slice().sort((a, b) => ch.data.datasets[b].data[n] - ch.data.datasets[a].data[n]);
+    let above = Infinity;
+    order.forEach((k, rank) => {
+      const pt = ch.getDatasetMeta(k).data[n]; let y = pt.y + (rank ? 14 : -14);
+      if (rank && y > ch.chartArea.bottom - 7) y = pt.y - 14 > above + 15 ? pt.y - 14 : ch.chartArea.bottom - 7;
+      if (!rank) above = y;
+      const side = n === 0 ? 'left' : n === last ? 'right' : 'center';
+      chartText(ch.ctx, String(ch.data.datasets[k].data[n]), pt.x + (side === 'left' ? 4 : side === 'right' ? -4 : 0), y, ch.data.datasets[k].borderColor, side, true);
+    });
+  }
+} };
+// Doughnut: the share inside each slice. A slice too thin for it has the number just outside.
+const sliceShares = { id: 'sliceShares', afterDatasetsDraw(ch) {
+  const vals = ch.data.datasets[0].data, total = vals.reduce((a, b, n) => a + (ch.getDataVisibility(n) ? b : 0), 0) || 1;
+  ch.getDatasetMeta(0).data.forEach((arc, n) => {
+    if (!ch.getDataVisibility(n)) return;
+    const share = vals[n] / total, mid = (arc.startAngle + arc.endAngle) / 2, ring = (arc.innerRadius + arc.outerRadius) / 2;
+    const inside = (arc.endAngle - arc.startAngle) * ring >= 26 && arc.outerRadius - arc.innerRadius >= 28;
+    const at = inside ? ring : arc.outerRadius + 15;
+    chartText(ch.ctx, share < .01 ? '<1%' : Math.round(share * 100) + '%', arc.x + Math.cos(mid) * at, arc.y + Math.sin(mid) * at, inside ? '#12203a' : '#eef4ff', 'center', false);
+  });
+} };
 
 // Notification card: Bangladesh-related items from the last 24 hours, plus a warning if data is older than 15 minutes.
 const ALERT_KEY = 'cw_alert_dismissed';
@@ -293,24 +332,36 @@ function load() { return Promise.all([
         { label: 'Warnings', data: warnPerDay, borderColor: '#ffc857', backgroundColor: 'transparent', tension: .35 }
       ]
     },
-    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+    plugins: [pointValues],
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, grace: '12%' } } }
   });
 
   // Sector doughnut (7 days)
   const sectorCount = {};
   week.forEach(i => { const k = sectorOf(i); sectorCount[k] = (sectorCount[k] || 0) + 1; });
-  const sectors = Object.entries(sectorCount).sort((a, b) => b[1] - a[1]).slice(0, 7);
-  mk('cSector', {
+  const allSectors = Object.entries(sectorCount).sort((a, b) => b[1] - a[1]), sectors = allSectors.slice(0, 7);
+  const restSectors = allSectors.slice(7).reduce((a, x) => a + x[1], 0);
+  if (restSectors) sectors.push(['Other sectors', restSectors]); // so the shares are of all reports
+  const sectorChart = mk('cSector', {
     type: 'doughnut',
     data: { labels: sectors.map(s => s[0] + ' ' + s[1]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: sectors.map((s, n) => s[0] === 'Unclassified' ? GREY : PAL[n % PAL.length]), borderColor: '#2a4068' }] },
-    options: { maintainAspectRatio: false, plugins: {
-      legend: { position: 'bottom', labels: { font: { size: 14, weight: 'bold' } } },
+    plugins: [sliceShares],
+    options: { maintainAspectRatio: false, cutout: '45%', layout: { padding: { top: 24, bottom: 8 } }, plugins: {
+      legend: { display: false }, // names and counts are in the list under the chart, so none is cut off
       tooltip: { callbacks: { label: c => {
         const total = c.dataset.data.reduce((a, b) => a + b, 0);
         return ' ' + sectors[c.dataIndex][0] + ': ' + c.parsed + ' (' + Math.round(c.parsed / total * 100) + '%)';
       } } }
     } }
   });
+
+  document.getElementById('sectorKey').replaceChildren(...sectors.map((x, n) => {
+    const b = document.createElement('button'), i = document.createElement('i');
+    i.style.background = sectorChart.data.datasets[0].backgroundColor[n];
+    b.append(i, x[0] + ' ' + x[1]);
+    b.onclick = () => { sectorChart.toggleDataVisibility(n); sectorChart.update(); b.classList.toggle('off', !sectorChart.getDataVisibility(n)); };
+    return b;
+  }));
 
   // Country bars (7 days): Bangladesh and neighbours always shown
   const ctyCount = {};
@@ -407,8 +458,15 @@ function load() { return Promise.all([
 
   // Active groups (7 days)
   const gc = {};
-  week.forEach(i => { if (i.group && !/^(unknown|suspected|not confirmed)|\b(group|team)$/i.test(i.group)) gc[i.group] = (gc[i.group] || 0) + 1; });
-  const grp = Object.entries(gc).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  week.forEach(i => {
+    const raw = i.group || '';
+    if (!raw || /^(unknown|suspected|not confirmed)|\b(group|team)$|not a cyber actor/i.test(raw)) return;
+    const name = raw.replace(/\s*\(.*$/, '').trim(), key = name.toLowerCase(); // "SAFEPAY (ransomware group)" and "SafePay" are one
+    if (!name || /^(claims?|no group)$|\b(group|team)$/.test(key)) return;
+    gc[key] = gc[key] || [name, 0]; gc[key][1]++;
+    if (gc[key][0] === gc[key][0].toUpperCase()) gc[key][0] = name; // "SafePay" reads better than "SAFEPAY"
+  });
+  const grp = Object.values(gc).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const gMax = grp.length ? grp[0][1] : 1;
   document.getElementById('groups').innerHTML = grp.map((g, n) =>
     `<div class="row"><b>${esc(g[0])}</b><div class="meter"><span style="background:${PAL[n % PAL.length]};width:${pct(g[1], gMax)}%"></span></div><em>${g[1]}</em></div>`
