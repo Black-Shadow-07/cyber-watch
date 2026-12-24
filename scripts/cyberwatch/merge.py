@@ -187,6 +187,15 @@ def merge_card(keep, other):
                 if other.get(f):
                     keep[f] = other[f]
             keep["read"] = "article"
+            keep.pop("read_note", None)
+        # The AI's fields replace the word rules' fields when only the other card has them.
+        if other.get("ai") and (not keep.get("ai") or (keep.get("ai_from") == "headline" and other.get("ai_from") == "article")):
+            for f in ("country", "country_likely", "target", "target_key", "group", "group_key", "impact", "impact_src", "ai", "ai_from", "ai_status"):
+                if other.get(f):
+                    keep[f] = other[f]
+            keep.pop("ai_try", None)
+            if not other.get("country_likely"):
+                keep.pop("country_likely", None)
     links = card_links(keep)
     for l in card_links(other):
         if l and l not in links:
@@ -343,6 +352,10 @@ def victims(title):
     return keys
 
 
+_SECTORS = {"hospital", "bank", "university", "airline", "power grid", "water utility", "telecom", "government", "police",
+            "company", "school"}
+
+
 class _Sig:
     """What collapse() compares, worked out once per card instead of once per pair of cards."""
     __slots__ = ("card", "tokens", "places", "entities", "published", "victims", "target_key")
@@ -359,7 +372,10 @@ class _Sig:
         # headline wording. A headline often names its organisation past the first few words (or not at
         # all, e.g. "Over Tk1 crore reportedly stolen from Krishi Bank"), where entities() cannot see it.
         key = (card.get("target_key") or card.get("target") or "").strip().lower()
-        self.target_key = key if len(key) >= 3 else ""
+        # A guess ("Suspected: financial institution") or a bare sector ("Bank") is not the name of one victim:
+        # joining on it put different attacks on one card.
+        guess = key.startswith(("suspected", "unknown", "not confirmed")) or key in _SECTORS
+        self.target_key = key if len(key) >= 3 and not guess else ""
 
     def same_story_as(self, other):
         # Rules in order: different countries never merge; then word overlap; then same organisation in a week.

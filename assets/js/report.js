@@ -30,7 +30,7 @@ function cleanTarget(t){
 function reportLines(items, mode){
   const total = items.length;
   const kinds = topN(items.map(kindOf), 3);
-  const groups = topN(items.map(i => i.group).filter(g => g && !/^not confirmed$/i.test(g)), 5);
+  const groups = topN(items.map(i => knownGroup(i.group)).filter(Boolean), 5);
   const top = kinds.length ? kinds[0] : null;
   if (mode === 'weekly' || mode === 'daily'){
     const when = mode === 'daily' ? 'on this day' : 'this week';
@@ -41,7 +41,7 @@ function reportLines(items, mode){
       top ? `Overall: ${when} ${total} incidents were reported. Most were ${top[0].toLowerCase()} (${top[1]} of ${total}).` : `Overall: no incidents ${when} yet.`
     ];
   }
-  const targets = topN(items.map(i => cleanTarget(i.target)).filter(t => GOV_TARGET.test(t)), 5);
+  const targets = topN(items.map(i => cleanTarget(knownName(i.target))).filter(t => GOV_TARGET.test(t)), 5);
   const countries = topN(items.map(i => i.country), 5);
   return [
     `Total incidents this month: ${total}`,

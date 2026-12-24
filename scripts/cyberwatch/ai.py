@@ -23,9 +23,10 @@ import urllib.request
 from pathlib import Path
 
 PROVIDERS = {"openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY", "claude": "ANTHROPIC_API_KEY"}
-MAX_TEXT = 6000        # characters of the article sent to the AI
-MAX_CALLS = 40         # AI calls per collector run
-TIMEOUT = 40
+MAX_TEXT = 12000       # characters of the article sent to the AI
+MAX_CALLS = 60         # AI calls per collector run
+TIMEOUT = 60
+MAX_ANSWER = 4000      # tokens for the whole answer. The model's own thinking counts too: at 700 most answers were cut off
 FIELD_WORDS = 60       # a ceiling, not a target - most fields should read much shorter than this
 
 # Sector/victim-type buckets for the "target" field (Arif's spreadsheet, 22 Dec 2026): when no single
@@ -49,97 +50,82 @@ TARGET_CATEGORIES = [
     "utility billing/metering company",
 ]
 
-PROMPT = """You are an analyst filling one row of a cyber-incident tracking table from a news article.
-Read the WHOLE article below, not just the headline - the detail you need is very often in the
-second or third paragraph, in a quote, or in a number mentioned only once in passing. Your one goal:
-leave as little of this row thin or empty as you honestly can. A field is allowed to say "Unknown"
-or "Not confirmed" ONLY after you have genuinely tried every angle below and still found nothing -
-never as a first resort because the exact word you expected is missing.
+PROMPT = """You fill one row of a cyber-incident table that senior officers read. Read the WHOLE article below,
+not just the headline: the details are often in the second or third paragraph, in a quote or in a number mentioned once.
+Answer with JSON only, with exactly these keys. Every row follows the same fixed standard:
 
-Answer with JSON only (no text before or after the JSON), using exactly these six keys. Each value
-must stay under {words} words - but that is a ceiling, not a target. Write every field as a short,
-plain, bullet-point-style line: one tight sentence, or two short clauses joined by " / " or "; " when
-the article genuinely supports two distinct facts. Pack in the useful facts (numbers, named systems,
-named people, status words) the way a wire-service one-liner does - but never pad a field just
-because the limit allows more; a shorter, cleaner line beats a longer, denser one.
+"country" - 1 to 4 words. ONE country name, nothing else: the country of the VICTIM or where the attack happened, never the
+  attacker's country. When only a city, state, ministry, bank or company is named, work out the country from what you know
+  ("Dhaka" or "Krishi Bank" is Bangladesh, "Alberta" is Canada). Several countries: "Multiple countries".
+"country_basis" - "stated" when the article names the country or a place in it, "known" when you know it from the
+  organisation, "likely" when it is only your best judgement (for example from the readers the news is written for).
+"target" - 2 to 10 words. The real name of the organisation, system or service that was hit, with a short sector tag:
+  "Krishi Bank (state-owned bank)". Never "a bank" when a name appears anywhere. When no name is given, write the kind of
+  victim, prefixed "Suspected: ", using the closest of: {target_categories}. Example: "Suspected: financial institution (banks in Asia)".
+"hacked_by" - at most 8 words. The attacker or group the article names. When none is named but there is a real clue (malware,
+  CVE, a linked campaign), write "Unknown (the clue)" or "Suspected: name". Otherwise "Unknown".
+"loss" - THE MOST IMPORTANT FIELD: 18 to 35 words IN ALL (never more than 35: keep the key numbers, drop
+  the rest), one or two full plain sentences that a reader understands without the headline. State the facts directly: never
+  write "according to the headline", "the article says" or "the headline warns".
+  Sentence 1: who was hit and what happened to them. Sentence 2: what was taken, exposed, stopped or paid, with every key
+  number (people, records, GB, money, days offline). When the article gives no number, say so in words, for example
+  "The number of people affected is not stated."
+  Never write a label such as "Data breach", "Systems breached" or "Services offline": that tells the reader nothing.
+  When the article is a warning, a trend or advice and no attack is described, begin "No single attack is reported." and
+  say in one sentence what the article warns about, and who is at risk.
+"method" - at most 15 words: how they got in or attacked (flaw, CVE, malware, phishing, stolen login, insider). "" when not said.
+"confirmation" - "confirmed by victim" (the victim or an authority over it acknowledged it), "claimed by attacker" (only the
+  attacker says so), or "reported, not confirmed".
 
-"country" - the country where the VICTIM is based, or where the attack happened.
-  - Use it directly if named.
-  - If only a city, district, state, ministry, bank, university or company is named, work out the
-    country yourself from your own knowledge of that place or organisation - the country's own name
-    does not need to appear anywhere in the text (e.g. "Dhaka", "Chattogram", "Khulna", "Sylhet" or
-    "Krishi Bank" all mean Bangladesh; "Yangon" or "Mandalay" mean Myanmar; "Alberta" means Canada).
-  - A company or agency name alone is often enough - use what you know of where that organisation is
-    headquartered or operates, even if the article never states a place name at all.
-  - If attacker and victim are in different countries, give the VICTIM's country.
-  - Write "Unknown" only once you have checked every name in the article against your own knowledge
-    and still cannot place it.
-
-"target" - the specific organisation, system, or service attacked, by its real name wherever the
-  article gives one anywhere in the text (not just the headline) - e.g. "Krishi Bank",
-  "Korea Electric Power Corporation", "Justice Department emergency alert system". Add its sector or
-  a short clarifying tag in parentheses when it helps (e.g. "Krishi Bank (state-owned bank)",
-  "(legacy system)"). Never write a generic placeholder like "a bank" or "a company" if ANY specific
-  name appears anywhere in the article, including in a quote or a linked detail.
-  - If NO specific organisation is named anywhere, do not jump straight to "Not confirmed" - work out
-    which victim-type bucket the article's wording fits, from this list: {target_categories}. Write
-    that bucket, prefixed "Suspected: " to mark it as inferred, not a confirmed name, e.g.
-    "Suspected: financial institution (payments context)" or "Suspected: local government/
-    municipality (city office context)". Use direct wording in the article (a sector word, a job
-    title, a type of system) and your own knowledge together to place it - don't require the sector
-    name to literally appear.
-  - Write a bare "Not confirmed" only when the article is too vague even for a bucket guess (truly no
-    sector, role, or system type is identifiable at all).
-
-"hacked_by" - the attacker, hacking group, or threat actor, written as a short name/tag, not a
-  narrative description. This is the field where you are expected to think the hardest and use the
-  most outside knowledge, not just copy a name if one happens to be printed.
-  - If the article directly names an attacker, write that name only, e.g. "LockBit", "Azur" - add at
-    most a 2-4 word tag in parentheses if it genuinely helps (e.g. "Azur (extortion group)"). Skip
-    background like where the group is listed, or who exactly it told what - that belongs in "loss"
-    if anywhere, not here.
-  - If no attacker is named, hunt for every indirect clue the article gives: a malware or ransomware
-    family name, a specific CVE or exploited flaw, a distinctive tool, a phrase like "same wave as"
-    other recent attacks, the victim's sector, country, and method together matching a pattern you know
-    from real threat-actor activity. Combine these into your best-informed guess, kept short, and
-    prefix it with "Suspected: " so it reads as a judgement, not a confirmed fact (e.g.
-    "Suspected: LockBit affiliate" or "Unknown (CVE-2026-1234 matches recent wave)").
-  - Even when you cannot name a specific group, do NOT just write a bare "Unknown" - append whatever
-    partial signal the article does give (the tool, the CVE, a related campaign), kept to a short tag,
-    e.g. "Unknown (NemesIIS flaw, same wave as NASA/DOE hacks)".
-  - Write a completely bare "Unknown" only when the article gives no malware name, no method, no CVE,
-    and no comparison to any other attack at all.
-
-"method" - how the attacker got in or carried out the attack: the specific flaw, CVE number, tool or
-  malware name, phishing email, stolen credentials, insider access, misconfigured server, supply-chain
-  vector, etc. Scan the whole article for this, including quotes from security researchers - it is
-  very often given even when the headline doesn't mention it. Write "" only if the article truly gives
-  no hint at all of how the attack happened.
-
-"loss" - what was actually lost, exposed, stolen, or disrupted. Write ONE short, plain bullet-style
-  line (or two short clauses joined by "; ") - what happened and the key numbers, stated plainly as
-  the article gives them. Do NOT separately label which parts are "confirmed" versus "claimed" or
-  "unverified" - just state the facts; the source link already carries that. e.g. "Attacker claims
-  523 GB stolen from govt dev/test systems, incl. personal records; some systems taken offline." or
-  "Staff phone numbers and records accessed; system offline 3 days." Include concrete numbers
-  whenever the article gives any (records, dollars, hours offline, files, GB, branches/accounts
-  affected). Never reduce this to a single vague word like "data breach" when the article gives more
-  - but don't pad it into a multi-part report either; one tight line is the goal.
-
-"confirmation" - exactly one of: "confirmed by victim" (the organisation or an authority over it has
-  itself acknowledged or confirmed the incident), "claimed by attacker" (only the attacker/hacking
-  group says it happened; the victim has not confirmed), "reported, not confirmed" (only journalists
-  or third parties are reporting it; neither victim nor attacker has confirmed or claimed it).
-
-Rules for every field except hacked_by: build only on what the article actually says, or on a place/
-organisation name you recognise from your own knowledge - never invent a fact, number, or name that
-isn't in the article and isn't reasonably inferable that way. Within that limit, be exhaustive, not
-cautious: read every paragraph, every quote, and every number before deciding a field is "Unknown".
+Country, target and loss must always be filled: work them out as described above before you give up. But never invent a fact,
+a number or a name that is not in the article and cannot be worked out from it. Write in English, in your own words; do not
+copy sentences from the article.
+Some pages show text about another story. When the article text does not match the headline, follow the headline.
 
 Headline: {title}
 
 Article:
 {text}"""
+
+# Put before the prompt when the article itself could not be opened (paywall, blocked page).
+HEADLINE_NOTE = """IMPORTANT: the article could not be opened. All you have is the headline, the name of the news
+outlet and perhaps one summary sentence. Fill the row from those words and from what you know about the places and
+organisations they name (for example the home country of a named company). The outlet is not the victim; its country is
+only a hint. But when a local outlet writes about a name you do not know (a shop, a school, a town), the victim is most
+probably in the outlet's own country, not in the US: use that country, with "likely" as the basis. In "loss" put what the headline says into one full sentence, then say which
+details are not stated. Do not add anything you remember about this or a similar attack.
+
+"""
+
+# Sent once more when the first answer left an important field empty or too short.
+AGAIN = """
+
+Your last answer did not meet the standard: {problems}. Read the article again and answer with the complete JSON."""
+
+FIELDS = ("country", "target", "hacked_by", "method", "loss")
+CONFIRMATIONS = ["confirmed by victim", "claimed by attacker", "reported, not confirmed"]
+BASES = ["stated", "known", "likely"]
+MIN_LOSS_WORDS = 10
+MAX_LOSS_WORDS = 42
+# The answer's shape, enforced by Claude (output_config.format).
+SCHEMA = {"type": "object", "additionalProperties": False, "required": [*FIELDS, "country_basis", "confirmation"],
+          "properties": {**{f: {"type": "string"} for f in FIELDS}, "country_basis": {"type": "string", "enum": BASES},
+                         "confirmation": {"type": "string", "enum": CONFIRMATIONS}}}
+
+
+class CutOff(Exception):
+    """The answer hit the token limit before it was complete."""
+
+
+def problems(out):
+    """What is missing from an answer, by the fixed standard. The attacker may stay unknown."""
+    found = [f"{f} is empty" for f in ("country", "target") if not out.get(f)]
+    if len(out.get("loss", "").split()) < MIN_LOSS_WORDS:
+        found.append("loss is not a full sentence of 18 to 35 words")
+    if len(out.get("loss", "").split()) > MAX_LOSS_WORDS:
+        found.append("loss is too long: at most 35 words, only the key facts and numbers")
+    return found
+
 
 _calls = 0
 _stopped = ""  # reason the AI was stopped for the rest of this run (quota, bad key)
@@ -205,14 +191,25 @@ def _ask_gemini(model, key, prompt):
     return j["candidates"][0]["content"]["parts"][0]["text"]
 
 
-def _ask_claude(model, key, prompt):
+def _ask_claude(model, key, prompt, card=False):
     global last_usage
-    j = _post("https://api.anthropic.com/v1/messages",
-              {"model": model, "max_tokens": 700, "messages": [{"role": "user", "content": prompt}]},
-              {"x-api-key": key, "anthropic-version": "2023-06-01"})
+    url, headers = "https://api.anthropic.com/v1/messages", {"x-api-key": key, "anthropic-version": "2023-06-01"}
+    body = {"model": model, "max_tokens": MAX_ANSWER, "messages": [{"role": "user", "content": prompt}]}
+    # Little thinking is enough to fill a row; the shape is fixed only for the card prompt, not for search.
+    config_ = {"effort": "low"}
+    if card:
+        config_["format"] = {"type": "json_schema", "schema": SCHEMA}
+    try:
+        j = _post(url, {**body, "output_config": config_}, headers)
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        j = _post(url, body, headers)  # an older model that does not know these options
     u = j.get("usage") or {}
     last_usage = (u.get("input_tokens"), u.get("output_tokens"))
     text = "".join(part.get("text", "") for part in j.get("content", []) if part.get("type") == "text")
+    if j.get("stop_reason") == "max_tokens":
+        raise CutOff(text)
     m = re.search(r"\{.*\}", text, re.S)  # the JSON object, without any words around it
     return m.group(0) if m else text
 
@@ -303,19 +300,36 @@ def _record_spend(usd):
 
 def _clean(value, words=FIELD_WORDS):
     v = re.sub(r"\s+", " ", str(value or "")).strip()
-    if v.lower() in {"unknown", "n/a", "none", "null", "not stated", "not mentioned"}:
+    if v.lower().rstrip(".") in {"unknown", "not confirmed", "n/a", "none", "null", "not stated", "not mentioned"}:
         return ""
     w = v.split()
     return " ".join(w[:words]) + ("…" if len(w) > words else "")
+
+
+def _country(value):
+    """One name per country: "USA (Lexington, Kentucky)" and "United States" are both US; "Unknown (...)" is empty."""
+    v = re.split(r"\s*[(;/]", value or "")[0].strip(" .,")
+    v = re.sub(r"^the\s+", "", v, flags=re.I)
+    if v.lower() in {"unknown", "not confirmed", "not stated"}:
+        return ""
+    if v.lower() in {"multiple", "multiple countries", "various", "several countries", "global", "worldwide", "international"}:
+        return "Multiple countries"
+    try:
+        from .places import CANON, DEMONYMS
+        v = DEMONYMS.get(v, v)
+        return CANON.get(v, v)
+    except ImportError:  # loaded on its own by the Search Center
+        return v
 
 
 # Why the last describe() call gave no fields, so every card can say what happened to the AI step.
 last_status = ""
 
 
-def describe(title, text):
-    """The AI's fields for one article, or None (AI off, run limit reached, or the call failed)."""
-    global _calls, _stopped, last_status
+def describe(title, text, publisher="", summary=""):
+    """The AI's fields for one article, or None (AI off, run limit reached, or the call failed).
+    Without article text the headline, the outlet's name and the page's own summary are used instead."""
+    global last_status
     cfg = config()
     if not cfg:
         last_status = "ai off or no key"
@@ -326,15 +340,43 @@ def describe(title, text):
     if _calls >= MAX_CALLS:
         last_status = "run limit reached"
         return None
-    if not text:
+    if not (text or title):
         last_status = "no article text"
         return None
+    prompt = PROMPT.format(title=title or "",
+                           text=(text or f"(not available)\nNews outlet: {publisher or 'not known'}\nSummary: {summary or 'none'}")[:MAX_TEXT],
+                           target_categories=", ".join(TARGET_CATEGORIES))
+    if not text:
+        prompt = HEADLINE_NOTE + prompt
+    out = _one_answer(cfg, prompt)
+    if out and problems(out) and _calls < MAX_CALLS:
+        status = last_status
+        second = _one_answer(cfg, prompt + AGAIN.format(problems="; ".join(problems(out))))
+        if second and len(problems(second)) < len(problems(out)):
+            out = second
+        last_status = status
+    if out:
+        out["loss"] = _whole_sentences(out["loss"])
+    return out
+
+
+def _whole_sentences(text, limit=MAX_LOSS_WORDS):
+    """A text that is still too long keeps its first full sentences; the first one always stays."""
+    kept = []
+    for part in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text):
+        if kept and len(" ".join(kept + [part]).split()) > limit:
+            break
+        kept.append(part)
+    return " ".join(kept)
+
+
+def _one_answer(cfg, prompt):
+    """One call: the cleaned fields, or None with the reason in last_status."""
+    global _calls, _stopped, last_status
     provider, model, key = cfg
-    prompt = PROMPT.format(words=FIELD_WORDS, title=title or "", text=text[:MAX_TEXT],
-                            target_categories=", ".join(TARGET_CATEGORIES))
     _calls += 1
     try:
-        raw = ASK[provider](model, key, prompt)
+        raw = _ask_claude(model, key, prompt, card=True) if provider == "claude" else ASK[provider](model, key, prompt)
         _log_call(provider, model, prompt, raw)
         data = json.loads(raw)
     except urllib.error.HTTPError as e:
@@ -345,6 +387,11 @@ def describe(title, text):
         else:
             print(f"  AI error: {last_status}")
         return None
+    except CutOff as e:
+        _log_call(provider, model, prompt, str(e))
+        last_status = f"{model} answer was cut off at the token limit"
+        print(f"  AI error: {last_status}")
+        return None
     except Exception as e:  # timeout, network, an answer that is not JSON
         last_status = f"{provider} {model} failed: {type(e).__name__}"
         print(f"  AI error: {last_status}")
@@ -352,13 +399,16 @@ def describe(title, text):
     if not isinstance(data, dict):
         last_status = f"{model} answer was not a JSON object"
         return None
-    out = {k: _clean(data.get(k)) for k in ("country", "target", "hacked_by", "method", "loss")}
-    if not any(out.values()):
+    out = {k: _clean(data.get(k)) for k in FIELDS}
+    out["country"] = _country(out["country"])
+    out["target"], out["hacked_by"] = _short_target(out["target"]), _attacker(out["hacked_by"])
+    out["country_likely"] = bool(out["country"]) and data.get("country_basis") == "likely"
+    if not any(out[k] for k in FIELDS):
         last_status = f"{model} answered with no fields"
     else:
         last_status = f"{model} ok"
     conf = _clean(data.get("confirmation"), 6).lower()
-    out["confirmation"] = conf if conf in {"confirmed by victim", "claimed by attacker", "reported, not confirmed"} else ""
+    out["confirmation"] = conf if conf in CONFIRMATIONS else ""
     out["provider"] = provider
     return out
 
@@ -418,18 +468,34 @@ def interpret_search_query(question, countries, topics):
     return {"country": country or None, "topics": topics_out, "terms": terms}
 
 
+def _short_target(v):
+    """At most about 12 words: a longer explanation in brackets is dropped, so the card and the picture stay readable."""
+    if len(v.split()) > 12:
+        v = re.sub(r"\s*\([^)]*\)?", "", v).strip() or v
+    w = v.split()
+    return " ".join(w[:12])
+
+
+def _attacker(v):
+    """"Unknown (no attacker, malware or CVE named)" says nothing: that is just Unknown."""
+    return "" if re.match(r"unknown\s*\((?:.*\b(?:no|not|unnamed|none)\b).*", v, re.I) else v
+
+
 def apply(rec, fields):
     """Put the AI's fields on a card. Empty AI values leave the card's own values in place."""
     if fields.get("country"):
         rec["country"] = fields["country"]
+        rec.pop("country_likely", None)
+        if fields.get("country_likely"):  # the card says "(likely)": a judgement, not something the news states
+            rec["country_likely"] = True
     if fields.get("target"):
         rec["target"] = rec["target_key"] = fields["target"]
     if fields.get("hacked_by"):
         rec["group"] = rec["group_key"] = fields["hacked_by"]
     parts = [fields["loss"]] if fields.get("loss") else []
-    if fields.get("confirmation"):
+    if fields.get("confirmation") in CONFIRMATIONS[:2]:  # "reported" is already the card's status
         parts.append(fields["confirmation"].capitalize() + ".")
-    if parts:
+    if fields.get("loss"):  # without a stated loss the card keeps its own line
         impact = " ".join(p if p.endswith((".", "…")) else p + "." for p in parts)
         if fields.get("method"):
             impact += " Way in: " + fields["method"].rstrip(".") + "."

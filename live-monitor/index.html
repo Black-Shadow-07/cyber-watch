@@ -407,7 +407,7 @@ function load() { return Promise.all([
 
   // Active groups (7 days)
   const gc = {};
-  week.forEach(i => { if (i.group) gc[i.group] = (gc[i.group] || 0) + 1; });
+  week.forEach(i => { if (i.group && !/^(unknown|suspected|not confirmed)|\b(group|team)$/i.test(i.group)) gc[i.group] = (gc[i.group] || 0) + 1; });
   const grp = Object.entries(gc).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const gMax = grp.length ? grp[0][1] : 1;
   document.getElementById('groups').innerHTML = grp.map((g, n) =>

@@ -18,7 +18,7 @@ document.getElementById('reports').addEventListener('click', async e => {
   // A Latest table card holds several news (an array); other cards hold one.
   const group = Array.isArray(item);
   if (t.classList.contains('shr')) {
-    try { await shareCardImage(t, group ? item[0] : item); } catch (err) { t.textContent = 'Share failed'; }
+    try { await shareCardImage(t, item); } catch (err) { t.textContent = 'Share failed'; }
     return;
   }
   if (t.classList.contains('cpt')) {
@@ -29,7 +29,8 @@ document.getElementById('reports').addEventListener('click', async e => {
   try {
     // The buttons sit in a block right after their card, so take the card from there.
     const sec = t.parentElement.previousElementSibling;
-    const blob = await cardImage(sec);
+    // Daily > Latest (four news in one table card) gives the photo card; every other card is pictured as it appears.
+    const blob = group ? await photoCard(item) : await cardImage(sec);
     await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
     t.textContent = 'Image copied ✓';
   } catch (err) { t.textContent = 'Image copy blocked here'; }
@@ -59,9 +60,10 @@ async function cardImage(sec){
 
 // Share: on phones this opens the system share sheet with the card image (WhatsApp, Telegram, etc.).
 // Where file sharing is not supported, the image is downloaded instead.
-async function shareCardImage(t, item){
+async function shareCardImage(t, picked){
   const sec = t.parentElement.previousElementSibling;
-  const blob = await cardImage(sec);
+  const group = Array.isArray(picked), item = group ? picked[0] : picked;
+  const blob = group ? await photoCard(picked) : await cardImage(sec);
   const file = new File([blob], 'cyber-watch-' + (item.date || 'report').replace(/\s+/g, '-') + '.png', {type:'image/png'});
   if (navigator.canShare && navigator.canShare({files:[file]})) {
     try { await navigator.share({files:[file], title:'Cyber Watch', text:'Cyber Watch'}); t.textContent = 'Shared ✓'; }

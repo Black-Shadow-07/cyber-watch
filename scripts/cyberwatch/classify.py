@@ -267,6 +267,16 @@ CLAIM_RE = re.compile(
     r"\b(?:hackers?|attackers?|threat actors?|gang|group|ransomware gang|extortionists?)\b[^.]{0,50}\b(?:claim|claims|claimed|claiming)\b", re.I)
 
 
+# "Hacked" with a blade, extortion by people: crime news from South Asia, not a cyber attack.
+VIOLENCE_RE = re.compile(
+    r"\bhacked (?:to death|to pieces|dead|off|by (?:neighbou?rs?|relatives?|brothers?|husband|son|miscreants|rivals?|assailants))\b|"
+    r"\b(?:man|men|woman|youths?|boy|girl|farmer|trader|couple|brothers|jawan|teenager)\s+hacked\b|"
+    r"\bhacked\b.{0,40}\b(?:body|killed|machete|sharp weapons?|injured|murder\w*)\b|"
+    r"\b(?:held|arrested|detained|nabbed)\b.{0,20}\bextortion\b|\bextortion\b.{0,30}\b(?:held|arrested|detained|nabbed)\b", re.I)
+CYBER_WORD_RE = re.compile(r"cyber|hackers?\b|ransomware|malware|\bdata\b|websites?|online|accounts?|servers?|systems?|phones?|"
+                           r"facebook|whatsapp|emails?|\bAI\b|crypto|digital", re.I)
+
+
 def classify_incident(title):
     """Return "incident", "advisory" (warning/trend/statement, for the Warnings page) or "" (drop)."""
     t = title.strip()
@@ -276,6 +286,8 @@ def classify_incident(title):
         return ""  # junk keys and year round-ups are not single incidents
     cyber = bool(CYBER_STRONG_RE.search(t) or CYBER_WEAK_RE.search(t))
     if not cyber:
+        return ""
+    if VIOLENCE_RE.search(t) and not CYBER_WORD_RE.search(t):
         return ""
     # A named attacker claiming an attack is a single-source claim: it is an incident even in a lawsuit story.
     if CLAIM_RE.search(t) and not re.search(r"\b(?:may|might|could|would|can|will|should|warns?)\b", t, re.I):

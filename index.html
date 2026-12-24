@@ -20,6 +20,7 @@
   .st-ok{color:#7ee8a0;font-weight:600}
   .st-warn{color:#ffb36b;font-weight:600}
   select.sn-sel{background:#2a4068;color:#fff;border:1px solid #3d5582;border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;cursor:pointer}
+  @media(max-width:620px){.sn-grid{grid-template-columns:minmax(0,1fr)!important}.sn-grid select{width:100%}}
   select.sn-sel:focus{outline:2px solid #7fa2d6;outline-offset:2px}
   button.sn-btn{justify-self:start;width:96px;text-align:center;background:#2f5597;color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
   button.sn-btn:hover{background:#3a64ad}
@@ -171,7 +172,7 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <div style="padding:12px 0;border-top:1px solid #3d5582">
 <div><b>Notification Sound</b><div style="font-size:13px;color:#dbe6f7">Plays when new alerts arrive. Saved in this browser only, and plays only while this page is open.</div></div>
 <label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" class="cw-check" id="snOn"> <span class="st-off" id="snOnTxt">On</span></label>
-<div style="display:grid;grid-template-columns:110px 240px 260px 96px;justify-content:start;gap:8px 10px;align-items:center;margin-top:10px;font-size:14px;color:#dbe6f7">
+<div class="sn-grid" style="display:grid;grid-template-columns:110px 240px 260px 96px;justify-content:start;gap:8px 10px;align-items:center;margin-top:10px;font-size:14px;color:#dbe6f7">
 <span>Low alert</span><select id="snLow" class="sn-sel"></select><span style="display:flex;gap:6px;align-items:center"><input type="range" id="snVolLow" min="0" max="100" value="60" style="width:150px;accent-color:#5b7fb8;cursor:pointer"> <span id="snVolLowTxt" style="min-width:40px">60%</span></span><button type="button" id="snTestLow" class="sn-btn">Listen</button>
 <span>Medium alert</span><select id="snMedium" class="sn-sel"></select><span style="display:flex;gap:6px;align-items:center"><input type="range" id="snVolMedium" min="0" max="100" value="60" style="width:150px;accent-color:#5b7fb8;cursor:pointer"> <span id="snVolMediumTxt" style="min-width:40px">60%</span></span><button type="button" id="snTestMedium" class="sn-btn">Listen</button>
 <span>High alert</span><select id="snHigh" class="sn-sel"></select><span style="display:flex;gap:6px;align-items:center"><input type="range" id="snVolHigh" min="0" max="100" value="60" style="width:150px;accent-color:#5b7fb8;cursor:pointer"> <span id="snVolHighTxt" style="min-width:40px">60%</span></span><button type="button" id="snTestHigh" class="sn-btn">Listen</button>
@@ -180,6 +181,7 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 </div>
 
 </div>
+<div style="display:flex;gap:12px;align-items:center;margin-top:12px"><button type="button" id="snSaveBtn" class="sn-btn">Save</button><span id="snMsg" role="status" style="font-size:14px"></span></div>
 <div class="plabel" id="statsLabel"></div>
 <div class="stats" id="stats">
 <div class="s-total"><small>Total incidents</small><b id="sTotal">—</b></div>
@@ -205,18 +207,19 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx@9.8.1/dist/index.iife.js" integrity="sha384-VG7nNHhMlezbK+XRucsDQymGisKRncnWqwFcAe+MAHxdR+d/6Brmvux2OlSb8je3" crossorigin="anonymous"></script>
 <script src="assets/js/rules.js?v=20261215e"></script>
-<script src="assets/js/core.js?v=20261220a"></script>
+<script src="assets/js/core.js?v=20261224e"></script>
 <script src="assets/js/query-guard.js?v=20261223c"></script>
-<script src="assets/js/views.js?v=20261223c"></script>
-<script src="assets/js/report.js?v=20261215e"></script>
-<script src="assets/js/dashboard.js?v=20261215e"></script>
-<script src="assets/js/country-watch.js?v=20261215g"></script>
-<script src="assets/js/app.js?v=20261215e"></script>
+<script src="assets/js/photo-card.js?v=20261224c"></script>
+<script src="assets/js/views.js?v=20261224c"></script>
+<script src="assets/js/report.js?v=20261224e"></script>
+<script src="assets/js/dashboard.js?v=20261224e"></script>
+<script src="assets/js/country-watch.js?v=20261224e"></script>
+<script src="assets/js/app.js?v=20261224d"></script>
 <script src="assets/js/predict.js?v=20261215e"></script>
 <script src="assets/js/data.js?v=20261222b"></script>
-<script src="assets/js/sound.js?v=20261222a"></script>
+<script src="assets/js/sound.js?v=20261224e"></script>
 <script src="assets/js/bell.js?v=20261222c"></script>
-<script src="assets/js/alerts.js?v=20261222c"></script>
+<script src="assets/js/alerts.js?v=20261224e"></script>
 <script src="assets/js/copy.js?v=20261215e"></script>
 <script src="assets/js/main.js?v=20261215e"></script>
 <script>

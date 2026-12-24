@@ -7,3 +7,17 @@ __pycache__/
 
 # PC only: AI usage ledger and bills, never pushed
 local_data/
+
+# PC only: keys, accounts, settings, database, admin pages
+Api Keys/
+admin-panel/
+search-center/
+Start/
+db/
+*.db
+settings.json
+settings_store.py
+sound_settings.json
+sound_store.py
+.settings.lock
+reports/

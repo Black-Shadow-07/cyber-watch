@@ -18,6 +18,7 @@ A folder that still has the old single data.json is converted on the first run.
 import datetime as dt
 import json
 import re
+import time
 from pathlib import Path
 
 from .dates import publish_date
@@ -59,7 +60,14 @@ def write_json(path, obj):
     text = (json.dumps(obj, ensure_ascii=False, indent=2) if path.name in READABLE
             else json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
     tmp.write_text(text, encoding="utf-8")
-    tmp.replace(path)
+    for attempt in range(20):  # Windows refuses to replace a file while the site is reading it: wait a moment
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError:
+            if attempt == 19:
+                raise
+            time.sleep(0.25)
 
 
 def load_store():

@@ -26,7 +26,7 @@ function cwText(key){
   const list = all.filter(i => i.country === name);
   const week = list.filter(cwThisWeek).length;
   const month = list.filter(cwThisMonth).length;
-  const groups = cwTally(list.map(i => i.group)).slice(0, 3).map(g => `${g[0]} (${g[1]})`).join(', ') || 'Not confirmed';
+  const groups = cwTally(list.map(i => knownGroup(i.group))).slice(0, 3).map(g => `${g[0]} (${g[1]})`).join(', ') || 'Not confirmed';
   const types = cwTally(list.filter(i => i.target).map(i => cwTargetType(i.target))).map(t => `${t[0]} (${t[1]}) - ${CW_MOTIVE[t[0]]}`).join('; ') || 'Not confirmed';
   const rows = list.slice().sort((a, b) => cwAgeDays(a) - cwAgeDays(b)).slice(0, 20).map(i => {
     const parts = [i.date || (i.found_iso || '').slice(0, 10), i.target ? `${i.target} (${cwTargetType(i.target)})` : 'Target: Not confirmed'];
@@ -57,7 +57,7 @@ function countryWatchHtml(key){
   const list = all.filter(i => i.country === name);
   const week = list.filter(cwThisWeek).length;
   const month = list.filter(cwThisMonth).length;
-  const groups = cwTally(list.map(i => i.group));
+  const groups = cwTally(list.map(i => knownGroup(i.group)));
   const typed = list.filter(i => i.target);
   const types = cwTally(typed.map(i => cwTargetType(i.target)));
   const sorted = list.slice().sort((a, b) => cwAgeDays(a) - cwAgeDays(b));

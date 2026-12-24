@@ -2,6 +2,17 @@
 // Part of the Cyber Watch site; files are plain scripts loaded in order by index.html.
 
 function render(){
+  // Search is open in its own panel: keep the Daily / Timeline / Report sub-rows hidden while a data redraw runs.
+  const searchPanel = document.getElementById('searchView');
+  if (searchPanel && !searchPanel.classList.contains('hidden')) {
+    ['timelineBar', 'dailyBar', 'reportBar', 'predictBar', 'countryBar', 'searchBar'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.classList.add('hidden');
+    });
+    ['statsLabel', 'stats', 'reports', 'foot', 'predictNote', 'disclaimer'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.classList.add('hidden');
+    });
+    return;
+  }
   setActive();
   // Settings is a panel on this page. While it is open, the daily summary and the list stay hidden,
   // even when a timer or the first data load redraws the page.
@@ -24,7 +35,13 @@ function render(){
   document.getElementById('disclaimer').classList.toggle('hidden', isAnalysis);
   document.getElementById('status').classList.toggle('hidden', isAnalysis);
   if (isPredict && predictMode === 'risk') {
-    document.getElementById('reports').innerHTML = '<div class="cw-box"><h3 style="margin:14px 0 6px">Risk Forecast</h3><p style="margin:0">Coming soon. This page will show the forecast built from the database.</p></div>';
+    // On this PC (local admin site only) the tab shows the local forecast page. On the public site it stays "Coming soon".
+    // A timed redraw must not reload the frame while someone is reading it.
+    if (document.getElementById('riskFrame')) return;
+    const localHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    document.getElementById('reports').innerHTML = localHost
+      ? '<iframe id="riskFrame" src="/forecast?embed=1" title="Risk Forecast" style="width:100%;height:1800px;border:0;display:block"></iframe>'
+      : '<div class="cw-box"><h3 style="margin:14px 0 6px">Risk Forecast</h3><p style="margin:0">Coming soon. This page will show the forecast built from the database.</p></div>';
     return;
   }
   if (isPredict && predictMode === 'dashboard') { renderDashboard(); return; }
@@ -121,3 +138,9 @@ document.getElementById('btnLive').addEventListener('click', async () => {
 
 document.getElementById('copyPage').addEventListener('click', () => openFmtMenu(pageItems, 'This page'));
 document.getElementById('copyText').addEventListener('click', () => openFmtMenu(viewItems, 'All news'));
+// The local Risk Forecast page reports its height so the tab frame fits it without a scrollbar.
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || !e.data.cwForecastHeight) return;
+  const f = document.getElementById('riskFrame');
+  if (f && e.source === f.contentWindow) f.style.height = (e.data.cwForecastHeight + 20) + 'px';
+});

@@ -5,6 +5,7 @@ own link (see gnews.py). Any failure (blocked, paywalled, link not found, no tex
 card falls back to headline-based fields and says so.
 """
 
+import json
 import re
 import urllib.request
 from html.parser import HTMLParser
@@ -25,17 +26,24 @@ class _Text(HTMLParser):
         self._skip = 0
         self._in_p = False
         self._buf = []
+        self.body = ""       # the article text many news pages publish for search engines (JSON-LD)
+        self._ld = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "meta" and not self.desc and (a.get("name") or a.get("property") or "").lower() in ("description", "og:description"):
             self.desc = (a.get("content") or "").strip()
+        if tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
+            self._ld = []
         if tag in SKIP_TAGS:
             self._skip += 1
         if tag == "p" and not self._skip:
             self._in_p, self._buf = True, []
 
     def handle_endtag(self, tag):
+        if tag == "script" and self._ld is not None:
+            self._read_ld("".join(self._ld))
+            self._ld = None
         if tag in SKIP_TAGS and self._skip:
             self._skip -= 1
         if tag == "p" and self._in_p:
@@ -44,7 +52,27 @@ class _Text(HTMLParser):
             if len(text) > 40:
                 self.paras.append(text)
 
+    def _read_ld(self, raw):
+        """Take articleBody from the page's own JSON-LD. A page marked as not free to read is left alone."""
+        try:
+            todo = [json.loads(raw, strict=False)]
+        except ValueError:
+            return
+        while todo:
+            x = todo.pop()
+            if isinstance(x, list):
+                todo += x
+            elif isinstance(x, dict):
+                body = x.get("articleBody")
+                if isinstance(body, str) and str(x.get("isAccessibleForFree", True)).lower() != "false":
+                    body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
+                    if len(body) > len(self.body):
+                        self.body = body
+                todo += [v for v in x.values() if isinstance(v, (list, dict))]
+
     def handle_data(self, data):
+        if self._ld is not None:
+            self._ld.append(data)
         if self._in_p and not self._skip:
             self._buf.append(data)
 
@@ -70,7 +98,8 @@ def _read_page(url):
     if not url or not url.startswith("http"):
         return {"ok": False, "text": "", "desc": "", "reason": "no link"}
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml",
+                                                   "Accept-Language": "en;q=0.9,*;q=0.5"})
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             final = r.geturl()
             ctype = r.headers.get("Content-Type", "")
@@ -87,6 +116,8 @@ def _read_page(url):
     except Exception:
         pass
     text = " ".join(p.paras)
+    if len(text) < 200 and len(p.body) >= 200:
+        text = p.body
     if len(text) < 200:
         return {"ok": False, "text": text, "desc": p.desc, "reason": "too little text (paywall or script page)"}
     return {"ok": True, "text": text, "desc": p.desc, "reason": ""}

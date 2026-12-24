@@ -19,8 +19,9 @@ function alSave(){
   } catch (e) {}
 }
 const alKey = i => i.title || srcList(i)[0] || [i.target, i.group, i.impact].join('|');
-// Same organisation + country = the same real-world story, even when many separate articles cover it.
-const alGroupKey = i => ((i.country || '') + '|' + (i.target || bellKeyword(i) || i.group || '')).toLowerCase().trim();
+// Same organisation + country = the same real-world story, even when many separate articles cover it. Without a real
+// name the headline is used: two different attacks on unnamed banks must both ring.
+const alGroupKey = i => ((i.country || '') + '|' + (knownName(i.target) || i.title || '')).toLowerCase().trim();
 const AL_RANK = { High: 2, Medium: 1 };
 // High = big / government / military attack. Medium = Bangladesh. Anything else does not ring.
 const alLevel = i => bellIsHigh(i) ? 'High' : (bellIsBD(i) ? 'Medium' : null);

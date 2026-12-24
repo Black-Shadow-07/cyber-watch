@@ -66,7 +66,9 @@ GROUP_PATTERNS = [
     r"\b(?:[Hh]acker|[Hh]acking|[Rr]ansomware|[Tt]hreat|[Cc]ybercrime|[Hh]acktivist|[Ee]xtortion) (?:[Gg]roup|[Gg]ang|[Cc]rew|[Aa]ctor)"
     r"(?:,? (?:called|calling itself|named|known as))? ((?!The\b|That\b|Which\b|Behind\b)[A-Z][\w$-]+)",
     r"\b(?:group|gang) (?:calling itself|called|known as|named) ((?!The\b)[A-Z][\w$-]+(?: [A-Z][\w$-]+)?)",
-    r"\b((?!The\b)[A-Z][\w-]+(?: [A-Z][\w-]+)? (?:group|Group|gang|Gang|team|Team))\b",
+    # "Woolworths Group", "IT team" and "Bon Group" are companies and staff, so the word group alone is not enough.
+    r"\b((?!The\b)[A-Z][\w-]+(?: [A-Z][\w-]+)?) (?:ransomware|hacking|hacker|hacktivist|extortion|cybercrime|threat) (?:group|gang|team|crew)\b",
+    r"\b((?!The\b)[A-Z][\w-]+(?: [A-Z][\w-]+)? (?:gang|Gang))\b",
     r"\b((?!The\b|It\b|He\b|She\b|They\b|We\b|Police\b|Officials?\b)[A-Z][\w$-]+) (?:has |have )?claimed responsibility\b",
 ]
 
@@ -179,7 +181,7 @@ KNOWN_GROUP_RE = re.compile(
     r"Cozy Bear|Kimsuky|Andariel|Charming Kitten|MuddyWater|Cyber Av3ngers|CyberAv3ngers|Play(?= ransomware)|"
     r"Hunters International|SafePay|Interlock|Kraken|Lapsus\$|Scattered Lapsus\$ Hunters|Crimson Collective|"
     r"SideWinder|SideCopy|Transparent Tribe|Bitter APT|Mysterious Team Bangladesh|Team Insane PK|Indian Cyber Force|"
-    r"Silent Ransom|Embargo|BianLian|Cicada3301|Fog(?= ransomware)|Lynx(?= ransomware)|Sinobi|Warlock)\b")
+    r"Sector16|Azur(?= group| Group|,? the)|Silent Crow|Silent Ransom|Embargo|BianLian|Cicada3301|Fog(?= ransomware)|Lynx(?= ransomware)|Sinobi|Warlock)\b")
 
 
 def pick_group(text):
@@ -193,10 +195,18 @@ def pick_group(text):
         name = m.group(1).strip()
         words = [w.lower() for w in re.split(r"[\s-]+", name)]
         first = name.split()[0]
-        if any(w in GROUP_BAD_WORDS for w in words[:-1]) or first in COUNTRIES or first in DEMONYMS:
+        if any(w in GROUP_BAD_WORDS for w in words[:-1]) or first in COUNTRIES or first in DEMONYMS or first in {"New", "Targeted", "Listed", "Claims", "No", "Our", "Your", "Suspected"}:
             continue
         return name
     return ""
+
+
+COMPANY_GROUP_RE = re.compile(r"\b(?:group|team)$", re.I)
+
+
+def company_group(name):
+    """True for a "... Group" or "... team" that is not a known attacker: older rules took companies for hackers."""
+    return bool(COMPANY_GROUP_RE.search((name or "").strip())) and not KNOWN_GROUP_RE.search(name)
 
 
 def impact_word(text):
@@ -247,7 +257,7 @@ IMPACT_RULES = [
     (re.compile(r"((?:us)?\$\s?\d[\d,.]*\s*(?:million|billion|m|bn)?)\s*(?:ransom|in (?:bitcoin|crypto))", re.I), "Ransom demand {}"),
     (re.compile(r"\b(?:data|records|information|details)\s+(?:was |were |has been )?(stolen|leaked|exposed|compromised|accessed|published|sold|for sale)\b", re.I), "Data {}"),
     (re.compile(r"\b(stole|steal|leak(?:ed|s)?|expos(?:ed|es)|publish(?:ed|es)?|dump(?:ed|s)?)\b", re.I), "Data {}"),
-    (re.compile(r"\b(offline|outage|down|disrupt\w*|halt\w*|shut\w* down|shuts?|paused|suspend\w*|cancel\w*|closed|knocked out|crippled|paralys\w*)\b", re.I), "Services {}"),
+    (re.compile(r"\b((?<!go )(?<!goes )(?<!going )offline|outage|down|disrupt\w*|halt\w*|shut\w* down|shuts?|paused|suspend\w*|cancel\w*|closed|knocked out|crippled|paralys\w*)\b", re.I), "Services {}"),
     (re.compile(r"\b(encrypt\w*|ransomware)\b", re.I), "Systems hit by ransomware"),
     (re.compile(r"\b(defac\w*)\b", re.I), "Website defaced"),
     (re.compile(r"\b(ddos)\b", re.I), "Website flooded (DDoS)"),

@@ -397,7 +397,7 @@ function dshSection(key){
     const cty = {}, org = {};
     let ctyItems = 0, orgItems = 0, unnamed = 0;
     items.forEach(i => {
-      const a = (i.attacker || '').trim(), g = (i.group || '').trim();
+      const a = (i.attacker || '').trim(), g = knownGroup(i.group);
       if (a && DSH_ATTACKER_COUNTRIES.includes(a)){ cty[a] = (cty[a] || 0) + 1; ctyItems++; return; }
       const name = a || g;
       if (name){ org[name] = (org[name] || 0) + 1; orgItems++; return; }
@@ -458,7 +458,7 @@ function dshSection(key){
     if (!s){ unclassified++; return; }
     bySeg[s.sub] = bySeg[s.sub] || { main: s.main, total: 0, names: {} };
     bySeg[s.sub].total++;
-    const n = cleanTarget(i.target) || orgFromTitle(i.title) || 'Hidden';
+    const n = cleanTarget(knownName(i.target)) || orgFromTitle(i.title) || 'Hidden';
     bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
   });
   const segs = Object.entries(bySeg).sort((x, y) => y[1].total - x[1].total).slice(0, 16);

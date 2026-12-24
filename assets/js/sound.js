@@ -1,19 +1,79 @@
 // Notification sound: on/off, volume and a sound for each alert level.
-// Saved in this browser only (localStorage). Sound plays only while the page is open.
+// Saved on this PC through /api/sound (sound_settings.json), so the last saved choice comes back in every browser
+// and after every restart. Where there is no such server (the public site), it is kept in this browser.
+// Sound plays only while the page is open.
 // Loaded before bell.js; bell.js calls soundOnNewAlerts() when new items arrive.
 
 const SN_KEY = 'cw_sound_prefs';
 const SN_LEVELS = ['Low', 'Medium', 'High'];
-const SN_DEFAULTS = { on: true, Low: 'none', Medium: 'chime', High: 'siren', volLow: 60, volMedium: 60, volHigh: 60 };
+const SN_DEFAULTS = { on: true, Low: 'none', Medium: 'softchime', High: 'gentlealarm', volLow: 60, volMedium: 60, volHigh: 60 };
+
+// One soft note: a quick, smooth start and a long natural fade. parts = [frequency multiple, loudness] overtones.
+function snNote(c, t, f, len, v, parts) {
+  (parts || [[1, 1]]).forEach(([m, a]) => {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.value = f * m;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(v * a * 0.6, 0.0002), t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len / Math.sqrt(m));
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + len + 0.05);
+  });
+}
+// A note that slides from one pitch to another (water drop, bubble, whistle).
+function snGlide(c, t, f1, f2, len, v) {
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + len * 0.7);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(v * 0.6, 0.0002), t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + len + 0.05);
+}
+const SN_WOOD = [[1, 1], [4, 0.18]], SN_BELL = [[1, 0.8], [2.76, 0.22], [5.4, 0.08]], SN_PIANO = [[1, 0.8], [2, 0.28], [3, 0.12]];
+const snRow = (c, t, v, notes, gap, len, parts) => notes.forEach((f, i) => snNote(c, t + i * gap, f, len, v, parts));
 
 const SN_SOUNDS = {
-  none:   { name: 'Silent',                play: () => {} },
-  chime:  { name: 'Chime (ding-dong)',     play: (c, t, v) => { snTone(c, t, 880, 0.45, 'sine', v); snTone(c, t + 0.5, 660, 0.6, 'sine', v); } },
-  triple: { name: 'Triple beep',           play: (c, t, v) => { for (let i = 0; i < 3; i++) snTone(c, t + i * 0.3, 1000, 0.18, 'square', v); } },
-  siren:  { name: 'Siren (rise and fall)', play: (c, t, v) => { snSweep(c, t, 600, 1400, 0.7, v); snSweep(c, t + 0.7, 1400, 600, 0.7, v); snSweep(c, t + 1.4, 600, 1400, 0.7, v); } },
-  urgent: { name: 'Rapid beeps',           play: (c, t, v) => { for (let i = 0; i < 8; i++) snTone(c, t + i * 0.12, 1300, 0.09, 'square', v); } },
-  bell:   { name: 'Bell',                  play: (c, t, v) => { snTone(c, t, 1000, 1.4, 'sine', v, 1.2); snTone(c, t, 2000, 0.8, 'sine', v * 0.35, 1.0); } },
-  horn:   { name: 'Horn (deep)',           play: (c, t, v) => { snTone(c, t, 340, 0.9, 'sawtooth', v * 0.6); snTone(c, t + 1.0, 340, 0.9, 'sawtooth', v * 0.6); } }
+  none:        { name: 'Silent', group: '', play: () => {} },
+  softchime:   { name: 'Soft chime',        group: 'Soft', play: (c, t, v) => snRow(c, t, v, [659, 523], 0.32, 1.1, SN_PIANO) },
+  softping:    { name: 'Soft ping',         group: 'Soft', play: (c, t, v) => snNote(c, t, 784, 0.9, v) },
+  waterdrop:   { name: 'Water drop',        group: 'Soft', play: (c, t, v) => { snGlide(c, t, 500, 1100, 0.18, v); snGlide(c, t + 0.22, 420, 900, 0.2, v * 0.7); } },
+  bubbles:     { name: 'Bubbles',           group: 'Soft', play: (c, t, v) => [300, 380, 480].forEach((f, i) => snGlide(c, t + i * 0.13, f, f * 1.9, 0.16, v)) },
+  marimba:     { name: 'Marimba',           group: 'Soft', play: (c, t, v) => snRow(c, t, v, [523, 659, 784], 0.16, 0.6, SN_WOOD) },
+  harp:        { name: 'Harp',              group: 'Soft', play: (c, t, v) => snRow(c, t, v * 0.8, [392, 494, 587, 784, 988], 0.09, 1.3, SN_PIANO) },
+  piano:       { name: 'Piano chord',       group: 'Soft', play: (c, t, v) => snRow(c, t, v * 0.55, [262, 330, 392, 523], 0.03, 2.0, SN_PIANO) },
+  musicbox:    { name: 'Music box',         group: 'Soft', play: (c, t, v) => snRow(c, t, v * 0.7, [1047, 1319, 1568, 1319], 0.2, 0.9, SN_WOOD) },
+  windchime:   { name: 'Wind chime',        group: 'Soft', play: (c, t, v) => [1175, 880, 1319, 988].forEach((f, i) => snNote(c, t + [0, 0.17, 0.42, 0.6][i], f, 1.6, v * 0.45, SN_BELL)) },
+  singingbowl: { name: 'Singing bowl',      group: 'Soft', play: (c, t, v) => { snNote(c, t, 220, 3.2, v * 0.8, [[1, 0.9], [2.7, 0.25]]); snNote(c, t, 222, 3.2, v * 0.6); } },
+  kalimba:     { name: 'Kalimba',           group: 'Soft', play: (c, t, v) => snRow(c, t, v, [440, 554, 659, 880], 0.18, 0.9, SN_WOOD) },
+  guitar:      { name: 'Guitar pluck',      group: 'Soft', play: (c, t, v) => snRow(c, t, v * 0.8, [196, 247, 294, 392], 0.07, 1.5, [[1, 0.8], [2, 0.35], [3, 0.2], [4, 0.1]]) },
+  raindrops:   { name: 'Rain drops',        group: 'Soft', play: (c, t, v) => [[620, 0], [840, 0.17], [540, 0.3], [960, 0.52], [700, 0.68]].forEach(([f, d]) => snGlide(c, t + d, f, f * 1.6, 0.13, v * 0.8)) },
+  twinkle:     { name: 'Twinkle',           group: 'Soft', play: (c, t, v) => snRow(c, t, v * 0.55, [1568, 1319, 1760, 2093], 0.1, 0.8, SN_WOOD) },
+  dreamy:      { name: 'Dreamy pad',        group: 'Soft', play: (c, t, v) => [262, 330, 392].forEach((f) => { snNote(c, t, f, 2.4, v * 0.27); snNote(c, t, f * 1.004, 2.4, v * 0.22); }) },
+  lowhum:      { name: 'Low hum',           group: 'Soft', play: (c, t, v) => snRow(c, t, v, [165, 196], 0.5, 1.2, SN_PIANO) },
+  bird:        { name: 'Bird song',         group: 'Nature', play: (c, t, v) => [0, 0.16, 0.32, 0.7, 0.86].forEach((d, i) => snGlide(c, t + d, i % 2 ? 2300 : 1900, i % 2 ? 1800 : 2500, 0.13, v * 0.5)) },
+  cuckoo:      { name: 'Cuckoo',            group: 'Nature', play: (c, t, v) => { for (let i = 0; i < 2; i++) snRow(c, t + i * 0.95, v, [659, 523], 0.32, 0.5); } },
+  owl:         { name: 'Owl',               group: 'Nature', play: (c, t, v) => { snGlide(c, t, 340, 390, 0.3, v); snGlide(c, t + 0.45, 390, 310, 0.8, v); } },
+  cricket:     { name: 'Cricket',           group: 'Nature', play: (c, t, v) => { for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) snNote(c, t + i * 0.5 + k * 0.055, 2600, 0.05, v * 0.4); } },
+  doorbell:    { name: 'Door bell',         group: 'Clear', play: (c, t, v) => snRow(c, t, v, [659, 523], 0.45, 1.4, SN_BELL) },
+  notify:      { name: 'Phone notification', group: 'Clear', play: (c, t, v) => snRow(c, t, v, [880, 1175], 0.12, 0.45, SN_PIANO) },
+  risingthree: { name: 'Three rising notes', group: 'Clear', play: (c, t, v) => snRow(c, t, v, [523, 659, 880], 0.22, 0.7, SN_PIANO) },
+  airport:     { name: 'Airport call',      group: 'Clear', play: (c, t, v) => snRow(c, t, v, [523, 659, 784, 659], 0.34, 1.2, SN_BELL) },
+  newsflash:   { name: 'News flash',        group: 'Clear', play: (c, t, v) => [[392, 0], [392, 0.16], [392, 0.32], [587, 0.5]].forEach(([f, d]) => snNote(c, t + d, f, d > 0.4 ? 1.1 : 0.25, v, SN_PIANO)) },
+  radar:       { name: 'Radar',             group: 'Clear', play: (c, t, v) => { snGlide(c, t, 700, 620, 0.9, v); snGlide(c, t + 1.1, 700, 620, 0.9, v * 0.5); } },
+  gentlealarm: { name: 'Gentle alarm',      group: 'Clear', play: (c, t, v) => { for (let i = 0; i < 3; i++) snRow(c, t + i * 0.7, v, [587, 784], 0.2, 0.6, SN_PIANO); } },
+  watchalarm:  { name: 'Watch alarm (soft)', group: 'Clear', play: (c, t, v) => { for (let i = 0; i < 3; i++) for (let k = 0; k < 2; k++) snNote(c, t + i * 0.55 + k * 0.14, 988, 0.16, v); } },
+  success:     { name: 'Success',           group: 'Clear', play: (c, t, v) => snRow(c, t, v, [523, 784, 1047], 0.13, 0.9, SN_PIANO) },
+  station:     { name: 'Train station',     group: 'Clear', play: (c, t, v) => snRow(c, t, v, [392, 523, 659, 523, 392], 0.26, 0.9, SN_BELL) },
+  knock:       { name: 'Knock knock',       group: 'Clear', play: (c, t, v) => [0, 0.18, 0.62, 0.8].forEach((d) => snNote(c, t + d, 190, 0.16, v, [[1, 1], [2.3, 0.5]])) },
+  gong:        { name: 'Gong',              group: 'Clear', play: (c, t, v) => snNote(c, t, 130, 3.0, v, [[1, 0.7], [2.1, 0.35], [2.9, 0.25], [4.2, 0.12]]) },
+  chime:  { name: 'Chime (ding-dong)',     group: 'Loud (older sounds)', play: (c, t, v) => { snTone(c, t, 880, 0.45, 'sine', v); snTone(c, t + 0.5, 660, 0.6, 'sine', v); } },
+  triple: { name: 'Triple beep',           group: 'Loud (older sounds)', play: (c, t, v) => { for (let i = 0; i < 3; i++) snTone(c, t + i * 0.3, 1000, 0.18, 'square', v); } },
+  siren:  { name: 'Siren (rise and fall)', group: 'Loud (older sounds)', play: (c, t, v) => { snSweep(c, t, 600, 1400, 0.7, v); snSweep(c, t + 0.7, 1400, 600, 0.7, v); snSweep(c, t + 1.4, 600, 1400, 0.7, v); } },
+  urgent: { name: 'Rapid beeps',           group: 'Loud (older sounds)', play: (c, t, v) => { for (let i = 0; i < 8; i++) snTone(c, t + i * 0.12, 1300, 0.09, 'square', v); } },
+  bell:   { name: 'Bell',                  group: 'Loud (older sounds)', play: (c, t, v) => { snTone(c, t, 1000, 1.4, 'sine', v, 1.2); snTone(c, t, 2000, 0.8, 'sine', v * 0.35, 1.0); } },
+  horn:   { name: 'Horn (deep)',           group: 'Loud (older sounds)', play: (c, t, v) => { snTone(c, t, 340, 0.9, 'sawtooth', v * 0.6); snTone(c, t + 1.0, 340, 0.9, 'sawtooth', v * 0.6); } }
 };
 
 let snCtx = null;
@@ -29,7 +89,39 @@ function snLoad() {
   catch (e) { return Object.assign({}, SN_DEFAULTS); }
 }
 let snPrefs = snLoad();
-function snSave() { try { localStorage.setItem(SN_KEY, JSON.stringify(snPrefs)); } catch (e) {} }
+function snKeepHere() { try { localStorage.setItem(SN_KEY, JSON.stringify(snPrefs)); } catch (e) {} }
+const snPick = () => { const o = { on: !!snPrefs.on }; SN_LEVELS.forEach((l) => { o[l] = snPrefs[l]; o['vol' + l] = Number(snPrefs['vol' + l]) || 0; }); return o; };
+function snMsg(text, ok) { const m = document.getElementById('snMsg'); if (m) { m.textContent = text; m.style.color = ok ? '#7ee8a0' : '#ffb36b'; } }
+
+// Every change is saved at once, on this PC and in this browser. The Save button does the same and confirms it.
+// The public site has no server to save on: there the choice stays in this browser.
+const SN_SERVER = !/\.github\.io$/.test(location.hostname);
+const snHereMsg = () => snMsg('Saved in this browser.', true);
+let snTimer = null, snEdits = 0;
+function snSave() { snKeepHere(); snEdits++; snMsg('Saving…', true); clearTimeout(snTimer); snTimer = setTimeout(snSend, 300); }
+async function snSend() {
+  clearTimeout(snTimer);
+  if (!SN_SERVER) return snHereMsg();
+  try {
+    const r = await fetch('/api/sound', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snPick()), keepalive: true });
+    if (r.status === 404) return snHereMsg();
+    if (!r.ok) throw new Error(r.status);
+    snMsg('Saved. These sounds will come back every time.', true);
+  } catch (e) { snMsg('Not saved on the PC. Check that Cyber Watch is running and you are logged in, then press Save.', false); }
+}
+// The PC's saved choice always wins over what this browser remembers.
+async function snFromPC() {
+  if (!SN_SERVER) return;
+  const before = snEdits;
+  try {
+    const r = await fetch('/api/sound', { cache: 'no-store' });
+    if (!r.ok || !(r.headers.get('Content-Type') || '').includes('json')) return;
+    const { saved } = await r.json();
+    if (snEdits !== before) return;               // the user changed something meanwhile: keep that
+    if (saved) { snPrefs = Object.assign({}, SN_DEFAULTS, saved); snKeepHere(); snShow(); }
+    else if (localStorage.getItem(SN_KEY)) snSend();   // first run: move this browser's choice to the PC
+  } catch (e) { /* no server: this browser's own choice is used */ }
+}
 
 function snTone(ctx, start, freq, dur, type, vol, decay) {
   const o = ctx.createOscillator();
@@ -126,39 +218,44 @@ function soundOnNewAlerts(count, level) {
 }
 
 // ---------- Settings panel controls ----------
-function snInitSettings() {
+function snShow() {   // put the current choices into the Settings panel
   const on = document.getElementById('snOn');
   if (!on) return;
   on.checked = !!snPrefs.on;
   document.getElementById('snOnTxt').textContent = snPrefs.on ? 'On' : 'Off';
-
   SN_LEVELS.forEach((lvl) => {
-    const sel = document.getElementById('sn' + lvl);
-    sel.innerHTML = '';
-    Object.keys(SN_SOUNDS).forEach((k) => {
-      const o = document.createElement('option');
-      o.value = k; o.textContent = SN_SOUNDS[k].name;
-      sel.appendChild(o);
+    if (!SN_SOUNDS[snPrefs[lvl]]) snPrefs[lvl] = SN_DEFAULTS[lvl];
+    document.getElementById('sn' + lvl).value = snPrefs[lvl];
+    document.getElementById('snVol' + lvl).value = snLevelVol(lvl);
+    document.getElementById('snVol' + lvl + 'Txt').textContent = snLevelVol(lvl) + '%';
+  });
+  const btn = document.getElementById('soundUnlockBtn');
+  if (btn) btn.classList.toggle('hidden', !(snPrefs.on && !snUnlocked));
+}
+function snInitSettings() {
+  const on = document.getElementById('snOn');
+  if (on) {
+    SN_LEVELS.forEach((lvl) => {
+      const sel = document.getElementById('sn' + lvl), groups = {};
+      sel.innerHTML = '';
+      Object.keys(SN_SOUNDS).forEach((k) => {
+        const s = SN_SOUNDS[k], o = document.createElement('option');
+        o.value = k; o.textContent = s.name;
+        if (s.group && !groups[s.group]) { groups[s.group] = document.createElement('optgroup'); groups[s.group].label = s.group; sel.appendChild(groups[s.group]); }
+        (groups[s.group] || sel).appendChild(o);
+      });
+      const range = document.getElementById('snVol' + lvl), txt = document.getElementById('snVol' + lvl + 'Txt');
+      sel.addEventListener('change', () => { snPrefs[lvl] = sel.value; snSave(); snPlayKey(sel.value, snLevelVol(lvl)); });
+      range.addEventListener('input', () => { snPrefs['vol' + lvl] = Number(range.value); txt.textContent = range.value + '%'; snSave(); });
+      document.getElementById('snTest' + lvl).addEventListener('click', () => snPlayKey(snPrefs[lvl], snLevelVol(lvl)));
     });
-    sel.value = snPrefs[lvl];
-    sel.addEventListener('change', () => { snPrefs[lvl] = sel.value; snSave(); });
-    const range = document.getElementById('snVol' + lvl), txt = document.getElementById('snVol' + lvl + 'Txt');
-    range.value = snLevelVol(lvl); txt.textContent = range.value + '%';
-    range.addEventListener('input', () => { snPrefs['vol' + lvl] = Number(range.value); txt.textContent = range.value + '%'; snSave(); });
-    document.getElementById('snTest' + lvl).addEventListener('click', () => snPlayKey(snPrefs[lvl], snLevelVol(lvl)));
-  });
-
-  on.addEventListener('change', () => {
-    snPrefs.on = on.checked;
-    document.getElementById('snOnTxt').textContent = snPrefs.on ? 'On' : 'Off';
-    snSave();
-    const btn = document.getElementById('soundUnlockBtn');
-    const h = location.hostname;
-    const isLocal = h === 'localhost' || h === '127.0.0.1' || h === '::1';
-    if (btn) {
-      if (snPrefs.on && !snUnlocked && !isLocal) btn.classList.remove('hidden');
-      else btn.classList.add('hidden');
-    }
-  });
+    on.addEventListener('change', () => { snPrefs.on = on.checked; snSave(); snShow(); });
+    const save = document.getElementById('snSaveBtn');
+    if (save) save.addEventListener('click', () => { snKeepHere(); snSend(); });
+    snShow();
+  }
+  snFromPC();
 }
 document.addEventListener('DOMContentLoaded', snInitSettings);
+// Another tab or browser may have saved a new choice: read it again when this page comes back into view.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) snFromPC(); });

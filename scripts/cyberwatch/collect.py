@@ -2,7 +2,9 @@
 
 import datetime as dt
 import email.utils
+import json
 import os
+from pathlib import Path
 import time
 import re
 import sys
@@ -13,7 +15,7 @@ from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QU
                       bangladeshi_publisher, fetch, gn_url, normal_date, parse_items, tidy_title)
 from .classify import WARN_RE, advisory_issuer, classify_incident
 from .extract import extract_fields
-from . import ai
+from . import ai, standard
 from .article import fetch_article
 from .reading import article_fields, full_fields
 from .merge import (add_link, card_ids, card_links, collapse, different_places, distinct_tokens, link_id,
@@ -24,6 +26,10 @@ from .store import (KEEP_SEEN_DAYS, archive_files, archive_old, known_ids, load_
 
 
 # Full articles read per run. A new card that is not read keeps its headline-based fields.
+# Local backup of the full article text. It is written only to local_data/ (git-ignored), never to
+# incidents.json, which the public site reads. Switch off with "keep_article_text": false in settings.json.
+ARTICLE_LOG = Path(__file__).resolve().parents[2] / "local_data" / "article_texts.jsonl"
+SETTINGS_FILE = Path(__file__).resolve().parents[2] / "settings.json"
 MAX_ARTICLE_READS = 150   # every new card is read in full; with only the news since the last run this is enough
 READ_TIME_LIMIT = 240     # seconds; a run stops reading articles after this so it ends before the next one starts
 
@@ -82,6 +88,109 @@ def fill_bangladesh(cards):
         if not c.get("country") and any(bangladeshi_publisher(name, link)
                                          for link, name in (c.get("source_names") or {}).items()):
             c["country"] = "Bangladesh"
+            if c.get("details") and not BD_NAME_RE.search(c.get("title", "")):
+                c["country_likely"] = True  # known only from the paper that wrote it
+
+
+def keep_article_text():
+    try:
+        return bool(json.loads(SETTINGS_FILE.read_text(encoding="utf-8")).get("keep_article_text", True))
+    except Exception:
+        return True
+
+
+def save_article_text(item, rec, text, read, now):
+    """Append the full text to the local backup file. Failures are ignored: a backup must never stop a run."""
+    if not text or not keep_article_text():
+        return
+    try:
+        ARTICLE_LOG.parent.mkdir(parents=True, exist_ok=True)
+        urls = [u for u in {item.get("link", "")} if str(u).startswith("http")]
+        line = {"title": rec.get("title", ""), "urls": urls, "read": read, "saved_at": str(now), "text": text}
+        with ARTICLE_LOG.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(line, ensure_ascii=False) + "\n")
+    except Exception as e:
+        print(f"  article backup not saved: {type(e).__name__}")
+
+
+def outlet(name, link):
+    """The news outlet with its web address ("The Copenhagen Post, cphpost.dk"): the ending tells the AI where it is."""
+    host = re.sub(r"^https?://(?:www\.)?([^/:?#]+).*$", r"\1", link or "")
+    return ", ".join(x for x in (name, host if "." in host and "google." not in host else "") if x)
+
+
+def ai_fill(rec, text, publisher="", summary=""):
+    """Ask the AI for the card's fields and keep how it went. ai_try marks a card to ask again in a later run."""
+    written = ai.describe(rec.get("title", ""), text, publisher, summary)
+    rec["ai_status"] = ai.last_status  # why the AI step did or did not fill this card
+    if written:
+        ai.apply(rec, written)
+        rec["ai_from"] = "article" if text else "headline"
+        rec.pop("ai_try", None)
+    elif ai.last_status == "ai off or no key":
+        rec["ai_try"] = 1  # the fixed rules write the card now; the AI improves it when it is connected again
+    elif ai.last_status.startswith(("stopped", "run limit")):
+        rec["ai_try"] = max(1, rec.get("ai_try", 0))  # not asked in this run, so this is not a failed try
+    else:
+        rec["ai_try"] = rec.get("ai_try", 0) + 1
+    return written
+
+
+# A card whose AI answer failed is asked again in the next runs. Cards from before this rule carry no ai_try.
+AI_RETRY_MAX = 4        # tries in all per card
+AI_RETRY_PER_RUN = 25
+
+
+HEAL_HOURS = 48         # cards of the last two days that never reached the standard are brought up to it
+
+
+def saved_texts(titles):
+    """Article texts kept on this computer, by headline."""
+    texts = {}
+    try:
+        with ARTICLE_LOG.open(encoding="utf-8") as f:
+            for line in f:
+                try:
+                    x = json.loads(line)
+                except ValueError:
+                    continue
+                if x.get("title") in titles:
+                    texts[x["title"]] = x.get("text", "")
+    except OSError:
+        pass
+    return texts
+
+
+def heal_recent(cards, now):
+    """Recent cards with empty or meaningless fields get the fixed rules now and wait for the AI. Older cards stay as they are."""
+    since = (now.astimezone(dt.timezone.utc) - dt.timedelta(hours=HEAL_HOURS)).isoformat()
+    todo = [c for c in cards if c.get("details") and not c.get("ai") and not c.get("ai_try") and c.get("impact_src") != "rules"
+            and (c.get("found_iso") or "") >= since]
+    texts = saved_texts({c.get("title", "") for c in todo})
+    for c in todo:
+        text, kept = texts.get(c.get("title", ""), ""), c.get("impact", "")
+        standard.fill(c, text, c.get("source", ""))
+        if not text and c.get("read") == "article" and len(kept.split()) >= 10:
+            c["impact"] = kept  # read in full earlier, but its text was not kept: its own line says more than the headline
+        c["ai_try"] = 1
+    if todo:
+        print(f"  brought to the card standard: {len(todo)} recent cards")
+
+
+def retry_ai(cards):
+    """Ask the AI again for recent cards whose first answer failed, from the article text kept on this computer."""
+    todo = [c for c in cards if 0 < c.get("ai_try", 0) < AI_RETRY_MAX][:AI_RETRY_PER_RUN]
+    if not todo or not ai.config():
+        return
+    texts = saved_texts({c.get("title", "") for c in todo})
+    done = 0
+    for c in todo:
+        text = texts.get(c.get("title", ""), "")
+        if not text and c.get("read") == "article":  # GitHub keeps no article texts: read the page again
+            art = fetch_article(c.get("source", ""))
+            text = art["text"] if art["ok"] else ""
+        done += bool(ai_fill(c, text, outlet(next(iter((c.get("source_names") or {}).values()), ""), c.get("source", ""))))
+    print(f"  AI asked again for {len(todo)} cards, filled {done}")
 
 
 def apply_article(rec, text, desc):
@@ -101,12 +210,8 @@ def apply_article(rec, text, desc):
             if k == "group":
                 rec["group_key"] = v
     # AI writing (only when switched on in Settings and a key is set): it fills the card from the article.
-    written = ai.describe(rec.get("title", ""), text)
-    rec["ai_status"] = ai.last_status  # why the AI step did or did not fill this card (shown in the data)
-    if written:
-        ai.apply(rec, written)
-        told_loss = told_loss or bool(written.get("loss"))
-    return told_loss
+    written = ai_fill(rec, text)
+    return told_loss or bool(written and written.get("loss"))
 
 
 # Cards made with the current reading rules carry this number. Only cards that carry it are joined by the
@@ -294,6 +399,9 @@ def main():
             queued.add(lid)
             pending.append(queue_item(item, lid, now))
     waiting = []
+    if not is_backfill:
+        heal_recent(store["incidents"], now)
+        retry_ai(store["incidents"][:1000])
     for item in pending:
         # A report of a story that already has a card joins it; no need to read it.
         t = item["title"].lower()
@@ -305,6 +413,20 @@ def main():
                 card = c
                 break
         if card is not None:
+            # The first outlet's page could not be read: this outlet may be readable, so its article fills the card.
+            if (card.get("details") and card.get("read") == "headline" and card.get("other_reads", 0) < 3 and not is_backfill
+                    and reads < MAX_ARTICLE_READS and time.time() - reading_since < READ_TIME_LIMIT):
+                reads += 1
+                card["other_reads"] = card.get("other_reads", 0) + 1
+                art = fetch_article(item["link"])
+                item["link"] = art["url"] or item["link"]
+                if art["ok"]:
+                    apply_article(card, art["text"], art["desc"])
+                    if not card.get("ai"):
+                        standard.fill(card, art["text"], item["link"])
+                    save_article_text(item, card, art["text"], "article", now)
+                    card["read"] = "article"
+                    card.pop("read_note", None)
             add_link(card, item["link"], item.get("publisher", ""))
             continue
         # Full text: the feed's own body first (no extra request), then the article page.
@@ -322,6 +444,7 @@ def main():
             else:
                 note = art["reason"]
                 item["note"] = note
+                item["desc"] = (art["desc"] or item.get("desc", ""))[:500]
         if not text and not give_up(item, now, is_backfill):
             waiting.append(item)
             continue
@@ -330,6 +453,11 @@ def main():
         rec = new_card(item, now, run_time)
         if text:
             apply_article(rec, text, desc)
+            save_article_text(item, rec, text, read, now)
+        elif not is_backfill:  # no readable article: the AI still reads the headline, the outlet and the page summary
+            ai_fill(rec, "", outlet(item.get("publisher", ""), item.get("link", "")), item.get("desc", ""))
+        if not rec.get("ai"):
+            standard.fill(rec, text, item.get("link", ""))  # the same card standard, written by fixed rules
         rec["read"] = read
         rec["details"] = DETAILS_VERSION
         if note:
@@ -337,6 +465,7 @@ def main():
         if is_backfill:
             rec["backfill"] = True
         fresh.append(rec)
+        print(f"  + {rec['title'][:110]}  [{rec.get('country') or 'no country'}, {rec['date']}]")
     store["pending"] = waiting
     if waiting:
         print(f"  waiting for their article: {len(waiting)} (read in the next run)")
@@ -365,4 +494,6 @@ def main():
     adv_cut = now.astimezone(dt.timezone.utc) - dt.timedelta(days=365)  # warnings are kept for a year
     store["advisories"] = [a for a in advisories if (publish_date(a) or adv_cut) >= adv_cut][:1500]
     save_store(store)
-    print(f"new incidents added: {len(fresh)}, advisories stored: {len(store['advisories'])}")
+    failed = sum(1 for v in stats.values() if v.get("error"))
+    print(f"  feeds read: {len(stats)}, failed: {failed}")
+    print(f"new incidents added: {len(fresh)}, total incidents: {len(store['incidents'])}, advisories stored: {len(store['advisories'])}")

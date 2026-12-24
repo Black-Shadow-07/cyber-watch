@@ -102,6 +102,13 @@ function markMulti(text, groups){
 function numGroups(i){
   return (Array.isArray(i.numbers) ? i.numbers : []).map((n, k) => [[n], `k-num${k % NUM_PAL.length}`]);
 }
+// A real name for lists and counts: guesses ("Suspected: financial institution", "Unknown (...)") are not names, and the
+// sector tag after a name ("Krishi Bank (state-owned bank)") is left out so one organisation is counted once.
+const knownName = s => /^\s*(?:suspected|unknown|not confirmed)/i.test(s || '') ? '' : String(s || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+// The same for attackers. Older cards can hold a company here ("Woolworths Group", "IT team"): only known groups may end so.
+const knownGroup = g => /\b(?:group|team)$/i.test(g || '') && !/lazarus|sector16|azur|silent crow|equation|n0n/i.test(g) ? '' : knownName(g);
+// The AI judged the country from hints; the news itself does not name it.
+const likely = i => i.country && i.country_likely ? ' (likely)' : '';
 const NC = '<span class="nc">Not confirmed</span>';
 // Up to 3 source links per incident, one per line. Older items have a single "source".
 function srcList(i){
@@ -124,7 +131,7 @@ function cardInner(i){
 <table>
 <tr><th>Date</th><td>${i.date ? esc(i.date) : '<span class="nc">Date not confirmed</span>'}${i.backfill ? `<span class="collected">Added by backfill${i.found_iso ? ' on ' + esc(fmtYMD(dhakaYMD(Date.parse(i.found_iso)))) : ''}</span>` : (i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '')}</td></tr>
 <tr><th>Headline</th><td>${markMulti(i.title, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact'], ...numGroups(i)])}</td></tr>
-<tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}</td></tr>
+<tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}${likely(i)}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
 <tr><th>Hacked by</th><td>${hl(i.group, i.group_key, 'k-actor') || NC}</td></tr>
 ${i.attacker ? `<tr><th>Attacker (claimed)</th><td><span class="k k-actor">${esc(i.attacker)}</span></td></tr>` : ''}
@@ -147,7 +154,7 @@ function textOf(i){
     `*Cyber Watch*`,
     `*Date:* ${i.date || i.found_at}`,
     `*Headline:* ${i.title || '—'}`,
-    `*Country:* ${i.country || '—'}`,
+    `*Country:* ${i.country || '—'}${likely(i)}`,
     `*Target:* ${i.target || '—'}`,
     `*Hacked by:* ${i.group || '—'}`,
     ...(i.attacker ? [`*Attacker (claimed):* ${i.attacker}`] : []),
@@ -201,7 +208,7 @@ let dailyItems = [];
 // Only the Latest button uses this layout; every other view keeps the one-news cards above.
 const LATEST_PER_CARD = 4;
 const LATEST_CARDS = 4;
-const LATEST_IMPACT_MAX = 240;  // characters of the impact shown in a table row
+const LATEST_IMPACT_MAX = 340;  // characters of the impact shown in a table row
 // The impact text can end with "Way in: <flaw>"; the table shows that part under Hacked by.
 function splitImpact(impact){
   const m = /\s*Way in:\s*(.+)$/.exec(impact || '');
@@ -218,7 +225,7 @@ function latestRow(i, n){
 <td class="lt-num" data-label="#">${n}</td>
 <td data-label="Date">${i.date ? esc(i.date) : '<span class="nc">Not confirmed</span>'}${collected}</td>
 <td class="lt-head" data-label="Headline">${markMulti(i.title, marks)}</td>
-<td data-label="Country">${hl(i.country, i.country, 'k-country') || NC}</td>
+<td data-label="Country">${hl(i.country, i.country, 'k-country') || NC}${likely(i)}</td>
 <td data-label="Target">${hl(i.target, i.target_key, 'k-target') || NC}</td>
 <td data-label="Hacked by">${hl(i.group, i.group_key, 'k-actor') || '<span class="nc">Unknown</span>'}${i.attacker ? `<span class="lt-how">Attacker (claimed): ${esc(i.attacker)}</span>` : ''}${way ? `<span class="lt-how">Way in: ${esc(way)}</span>` : ''}</td>
 <td data-label="Loss / impact">${markMulti(loss, marks) || NC}</td>

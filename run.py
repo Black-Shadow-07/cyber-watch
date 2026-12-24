@@ -19,6 +19,8 @@ import threading
 import webbrowser
 from pathlib import Path
 
+import site_files
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -37,16 +39,26 @@ def collect():
     return ok
 
 
-# Page addresses the site changes to with history.replaceState. A refresh on these must return index.html.
-SITE_PAGE_PATHS = {"/settings", "/cpm", "/daily", "/timeline", "/weekly", "/monthly", "/all", "/report", "/country", "/predict"}
-
-
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        path = self.path.split("?", 1)[0]
-        if path.rstrip("/") in SITE_PAGE_PATHS:
+        if self.path.split("?", 1)[0] == "/forecast":  # the Risk Forecast page is part of the PC version only
+            body = b"<!doctype html><meta charset='utf-8'><body style='background:#1f3354;color:#fff;font-family:sans-serif'><p>Risk Forecast is coming soon.</p>"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
+
+    def send_head(self):
+        """Only the files listed in site_files.py are sent; a tab address (/analysis, /weekly, ...) gets the site itself."""
+        if site_files.public_file(self.path) is None:
+            if not site_files.is_page_address(self.path):
+                self.send_error(404, "Not found")
+                return None
             self.path = "/index.html" + ("?" + self.path.split("?", 1)[1] if "?" in self.path else "")
-        return super().do_GET()
+        return super().send_head()
 
     def log_message(self, fmt, *args):
         pass  # keep the console quiet
