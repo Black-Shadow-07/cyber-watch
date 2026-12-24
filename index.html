@@ -22,6 +22,9 @@
   select.sn-sel{background:#2a4068;color:#fff;border:1px solid #3d5582;border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;cursor:pointer}
   @media(max-width:620px){.sn-grid{grid-template-columns:minmax(0,1fr)!important}.sn-grid select{width:100%}}
   select.sn-sel:focus{outline:2px solid #7fa2d6;outline-offset:2px}
+  .cpm-scroll{max-height:440px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7fa2d6 transparent;padding-right:6px}
+  .cpm-scroll:focus-visible{outline:2px solid #7fa2d6;outline-offset:2px}
+  button.sn-btn.done,button.sn-btn.done:hover{background:#1e7a45}
   button.sn-btn{justify-self:start;width:96px;text-align:center;background:#2f5597;color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
   button.sn-btn:hover{background:#3a64ad}
   button.sn-btn:focus-visible{outline:2px solid #7fa2d6;outline-offset:2px}
@@ -125,6 +128,7 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <div id="cpmNews" style="display:flex;flex-direction:column;gap:8px"></div>
 <div style="background:#1f3354;border-radius:12px;padding:12px">
 <div id="cpmBdHead" class="cpm-h" style="color:#ff9f43;font-size:17px;white-space:nowrap">Bangladesh Coverage</div>
+<div id="cpmBdAt" style="font-size:13px;color:#dbe6f7;margin:-4px 0 8px"></div>
 <div id="cpmBd" style="font-size:14px;line-height:1.6;word-break:normal;overflow-wrap:break-word"></div>
 </div>
 </div>
@@ -217,7 +221,7 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <script src="assets/js/app.js?v=20261224d"></script>
 <script src="assets/js/predict.js?v=20261215e"></script>
 <script src="assets/js/data.js?v=20261222b"></script>
-<script src="assets/js/sound.js?v=20261224e"></script>
+<script src="assets/js/sound.js?v=20261224h"></script>
 <script src="assets/js/bell.js?v=20261222c"></script>
 <script src="assets/js/alerts.js?v=20261224e"></script>
 <script src="assets/js/copy.js?v=20261215e"></script>
@@ -389,15 +393,25 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     var bd = cov.items || [];
     var bdBox = document.getElementById('cpmBd');
     document.getElementById('cpmBdHead').textContent = 'Bangladesh Coverage';
+    // When the list was last renewed, so a list that has stopped can be seen at once.
+    var at = cov.checked_at ? new Date(cov.checked_at) : null, atBox = document.getElementById('cpmBdAt');
+    var late = at && Date.now() - at > (curCode === 'BD' ? 3 : 26) * 3600000;
+    atBox.textContent = !at || isNaN(at) ? '' : (late ? 'Not renewed since ' : 'Updated ') + at.toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+    atBox.style.color = late ? '#ffb36b' : '#dbe6f7';
     if (!data) bdBox.textContent = 'No news data yet.';
-    else if (!bd.length) bdBox.textContent = 'Not found';
-    else bdBox.innerHTML = '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;word-break:normal;overflow-wrap:break-word">' + bd.slice(0, 5).map(function (it) {
-      return '<li><span style="opacity:.8;font-size:13px">' + esc(it.day || '') + ' · ' + esc(it.portal || '') + '</span><br>' + link(it) + '</li>';
+    else if (!bd.length) bdBox.textContent = 'Not mentioned';
+    else bdBox.innerHTML = '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;word-break:normal;overflow-wrap:break-word">' + bd.slice(0, curCode === 'BD' ? 10 : 5).map(function (it) {
+      var media = it.media && it.media.length > 1 ? ' · in ' + it.media.length + ' media' : '';
+      return '<li><span style="opacity:.85;font-size:13px"' + (media ? ' title="' + esc(it.media.join(', ')) + '"' : '') + '>' + esc(it.day || '') + ' · ' + esc(it.portal || '') + media + '</span><br>' + link(it) + '</li>';
     }).join('') + '</ul>';
+    var scroll = bd.length > 5;   // ten stories scroll inside the box, so the page does not grow
+    bdBox.classList.toggle('cpm-scroll', scroll);
+    if (scroll) bdBox.setAttribute('tabindex', '0'); else bdBox.removeAttribute('tabindex');
+    if (bdBox.dataset.code !== curCode) { bdBox.scrollTop = 0; bdBox.dataset.code = curCode; }
   }
   function link(it) {
     var rtl = /[\u0600-\u06FF]/.test(it.title) ? ' dir="rtl"' : '';
-    return '<a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"' + rtl + '>' + esc(it.title) + '</a>';
+    return '<a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;word-break:normal;overflow-wrap:break-word"' + rtl + '>' + esc(it.title) + '</a>';
   }
   function show(code) {
     if (code !== curCode) curPortal = 0;

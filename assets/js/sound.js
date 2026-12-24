@@ -91,12 +91,12 @@ function snLoad() {
 let snPrefs = snLoad();
 function snKeepHere() { try { localStorage.setItem(SN_KEY, JSON.stringify(snPrefs)); } catch (e) {} }
 const snPick = () => { const o = { on: !!snPrefs.on }; SN_LEVELS.forEach((l) => { o[l] = snPrefs[l]; o['vol' + l] = Number(snPrefs['vol' + l]) || 0; }); return o; };
-function snMsg(text, ok) { const m = document.getElementById('snMsg'); if (m) { m.textContent = text; m.style.color = ok ? '#7ee8a0' : '#ffb36b'; } }
+function snMsg(text, ok) { const m = document.getElementById('snMsg'); if (m) { m.textContent = text; m.style.color = ok ? '#7ee8a0' : '#ff8f9b'; } }
 
 // Every change is saved at once, on this PC and in this browser. The Save button does the same and confirms it.
 // The public site has no server to save on: there the choice stays in this browser.
 const SN_SERVER = !/\.github\.io$/.test(location.hostname);
-const snHereMsg = () => snMsg('Saved in this browser.', true);
+const snHereMsg = () => { snMsg('✓ Saved in this browser.', true); return true; };
 let snTimer = null, snEdits = 0;
 function snSave() { snKeepHere(); snEdits++; snMsg('Saving…', true); clearTimeout(snTimer); snTimer = setTimeout(snSend, 300); }
 async function snSend() {
@@ -106,8 +106,9 @@ async function snSend() {
     const r = await fetch('/api/sound', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snPick()), keepalive: true });
     if (r.status === 404) return snHereMsg();
     if (!r.ok) throw new Error(r.status);
-    snMsg('Saved. These sounds will come back every time.', true);
-  } catch (e) { snMsg('Not saved on the PC. Check that Cyber Watch is running and you are logged in, then press Save.', false); }
+    snMsg('✓ Saved. These sounds will come back every time.', true);
+    return true;
+  } catch (e) { snMsg('Not saved on the PC. Check that Cyber Watch is running and you are logged in, then press Save.', false); return false; }
 }
 // The PC's saved choice always wins over what this browser remembers.
 async function snFromPC() {
@@ -251,7 +252,15 @@ function snInitSettings() {
     });
     on.addEventListener('change', () => { snPrefs.on = on.checked; snSave(); snShow(); });
     const save = document.getElementById('snSaveBtn');
-    if (save) save.addEventListener('click', () => { snKeepHere(); snSend(); });
+    let back = null;
+    if (save) save.addEventListener('click', async () => {
+      snKeepHere();
+      const ok = await snSend();
+      save.textContent = ok ? 'Saved ✓' : 'Not saved';   // the button itself confirms it, for 2.5 seconds
+      save.classList.toggle('done', ok);
+      clearTimeout(back);
+      back = setTimeout(() => { save.textContent = 'Save'; save.classList.remove('done'); }, 2500);
+    });
     snShow();
   }
   snFromPC();
