@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T00:45:46+06:00",
+  "generated_at": "2026-12-25T01:29:25+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7748
+    "reports": 7753
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7748,
-      "events": 7748,
+      "reports": 7753,
+      "events": 7753,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3611
+        3616
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2089,
+              "last_3_months": 2091,
               "previous_3_months": 477,
               "change_pct": 338,
               "direction": "rising",
@@ -54,23 +54,23 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 698,
+              "last_3_months": 699,
               "previous_3_months": 72,
-              "change_pct": 869,
+              "change_pct": 871,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 648,
+              "last_3_months": 649,
               "previous_3_months": 128,
-              "change_pct": 406,
+              "change_pct": 407,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 340,
+              "last_3_months": 341,
               "previous_3_months": 188,
               "change_pct": 81,
               "direction": "rising",
@@ -115,17 +115,17 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 774,
+              "last_3_months": 775,
               "previous_3_months": 221,
-              "change_pct": 250,
+              "change_pct": 251,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 679,
+              "last_3_months": 680,
               "previous_3_months": 51,
-              "change_pct": 1231,
+              "change_pct": 1233,
               "direction": "rising",
               "precaution": ""
             },
@@ -240,20 +240,20 @@
             },
             {
               "name": "Source code & system data",
-              "last_3_months": 67,
+              "last_3_months": 68,
               "previous_3_months": 11,
-              "change_pct": 509,
+              "change_pct": 518,
               "direction": "rising",
               "precaution": ""
             }
           ]
         }
       ],
-      "note": "Confidence: Medium (7748 events over 12 months, but collection is uneven (fewest 397, most 3611 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7753 events over 12 months, but collection is uneven (fewest 397, most 3616 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7748 events over 12 months, but collection is uneven (fewest 397, most 3611 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7753 events over 12 months, but collection is uneven (fewest 397, most 3616 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4493,
+        "last_3_months": 4498,
         "previous_3_months": 1245,
         "change_pct": 261
       }
@@ -439,8 +439,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 98,
-      "events": 98,
+      "reports": 99,
+      "events": 99,
       "months": [
         "2026-01",
         "2026-02",
@@ -467,7 +467,7 @@
         2,
         4,
         2,
-        63
+        64
       ],
       "status": "ok",
       "trends": [
@@ -484,7 +484,7 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 14,
+              "last_3_months": 15,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
@@ -545,9 +545,9 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 30,
+              "last_3_months": 31,
               "previous_3_months": 5,
-              "change_pct": 500,
+              "change_pct": 520,
               "direction": "rising",
               "precaution": ""
             },
@@ -671,13 +671,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (98 events over 12 months, but collection is uneven (fewest 2, most 63 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (99 events over 12 months, but collection is uneven (fewest 2, most 64 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "98 events over 12 months, but collection is uneven (fewest 2, most 63 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "99 events over 12 months, but collection is uneven (fewest 2, most 64 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 69,
+        "last_3_months": 70,
         "previous_3_months": 13,
-        "change_pct": 431
+        "change_pct": 438
       }
     },
     "myanmar": {
