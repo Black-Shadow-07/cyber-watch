@@ -181,10 +181,12 @@ let cwSub = 'bd'; // active Country Watch sub-button: bd, in or mm
 function setActive(){
   ['btnDaily','btnTimeline','btnMonthly','btnWeekly','btnAll','btnReport','btnCountry','btnPredict'].forEach(id => document.getElementById(id).classList.remove('on'));
   const map = {daily:'btnDaily', monthly:'btnMonthly', weekly:'btnWeekly', all:'btnAll', report:'btnReport', country:'btnCountry', predict:'btnPredict'};
-  document.getElementById(map[view]).classList.add('on');
+  // While CPM, Search or Settings is open, that button alone is lit, also after a timed redraw.
+  const over = ['cpmView', 'searchView', 'settingsView'].some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
+  document.getElementById(map[view]).classList.toggle('on', !over);
   // Timeline: the Weekly / Monthly / Show all row shows only for those three views.
   const inTimeline = ['weekly', 'monthly', 'all'].includes(view);
-  document.getElementById('btnTimeline').classList.toggle('on', inTimeline);
+  document.getElementById('btnTimeline').classList.toggle('on', inTimeline && !over);
   document.getElementById('timelineBar').classList.toggle('hidden', !inTimeline);
   document.getElementById('dailyBar').classList.toggle('hidden', view !== 'daily');
   document.getElementById('reportBar').classList.toggle('hidden', view !== 'report');

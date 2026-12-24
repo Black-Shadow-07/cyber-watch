@@ -137,6 +137,7 @@ def _site_root():
 
 def config():
     """(provider, model, key) when AI is on and a key is set, else None. Never raises."""
+    global _custom
     provider = model = key = ""
     try:
         root = str(_site_root())
@@ -146,15 +147,52 @@ def config():
         c = settings_store.ai_config()
         if c:
             provider, model, key = c
+            _custom = settings_store.ai_custom() if provider == "custom" else {}
     except Exception:
         pass
     if not provider:  # GitHub: repository variable and secret
         provider = (os.environ.get("AI_PROVIDER") or "").strip().lower()
         model = (os.environ.get("AI_MODEL") or "").strip()
         key = (os.environ.get(PROVIDERS.get(provider, ""), "") or "").strip() if provider in PROVIDERS else ""
-    if provider in PROVIDERS and model and key:
+    if (provider in PROVIDERS or provider == "custom" and _custom.get("base_url")) and model and key:
         return provider, model, key
     return None
+
+
+# Address and prices of the custom AI chosen in Settings (PC or server only).
+_custom = {}
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect would carry the key to another address, so it is not followed."""
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def _ask_custom(model, key, prompt):
+    """Any AI that speaks the OpenAI format: DeepSeek, Mistral, Groq, OpenRouter, a model on the own server."""
+    global last_usage
+    headers = {"Content-Type": "application/json", "User-Agent": "CyberWatch/1.0"}
+    if key != "no-key-needed":
+        headers["Authorization"] = "Bearer " + key
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}]}
+
+    def ask(extra):
+        req = urllib.request.Request(_custom["base_url"] + "/chat/completions", headers=headers,
+                                     data=json.dumps({**body, **extra}).encode("utf-8"))
+        with urllib.request.build_opener(_NoRedirect).open(req, timeout=TIMEOUT) as r:
+            return json.loads(r.read().decode("utf-8"))
+    try:
+        j = ask({"response_format": {"type": "json_object"}})
+    except urllib.error.HTTPError as e:
+        if e.code not in (400, 422):
+            raise
+        j = ask({})  # a model that does not know this option
+    u = j.get("usage") or {}
+    last_usage = (u.get("prompt_tokens"), u.get("completion_tokens"))
+    text = j["choices"][0]["message"]["content"] or ""
+    m = re.search(r"\{.*\}", text, re.S)
+    return m.group(0) if m else text
 
 
 def _post(url, body, headers):
@@ -214,7 +252,7 @@ def _ask_claude(model, key, prompt, card=False):
     return m.group(0) if m else text
 
 
-ASK = {"openai": _ask_openai, "gemini": _ask_gemini, "claude": _ask_claude}
+ASK = {"openai": _ask_openai, "gemini": _ask_gemini, "claude": _ask_claude, "custom": _ask_custom}
 
 # Estimated $ per million tokens (input, output), for the small/cheap model each provider defaults to
 # (settings_store.py's _default_model). A costlier model chosen by hand costs more than this estimate.
@@ -256,9 +294,18 @@ def _claude_price(model):
     return (4.00, 20.00)
 
 
+def _price(provider, model):
+    """$ per million tokens (input, output). A custom AI uses the prices typed in Settings, or a careful guess."""
+    if provider == "claude":
+        return _claude_price(model)
+    if provider == "custom":
+        return (_custom.get("price_in") or 1.00, _custom.get("price_out") or 5.00)
+    return PRICES.get(provider, (0.20, 1.00))
+
+
 def estimate_cost(provider, model, prompt, raw_response):
     """Rough $ cost of one call: about 4 characters per token."""
-    price_in, price_out = _claude_price(model) if provider == "claude" else PRICES.get(provider, (0.20, 1.00))
+    price_in, price_out = _price(provider, model)
     in_tokens, out_tokens = len(prompt) / 4, len(raw_response or "") / 4
     return (in_tokens / 1_000_000) * price_in + (out_tokens / 1_000_000) * price_out
 
@@ -275,10 +322,7 @@ def _log_call(provider, model, prompt, raw):
             pin, pout = last_usage
         else:
             pin, pout = len(prompt) / 4, len(raw or "") / 4
-        if provider == "claude":
-            price_in, price_out = _claude_price(model)
-        else:
-            price_in, price_out = PRICES.get(provider, (0.20, 1.00))
+        price_in, price_out = _price(provider, model)
         cost = (pin / 1_000_000) * price_in + (pout / 1_000_000) * price_out
         ai_usage.record(provider, model, pin, pout, exact, cost)
     except Exception:

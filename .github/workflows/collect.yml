@@ -55,6 +55,11 @@ jobs:
         continue-on-error: true
         run: python scripts/predict.py
 
+      - name: Update the risk forecast
+        # Reads data/incidents.json, writes data/forecast.json (at most every 3 hours). Standard library only.
+        continue-on-error: true
+        run: python scripts/forecast_site.py
+
       - name: Update the search index
         # The Search page reads search-page/search-index.json; rebuilt from all cards so it never falls behind.
         continue-on-error: true

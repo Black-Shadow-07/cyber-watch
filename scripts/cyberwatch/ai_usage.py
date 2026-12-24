@@ -61,6 +61,7 @@ def summary(start, end):
 
 
 SERVICE_NAMES = {
+    "custom": "Other AI (custom)",
     "earlier": "Earlier usage (before 23 Dec 2026, estimated total)",
     "claude": "Claude (Anthropic)",
     "openai": "OpenAI",

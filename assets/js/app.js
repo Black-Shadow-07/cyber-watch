@@ -35,13 +35,12 @@ function render(){
   document.getElementById('disclaimer').classList.toggle('hidden', isAnalysis);
   document.getElementById('status').classList.toggle('hidden', isAnalysis);
   if (isPredict && predictMode === 'risk') {
-    // On this PC (local admin site only) the tab shows the local forecast page. On the public site it stays "Coming soon".
+    // On this PC the tab shows the forecast made from the local database; on the public site, the one made from its own news.
     // A timed redraw must not reload the frame while someone is reading it.
     if (document.getElementById('riskFrame')) return;
     const localHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
-    document.getElementById('reports').innerHTML = localHost
-      ? '<iframe id="riskFrame" src="/forecast?embed=1" title="Risk Forecast" style="width:100%;height:1800px;border:0;display:block"></iframe>'
-      : '<div class="cw-box"><h3 style="margin:14px 0 6px">Risk Forecast</h3><p style="margin:0">Coming soon. This page will show the forecast built from the database.</p></div>';
+    document.getElementById('reports').innerHTML = '<iframe id="riskFrame" src="' + (localHost ? '/forecast?embed=1' : 'forecast/index.html?embed=1') +
+      '" title="Risk Forecast" style="width:100%;height:1800px;border:0;display:block"></iframe>';
     return;
   }
   if (isPredict && predictMode === 'dashboard') { renderDashboard(); return; }
