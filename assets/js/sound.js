@@ -88,39 +88,62 @@ function snLoad() {
   }
   catch (e) { return Object.assign({}, SN_DEFAULTS); }
 }
-let snPrefs = snLoad();
-function snKeepHere() { try { localStorage.setItem(SN_KEY, JSON.stringify(snPrefs)); } catch (e) {} }
+let snPrefs = snLoad();     // what the Settings panel shows, saved or not
+function snKeepHere(p) { try { localStorage.setItem(SN_KEY, JSON.stringify(p)); return true; } catch (e) { return false; } }
 const snPick = () => { const o = { on: !!snPrefs.on }; SN_LEVELS.forEach((l) => { o[l] = snPrefs[l]; o['vol' + l] = Number(snPrefs['vol' + l]) || 0; }); return o; };
-function snMsg(text, ok) { const m = document.getElementById('snMsg'); if (m) { m.textContent = text; m.style.color = ok ? '#7ee8a0' : '#ff8f9b'; } }
+let snSaved = snPick();     // the last saved choice: alerts use this one
+const snDirty = () => JSON.stringify(snPick()) !== JSON.stringify(snSaved);
+function snMsg(text, color) { const m = document.getElementById('snMsg'); if (m) { m.textContent = text; m.style.color = color || '#7ee8a0'; } }
 
-// Every change is saved at once, on this PC and in this browser. The Save button does the same and confirms it.
+// The Save button exists only while something differs from the saved choice. Set back by hand: it goes away again.
+let snBusy = false, snHide = null;
+function snButton() {
+  const b = document.getElementById('snSaveBtn');
+  if (!b || snBusy) return;
+  clearTimeout(snHide);
+  b.classList.remove('done'); b.textContent = 'Save'; b.disabled = false;
+  b.hidden = !snDirty();
+  snMsg(b.hidden ? '' : 'Changed, not saved yet.', '#ffd58a');
+}
+
 // The public site has no server to save on: there the choice stays in this browser.
 const SN_SERVER = !/\.github\.io$/.test(location.hostname);
-const snHereMsg = () => { snMsg('✓ Saved in this browser.', true); return true; };
-let snTimer = null, snEdits = 0;
-function snSave() { snKeepHere(); snEdits++; snMsg('Saving…', true); clearTimeout(snTimer); snTimer = setTimeout(snSend, 300); }
-async function snSend() {
-  clearTimeout(snTimer);
-  if (!SN_SERVER) return snHereMsg();
+async function snStore(p) {   // returns the text to show, or throws
+  let here = !SN_SERVER;
+  if (!here) {
+    const r = await fetch('/api/sound', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) });
+    here = r.status === 404;   // the saved-data window has no place on the PC for this
+    if (!here && !r.ok) throw new Error('Not saved on the PC. Check that Cyber Watch is running and you are logged in, then press Save.');
+  }
+  if (!snKeepHere(p) && here) throw new Error('Not saved. This browser does not allow saving.');
+  return here ? 'Saved in this browser.' : 'Saved. These sounds will come back every time.';
+}
+async function snSaveNow() {
+  const b = document.getElementById('snSaveBtn'), p = snPick();
+  if (snBusy || !snDirty()) return;
+  snBusy = true; b.disabled = true; b.textContent = 'Saving…';
   try {
-    const r = await fetch('/api/sound', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snPick()), keepalive: true });
-    if (r.status === 404) return snHereMsg();
-    if (!r.ok) throw new Error(r.status);
-    snMsg('✓ Saved. These sounds will come back every time.', true);
-    return true;
-  } catch (e) { snMsg('Not saved on the PC. Check that Cyber Watch is running and you are logged in, then press Save.', false); return false; }
+    const text = await snStore(p);
+    snSaved = p; snBusy = false;
+    if (snDirty()) return snButton();          // something was changed again while saving
+    b.textContent = 'Saved ✓'; b.classList.add('done'); snMsg(text);
+    snHide = setTimeout(snButton, 2500);       // nothing left to save: the button goes away
+  } catch (e) {
+    snBusy = false; snButton();
+    snMsg(e instanceof TypeError ? 'Not saved. The Cyber Watch server does not answer. Try again.' : e.message, '#ff8f9b');
+  }
 }
 // The PC's saved choice always wins over what this browser remembers.
 async function snFromPC() {
   if (!SN_SERVER) return;
-  const before = snEdits;
+  if (snBusy || snDirty()) return;               // an unsaved change is never overwritten
   try {
     const r = await fetch('/api/sound', { cache: 'no-store' });
     if (!r.ok || !(r.headers.get('Content-Type') || '').includes('json')) return;
     const { saved } = await r.json();
-    if (snEdits !== before) return;               // the user changed something meanwhile: keep that
-    if (saved) { snPrefs = Object.assign({}, SN_DEFAULTS, saved); snKeepHere(); snShow(); }
-    else if (localStorage.getItem(SN_KEY)) snSend();   // first run: move this browser's choice to the PC
+    if (snBusy || snDirty()) return;             // changed meanwhile: keep that
+    if (saved) { snPrefs = Object.assign({}, SN_DEFAULTS, saved); snShow(); snSaved = snPick(); snKeepHere(snSaved); }
+    else if (localStorage.getItem(SN_KEY)) await snStore(snSaved);   // first run: move this browser's choice to the PC
   } catch (e) { /* no server: this browser's own choice is used */ }
 }
 
@@ -201,8 +224,8 @@ document.addEventListener('DOMContentLoaded', snInitUnlockBtn);
 function snLevelVol(lvl) { return Number(snPrefs['vol' + lvl]) || 0; }
 
 // Play one sound by key at the given volume (0-100). Respects the On/Off switch; volume 0 is silent.
-function snPlayKey(key, vol) {
-  if (!snPrefs.on || !(vol > 0) || !SN_SOUNDS[key]) return;
+function snPlayKey(key, vol, alert) {
+  if (!(alert || snPrefs.on) || !(vol > 0) || !SN_SOUNDS[key]) return;
   const ctx = snEnsureCtx();
   if (!ctx) return;
   SN_SOUNDS[key].play(ctx, ctx.currentTime + 0.05, Math.min(1, vol / 100));
@@ -211,11 +234,9 @@ function snPlayKey(key, vol) {
 // Called by bell.js when new alerts arrive during auto-refresh.
 // level: 'Low' (hourly ping), 'Medium' (Bangladesh), 'High' (govt/military/big attack).
 function soundOnNewAlerts(count, level) {
-  if (!snPrefs.on) return;
+  if (!snSaved.on) return;
   const lvl = (level && SN_LEVELS.includes(level)) ? level : 'Medium';
-  const vol = snLevelVol(lvl);
-  if (!(vol > 0)) return;
-  snPlayKey(snPrefs[lvl], vol);
+  snPlayKey(snSaved[lvl], snSaved['vol' + lvl], true);
 }
 
 // ---------- Settings panel controls ----------
@@ -246,22 +267,15 @@ function snInitSettings() {
         (groups[s.group] || sel).appendChild(o);
       });
       const range = document.getElementById('snVol' + lvl), txt = document.getElementById('snVol' + lvl + 'Txt');
-      sel.addEventListener('change', () => { snPrefs[lvl] = sel.value; snSave(); snPlayKey(sel.value, snLevelVol(lvl)); });
-      range.addEventListener('input', () => { snPrefs['vol' + lvl] = Number(range.value); txt.textContent = range.value + '%'; snSave(); });
+      sel.addEventListener('change', () => { snPrefs[lvl] = sel.value; snButton(); snPlayKey(sel.value, snLevelVol(lvl)); });
+      range.addEventListener('input', () => { snPrefs['vol' + lvl] = Number(range.value); txt.textContent = range.value + '%'; snButton(); });
       document.getElementById('snTest' + lvl).addEventListener('click', () => snPlayKey(snPrefs[lvl], snLevelVol(lvl)));
     });
-    on.addEventListener('change', () => { snPrefs.on = on.checked; snSave(); snShow(); });
+    on.addEventListener('change', () => { snPrefs.on = on.checked; snShow(); snButton(); });
     const save = document.getElementById('snSaveBtn');
-    let back = null;
-    if (save) save.addEventListener('click', async () => {
-      snKeepHere();
-      const ok = await snSend();
-      save.textContent = ok ? 'Saved ✓' : 'Not saved';   // the button itself confirms it, for 2.5 seconds
-      save.classList.toggle('done', ok);
-      clearTimeout(back);
-      back = setTimeout(() => { save.textContent = 'Save'; save.classList.remove('done'); }, 2500);
-    });
-    snShow();
+    if (save) save.addEventListener('click', snSaveNow);
+    snShow(); snSaved = snPick();   // a sound that no longer exists was replaced: that is not a change by the user
+    snButton();
   }
   snFromPC();
 }
