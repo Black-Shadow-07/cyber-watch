@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T18:47:41+06:00",
+  "generated_at": "2026-12-25T19:40:48+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7837
+    "reports": 7839
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7837,
-      "events": 7837,
+      "reports": 7839,
+      "events": 7839,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3700
+        3702
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2143,
+              "last_3_months": 2144,
               "previous_3_months": 477,
               "change_pct": 349,
               "direction": "rising",
@@ -54,9 +54,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 710,
+              "last_3_months": 711,
               "previous_3_months": 72,
-              "change_pct": 886,
+              "change_pct": 888,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,19 +249,19 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7837 events over 12 months, but collection is uneven (fewest 397, most 3700 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7839 events over 12 months, but collection is uneven (fewest 397, most 3702 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7837 events over 12 months, but collection is uneven (fewest 397, most 3700 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7839 events over 12 months, but collection is uneven (fewest 397, most 3702 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4582,
+        "last_3_months": 4584,
         "previous_3_months": 1245,
         "change_pct": 268
       }
     },
     "bangladesh": {
       "label": "Bangladesh",
-      "reports": 108,
-      "events": 108,
+      "reports": 109,
+      "events": 109,
       "months": [
         "2026-01",
         "2026-02",
@@ -288,7 +288,7 @@
         9,
         13,
         8,
-        70
+        71
       ],
       "status": "ok",
       "trends": [
@@ -305,7 +305,7 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 23,
+              "last_3_months": 24,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
@@ -428,13 +428,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (108 events over 12 months, but collection is uneven (fewest 1, most 70 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (109 events over 12 months, but collection is uneven (fewest 1, most 71 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "108 events over 12 months, but collection is uneven (fewest 1, most 70 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "109 events over 12 months, but collection is uneven (fewest 1, most 71 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 91,
+        "last_3_months": 92,
         "previous_3_months": 12,
-        "change_pct": 658
+        "change_pct": 667
       }
     },
     "india": {
