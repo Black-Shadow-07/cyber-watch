@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T09:13:25+06:00",
+  "generated_at": "2026-12-25T10:00:41+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7789
+    "reports": 7791
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7789,
-      "events": 7789,
+      "reports": 7791,
+      "events": 7791,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3652
+        3654
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2111,
+              "last_3_months": 2112,
               "previous_3_months": 477,
               "change_pct": 343,
               "direction": "rising",
@@ -54,9 +54,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 703,
+              "last_3_months": 705,
               "previous_3_months": 72,
-              "change_pct": 876,
+              "change_pct": 879,
               "direction": "rising",
               "precaution": ""
             },
@@ -123,25 +123,25 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 693,
+              "last_3_months": 694,
               "previous_3_months": 51,
-              "change_pct": 1259,
+              "change_pct": 1261,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 311,
+              "last_3_months": 312,
               "previous_3_months": 9,
-              "change_pct": 3356,
+              "change_pct": 3367,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Healthcare",
-              "last_3_months": 249,
+              "last_3_months": 250,
               "previous_3_months": 103,
-              "change_pct": 142,
+              "change_pct": 143,
               "direction": "rising",
               "precaution": ""
             },
@@ -163,9 +163,9 @@
             },
             {
               "name": "Transport & logistics",
-              "last_3_months": 75,
+              "last_3_months": 76,
               "previous_3_months": 26,
-              "change_pct": 188,
+              "change_pct": 192,
               "direction": "rising",
               "precaution": ""
             },
@@ -192,9 +192,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 456,
+              "last_3_months": 457,
               "previous_3_months": 29,
-              "change_pct": 1472,
+              "change_pct": 1476,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7789 events over 12 months, but collection is uneven (fewest 397, most 3652 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7791 events over 12 months, but collection is uneven (fewest 397, most 3654 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7789 events over 12 months, but collection is uneven (fewest 397, most 3652 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7791 events over 12 months, but collection is uneven (fewest 397, most 3654 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4534,
+        "last_3_months": 4536,
         "previous_3_months": 1245,
         "change_pct": 264
       }
