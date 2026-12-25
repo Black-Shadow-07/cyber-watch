@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T06:22:16+06:00",
+  "generated_at": "2026-12-25T07:31:25+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7774
+    "reports": 7779
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7774,
-      "events": 7774,
+      "reports": 7779,
+      "events": 7779,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3637
+        3642
       ],
       "status": "ok",
       "trends": [
@@ -46,17 +46,17 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2104,
+              "last_3_months": 2107,
               "previous_3_months": 477,
-              "change_pct": 341,
+              "change_pct": 342,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "Service disruption",
-              "last_3_months": 700,
+              "last_3_months": 701,
               "previous_3_months": 72,
-              "change_pct": 872,
+              "change_pct": 874,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 777,
+              "last_3_months": 778,
               "previous_3_months": 221,
               "change_pct": 252,
               "direction": "rising",
@@ -123,17 +123,17 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 686,
+              "last_3_months": 688,
               "previous_3_months": 51,
-              "change_pct": 1245,
+              "change_pct": 1249,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 306,
+              "last_3_months": 308,
               "previous_3_months": 9,
-              "change_pct": 3300,
+              "change_pct": 3322,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,17 +184,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 768,
+              "last_3_months": 771,
               "previous_3_months": 58,
-              "change_pct": 1224,
+              "change_pct": 1229,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 449,
+              "last_3_months": 451,
               "previous_3_months": 29,
-              "change_pct": 1448,
+              "change_pct": 1455,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7774 events over 12 months, but collection is uneven (fewest 397, most 3637 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7779 events over 12 months, but collection is uneven (fewest 397, most 3642 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7774 events over 12 months, but collection is uneven (fewest 397, most 3637 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7779 events over 12 months, but collection is uneven (fewest 397, most 3642 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4519,
+        "last_3_months": 4524,
         "previous_3_months": 1245,
         "change_pct": 263
       }
