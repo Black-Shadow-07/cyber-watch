@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26T23:33:48+06:00",
+  "generated_at": "2026-12-27T00:01:07+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7946
+    "reports": 7949
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7946,
-      "events": 7946,
+      "reports": 7949,
+      "events": 7949,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3809
+        3812
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2221,
+              "last_3_months": 2224,
               "previous_3_months": 477,
               "change_pct": 366,
               "direction": "rising",
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 818,
+              "last_3_months": 820,
               "previous_3_months": 58,
-              "change_pct": 1310,
+              "change_pct": 1314,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7946 events over 12 months, but collection is uneven (fewest 397, most 3809 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7949 events over 12 months, but collection is uneven (fewest 397, most 3812 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7946 events over 12 months, but collection is uneven (fewest 397, most 3809 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7949 events over 12 months, but collection is uneven (fewest 397, most 3812 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4691,
+        "last_3_months": 4694,
         "previous_3_months": 1245,
         "change_pct": 277
       }
