@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26T19:21:03+06:00",
+  "generated_at": "2026-12-26T19:58:43+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7933
+    "reports": 7936
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7933,
-      "events": 7933,
+      "reports": 7936,
+      "events": 7936,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3796
+        3799
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2212,
+              "last_3_months": 2215,
               "previous_3_months": 477,
               "change_pct": 364,
               "direction": "rising",
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 789,
+              "last_3_months": 790,
               "previous_3_months": 221,
               "change_pct": 257,
               "direction": "rising",
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 739,
+              "last_3_months": 740,
               "previous_3_months": 51,
-              "change_pct": 1349,
+              "change_pct": 1351,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,17 +184,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 814,
+              "last_3_months": 815,
               "previous_3_months": 58,
-              "change_pct": 1303,
+              "change_pct": 1305,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 496,
+              "last_3_months": 497,
               "previous_3_months": 29,
-              "change_pct": 1610,
+              "change_pct": 1614,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7933 events over 12 months, but collection is uneven (fewest 397, most 3796 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7936 events over 12 months, but collection is uneven (fewest 397, most 3799 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7933 events over 12 months, but collection is uneven (fewest 397, most 3796 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7936 events over 12 months, but collection is uneven (fewest 397, most 3799 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4678,
+        "last_3_months": 4681,
         "previous_3_months": 1245,
         "change_pct": 276
       }
@@ -439,8 +439,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 118,
-      "events": 118,
+      "reports": 119,
+      "events": 119,
       "months": [
         "2026-01",
         "2026-02",
@@ -467,7 +467,7 @@
         2,
         5,
         2,
-        82
+        83
       ],
       "status": "ok",
       "trends": [
@@ -476,9 +476,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 43,
+              "last_3_months": 44,
               "previous_3_months": 6,
-              "change_pct": 617,
+              "change_pct": 633,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -622,9 +622,9 @@
             },
             {
               "name": "Personal information",
-              "last_3_months": 16,
+              "last_3_months": 17,
               "previous_3_months": 1,
-              "change_pct": 1500,
+              "change_pct": 1600,
               "direction": "rising",
               "precaution": ""
             },
@@ -671,13 +671,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (118 events over 12 months, but collection is uneven (fewest 2, most 82 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (119 events over 12 months, but collection is uneven (fewest 2, most 83 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "118 events over 12 months, but collection is uneven (fewest 2, most 82 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "119 events over 12 months, but collection is uneven (fewest 2, most 83 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 89,
+        "last_3_months": 90,
         "previous_3_months": 13,
-        "change_pct": 585
+        "change_pct": 592
       }
     },
     "myanmar": {
