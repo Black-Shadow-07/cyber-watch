@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26T11:00:25+06:00",
+  "generated_at": "2026-12-26T11:37:58+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7892
+    "reports": 7894
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7892,
-      "events": 7892,
+      "reports": 7894,
+      "events": 7894,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3755
+        3757
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2185,
+              "last_3_months": 2186,
               "previous_3_months": 477,
               "change_pct": 358,
               "direction": "rising",
@@ -62,9 +62,9 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 658,
+              "last_3_months": 660,
               "previous_3_months": 128,
-              "change_pct": 414,
+              "change_pct": 416,
               "direction": "rising",
               "precaution": ""
             },
@@ -94,9 +94,9 @@
             },
             {
               "name": "Phishing / fake sites",
-              "last_3_months": 45,
+              "last_3_months": 46,
               "previous_3_months": 15,
-              "change_pct": 200,
+              "change_pct": 207,
               "direction": "rising",
               "precaution": "Do not share OTPs. Open official sites by typing the address yourself."
             },
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 729,
+              "last_3_months": 730,
               "previous_3_months": 51,
-              "change_pct": 1329,
+              "change_pct": 1331,
               "direction": "rising",
               "precaution": ""
             },
@@ -192,17 +192,17 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 487,
+              "last_3_months": 488,
               "previous_3_months": 29,
-              "change_pct": 1579,
+              "change_pct": 1583,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Login credentials",
-              "last_3_months": 218,
+              "last_3_months": 219,
               "previous_3_months": 14,
-              "change_pct": 1457,
+              "change_pct": 1464,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7892 events over 12 months, but collection is uneven (fewest 397, most 3755 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7894 events over 12 months, but collection is uneven (fewest 397, most 3757 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7892 events over 12 months, but collection is uneven (fewest 397, most 3755 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7894 events over 12 months, but collection is uneven (fewest 397, most 3757 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4637,
+        "last_3_months": 4639,
         "previous_3_months": 1245,
-        "change_pct": 272
+        "change_pct": 273
       }
     },
     "bangladesh": {
