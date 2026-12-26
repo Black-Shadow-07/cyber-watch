@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-27T01:18:31+06:00",
+  "generated_at": "2026-12-27T01:51:33+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7952
+    "reports": 7955
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7952,
-      "events": 7952,
+      "reports": 7955,
+      "events": 7955,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3815
+        3818
       ],
       "status": "ok",
       "trends": [
@@ -46,17 +46,17 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2224,
+              "last_3_months": 2226,
               "previous_3_months": 477,
-              "change_pct": 366,
+              "change_pct": 367,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "Service disruption",
-              "last_3_months": 718,
+              "last_3_months": 719,
               "previous_3_months": 72,
-              "change_pct": 897,
+              "change_pct": 899,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 821,
+              "last_3_months": 823,
               "previous_3_months": 58,
-              "change_pct": 1316,
+              "change_pct": 1319,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7952 events over 12 months, but collection is uneven (fewest 397, most 3815 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7955 events over 12 months, but collection is uneven (fewest 397, most 3818 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7952 events over 12 months, but collection is uneven (fewest 397, most 3815 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7955 events over 12 months, but collection is uneven (fewest 397, most 3818 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4697,
+        "last_3_months": 4700,
         "previous_3_months": 1245,
-        "change_pct": 277
+        "change_pct": 278
       }
     },
     "bangladesh": {
