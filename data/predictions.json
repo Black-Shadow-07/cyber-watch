@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26T06:15:51+06:00",
+  "generated_at": "2026-12-26T07:19:27+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7879
+    "reports": 7880
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7879,
-      "events": 7879,
+      "reports": 7880,
+      "events": 7880,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3742
+        3743
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2175,
+              "last_3_months": 2176,
               "previous_3_months": 477,
               "change_pct": 356,
               "direction": "rising",
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 723,
+              "last_3_months": 724,
               "previous_3_months": 51,
-              "change_pct": 1318,
+              "change_pct": 1320,
               "direction": "rising",
               "precaution": ""
             },
@@ -192,9 +192,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 484,
+              "last_3_months": 485,
               "previous_3_months": 29,
-              "change_pct": 1569,
+              "change_pct": 1572,
               "direction": "rising",
               "precaution": ""
             },
@@ -208,9 +208,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 190,
+              "last_3_months": 191,
               "previous_3_months": 26,
-              "change_pct": 631,
+              "change_pct": 635,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7879 events over 12 months, but collection is uneven (fewest 397, most 3742 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7880 events over 12 months, but collection is uneven (fewest 397, most 3743 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7879 events over 12 months, but collection is uneven (fewest 397, most 3742 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7880 events over 12 months, but collection is uneven (fewest 397, most 3743 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4624,
+        "last_3_months": 4625,
         "previous_3_months": 1245,
         "change_pct": 271
       }
@@ -439,8 +439,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 115,
-      "events": 115,
+      "reports": 116,
+      "events": 116,
       "months": [
         "2026-01",
         "2026-02",
@@ -467,7 +467,7 @@
         2,
         5,
         2,
-        79
+        80
       ],
       "status": "ok",
       "trends": [
@@ -545,9 +545,9 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 44,
+              "last_3_months": 45,
               "previous_3_months": 5,
-              "change_pct": 780,
+              "change_pct": 800,
               "direction": "rising",
               "precaution": ""
             },
@@ -614,9 +614,9 @@
           "rows": [
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 28,
+              "last_3_months": 29,
               "previous_3_months": 1,
-              "change_pct": 2700,
+              "change_pct": 2800,
               "direction": "rising",
               "precaution": ""
             },
@@ -671,13 +671,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (115 events over 12 months, but collection is uneven (fewest 2, most 79 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (116 events over 12 months, but collection is uneven (fewest 2, most 80 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "115 events over 12 months, but collection is uneven (fewest 2, most 79 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "116 events over 12 months, but collection is uneven (fewest 2, most 80 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 86,
+        "last_3_months": 87,
         "previous_3_months": 13,
-        "change_pct": 562
+        "change_pct": 569
       }
     },
     "myanmar": {
