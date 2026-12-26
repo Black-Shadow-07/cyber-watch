@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T19:30:33Z",
+ "updated": "2026-12-26T20:27:28Z",
  "countries": {
   "BD": {
    "portals": [
@@ -8,6 +8,11 @@
      "url": "https://www.prothomalo.com/",
      "status": "ok",
      "items": [
+      {
+       "title": "কার্যক্রম নিষিদ্ধ আওয়ামী লীগ বিভিন্ন জেলা থেকে নেতা–কর্মীরা জড়ো হচ্ছেন গোপালগঞ্জে, হামলায় অংশ নিচ্ছেন আশেপাশের জেলাতেও",
+       "url": "https://www.prothomalo.com/bangladesh/2isc9isysi",
+       "bd_mention": false
+      },
       {
        "title": "‘অল ফোর্স অল আউট মুভ করবে’, জরুরি বৈঠকের পর স্বরাষ্ট্রমন্ত্রী",
        "url": "https://www.prothomalo.com/bangladesh/ddekw4zqvy",
@@ -26,11 +31,6 @@
       {
        "title": "কুয়েতের মার্কিন ঘাঁটিতে ইরাকের সশস্ত্র গোষ্ঠীর হামলা",
        "url": "https://www.prothomalo.com/world/middle-east/otz9uqds0r",
-       "bd_mention": false
-      },
-      {
-       "title": "বেনাপোলসহ সীমান্তে সক্রিয় থাকবে জামায়াত, তবে বিএনপির সঙ্গে নয়",
-       "url": "https://www.prothomalo.com/politics/psqa8jvltz",
        "bd_mention": false
       }
      ]
@@ -83,7 +83,7 @@
        "bd_mention": false
       },
       {
-       "title": "Dhaka links to 21 southwestern districts severed Passengers are stranded as operators suspend services amid fears of further unrest and attacks on vehicles",
+       "title": "Dhaka links to 21 southwestern districts cut Passengers are stranded as operators suspend services amid fears of further unrest and attacks on vehicles",
        "url": "https://bdnews24.com/bangladesh/ipu5ig77pa",
        "bd_mention": true
       },
@@ -110,6 +110,11 @@
        "bd_mention": false
       },
       {
+       "title": "AL activists fire indiscriminately at Bhanga toll plaza, video goes viral",
+       "url": "https://www.tbsnews.net/bangladesh/al-activists-fire-indiscriminately-bhanga-toll-plaza-video-goes-viral-1643586",
+       "bd_mention": false
+      },
+      {
        "title": "Home minister orders all-out operation to curb violence, sabotage",
        "url": "https://www.tbsnews.net/bangladesh/law-order/home-minister-orders-all-out-operation-curb-violence-sabotage-1643616",
        "bd_mention": false
@@ -120,13 +125,8 @@
        "bd_mention": true
       },
       {
-       "title": "Krishak Dal leader hacked to death in Dhaka's Sher-e-Bangla Nagar",
-       "url": "https://www.tbsnews.net/bangladesh/crime/krishak-dal-leader-hacked-death-dhakas-sher-e-bangla-nagar-1643726",
-       "bd_mention": true
-      },
-      {
-       "title": "Police ask guests to vacate hotels near Benapole port, journalists relocated",
-       "url": "https://www.tbsnews.net/bangladesh/police-ask-guests-vacate-hotels-near-benapole-port-journalists-relocated-1643716",
+       "title": "Cyber risks, political uncertainty drag stocks lower as turnover plunges 28%",
+       "url": "https://www.tbsnews.net/economy/stocks/cyber-risks-political-uncertainty-drag-stocks-lower-turnover-plunges-28-1643676",
        "bd_mention": false
       }
      ]
@@ -168,21 +168,6 @@
     "latest_day": "2026-12-27",
     "items": [
      {
-      "title": "Man shot in AL attack on BGB dies",
-      "url": "https://bdnews24.com/bangladesh/f3ay8ebkvq",
-      "portal": "bdnews24.com",
-      "media": [
-       "The Daily Star",
-       "bdnews24.com",
-       "Dhaka Post",
-       "Dhaka Mail"
-      ],
-      "day": "2026-12-26",
-      "newest": "2026-12-26T21:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
-      "score": 6.599
-     },
-     {
       "title": "কলকাতা থেকে ফিরে বিমানবন্দরে গ্রেপ্তার কার্যক্রম নিষিদ্ধ আ.লীগের ৩ নেতা",
       "url": "https://www.ajkerpatrika.com/bangladesh/dhaka/ajpxkwy8n4lnx",
       "portal": "Ajker Patrika",
@@ -196,8 +181,23 @@
       ],
       "day": "2026-12-27",
       "newest": "2026-12-27T01:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
-      "score": 6.243
+      "scored": "2026-12-27T02:27:44+06:00",
+      "score": 6.238
+     },
+     {
+      "title": "Man shot in AL attack on BGB dies",
+      "url": "https://bdnews24.com/bangladesh/f3ay8ebkvq",
+      "portal": "bdnews24.com",
+      "media": [
+       "The Daily Star",
+       "bdnews24.com",
+       "Dhaka Post",
+       "Dhaka Mail"
+      ],
+      "day": "2026-12-26",
+      "newest": "2026-12-26T21:00:00+06:00",
+      "scored": "2026-12-27T02:27:44+06:00",
+      "score": 6.096
      },
      {
       "title": "ভাঙ্গায় গুলিতে যুবক নিহত",
@@ -212,8 +212,8 @@
       ],
       "day": "2026-12-26",
       "newest": "2026-12-26T23:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
-      "score": 5.343
+      "scored": "2026-12-27T02:27:44+06:00",
+      "score": 5.342
      },
      {
       "title": "কুষ্টিয়ায় বাসের ধাক্কা, শিশুসহ নিহত ৪",
@@ -224,8 +224,8 @@
       ],
       "day": "2026-12-26",
       "newest": "2026-12-26T15:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
-      "score": 5.298
+      "scored": "2026-12-27T02:27:44+06:00",
+      "score": 4.894
      },
      {
       "title": "ফরিদপুরে বিজিবি’র ৩ গাড়ি ও বিএনপি নেতার বাড়িতে অগ্নিসংযোগ আওয়ামী লীগের, ককটেল বিস্ফোরণ",
@@ -236,49 +236,22 @@
       ],
       "day": "2026-12-26",
       "newest": "2026-12-26T13:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
-      "score": 4.375
+      "scored": "2026-12-27T02:27:44+06:00",
+      "score": 4.042
      },
      {
-      "title": "শিক্ষকদের অবসরকালীন ভাতা পেতে আর ভোগান্তি হবে না: প্রধানমন্ত্রী",
-      "url": "https://www.channelionline.com/prime-minister-promises-no-more-suffering-teachers/",
-      "portal": "Channel i",
-      "media": [
-       "Channel i",
-       "Manab Zamin"
-      ],
-      "day": "2026-12-27",
-      "newest": "2026-12-27T00:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
-      "score": 3.836
-     },
-     {
-      "title": "সময় টিভির সাবেক চেয়ারম্যান মোরশেদুল ৪ দিনের রিমান্ডে",
-      "url": "https://dailynayadiganta.com/post/law-n-judiciary/1082096",
+      "title": "প্রধানমন্ত্রীর সাথে বিরোধীদলীয় নেতার একান্ত সাক্ষাৎ",
+      "url": "https://dailynayadiganta.com/post/national/1082204",
       "portal": "Naya Diganta",
       "media": [
-       "Channel i",
-       "Manab Zamin",
-       "Naya Diganta"
-      ],
-      "day": "2026-12-27",
-      "newest": "2026-12-27T00:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
-      "score": 3.786
-     },
-     {
-      "title": "বেনাপোল স্থলবন্দরে আমদানি-রপ্তানি বন্ধ",
-      "url": "https://www.ajkerpatrika.com/bangladesh/jashore/ajpm6fsforuzm",
-      "portal": "Ajker Patrika",
-      "media": [
-       "Channel i",
+       "Dhaka Mail",
        "Naya Diganta",
        "Ajker Patrika"
       ],
-      "day": "2026-12-26",
-      "newest": "2026-12-26T21:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
-      "score": 3.644
+      "day": "2026-12-27",
+      "newest": "2026-12-27T02:00:00+06:00",
+      "scored": "2026-12-27T02:27:44+06:00",
+      "score": 3.648
      },
      {
       "title": "সীমান্তে ‘কোনো পুশ ইন হবে না’: স্বরাষ্ট্রমন্ত্রী",
@@ -291,25 +264,52 @@
       ],
       "day": "2026-12-26",
       "newest": "2026-12-26T22:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
+      "scored": "2026-12-27T02:27:44+06:00",
       "score": 3.641
      },
      {
-      "title": "আ স ম আবদুর রবের জানাজা সম্পন্ন, অংশ নিলেন রাষ্ট্রপতি-প্রধানমন্ত্রী",
-      "url": "https://www.dhakapost.com/national/508128",
-      "portal": "Dhaka Post",
+      "title": "শিক্ষকদের অবসরকালীন ভাতা পেতে আর ভোগান্তি হবে না: প্রধানমন্ত্রী",
+      "url": "https://www.channelionline.com/prime-minister-promises-no-more-suffering-teachers/",
+      "portal": "Channel i",
       "media": [
-       "Dhaka Post",
+       "Channel i",
+       "Manab Zamin"
+      ],
+      "day": "2026-12-27",
+      "newest": "2026-12-27T00:00:00+06:00",
+      "scored": "2026-12-27T02:27:44+06:00",
+      "score": 3.544
+     },
+     {
+      "title": "সময় টিভির সাবেক চেয়ারম্যান মোরশেদুল ৪ দিনের রিমান্ডে",
+      "url": "https://dailynayadiganta.com/post/law-n-judiciary/1082096",
+      "portal": "Naya Diganta",
+      "media": [
+       "Channel i",
        "Manab Zamin",
-       "Dhaka Mail"
+       "Naya Diganta"
+      ],
+      "day": "2026-12-27",
+      "newest": "2026-12-27T00:00:00+06:00",
+      "scored": "2026-12-27T02:27:44+06:00",
+      "score": 3.498
+     },
+     {
+      "title": "বেনাপোল স্থলবন্দরে আমদানি-রপ্তানি বন্ধ",
+      "url": "https://www.ajkerpatrika.com/bangladesh/jashore/ajpm6fsforuzm",
+      "portal": "Ajker Patrika",
+      "media": [
+       "Channel i",
+       "Naya Diganta",
+       "Ajker Patrika"
       ],
       "day": "2026-12-26",
-      "newest": "2026-12-26T16:00:00+06:00",
-      "scored": "2026-12-27T01:30:43+06:00",
-      "score": 3.547
+      "newest": "2026-12-26T21:00:00+06:00",
+      "scored": "2026-12-27T02:27:44+06:00",
+      "score": 3.417
      }
     ],
-    "checked_at": "2026-12-27T01:30:43+06:00",
+    "checked_at": "2026-12-27T02:27:44+06:00",
     "links": {
      "dd65521080": 499473,
      "4b1fb28758": 499473,
@@ -4698,7 +4698,22 @@
      "f6c207298b": 499531,
      "13ac11abd4": 499531,
      "7013ab45d4": 499531,
-     "2864942b5f": 499531
+     "2864942b5f": 499531,
+     "008fff3fce": 499532,
+     "d09a22f80b": 499532,
+     "0b3ad18493": 499532,
+     "c28340fe04": 499532,
+     "8ea5bad7ed": 499532,
+     "fcb82657a1": 499532,
+     "71b0f306f4": 499532,
+     "f340e61f99": 499532,
+     "0f2116c4e4": 499532,
+     "ef9400269f": 499532,
+     "8641bb45f7": 499532,
+     "ddd4cbd9cc": 499532,
+     "d6c39162b8": 499532,
+     "4e4937661e": 499532,
+     "d84604cc40": 499532
     },
     "media_read": [
      "Prothom Alo",
@@ -4742,18 +4757,18 @@
        "bd_mention": false
       },
       {
-       "title": "US couple arrested in Jaipur for filming obscene videos of children",
-       "url": "https://timesofindia.indiatimes.com/india/us-couple-arrested-in-jaipur-for-allegedly-filming-obscene-videos-of-children/articleshow/137067073.cms",
-       "bd_mention": false
-      },
-      {
        "title": "‘Will you kill me?’ Coimbatore techie’s last text before boyfriend beheaded",
        "url": "https://timesofindia.indiatimes.com/city/coimbatore/woman-techie-swathi-murder-in-coimbatore-will-you-kill-me-was-her-last-message-to-boyfriend-sanjay-he-reveals-to-cops-the-reason-for-murdering-her/articleshow/137069391.cms",
        "bd_mention": false
       },
       {
-       "title": "Why the ‘encounter’ of a truck driver has sparked protests in West Bengal",
-       "url": "https://timesofindia.indiatimes.com/toi-plus/crime/why-an-encounter-of-a-truck-driver-has-sparked-controversy-in-west-bengal/articleshow/137061709.cms",
+       "title": "US couple arrested in Jaipur for filming obscene videos of children",
+       "url": "https://timesofindia.indiatimes.com/india/us-couple-arrested-in-jaipur-for-allegedly-filming-obscene-videos-of-children/articleshow/137067073.cms",
+       "bd_mention": false
+      },
+      {
+       "title": "Why SC said a farmer’s right to defend crop can extend to causing death",
+       "url": "https://timesofindia.indiatimes.com/toi-plus/law/why-sc-said-a-farmers-right-to-defend-crop-can-extend-to-causing-death/articleshow/137035243.cms",
        "bd_mention": false
       },
       {
@@ -4949,6 +4964,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "KP governor Kundi says ex-CM Afridi remains in safe custody, trial underway in May 9 case",
+       "url": "https://www.geo.tv/latest/696649-kp-governor-kundi-says-former-cm-sohail-afridi-in-safe-custody-trial-underway-in-may-9-case",
+       "bd_mention": false
+      },
+      {
        "title": "Pakistan hopes new year will bring 'good news' on Gulf ceasefire",
        "url": "https://www.geo.tv/latest/696561-pakistan-hopes-new-year-will-bring-breakthrough-on-gulf-ceasefire",
        "bd_mention": false
@@ -4967,11 +4987,6 @@
        "title": "Illegal coal mine blast kills eight in India, two weeks after state-owned mine disaster",
        "url": "https://www.geo.tv/latest/696566-illegal-coal-mine-blast-kills-eight-in-india-two-weeks-after-state-owned-mine-disaster",
        "bd_mention": false
-      },
-      {
-       "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, says govt",
-       "url": "https://www.geo.tv/latest/696606-seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-says-govt",
-       "bd_mention": false
       }
      ]
     },
@@ -4983,6 +4998,11 @@
       {
        "title": "Two women killed, 24 people injured by debris from intercepted Houthi missile in Riyadh",
        "url": "https://tribune.com.pk/story/2647494/houthis-report-airstrikes-on-2-red-sea-ports-in-western-yemen",
+       "bd_mention": false
+      },
+      {
+       "title": "20 rescued after iron bridge collapses in AJK's Neelum Valley",
+       "url": "https://tribune.com.pk/story/2647526/20-rescued-after-iron-bridge-collapses-in-ajks-neelum-valley",
        "bd_mention": false
       },
       {
@@ -4998,11 +5018,6 @@
       {
        "title": "Karachi Port sets new record by berthing vessel with 15.90m draft",
        "url": "https://tribune.com.pk/story/2647507/karachi-port-sets-new-record-by-berthing-vessel-with-1590m-draft",
-       "bd_mention": false
-      },
-      {
-       "title": "Rain continues in Lahore as PDMA warns of more showers across Punjab",
-       "url": "https://tribune.com.pk/story/2647491/rain-continues-in-lahore-as-pdma-warns-of-more-showers-across-punjab",
        "bd_mention": false
       }
      ]
@@ -5051,34 +5066,8 @@
     {
      "name": "Xinhua",
      "url": "https://english.news.cn/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "CPC leadership meeting stresses concrete actions to pave way for Party congress",
-       "url": "https://english.news.cn/20261225/4d2522bea90241e69acb73816ccce6ef/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "AI digs deeper into China's manufacturing hubs",
-       "url": "https://english.news.cn/20261226/41479ac41f5e44489b0a187c69be0e2b/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Xinhua Commentary: China's trade built on mutual benefits, not zero-sum games",
-       "url": "https://english.news.cn/20261226/a5c14c55c4fe4733adcf97ba04df0ff1/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "China recovers remaining volume of ancient silk manuscripts from U.S.",
-       "url": "https://english.news.cn/20261226/e7d654e3865a4bfea4a1c02cd87ebd45/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "China concludes 2nd maritime traffic enforcement operation in waters east of its Taiwan Island",
-       "url": "https://english.news.cn/20261226/64e546ffe0e24566bd1eedfad20b87fb/c.html",
-       "bd_mention": false
-      }
-     ]
+     "status": "no_headlines",
+     "items": []
     },
     {
      "name": "CGTN",
@@ -5407,7 +5396,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Air Quality in Kathmandu: 168",
+       "title": "Air Quality in Kathmandu: 161",
        "url": "https://kathmandupost.com/airquality",
        "bd_mention": false
       },
@@ -5472,27 +5461,27 @@
      "items": [
       {
        "title": "Latest prohibitory order maintains existing practice: Kathmandu CDO Latest prohibitory order maintains existing practice: Kathmandu CDO",
-       "url": "https://www.myrepublica.nagariknetwork.com/news/latest-prohibitory-order-maintains-existing-practice-kathmandu-cdo-28-68.html",
+       "url": "https://myrepublica.nagariknetwork.com/news/latest-prohibitory-order-maintains-existing-practice-kathmandu-cdo-28-68.html",
        "bd_mention": false
       },
       {
        "title": "NRNA implementing Rs 10 billion collective investment projects NRNA implementing Rs 10 billion collective investment projects",
-       "url": "https://www.myrepublica.nagariknetwork.com/news/nrna-implementing-rs-10-billion-collective-investment-projects-58-93.html",
+       "url": "https://myrepublica.nagariknetwork.com/news/nrna-implementing-rs-10-billion-collective-investment-projects-58-93.html",
        "bd_mention": false
       },
       {
        "title": "North Korea's Kim opens ski resort as daughter hits slopes North Korea's Kim opens ski resort as daughter hits slopes",
-       "url": "https://www.myrepublica.nagariknetwork.com/news/north-koreas-kim-opens-ski-resort-as-daughter-hits-slopes-48-34.html",
+       "url": "https://myrepublica.nagariknetwork.com/news/north-koreas-kim-opens-ski-resort-as-daughter-hits-slopes-48-34.html",
        "bd_mention": false
       },
       {
        "title": "NFL auction sees 126 players sold, bids range from Rs 150,000 to Rs 750,000 NFL auction sees 126 players sold, bids range from Rs 150,000 to Rs 750,000",
-       "url": "https://www.myrepublica.nagariknetwork.com/news/nfl-auction-sees-126-players-sold-bids-range-from-rs-150000-to-rs-750000-10-60.html",
+       "url": "https://myrepublica.nagariknetwork.com/news/nfl-auction-sees-126-players-sold-bids-range-from-rs-150000-to-rs-750000-10-60.html",
        "bd_mention": false
       },
       {
        "title": "SOCIETY ​Overcrowding and poor facilities leave Karnali inmates in dire conditions Overcrowding, crumbling infrastructure and shortages of basic facilities are leaving inmates in Karnali's prisons struggling for food, sanitat...",
-       "url": "https://www.myrepublica.nagariknetwork.com/news/overcrowding-and-poor-facilities-leave-karnali-inmates-in-dire-conditions-68-79.html",
+       "url": "https://myrepublica.nagariknetwork.com/news/overcrowding-and-poor-facilities-leave-karnali-inmates-in-dire-conditions-68-79.html",
        "bd_mention": false
       }
      ]
@@ -5751,7 +5740,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Russian strikes leave large swaths of Kyiv without water and power after Christmas truce ends Ballistic missile and drone attacks on Ukraine resumed just hours after a two-day Christmas ceasefire expired",
+       "title": "Zelensky warns of more Russian attacks after strikes on Kyiv leave large swaths without water, power Ballistic missile and drone attacks on Ukraine resumed just hours after a two-day Christmas ceasefire expired",
        "url": "https://edition.cnn.com/2026/12/25/europe/russia-ukraine-attacks-ceasefire-ends-intl-hnk",
        "bd_mention": false
       },
@@ -5847,23 +5836,23 @@
      "status": "ok",
      "items": [
       {
-       "title": "US Warship Spotted Off Cuba as Trinidad and Tobago Pulls Diplomats",
-       "url": "https://www.newsweek.com/us-warship-spotted-off-cuba-as-trinidad-and-tobago-pulls-diplomats-12874746",
+       "title": "Canada Takes New Step to Diversify Trade Away From Trump’s America",
+       "url": "https://www.newsweek.com/canada-qatar-trade-deal-carney-us-trump-tariffs-12860963",
+       "bd_mention": false
+      },
+      {
+       "title": "Immigration and Customs Enforcement",
+       "url": "https://www.newsweek.com/topic/immigration-and-customs-enforcement",
+       "bd_mention": false
+      },
+      {
+       "title": "US Warship Near Cuba: What the USS Hershel ‘Woody’ Williams Can Do",
+       "url": "https://www.newsweek.com/uss-hershel-woody-williams-cuba-warship-capabilities-12875681",
        "bd_mention": false
       },
       {
        "title": "Russia Launches Deadly Missile Attack on Kyiv as Christmas Truce Ends",
        "url": "https://www.newsweek.com/kyiv-mayor-warns-of-ballistic-missile-attack-as-russia-christmas-truce-ends-12874494",
-       "bd_mention": false
-      },
-      {
-       "title": "Green Card Update: Four Major Changes Coming in January",
-       "url": "https://www.newsweek.com/green-card-update-four-major-changes-january-12873658",
-       "bd_mention": false
-      },
-      {
-       "title": "Air Force Tankers Descend on Florida as Cuba Tensions Mount",
-       "url": "https://www.newsweek.com/air-force-tankers-descend-florida-cuba-tensions-12874844",
        "bd_mention": false
       },
       {
@@ -5900,12 +5889,12 @@
        "bd_mention": false
       },
       {
-       "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefireHis warning comes after one person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odesa.6 hrs agoEurope",
+       "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefireHis warning comes after one person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odesa.7 hrs agoEurope",
        "url": "https://www.bbc.com/news/articles/cqlyyvv34eydo",
        "bd_mention": false
       },
       {
-       "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missileFinland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.3 hrs agoEurope",
+       "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missileFinland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.4 hrs agoEurope",
        "url": "https://www.bbc.com/news/articles/cmq55l7xl5qpo",
        "bd_mention": false
       },
@@ -5915,7 +5904,7 @@
        "bd_mention": false
       },
       {
-       "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in NigeriaThe incident comes a day after at least 19 people died in a similar crush in southern Nigeria.1 hr agoAfrica",
+       "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in NigeriaThe incident comes a day after at least 19 people died in a similar crush in southern Nigeria.2 hrs agoAfrica",
        "url": "https://www.bbc.com/news/articles/cwp883p2qeg5o",
        "bd_mention": false
       }
@@ -6011,8 +6000,8 @@
        "bd_mention": false
       },
       {
-       "title": "Cyber security ‘incident’ hits London council - data warning issued",
-       "url": "https://www.standard.co.uk/news/london/camden-council-cyber-attack-security-b1310239.html",
+       "title": "New west London river walk route will provide ‘peaceful escape’",
+       "url": "https://www.standard.co.uk/news/london/west-london-river-walk-brent-ealing-sadiq-khan-b1310275.html",
        "bd_mention": false
       }
      ]
@@ -6023,13 +6012,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Deepening crisis for Ilhan Omar over alleged marriage to her brother as she cancels all town halls, with deafening silence from her old 'Squad' buddies",
-       "url": "https://www.dailymail.co.uk/news/article-16394793/Ilhan-Olar-marriage-brother-husband.html",
+       "title": "EXCLUSIVENFL's gay secret laid bare: Closeted Super Bowl champion and other active players reveal hidden world of affairs with rivals... coded signals of seduction... and how they hide double lives from wives and fans",
+       "url": "https://www.dailymail.co.uk/news/article-16380613/nfl-gay-players-secret-affairs.html",
        "bd_mention": false
       },
       {
-       "title": "EXCLUSIVENFL's gay secret laid bare: Closeted Super Bowl champion and other active players reveal hidden world of affairs with rivals... coded signals of seduction... and how they hide double lives from wives",
-       "url": "https://www.dailymail.co.uk/news/article-16380613/nfl-gay-players-secret-affairs.html",
+       "title": "Deepening crisis for Ilhan Omar over alleged marriage to her brother as she cancels all town halls, with deafening silence from her old 'Squad' buddies",
+       "url": "https://www.dailymail.co.uk/news/article-16394793/Ilhan-Olar-marriage-brother-husband.html",
        "bd_mention": false
       },
       {
@@ -6043,8 +6032,8 @@
        "bd_mention": false
       },
       {
-       "title": "Bryan Kohberger's sister exposes disturbing family secret in first interview after Idaho murders... and her chilling question: 'Was he just that f***ing curious?'",
-       "url": "https://www.dailymail.co.uk/crime-desk/article-16389309/bryan-kohberger-sister-family-arrest-reaction.html",
+       "title": "Fury erupts in ritzy California beach enclave as migrant smuggling boats spark fears for children's safety",
+       "url": "https://www.dailymail.co.uk/news/article-16394727/Fury-erupts-ritzy-California-beach-enclave-migrant-smuggling-boats-spark-fears-childrens-safety.html",
        "bd_mention": false
       }
      ]
@@ -6096,23 +6085,23 @@
        "bd_mention": false
       },
       {
-       "title": "ВС России поразили предприятие ВПК Украины в Черкассах17:30",
-       "url": "https://ria.ru/20261226/rossiya-2141539014.html",
-       "bd_mention": false
-      },
-      {
        "title": "\"Газпром\" установил абсолютный рекорд суточных поставок газа в Армению16:33",
        "url": "https://ria.ru/20261226/gazprom-2141531342.html",
        "bd_mention": false
       },
       {
-       "title": "В Подмосковье в ДТП с фурой погибли три человека, включая ребенка15:35",
-       "url": "https://ria.ru/20261226/podmoskove-2141524124.html",
+       "title": "На Украине могут появиться частные ТЦК, сообщил источник19:48",
+       "url": "https://ria.ru/20261226/ttsk-2141552821.html",
        "bd_mention": false
       },
       {
-       "title": "На Украине могут появиться частные ТЦК, сообщил источник19:48",
-       "url": "https://ria.ru/20261226/ttsk-2141552821.html",
+       "title": "ВС России поразили военное предприятие в Черкассах17:30",
+       "url": "https://ria.ru/20261226/rossiya-2141539014.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Израиль заявил об ударе по главнокомандующему \"Хезболлы\" в Ливане22:53",
+       "url": "https://ria.ru/20261226/izrail-2141566501.html",
        "bd_mention": false
       }
      ]
@@ -6165,18 +6154,18 @@
        "bd_mention": false
       },
       {
+       "title": "Новое приложение «VK Видео» в App Store удалили меньше чем за сутки",
+       "url": "https://www.kommersant.ru/doc/9225047",
+       "bd_mention": false
+      },
+      {
+       "title": "Котюков заявил о недостоверных отчетах УК по подаче тепла в Дудинке",
+       "url": "https://www.kommersant.ru/doc/9225046",
+       "bd_mention": false
+      },
+      {
        "title": "При атаке беспилотника на автобус в Запорожской области погибли три человека",
        "url": "https://www.kommersant.ru/doc/9225044",
-       "bd_mention": false
-      },
-      {
-       "title": "В Петербурге задержали троих подростков по делу об убийстве мужчины битами",
-       "url": "https://www.kommersant.ru/doc/9225043",
-       "bd_mention": false
-      },
-      {
-       "title": "МИД Судана назвал атаку мятежников с территории Эфиопии объявлением войны",
-       "url": "https://www.kommersant.ru/doc/9225042",
        "bd_mention": false
       }
      ]
@@ -6228,8 +6217,18 @@
      "status": "ok",
      "items": [
       {
-       "title": "Netanyahu Addresses Thousands as Protesters Block Tel Aviv's Main Highway",
+       "title": "Right-wing protest in Tel Aviv, Saturday.Right-wing protest in Tel Aviv, Saturday.Right-wing protest in Tel Aviv, Saturday.Right-wing protest in Tel Aviv, Saturday.Right-wing protest in Tel Aviv, Saturday.",
        "url": "https://www.haaretz.com/israel-news/2026-12-26/ty-article-live/.premium/pro-netanyahu-rallies-police-double-forces-as-tel-aviv-braces-for-unrest/000001a2-b327-da8c-a9e3-fbff38f60000",
+       "bd_mention": false
+      },
+      {
+       "title": "Anti-government protesters block entrance to Jerusalem",
+       "url": "https://www.haaretz.com/israel-news/2026-12-26/ty-article-live/.premium/pro-netanyahu-rallies-police-double-forces-as-tel-aviv-braces-for-unrest/000001a2-b327-da8c-a9e3-fbff38f60000?liveBlogItemId=185623183",
+       "bd_mention": false
+      },
+      {
+       "title": "Ben-Gvir at right-wing rally: ‘They’re throwing stun grenades at protesters. They want to shoot us’",
+       "url": "https://www.haaretz.com/israel-news/2026-12-26/ty-article-live/.premium/pro-netanyahu-rallies-police-double-forces-as-tel-aviv-braces-for-unrest/000001a2-b327-da8c-a9e3-fbff38f60000?liveBlogItemId=1422237041",
        "bd_mention": false
       },
       {
@@ -6240,16 +6239,6 @@
       {
        "title": "Three Arrested After Threatening, Assaulting Eisenkot-Coalition Lawmaker",
        "url": "https://www.haaretz.com/israel-news/israel-crime/2026-12-26/ty-article/.premium/three-arrested-after-threatening-assaulting-eisenkot-coalition-lawmaker/000001a2-b333-de81-a5e2-b33b70050000",
-       "bd_mention": false
-      },
-      {
-       "title": "Israeli Settlers Invade Palestinian Family's West Bank Home, Defying IDF Ban",
-       "url": "https://www.haaretz.com/middle-east-news/palestinians/2026-12-26/ty-article/.premium/israeli-settlers-invade-palestinian-familys-west-bank-home-defying-idf-ban/000001a2-b300-da91-afeb-fb9f1c160000",
-       "bd_mention": false
-      },
-      {
-       "title": "I Dropped Acid the Day After Israel's '22 Election. That Mad Trip Has Just Ended",
-       "url": "https://www.haaretz.com/life/2026-12-26/ty-article-magazine/.highlight/i-dropped-acid-the-day-after-israels-22-election-that-mad-trip-has-just-ended/000001a2-934d-d92c-a9e3-dbcfd3290000",
        "bd_mention": false
       }
      ]
@@ -6270,18 +6259,18 @@
        "bd_mention": false
       },
       {
-       "title": "Israel braces for renewed right-wing protests after week of riots, threats against politicians",
-       "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919389",
+       "title": "IDF strikes Hezbollah chief of staff near Beirut, notified US in advance, official tells 'Post'",
+       "url": "https://www.jpost.com/israel-news/defense-news/article-919420",
        "bd_mention": false
       },
       {
-       "title": "Eisenkot calls on leaders to cease 'false incitement' as right wing anti-gov't protests continue",
+       "title": "Netanyahu addresses right wing demonstrators, accuses gov't of preventing 'right to protest'",
        "url": "https://www.jpost.com/israel-news/2026-12-26/live-updates-919388",
        "bd_mention": false
       },
       {
-       "title": "Israel Police arrest two suspects over violent threats against Yair Golan, MK Yonatan Shalev",
-       "url": "https://www.jpost.com/israel-news/crime-in-israel/article-919409",
+       "title": "Right-wing protests resume after week of riots, threats against politicians",
+       "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919389",
        "bd_mention": false
       }
      ]
@@ -6324,28 +6313,28 @@
      "status": "ok",
      "items": [
       {
+       "title": "Ayalon Highway:Fireworks, bonfires, and stun grenades as protest escalatesProtesters once again blockaded Ayalon Highway this evening, leading to police using force to try to clear the road.Moshe Levi21:34",
+       "url": "https://www.israelnationalnews.com/news/439602",
+       "bd_mention": false
+      },
+      {
+       "title": "Watch: Runaway car narrowly misses Ohio trooperOhio Highway Patrol sergeant tends to crash when car loses control on the rain-soaked road and sweeps past him.Nitzan Keidar21:18",
+       "url": "https://www.israelnationalnews.com/news/439601",
+       "bd_mention": false
+      },
+      {
+       "title": "Israel confirms strike targeted Hezbollah chief of staffIsrael confirms Hezbollah Chief of Staff Bilal Abu Issa targeted in strike near Beirut.Uzi Baruch22:02",
+       "url": "https://www.israelnationalnews.com/news/439605",
+       "bd_mention": false
+      },
+      {
+       "title": "Arab bus driver fights back after attack in Modi’in IllitPolice arrest suspect who they say tried to throw a rock at officers during search.C.G. Israel21:13",
+       "url": "https://www.israelnationalnews.com/news/439599",
+       "bd_mention": false
+      },
+      {
        "title": "Gaza reports: Senior Hamas official freed in Shalit deal killedShakib al-Awaiwi, who oversaw Hamas's Judea and Samaria portfolio, had been sentenced to eight life terms for his role in shooting attacks.Uzi Baruch20:12",
        "url": "https://www.israelnationalnews.com/news/439593",
-       "bd_mention": false
-      },
-      {
-       "title": "Record police force deployed for anti-Eisenkot rallyPolice deploy 2,000 officers and warn against rioting as crowds gather in Tel Aviv, with Netanyahu, Smotrich, and Ben Gvir set to speak.Moshe Levi20:33",
-       "url": "https://www.israelnationalnews.com/news/439596",
-       "bd_mention": false
-      },
-      {
-       "title": "Western Wall rabbi attacked in JerusalemAttackers target Rabbi Shmuel Rabinowitz in front of his family after Friday night prayers, reportedly over dispute at Rashbi’s tomb in Meron.C.G. Israel19:41",
-       "url": "https://www.israelnationalnews.com/news/439587",
-       "bd_mention": false
-      },
-      {
-       "title": "'Allahu akhbar': Tel Aviv police arrest pickup driverPolice use truck’s license plate to trace Netivot driver filmed carrying about 10 youths during right-wing protest in Tel Aviv.C.G. Israel20:01",
-       "url": "https://www.israelnationalnews.com/news/439590",
-       "bd_mention": false
-      },
-      {
-       "title": "Wasserlauf recounts years of protests outside his homeYitzhak Wasserlauf describes shouts below his window, run-ins with his wife, and the fear his children lived with for three-and-a-half years.C.G. Israel19:29",
-       "url": "https://www.israelnationalnews.com/news/439584",
        "bd_mention": false
       }
      ]
@@ -6356,28 +6345,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Israeli strike in Gaza targeted head of Hamas's West Bank bureau, responsible for planning and financing terror attacks",
+       "title": "Israeli official says Hezbollah chief of staff Bilal Abu Issa 'highly improbable' to have escaped Israeli strike unscathed",
+       "url": "https://www.i24news.tv/en/news/middle-east/artc-israel-targets-hezbollah-chief-of-staff-bilal-abu-issa-official-says-likely-hit",
+       "bd_mention": false
+      },
+      {
+       "title": "Target of IDF strike in Lebanon was Hezbollah’s chief of staff, i24NEWS understands",
        "url": "https://www.i24news.tv/en/news/israel/artc-police-brace-for-renewed-violence-ahead-of-right-wing-anti-government-rally-in-tel-aviv-live-blog",
        "bd_mention": false
       },
       {
-       "title": "As Europe reels from mass immigration, how did Japan, South Korea and Taiwan avoid repeating its mistake – and at what cost?",
-       "url": "https://www.i24news.tv/en/news/analysis-opinion/artc-how-did-asia-s-wealthy-nations-avoid-europe-s-immigration-trap",
+       "title": "3 minDiplomacyLapid calls for closer ties with Ukraine as countries mark 35 years of diplomatic relationsIsrael's new ambassador to Kyiv describes Ukraine as 'one of our most important friends,' signals broader foreign policy shift under EisenkotRead time: 3 min.",
+       "url": "https://www.i24news.tv/en/news/israel/diplomacy/artc-lapid-calls-for-closer-ties-with-ukraine-as-countries-mark-35-years-of-diplomatic-relations",
        "bd_mention": false
       },
       {
-       "title": "Reports: US steps up military preparations as Trump seeks to topple Cuba’s communist regime",
+       "title": "2 minLatin AmericaReports: US steps up military preparations as Trump seeks to topple Cuba’s communist regimePentagon reportedly dispatching hundreds of Marines and special operations troops to Guantanamo Bay as Washington weighs strikes on Cuban military assetsRead time: 2 min.",
        "url": "https://www.i24news.tv/en/news/international/latin-america/artc-reports-us-steps-up-military-preparations-as-trump-seeks-to-topple-cuba-s-communist-regime",
        "bd_mention": false
       },
       {
-       "title": "Report: Then-FM Sa'ar held secret September call with French presidential frontrunner Le Pen after Israel shunned her family for decades",
-       "url": "https://www.i24news.tv/en/news/israel/diplomacy/artc-report-sa-ar-held-secret-call-with-marine-le-pen-after-decades-of-israeli-boycott",
-       "bd_mention": false
-      },
-      {
-       "title": "Iran-backed Iraqi militia Kataib Hezbollah says it targeted a US military base in Kuwait on Thursday",
-       "url": "https://www.i24news.tv/en/news/international/artc-they-won-t-be-around-very-long-trump-warns-iran-on-christmas-eve-to-behave-live-blog",
+       "title": "10 minAnalysis & OpinionHow did Asia's wealthy nations avoid Europe's immigration trap?As Western Europe grapples with some 64.7 million foreign-born residents and an enduring political and social crisis, Asia's prosperous economies refuse to repeat Europe's mistakeRead time: 10 min.",
+       "url": "https://www.i24news.tv/en/news/analysis-opinion/artc-how-did-asia-s-wealthy-nations-avoid-europe-s-immigration-trap",
        "bd_mention": false
       }
      ]
@@ -6493,8 +6482,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "دفتر فرمانده کل نیروهای مسلح عراق دستور آماده‌باش کامل نیروهای نظامی و امنیتی را صادر کرد",
+       "title": "هیات عراقی پس از مذاکره با محسن رضایی به بغداد بازگشت",
        "url": "https://www.iranintl.com/fa/liveblog/iran-conflict-december26",
+       "bd_mention": false
+      },
+      {
+       "title": "هیات عراقی بدون اعلام نتایج مذاکرات از تهران به بغداد بازگشت",
+       "url": "https://www.iranintl.com/202612265485",
        "bd_mention": false
       },
       {
@@ -6510,11 +6504,6 @@
       {
        "title": "هیات عراقی با چه ماموریتی به ایران سفر کرده است؟",
        "url": "https://www.iranintl.com/202612260519",
-       "bd_mention": false
-      },
-      {
-       "title": "نداءالوطن: اتاق عملیات مرتبط با سپاه بخشی از اعتراضات حزب‌الله در بیروت را هدایت می‌کند",
-       "url": "https://www.iranintl.com/202612264560",
        "bd_mention": false
       }
      ]
@@ -6584,6 +6573,11 @@
        "bd_mention": false
       },
       {
+       "title": "Russian drone violates Polish airspace before crashing, officials say.",
+       "url": "https://kyivindependent.com/russian-drone-violates-polish-airspace-officials-say/",
+       "bd_mention": false
+      },
+      {
        "title": "1 killed, 13 injured in Kyiv after Russia attacks energy infrastructure shortly after Christmas ceasefire ends.",
        "url": "https://kyivindependent.com/russia-launches-ballistic-missile-at-kyiv-shortly-after-christmas-ceasefire-ends/",
        "bd_mention": false
@@ -6596,11 +6590,6 @@
       {
        "title": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says.",
        "url": "https://kyivindependent.com/finland-investigates-suspected-russian-airspace-violation-on-christmas-evening-minister-says/",
-       "bd_mention": false
-      },
-      {
-       "title": "Russian attacks across Ukraine kill 4, injure 25 as Moscow targets energy infrastructure in Kyiv.",
-       "url": "https://kyivindependent.com/russian-attacks-across-ukraine-kill-4-injure-25-as-moscow-targets-energy-infrastructure-in-kyiv/",
        "bd_mention": false
       }
      ]
@@ -6817,7 +6806,7 @@
        "bd_mention": false
       },
       {
-       "title": "Shrapnel from intercepted Houthi missile kills two in Saudi Arabia",
+       "title": "Lebanon’s Middle East Airlines cancels Doha flight amid Hezbollah supporters’ protests",
        "url": "https://www.trtworld.com/live/69a2a1d4e4ba8e89ecd092dc/",
        "bd_mention": false
       },
@@ -6897,22 +6886,22 @@
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Coalition intercepts Houthi drone launched toward Riyadh, releases footage of airstrikes in Taiz 1d ago",
-       "url": "https://saudigazette.com.sa/article/667228/saudi-arabia/coalition-intercepts-houthi-drone-launched-toward-riyadh-releases-footage-of-airstrikes-in-taiz",
+       "title": "SAUDI ARABIA Riyadh deputy emir visits hospitals to reassure health of people injured in Houthi attack 59 m ago",
+       "url": "https://saudigazette.com.sa/article/667244/saudi-arabia/riyadh-deputy-emir-visits-hospitals-to-reassure-health-of-people-injured-in-houthi-attack",
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Coalition denies links to unauthorized Facebook reporting portal 1d ago",
-       "url": "https://saudigazette.com.sa/article/667230/saudi-arabia/coalition-denies-links-to-unauthorized-facebook-reporting-portal",
+       "title": "World Boko Haram attack kills 56 soldiers, injures 145 in Chad 2 h ago",
+       "url": "https://saudigazette.com.sa/article/667242/world/boko-haram-attack-kills-56-soldiers-injures-145-in-chad",
        "bd_mention": false
       },
       {
-       "title": "World Sudan FM: Alleged Ethiopian ‘aggression’ through RSF is ‘declaration of war’ 9 h ago",
+       "title": "World Sudan FM: Alleged Ethiopian ‘aggression’ through RSF is ‘declaration of war’ 10 h ago",
        "url": "https://saudigazette.com.sa/article/667235/world/sudan-fm-alleged-ethiopian-aggression-through-rsf-is-declaration-of-war",
        "bd_mention": false
       },
       {
-       "title": "Saudi Arabia deports 9,085 illegal residents in a week 2 h ago",
+       "title": "Saudi Arabia deports 9,085 illegal residents in a week 3 h ago",
        "url": "https://saudigazette.com.sa/article/667240/saudi-arabia/saudi-arabia-deports-9085-illegal-residents-in-a-week",
        "bd_mention": false
       }
@@ -6971,13 +6960,13 @@
        "bd_mention": false
       },
       {
-       "title": "الاتحاد يطلق ساعة العد التنازلي لـ«المئوية»",
-       "url": "https://www.okaz.com.sa/sport/saudi/2282763",
+       "title": "11 قتيلاً في غزة في تصعيد إسرائيلي جديد",
+       "url": "https://www.okaz.com.sa/politics/na/2282772",
        "bd_mention": false
       },
       {
-       "title": "طرابلس تفتح دفاتر الحنين.. فريد الأطرش وبروس لي بين حكايات الماضي",
-       "url": "https://www.okaz.com.sa/culture/art/2282762",
+       "title": "رحيل مخرج «ألف ليلة وليلة».. وفاة عبدالعزيز السكري",
+       "url": "https://www.okaz.com.sa/culture/art/2282771",
        "bd_mention": false
       }
      ]
