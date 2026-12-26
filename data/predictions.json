@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-27T02:16:23+06:00",
+  "generated_at": "2026-12-27T02:50:45+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7958
+    "reports": 7962
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7958,
-      "events": 7958,
+      "reports": 7962,
+      "events": 7962,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3821
+        3825
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2226,
+              "last_3_months": 2229,
               "previous_3_months": 477,
               "change_pct": 367,
               "direction": "rising",
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 793,
+              "last_3_months": 794,
               "previous_3_months": 221,
               "change_pct": 259,
               "direction": "rising",
@@ -163,9 +163,9 @@
             },
             {
               "name": "Transport & logistics",
-              "last_3_months": 79,
+              "last_3_months": 80,
               "previous_3_months": 26,
-              "change_pct": 204,
+              "change_pct": 208,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 824,
+              "last_3_months": 827,
               "previous_3_months": 58,
-              "change_pct": 1321,
+              "change_pct": 1326,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7958 events over 12 months, but collection is uneven (fewest 397, most 3821 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7962 events over 12 months, but collection is uneven (fewest 397, most 3825 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7958 events over 12 months, but collection is uneven (fewest 397, most 3821 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7962 events over 12 months, but collection is uneven (fewest 397, most 3825 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4703,
+        "last_3_months": 4707,
         "previous_3_months": 1245,
         "change_pct": 278
       }
