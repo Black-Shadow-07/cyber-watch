@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26T15:56:04+06:00",
+  "generated_at": "2026-12-26T16:24:09+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7910
+    "reports": 7912
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7910,
-      "events": 7910,
+      "reports": 7912,
+      "events": 7912,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3773
+        3775
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2199,
+              "last_3_months": 2201,
               "previous_3_months": 477,
               "change_pct": 361,
               "direction": "rising",
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7910 events over 12 months, but collection is uneven (fewest 397, most 3773 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7912 events over 12 months, but collection is uneven (fewest 397, most 3775 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7910 events over 12 months, but collection is uneven (fewest 397, most 3773 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7912 events over 12 months, but collection is uneven (fewest 397, most 3775 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4655,
+        "last_3_months": 4657,
         "previous_3_months": 1245,
         "change_pct": 274
       }
