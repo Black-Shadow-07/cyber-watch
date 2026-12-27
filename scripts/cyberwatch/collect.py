@@ -13,7 +13,7 @@ from .places import BD_NAME_RE, MM_NAME_RE
 from .sources import month_windows, publisher_of
 from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MIL_QUERIES, MM_QUERIES,
                       bangladeshi_publisher, fetch, gn_url, normal_date, parse_items, tidy_title)
-from .classify import CYBER_WORD_RE, VIOLENCE_RE, WARN_RE, advisory_issuer, classify_incident
+from .classify import CYBER_WORD_RE, VIOLENCE_RE, WARN_RE, advisory_issuer, classify_incident, not_cyber
 from .extract import extract_fields
 from . import ai, card_edits, events, standard
 from .article import fetch_article
@@ -354,6 +354,50 @@ def is_crime_news(title):
     return bool(VIOLENCE_RE.search(title or "") and not CYBER_WORD_RE.search(title or ""))
 
 
+def all_article_texts(log=None):
+    """The article texts kept on this computer, by headline (empty on GitHub)."""
+    out = {}
+    try:
+        with (log or ARTICLE_LOG).open(encoding="utf-8") as f:
+            for line in f:
+                try:
+                    row = json.loads(line)
+                    out[row["title"].lower()] = row["text"]
+                except (ValueError, KeyError, AttributeError):
+                    continue
+    except OSError:
+        pass
+    return out
+
+
+def english(text):
+    letters = [c for c in text if c.isalpha()]
+    return bool(letters) and sum(c < "\u0250" for c in letters) > 0.8 * len(letters)
+
+
+def is_other_news(title, text=""):
+    """News that only shares a word with cyber news. An article in another language cannot be judged by English words."""
+    return not_cyber(title, text if text and english(text) else "")
+
+
+def drop_other_news(store):
+    """Cards that came in before the articles were checked: removed from the live cards and from the archive."""
+    texts = all_article_texts()
+
+    def wrong(c):
+        return is_other_news(c.get("title", ""), texts.get(c.get("title", "").lower(), ""))
+    gone = [c for c in store["incidents"] if wrong(c)]
+    for c in gone:
+        print(f"  not cyber news, removed: {c['title'][:110]}")
+    store["incidents"] = [c for c in store["incidents"] if not wrong(c)]
+    for f in archive_files():
+        cards = load_json(f, {"incidents": []}).get("incidents", [])
+        kept = [c for c in cards if not wrong(c)]
+        if len(kept) < len(cards):
+            write_json(f, {"incidents": kept})
+    return gone
+
+
 def main():
     store = load_store()
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
@@ -361,11 +405,13 @@ def main():
     run_time = now.strftime("%d %b %Y, %H:%M (Dhaka)")
     # Crime news ("hacked to death") that came in before the filter knew these words
     store["incidents"] = [c for c in store["incidents"] if not is_crime_news(c.get("title", ""))]
+    was_known = known_ids(store)
+    drop_other_news(store)
     for c in store["incidents"]:  # AI texts that ran over the length of the card standard
         if c.get("ai") and len(c.get("impact", "").split()) > ai.MAX_LOSS_WORDS:
             c["impact"] = ai.short_loss(c["impact"])
     seen = load_seen(store, today)
-    for lid in known_ids(store):
+    for lid in was_known:  # a removed card stays known, so the same news does not come back
         seen.setdefault(lid, today)
 
     window = (os.environ.get("BACKFILL_WINDOW") or "auto").strip()
@@ -558,6 +604,9 @@ def main():
             continue
         if not text:
             note = "full article could not be read: " + (item.get("note") or "not tried")
+        if is_other_news(item["title"], text):  # the word is there, the news is not about computers: no card, no alarm
+            print(f"  not cyber news: {item['title'][:110]}")
+            continue
         rec = new_card(item, now, run_time)
         date_late_card(rec, item, now)
         if text:

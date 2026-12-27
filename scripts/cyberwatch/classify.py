@@ -280,6 +280,35 @@ CYBER_WORD_RE = re.compile(r"cyber|hackers?\b|ransomware|malware|\bdata\b|websit
                            r"facebook|whatsapp|emails?|\bAI\b|crypto|digital", re.I)
 
 
+# Words such as "breach", "leak", "stolen" and "extortion" also stand in news that has nothing to do with computers.
+# A headline with only such a word is judged by its article (not_cyber).
+TITLE_COMPUTER_RE = re.compile(
+    r"cyber|ransomware|malware|spyware|\bonline\b|\bdigital\b|\bservers?\b|\bweb ?sites?\b|\bweb services?\b|\bsoftware\b|(?-i:\bIT\b)|"
+    r"\bvulnerabilit|\bCVE-|\bcomputers?\b|\bcrypto|\bpasswords?\b|\bcredentials?\b|\bcloud\b|\bfirewalls?\b|\bIP addresses\b", re.I)
+ARTICLE_COMPUTER_RE = re.compile(
+    r"\bservers?\b|\bsoftware\b|\bmalicious\b|\bcrypto\w*|\bblockchain\b|\b(?:private|signing) keys?\b|\bsource code\b|\bpasswords?\b|"
+    r"\bcredentials\b|\bencrypt\w*|\bIT (?:systems?|network|team|outage)|\bweb services\b|\bCVE-|\bvulnerabilit\w+|"
+    r"\b(?:personal|customer|patient) (?:data|information|records)\b|\bcomputers?\b|\bdatabases?\b|\bnetwork security\b", re.I)
+# Without a readable article only these plain cases are dropped.
+PLAIN_NEWS_RE = re.compile(
+    r"\bextort\w*|\bheld (?:to|for) ransom\b|\bransom (?:demand|money|note|call)|\bkidnap\w*|\binto the breach\b|"
+    r"\bbreach(?:es|ed|ing)? of (?:\w+ ){0,3}(?:contract|trust|peace|promise|ceasefire|truce|treaty|agreement|deal|duty|privilege)\b|"
+    r"\bbreach(?:es|ed|ing)? (?:\w+ ){0,3}(?:blockade|ceasefire|truce|embankment|dam|contract)\b|"
+    r"\b(?:gas|monoxide|oil|chemical|ammonia|chlorine|water|fuel|pipeline|roof) leak|"
+    r"\bstolen (?:property|goods|vehicles?|cars?|bikes?|motorcycles?|jewell?ery|gold|cattle|phones?|art|paintings?|weapons?)\b", re.I)
+AIRSPACE_RE = re.compile(r"\bair ?space\b", re.I)  # kept by decision of the owner, 27 Dec 2026
+
+
+def not_cyber(title, text=""):
+    """True for news that only shares a word with cyber news: extortion by people, a gas leak, breach of contract."""
+    t = title or ""
+    if CYBER_STRONG_RE.search(t) or TITLE_COMPUTER_RE.search(t) or AIRSPACE_RE.search(t):
+        return False
+    if len(text or "") >= 400:
+        return not (CYBER_STRONG_RE.search(text) or ARTICLE_COMPUTER_RE.search(text))
+    return bool(PLAIN_NEWS_RE.search(t)) and not re.search(r"\bdata\b", t, re.I)
+
+
 def classify_incident(title):
     """Return "incident", "advisory" (warning/trend/statement, for the Warnings page) or "" (drop)."""
     t = title.strip()

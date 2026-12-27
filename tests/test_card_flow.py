@@ -156,6 +156,19 @@ def run():
               "Hacked Russian Records Put War Dead at Up to 450,000", "NCTB website hacked", "Three banks hacked, customer data stolen"):
         check(classify.classify_incident(t) == "incident", "kept: " + t)
 
+    # 5b. A headline that only shares a word with cyber news is judged by its article.
+    plain = "Police said the group stopped drivers at night, searched them and took money from them. " * 8
+    cyber = "The company said hackers entered its servers and copied customer data before the systems were closed. " * 8
+    for t in ("Party leader faces allegations of extortion using MP-provided microbus", "Four dead after gas leak at factory",
+              "Aid restricted in breach of ceasefire deal", "24 gang members held, stolen property recovered"):
+        check(classify.not_cyber(t, plain) and classify.not_cyber(t), "not cyber news: " + t)
+    check(classify.not_cyber("Leaked memo reveals new partnership", plain), "a leak without computers in the article")
+    for t in ("JRE MALL breach puts up to 234,035 orders in scope", "Data-extortion group claims One Medical", "NCTB website hacked",
+              "Russian Drone Crashes in Poland After Airspace Breach"):
+        check(not classify.not_cyber(t), "kept without an article: " + t)
+    check(not classify.not_cyber("Retailer confirms breach", cyber), "kept by its article")
+    check(not classify.not_cyber("Russian Drone Crashes in Poland After Airspace Breach", plain), "airspace news stays")
+
     for t in ("Woolworths Group hacked, customers warned", "Bon Group says investigation found no data leak", "IT team restores systems after attack"):
         check(extract.pick_group(t) == "", "a company is not the attacker: " + t)
     for t, g in (("LockBit claims attack", "LockBit"), ("Files stolen by Akira ransomware group", "Akira"), ("Ransomware group Xtorq claims bank hack", "Xtorq"), ("Vexor gang leaks data", "Vexor gang")):
