@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-27T10:27:18+06:00",
+  "generated_at": "2026-12-27T11:16:38+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7988
+    "reports": 7989
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7988,
-      "events": 7988,
+      "reports": 7989,
+      "events": 7989,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3851
+        3852
       ],
       "status": "ok",
       "trends": [
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 798,
+              "last_3_months": 799,
               "previous_3_months": 221,
-              "change_pct": 261,
+              "change_pct": 262,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7988 events over 12 months, but collection is uneven (fewest 397, most 3851 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7989 events over 12 months, but collection is uneven (fewest 397, most 3852 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7988 events over 12 months, but collection is uneven (fewest 397, most 3851 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7989 events over 12 months, but collection is uneven (fewest 397, most 3852 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4733,
+        "last_3_months": 4734,
         "previous_3_months": 1245,
         "change_pct": 280
       }
