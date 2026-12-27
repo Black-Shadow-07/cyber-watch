@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:32:20Z",
+ "updated": "2026-12-27T20:28:07Z",
  "countries": {
   "BD": {
    "portals": [
@@ -11,6 +11,11 @@
       {
        "title": "আইনশৃঙ্খলার অবনতি যশোর জেলায় সেনা মোতায়েনের সিদ্ধান্ত",
        "url": "https://www.prothomalo.com/bangladesh/258yf84mlj",
+       "bd_mention": false
+      },
+      {
+       "title": "আজ সব রাজনৈতিক দলের সঙ্গে বৈঠক ডেকেছেন প্রধানমন্ত্রী তারেক রহমান",
+       "url": "https://www.prothomalo.com/politics/n05los23fh",
        "bd_mention": false
       },
       {
@@ -26,11 +31,6 @@
       {
        "title": "শেখ হাসিনার দেশে ফেরার ঘোষণা পেট্রাপোলে বড় প্যান্ডেল, চাপা উত্তেজনা",
        "url": "https://www.prothomalo.com/bangladesh/myzbhpmk1n",
-       "bd_mention": false
-      },
-      {
-       "title": "পুলিশ হত্যা, থানায় হামলা, দেশীয় অস্ত্র নিয়ে মহড়া—১২ জেলায় কার্যক্রম নিষিদ্ধ আওয়ামী লীগের সহিংসতা",
-       "url": "https://www.prothomalo.com/bangladesh/district/1soumy88q4",
        "bd_mention": false
       }
      ]
@@ -56,8 +56,8 @@
        "bd_mention": false
       },
       {
-       "title": "Three world records in 25 balls: Sooryavanshi lights up Pune as India sweep SL T20I series",
-       "url": "https://www.thedailystar.net/sports/cricket/news/three-world-records-25-balls-sooryavanshi-lights-pune-india-sweep-sl-t20i-series-4371201",
+       "title": "PM Tarique calls all-party meeting at Jamuna today",
+       "url": "https://www.thedailystar.net/news/governance/news/pm-tarique-calls-all-party-meeting-jamuna-today-4371456",
        "bd_mention": false
       },
       {
@@ -72,6 +72,11 @@
      "url": "https://bdnews24.com/",
      "status": "ok",
      "items": [
+      {
+       "title": "Will Hasina return? Bangladesh braces for mounting tension Conflicting reports and preparations on both sides of the border are keeping the country on edge",
+       "url": "https://bdnews24.com/bangladesh/za7euqnp9d",
+       "bd_mention": true
+      },
       {
        "title": "Army to be deployed in Jashore, 2 bridges Security concerns are mounting around key infrastructure and public safety",
        "url": "https://bdnews24.com/bangladesh/3zakbugo4u",
@@ -88,14 +93,9 @@
        "bd_mention": false
       },
       {
-       "title": "HC seeks tighter security after blasts, man held Security concerns are spreading across courtrooms and university corridors",
-       "url": "https://bdnews24.com/bangladesh/cj4cdlwno1",
+       "title": "DMP steps up security across capital",
+       "url": "https://bdnews24.com/bangladesh/2g6iig3dhh",
        "bd_mention": false
-      },
-      {
-       "title": "Launch trips rise on Dhaka-Barishal route",
-       "url": "https://bdnews24.com/bangladesh/bc4lr2uh4e",
-       "bd_mention": true
       }
      ]
     },
@@ -173,14 +173,17 @@
       "portal": "Prothom Alo",
       "media": [
        "Prothom Alo",
-       "Channel i",
+       "The Financial Express",
+       "Dhaka Post",
        "Manab Zamin",
-       "Ajker Patrika"
+       "Naya Diganta",
+       "Ajker Patrika",
+       "NTV"
       ],
       "day": "2026-12-28",
       "newest": "2026-12-28T00:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 9.654
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 8.938
      },
      {
       "title": "পাবনায় বিএনপি নেতাকে গুলি করে ও কুপিয়ে হত্যা",
@@ -188,31 +191,15 @@
       "portal": "Dhaka Post",
       "media": [
        "Prothom Alo",
-       "Dhaka Post"
+       "Dhaka Post",
+       "Dhaka Mail",
+       "Naya Diganta",
+       "NTV"
       ],
       "day": "2026-12-27",
       "newest": "2026-12-27T22:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 8.706
-     },
-     {
-      "title": "যশোরে কার্যক্রম নিষিদ্ধ আ.লীগের গুলিতে পুলিশের উপ-পরিদর্শক নিহত",
-      "url": "https://www.dhakapost.com/country/508479",
-      "portal": "Dhaka Post",
-      "media": [
-       "The Daily Star",
-       "bdnews24.com",
-       "The Financial Express",
-       "Dhaka Post",
-       "Manab Zamin",
-       "Dhaka Mail",
-       "Ajker Patrika",
-       "NTV"
-      ],
-      "day": "2026-12-28",
-      "newest": "2026-12-28T00:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 8.421
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 8.06
      },
      {
       "title": "Security tightened at Padma, Jamuna bridges amid sabotage concerns: ISPR",
@@ -226,8 +213,8 @@
       ],
       "day": "2026-12-28",
       "newest": "2026-12-28T00:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 6.437
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 5.959
      },
      {
       "title": "আইনশৃঙ্খলার অবনতি যশোর জেলায় সেনা মোতায়েনের সিদ্ধান্ত",
@@ -235,15 +222,47 @@
       "portal": "Prothom Alo",
       "media": [
        "Prothom Alo",
+       "Manab Zamin",
+       "Dhaka Mail",
+       "Naya Diganta",
+       "Ajker Patrika"
+      ],
+      "day": "2026-12-28",
+      "newest": "2026-12-28T02:00:00+06:00",
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 5.822
+     },
+     {
+      "title": "আজ সব রাজনৈতিক দলের সঙ্গে বৈঠক ডেকেছেন প্রধানমন্ত্রী তারেক রহমান",
+      "url": "https://www.prothomalo.com/politics/n05los23fh",
+      "portal": "Prothom Alo",
+      "media": [
+       "Prothom Alo",
        "Dhaka Post",
+       "Channel i",
+       "Dhaka Mail",
+       "Naya Diganta"
+      ],
+      "day": "2026-12-28",
+      "newest": "2026-12-28T02:00:00+06:00",
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 5.792
+     },
+     {
+      "title": "12 police injured, 2 vehicles vandalised as tension persists in Faridpur's Bhanga",
+      "url": "https://www.tbsnews.net/bangladesh/crime/12-police-injured-2-vehicles-vandalised-tension-persists-faridpurs-bhanga-1644706",
+      "portal": "The Business Standard",
+      "media": [
+       "The Business Standard",
+       "The Financial Express",
        "Manab Zamin",
        "Dhaka Mail",
        "Ajker Patrika"
       ],
-      "day": "2026-12-28",
-      "newest": "2026-12-28T01:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 5.811
+      "day": "2026-12-27",
+      "newest": "2026-12-27T23:00:00+06:00",
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 5.449
      },
      {
       "title": "জাতীয় প্রেসক্লাবের নির্বাচন সভাপতি কাদের গণি চৌধুরী, সম্পাদক আইয়ুব ভূঁইয়া",
@@ -257,20 +276,21 @@
       ],
       "day": "2026-12-27",
       "newest": "2026-12-27T22:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 5.722
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 5.297
      },
      {
       "title": "চট্টগ্রামে কার্যক্রম নিষিদ্ধ আওয়ামী লীগের মশালমিছিল থেকে ওসির গাড়িতে আগুন",
       "url": "https://www.prothomalo.com/bangladesh/district/rg7s4soq92",
       "portal": "Prothom Alo",
       "media": [
-       "Prothom Alo"
+       "Prothom Alo",
+       "Dhaka Post"
       ],
       "day": "2026-12-27",
       "newest": "2026-12-27T23:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 5.448
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 5.044
      },
      {
       "title": "‘সন্ত্রাসী’ শেখ হাসিনার দেশে ঢোকার সুযোগ নেই: পররাষ্ট্র প্রতিমন্ত্রী",
@@ -282,8 +302,8 @@
       ],
       "day": "2026-12-27",
       "newest": "2026-12-27T21:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 5.258
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 4.868
      },
      {
       "title": "পবিত্র রমজানে অফিসের নতুন সময়সূচি",
@@ -296,23 +316,11 @@
       ],
       "day": "2026-12-27",
       "newest": "2026-12-27T20:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 5.226
-     },
-     {
-      "title": "শেখ হাসিনাসহ পলাতকরা সীমান্ত দিয়ে ঢুকলেই গ্রেপ্তার : চিফ প্রসিকিউটর",
-      "url": "https://www.ntvbd.com/bangladesh/news-1858517",
-      "portal": "NTV",
-      "media": [
-       "NTV"
-      ],
-      "day": "2026-12-27",
-      "newest": "2026-12-27T12:00:00+06:00",
-      "scored": "2026-12-28T01:32:50+06:00",
-      "score": 4.069
+      "scored": "2026-12-28T02:28:19+06:00",
+      "score": 4.838
      }
     ],
-    "checked_at": "2026-12-28T01:32:50+06:00",
+    "checked_at": "2026-12-28T02:28:19+06:00",
     "links": {
      "dd65521080": 499473,
      "4b1fb28758": 499473,
@@ -6256,7 +6264,27 @@
      "34725d3aad": 499555,
      "77cd7e7e70": 499555,
      "0e625d8209": 499555,
-     "854375cabf": 499555
+     "854375cabf": 499555,
+     "bb87db1e68": 499556,
+     "44f244e007": 499556,
+     "a6fe5c1fe1": 499556,
+     "eedf04cef9": 499556,
+     "6aa80f4f3a": 499556,
+     "a64bc389ec": 499556,
+     "73b3087a38": 499556,
+     "89aaa2f43c": 499556,
+     "218a8addbd": 499556,
+     "e1bb1066b4": 499556,
+     "8b549664fa": 499556,
+     "b255baa120": 499556,
+     "3a3d4ae0cc": 499556,
+     "6001366025": 499556,
+     "a7d7f840ef": 499556,
+     "5b7696656b": 499556,
+     "c38a6666c4": 499556,
+     "24e05b4fe4": 499556,
+     "a668d7ca19": 499556,
+     "feabc6aff6": 499556
     },
     "media_read": [
      "Prothom Alo",
@@ -6270,11 +6298,11 @@
      "Manab Zamin",
      "BBC Bangla",
      "Dhaka Mail",
+     "Naya Diganta",
      "Ajker Patrika",
      "NTV"
     ],
     "media_refused": [
-     "Naya Diganta",
      "Banglanews24",
      "Jugantor",
      "Samakal",
@@ -6300,23 +6328,23 @@
        "bd_mention": false
       },
       {
-       "title": "Yearender 2026: Top 10 political winners and losers - and don't forget the",
-       "url": "https://timesofindia.indiatimes.com/india/yearender-2026-top-10-political-winners-and-losers-and-dont-forget-the-cockroaches/articleshow/137078020.cms",
-       "bd_mention": false
-      },
-      {
-       "title": "Hasina's Bangladesh return row: Normalisation of ties with Dhaka a priority",
-       "url": "https://timesofindia.indiatimes.com/india/hasinas-bangladesh-return-row-normalisation-of-ties-with-dhaka-a-priority-for-delhi/articleshow/137089942.cms",
+       "title": "Bangladesh return: Sheikh Hasina to be escorted by hundreds from Kolkata to",
+       "url": "https://timesofindia.indiatimes.com/world/south-asia/sheikh-hasina-to-be-escorted-by-hundreds-of-supporters-from-kolkata-to-benapole-police-officer-shot-dead-in-bangladesh-top-developments/articleshow/137086360.cms",
        "bd_mention": true
       },
       {
-       "title": "What does Ram’s kundali really tell us about when he was born?",
-       "url": "https://timesofindia.indiatimes.com/toi-plus/society-culture/what-does-rams-kundali-reveal/articleshow/137079138.cms",
+       "title": "'Lackadaisical attitude': SC warns states of contempt for failing war on",
+       "url": "https://timesofindia.indiatimes.com/india/sc-warns-states-of-contempt-for-failing-war-on-trafficking/articleshow/137091056.cms",
        "bd_mention": false
       },
       {
-       "title": "Missing year-end chill? Wet, mild weather may persist in north",
-       "url": "https://timesofindia.indiatimes.com/india/missing-year-end-chill-wet-mild-weather-may-persist-in-north/articleshow/137090299.cms",
+       "title": "Best of 2026: If you have a Rs 4.5 cr retirement corpus, can you get Rs 4L",
+       "url": "https://timesofindia.indiatimes.com/toi-plus/wealth/if-you-have-a-rs-4-5-cr-retirement-corpus-can-you-get-rs-4-lakh-monthly-income/articleshow/133425810.cms",
+       "bd_mention": false
+      },
+      {
+       "title": "Iran link in Kochi synagogue arson probe? Crypto trail leads to Qom city",
+       "url": "https://timesofindia.indiatimes.com/india/kochi-synagogue-arson-trail-leads-to-iran/articleshow/137091091.cms",
        "bd_mention": false
       }
      ]
@@ -6458,8 +6486,8 @@
        "bd_mention": false
       },
       {
-       "title": "Tarar takes exception to 'emotional' PPP speeches against possible Karachi province",
-       "url": "https://www.dawn.com/news/2054183/tarar-takes-exception-to-emotional-ppp-speeches-against-possible-karachi-province",
+       "title": "Asif, Tarar take exception to 'emotional' PPP speeches against possible Karachi province",
+       "url": "https://www.dawn.com/news/2054183/asif-tarar-take-exception-to-emotional-ppp-speeches-against-possible-karachi-province",
        "bd_mention": false
       },
       {
@@ -6628,8 +6656,34 @@
     {
      "name": "Xinhua",
      "url": "https://english.news.cn/",
-     "status": "no_headlines",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "Xinhua Commentary: China's economy is built to rise above adversity",
+       "url": "https://english.news.cn/20261227/f194543058b1463f8d09327586319bde/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "New growth drivers lift China's industrial profits 14.8 pct in first 11 months",
+       "url": "https://english.news.cn/20261227/101531ea12584c6887719bf5f7a0689d/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "China completes trade barrier investigations into U.S. actions, conclusions to be released at appropriate time: commerce ministry",
+       "url": "https://english.news.cn/20261227/3324503a29094c1895f266e0c974cb88/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "China-Indonesia higher education exchanges power multi-field cooperation",
+       "url": "https://english.news.cn/20261227/5203bccc89c14aec85de45d8ca3a88b9/c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Japan's soaring defense budget lays bare accelerating military buildup",
+       "url": "https://english.news.cn/20261227/884b176653ef4d11bd0c0a9386168e38/c.html",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "CGTN",
@@ -6964,7 +7018,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Air Quality in Kathmandu: 175",
+       "title": "Air Quality in Kathmandu: 176",
        "url": "https://kathmandupost.com/airquality",
        "bd_mention": false
       },
@@ -6979,13 +7033,13 @@
        "bd_mention": false
       },
       {
-       "title": "Shankar Nath Rimal lived a life drawn in lines and proportions",
-       "url": "https://kathmandupost.com/art-culture/2026/12/27/shankar-nath-rimal-lived-a-life-drawn-in-lines-and-proportions",
+       "title": "Bimal Sapkota, who mastered Nepal’s challenging skies, dies in crash",
+       "url": "https://kathmandupost.com/national/2026/12/27/lamabagar-crash-ends-veteran-helicopter-pilot-bimal-sapkota-s-flying-career",
        "bd_mention": false
       },
       {
-       "title": "Four killed in Simrik Air helicopter crash in Dolakha",
-       "url": "https://kathmandupost.com/national/2026/12/27/four-bodies-recovered-after-simrik-air-helicopter-crashes-in-dolakha",
+       "title": "Shankar Nath Rimal lived a life drawn in lines and proportions",
+       "url": "https://kathmandupost.com/art-culture/2026/12/27/shankar-nath-rimal-lived-a-life-drawn-in-lines-and-proportions",
        "bd_mention": false
       }
      ]
@@ -7456,22 +7510,22 @@
        "bd_mention": false
       },
       {
-       "title": "Funeral held for Hezbollah commander killed in Israeli strikeIt marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.2 hrs agoMiddle East",
+       "title": "Funeral held for Hezbollah commander killed in Israeli strikeIt marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.3 hrs agoMiddle East",
        "url": "https://www.bbc.com/news/articles/cw5yy4l24873o",
        "bd_mention": false
       },
       {
-       "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral processionThe funeral comes after Israel's military assassinated Hezbollah's top military commander in an air strike to the south of Beirut.3 hrs agoMiddle East",
+       "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral processionThe funeral comes after Israel's military assassinated Hezbollah's top military commander in an air strike to the south of Beirut.4 hrs agoMiddle East",
        "url": "https://www.bbc.com/news/videos/cmjrr8nyyrjyo",
        "bd_mention": false
       },
       {
-       "title": "Scores injured as pro-Netanyahu protesters clash with Israeli policeRiot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway.10 hrs agoMiddle East",
-       "url": "https://www.bbc.com/news/articles/c50mmvep8xwzo",
+       "title": "Record Himalayan snow and rain raises threat of avalanches and landslidesAt least 12 people have died in the region in the past 48 hours, with experts linking El Niño to the heavier precipitation.2 hrs agoAsia",
+       "url": "https://www.bbc.com/news/articles/cq788x74yjz2o",
        "bd_mention": false
       },
       {
-       "title": "US northeast braces for another powerful winter storm Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region. 2 hrs agoUS & Canada",
+       "title": "US northeast braces for another powerful winter storm Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region. 3 hrs agoUS & Canada",
        "url": "https://www.bbc.com/news/articles/c3x22jev7rpqo",
        "bd_mention": false
       }
@@ -7493,6 +7547,11 @@
        "bd_mention": false
       },
       {
+       "title": "US US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+       "url": "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+       "bd_mention": false
+      },
+      {
        "title": "MiamiMiami’s Cuban exiles pin hopes on Marco Rubio as speculation grows over 2028 run",
        "url": "https://www.theguardian.com/us-news/2026/dec/26/miami-cuban-exiles-marco-rubio",
        "bd_mention": false
@@ -7500,11 +7559,6 @@
       {
        "title": "‘There is nothing left’A Ukrainian woman’s escape from Russian-occupied Oleshky",
        "url": "https://www.theguardian.com/world/2026/dec/27/there-is-nothing-left-a-ukrainian-womans-escape-from-russian-occupied-oleshky",
-       "bd_mention": false
-      },
-      {
-       "title": "Ukraine war briefingZelenskyy warns Russia planning ‘massive’ attacks before next ceasefire",
-       "url": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
        "bd_mention": false
       }
      ]
@@ -7514,6 +7568,16 @@
      "url": "https://www.independent.co.uk/",
      "status": "ok",
      "items": [
+      {
+       "title": "Trump rages against Somali ‘SCAMMERS’ but stays silent on the topic people actually want an update on",
+       "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-somalia-immigrants-cuba-conflict-b3108893.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Billie Lourd pays emotional tribute to mom Carrie Fisher 10 years after her death",
+       "url": "https://www.independent.co.uk/life-style/billie-lourd-carrie-fisher-death-anniversary-b3108884.html",
+       "bd_mention": false
+      },
       {
        "title": "Secret Air Force study finds US vulnerable to a China war and unprepared for Trump’s Iran foray: report",
        "url": "https://www.independent.co.uk/news/world/americas/us-politics/air-force-iran-china-study-munitions-b3108876.html",
@@ -7528,16 +7592,6 @@
        "title": "Trump’s endorsement magic has run dry, Don Jr admits",
        "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-endorsement-republicans-midterm-elections-don-jr-b3108871.html",
        "bd_mention": false
-      },
-      {
-       "title": "This chef has become wildly popular showing Americans how to serve a meal to their family for $5 - and no pantry items needed",
-       "url": "https://www.independent.co.uk/us/money/chef-moe-affordable-meals-groceries-b3100661.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Steve Bannon tells buddy Trump Cuba attack would be mega MAGA mistake",
-       "url": "https://www.independent.co.uk/news/world/americas/us-politics/steve-bannon-trump-cuba-attack-mistake-b3108862.html",
-       "bd_mention": false
       }
      ]
     },
@@ -7546,6 +7600,11 @@
      "url": "https://www.standard.co.uk/",
      "status": "ok",
      "items": [
+      {
+       "title": "Christmas toy warning as boy, six, needs surgery at London hospital",
+       "url": "https://www.standard.co.uk/news/london/christmas-toy-warning-magnets-surgery-london-childrens-hospital-b1310353.html",
+       "bd_mention": false
+      },
       {
        "title": "Londoners tell of horror journeys as UK hit by rail chaos",
        "url": "https://www.standard.co.uk/news/london/london-trains-moor-st-birmingham-uk-rail-disruption-lner-b1310339.html",
@@ -7557,13 +7616,8 @@
        "bd_mention": false
       },
       {
-       "title": "Crystal Palace 0-0 Arsenal: Dowman goes close as deadlock holds - LIVE",
-       "url": "https://www.standard.co.uk/sport/football/crystal-palace-vs-arsenal-fc-live-stream-latest-score-updates-result-premier-league-2026-b1310343.html",
-       "bd_mention": false
-      },
-      {
-       "title": "London’s no-fault eviction surge: Worst-hit boroughs revealed",
-       "url": "https://www.standard.co.uk/news/london/london-landlords-no-fault-evictions-renters-rights-act-b1310350.html",
+       "title": "Crystal Palace 0-0 Arsenal: Arteta deploys triple change - LIVE",
+       "url": "https://www.standard.co.uk/sport/football/crystal-palace-vs-arsenal-fc-live-stream-latest-score-updates-result-premier-league-2026-b1310360.html",
        "bd_mention": false
       },
       {
@@ -7589,18 +7643,18 @@
        "bd_mention": false
       },
       {
-       "title": "Awful moment girl, 16, riding electric scooter was struck and killed by passing ambulance",
-       "url": "https://www.dailymail.co.uk/news/article-16396305/moment-girl-electric-scooter-killed-ambulance.html",
+       "title": "High school sweethearts, both 17, communicating through sign language after horror smash that caused one to suffer internal decapitation",
+       "url": "https://www.dailymail.co.uk/news/article-16396407/high-school-sweethearts-sign-language-horror-smash-internal-decapitation.html",
        "bd_mention": false
       },
       {
-       "title": "Midwest man aged just 23 dies after being bitten by tick while fixing car... with bug leaving him paralyzed from neck down for 18 months prior to his death",
-       "url": "https://www.dailymail.co.uk/news/article-16396017/Midwest-man-aged-just-23-dies-bitten-tick-fixing-car-bug-leaving-paralyzed-neck-18-months-prior-death.html",
+       "title": "Doctor opens cash-only urgent care clinic to spare patients the 'harm' of dealing with insurance companies: Charges $650 for stitches and $400 to remove object from child's nose",
+       "url": "https://www.dailymail.co.uk/news/article-16396163/doctor-cash-urgent-care-clinic-patients-insurance.html",
        "bd_mention": false
       },
       {
-       "title": "Livvy Dunne and Paul Skenes are ENGAGED as sports power couple agrees to tie the knot more than three years after falling for each other at LSU",
-       "url": "https://www.dailymail.co.uk/sport/mlb/article-16396341/Livvy-Dunne-Paul-Skenes-ENGAGED-LSU.html",
+       "title": "I thought my drinking was harmless until I realized I couldn't go a day without it. Then I discovered a $3 miracle pill that killed all my alcohol cravings... I'm completely cured",
+       "url": "https://www.dailymail.co.uk/health/article-15923931/alcohol-addiction-naltrexone-sober.html",
        "bd_mention": false
       }
      ]
@@ -7638,18 +7692,23 @@
        "bd_mention": false
       },
       {
-       "title": "Military operation in Ukraine",
-       "url": "https://tass.com/military-operation-in-ukraine",
+       "title": "Prominent USSR figure skating coach dies at 79",
+       "url": "https://tass.com/sports/2241673",
        "bd_mention": false
       },
       {
-       "title": "Russian forces liberate three settlements in past 24 hours — top brass",
-       "url": "https://tass.com/defense/2241659",
+       "title": "Putin hopes for peace in Ukraine as soon as possible",
+       "url": "https://tass.com/politics/2241667",
        "bd_mention": false
       },
       {
-       "title": "Russia's defense industry",
-       "url": "https://tass.com/military-defense",
+       "title": "Russia warns that attempts to use its frozen assets will be prosecuted — Kremlin spokesman",
+       "url": "https://tass.com/politics/2241693",
+       "bd_mention": false
+      },
+      {
+       "title": "Russia not giving up dialogue with West, yet no prospects for rapprochement now — Lavrov",
+       "url": "https://tass.com/politics/2241661",
        "bd_mention": false
       }
      ]
@@ -7660,8 +7719,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "В Кремле отреагировали на попытки Лондона подобраться к российским активам17:16",
-       "url": "https://ria.ru/20261227/london-2141679464.html",
+       "title": "На выборах президента Сербии лидирует кандидат от \"Студенческого списка\"22:43",
+       "url": "https://ria.ru/20261227/serbija-2141721615.html",
        "bd_mention": false
       },
       {
@@ -7675,13 +7734,13 @@
        "bd_mention": false
       },
       {
-       "title": "В Москву прилетел спецборт из Словакии18:25",
-       "url": "https://ria.ru/20261227/rossiya-2141689961.html",
+       "title": "В Кремле отреагировали на попытки Лондона подобраться к российским активам17:16",
+       "url": "https://ria.ru/20261227/london-2141679464.html",
        "bd_mention": false
       },
       {
-       "title": "В Польше заявили о росте биологической угрозы из-за Украины15:35",
-       "url": "https://ria.ru/20261227/bakterii-2141651090.html",
+       "title": "В Москву прилетел спецборт из Словакии18:25",
+       "url": "https://ria.ru/20261227/rossiya-2141689961.html",
        "bd_mention": false
       }
      ]
@@ -7734,18 +7793,18 @@
        "bd_mention": false
       },
       {
-       "title": "Axios: Вэнс и Бессент послал Ирану письмо о необходимости переговоров",
+       "title": "Бразилия и Россия провели обмен осужденными",
+       "url": "https://www.kommersant.ru/doc/9225289",
+       "bd_mention": false
+      },
+      {
+       "title": "Axios: Вэнс и Бессент послали Ирану письмо о необходимости переговоров",
        "url": "https://www.kommersant.ru/doc/9225288",
        "bd_mention": false
       },
       {
        "title": "В Бельгии объяснили причины задержек ремонта украинских F-16",
        "url": "https://www.kommersant.ru/doc/9225286",
-       "bd_mention": false
-      },
-      {
-       "title": "«Спасибо, мама»: как прощаются с Татьяной Тарасовой ее ученики",
-       "url": "https://www.kommersant.ru/doc/9225284",
        "bd_mention": false
       }
      ]
@@ -7756,7 +7815,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Умерла легенда фигурного катания Татьяна Тарасова Вспоминаем 60 лет ее карьеры в фотографияхистории29 минут назад",
+       "title": "Умерла легенда фигурного катания Татьяна Тарасова Вспоминаем 60 лет ее карьеры в фотографияхистории2 часа назад",
        "url": "https://meduza.io/feature/2026/12/27/umerla-legenda-figurnogo-kataniya-tatyana-tarasova",
        "bd_mention": false
       },
@@ -7794,8 +7853,34 @@
     {
      "name": "Haaretz",
      "url": "https://www.haaretz.com/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "The 'Death to Arabs' Generation Looks Beyond Netanyahu",
+       "url": "https://www.haaretz.com/israel-news/haaretz-today/2026-12-27/ty-article/.highlight/the-death-to-arabs-generation-looks-beyond-netanyahu/000001a2-b8bc-dcd0-adbf-bcbdcfbc0000",
+       "bd_mention": false
+      },
+      {
+       "title": "The Essential Haaretz Interviews of 2026",
+       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-27/ty-article-magazine/.premium/the-essential-haaretz-interviews-of-2026/000001a2-b696-df37-aff6-bfb69bbc0000",
+       "bd_mention": false
+      },
+      {
+       "title": "Gadi Almighty: Israelis Troll the Cult of Bibi by Creating Their Own",
+       "url": "https://www.haaretz.com/israel-news/2026-12-27/ty-article/.premium/shabbat-shalom-from-gadi-almighty-israelis-troll-netanyahus-faithful/000001a2-b85e-df37-aff6-bbfe6a480000",
+       "bd_mention": false
+      },
+      {
+       "title": "Hezbollah Vows Retaliation After IDF Kills Its Military Chief in Lebanon Strike",
+       "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-27/ty-article/.premium/hezbollah-vows-retaliation-after-idf-kills-its-military-chief-in-lebanon-strike/000001a2-b885-dcd0-adbf-bc95b9aa0000",
+       "bd_mention": false
+      },
+      {
+       "title": "Israeli Air Force Officer Accused of Using Classified Intel to Bet on Polymarket",
+       "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-27/ty-article/.premium/israeli-air-force-officer-acused-of-using-classified-intel-to-bet-on-polymarket/000001a2-b801-de81-a5e2-b90940c70000",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "The Jerusalem Post",
@@ -7813,8 +7898,8 @@
        "bd_mention": false
       },
       {
-       "title": "Eisenkot taps former IDF spokesperson Daniel Hagari to head National Public Diplomacy Directorate",
-       "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919515",
+       "title": "US tells Iran it will no longer negotiate through mediators, seeks direct talks",
+       "url": "https://www.jpost.com/middle-east/article-919520",
        "bd_mention": false
       },
       {
@@ -7823,8 +7908,8 @@
        "bd_mention": false
       },
       {
-       "title": "US tells Iran it will no longer negotiate through mediators, seeks direct talks - report",
-       "url": "https://www.jpost.com/middle-east/article-919520",
+       "title": "Will Israel’s killing of Hezbollah military chief Bilal Abu Issa spark another war?",
+       "url": "https://www.jpost.com/israel-news/defense-news/article-919524",
        "bd_mention": false
       }
      ]
@@ -7835,13 +7920,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Hezbollah's dilemma after the assassination Retaliation risks a wider war, while restraint could weaken Hezbollah's deterrence as Beirut seeks to curb its powerYossi Yehoshua",
-       "url": "https://www.ynetnews.com/article/b1kdbpc11qe",
+       "title": "Inside Qatar's vast US influence network Qatar's billions in US universities and media draw scrutiny as Yair Lapid pushes to designate the emirate an enemy stateItamar Eichner",
+       "url": "https://www.ynetnews.com/article/r1sy11e1fxg",
        "bd_mention": false
       },
       {
-       "title": "Daniel Hagari set to become Israel's spokesmanThe former IDF spokesperson is set to hold regular press briefings and work to rebuild Israel's international standingItamar Eichner",
-       "url": "https://www.ynetnews.com/article/skygd6awmg",
+       "title": "Vance sought direct talks with Iran to avert warVance and Bessent sent Tehran a letter in early December proposing direct talks without mediators or sanctions reliefynet",
+       "url": "https://www.ynetnews.com/article/bklvi1jg7g",
        "bd_mention": false
       },
       {
@@ -7864,8 +7949,34 @@
     {
      "name": "Israel National News",
      "url": "https://www.israelnationalnews.com/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "Report: US sought direct talks with IranAxios and Channel 12 report that Vance and Bessent sent Iran a letter urging direct negotiations within days to prevent renewed hostilities.Yitz Goldberg21:44",
+       "url": "https://www.israelnationalnews.com/news/439706",
+       "bd_mention": false
+      },
+      {
+       "title": "'Netanyahu is in personal distress'The Shas chairman was allegedly recorded criticizing Netanyahu. His office says the remarks run counter to his position.Moshe Levi21:17",
+       "url": "https://www.israelnationalnews.com/news/439711",
+       "bd_mention": false
+      },
+      {
+       "title": "Secret report finds flaws in US war planning for IranA secret study commissioned by the US Air Force faults planning for the war in Iran and warns of a future conflict with China.Moshe Levi20:27",
+       "url": "https://www.israelnationalnews.com/news/439705",
+       "bd_mention": false
+      },
+      {
+       "title": "Ministers set to label anti-Arab attacks 'Jewish terrorism'Kan News reports that ministers are expected to define anti-Arab violence as 'Jewish terrorism' and seek the Shin Bet's involvement in monitoring it.Israel National News21:12",
+       "url": "https://www.israelnationalnews.com/news/439710",
+       "bd_mention": false
+      },
+      {
+       "title": "Leaked recording explains lack of IDF deserter arrestsA haredi deserter asked why thousands aren't arrested. Military Police hinted at orders from above but wouldn't elaborate.Moshe Levi21:11",
+       "url": "https://www.israelnationalnews.com/news/439709",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "i24NEWS",
@@ -8030,8 +8141,8 @@
        "bd_mention": false
       },
       {
-       "title": "تداوم آلودگی هوا در ایران به تعطیلی و غیرحضوری شدن مدارس در چند استان منجر شد",
-       "url": "https://www.iranintl.com/202612276712",
+       "title": "کاخ سفید می‌گوید محدودشدن صدور تراشه، حمله چین به تایوان را «اجتناب‌ناپذیر» کرده است",
+       "url": "https://www.iranintl.com/202612276678",
        "bd_mention": false
       }
      ]
@@ -8067,18 +8178,18 @@
        "bd_mention": false
       },
       {
+       "title": "Russian shelling leaves Kherson and part of district without power",
+       "url": "https://www.ukrinform.net/rubric-ato/4199432-russian-shelling-leaves-kherson-and-part-of-district-without-power.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Eight injured, one killed in drone attacks on Kyiv",
+       "url": "https://www.ukrinform.net/rubric-ato/4199428-eight-injured-one-killed-in-drone-attacks-on-kyiv.html",
+       "bd_mention": false
+      },
+      {
        "title": "Fire extinguished in Kyiv high-rise after Russian drone strike",
        "url": "https://www.ukrinform.net/rubric-ato/4199424-fire-extinguished-in-kyiv-highrise-after-russian-drone-strike.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Ukraine’s air defenses neutralize 127 of 161 Russian drones over Ukraine",
-       "url": "https://www.ukrinform.net/rubric-ato/4199423-ukraines-air-defenses-neutralize-127-of-161-russian-drones-over-ukraine.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Fico to meet Putin in Moscow on Monday",
-       "url": "https://www.ukrinform.net/rubric-polytics/4199421-fico-to-meet-putin-in-moscow-on-monday.html",
        "bd_mention": false
       }
      ]
@@ -8094,6 +8205,16 @@
        "bd_mention": false
       },
       {
+       "title": "Russia attacks Volyn Oblast in western Ukraine, killing 1, injuring 1.",
+       "url": "https://kyivindependent.com/russia-attacks-volyn-oblast-in-western-ukraine-killing-1-injuring-1/",
+       "bd_mention": false
+      },
+      {
+       "title": "Serbia votes in presidential election after student movement ends Vucic's 14-year political dominance.",
+       "url": "https://kyivindependent.com/serbia-votes-in-presidential-election-after-opposition-ends-vucics-14-year-political-dominance/",
+       "bd_mention": false
+      },
+      {
        "title": "Russian daytime drone strikes on Kyiv kill 1, injure 8, including child, as city braces for mass attack.",
        "url": "https://kyivindependent.com/russian-daytime-drone-strikes-on-kyiv-kill-1-injure-4-including-child-as-city-braces-for-mass-attack/",
        "bd_mention": false
@@ -8101,16 +8222,6 @@
       {
        "title": "Slovak government plane lands in Moscow amid reports of unannounced Fico-Putin meeting.",
        "url": "https://kyivindependent.com/slovak-government-plane-lands-in-moscow-amid-reports-that-pm-fico-planning-another-putin-visit/",
-       "bd_mention": false
-      },
-      {
-       "title": "'Russians come and go, the sea stays' — Ukraine’s battle for Odesa's Black Sea coast.",
-       "url": "https://kyivindependent.com/odesa-black-sea-photos/",
-       "bd_mention": false
-      },
-      {
-       "title": "The uncomfortable questions behind Germany's Nord Stream trial",
-       "url": "https://kyivindependent.com/the-uncomfortable-questions-behind-germanys-nord-stream-trial/",
        "bd_mention": false
       }
      ]
@@ -8327,7 +8438,7 @@
        "bd_mention": false
       },
       {
-       "title": "Saudi-led coalition 'destroys' Houthi militia's 'vital resources'",
+       "title": "US urged Iran to hold direct talks 'within days' to avoid escalation: report",
        "url": "https://www.trtworld.com/live/69a2a1d4e4ba8e89ecd092dc/",
        "bd_mention": false
       },
@@ -8431,17 +8542,17 @@
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack 4 h ago",
+       "title": "SAUDI ARABIA Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack 5 h ago",
        "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack",
        "bd_mention": false
       },
       {
-       "title": "World Senior Hezbollah military commander killed in Israeli airstrike 7 h ago",
+       "title": "World Senior Hezbollah military commander killed in Israeli airstrike 8 h ago",
        "url": "https://saudigazette.com.sa/article/667245/world/senior-hezbollah-military-commander-killed-in-israeli-airstrike",
        "bd_mention": false
       },
       {
-       "title": "World Iraq appoints new naval and air defense commanders 4 h ago",
+       "title": "World Iraq appoints new naval and air defense commanders 5 h ago",
        "url": "https://saudigazette.com.sa/article/667253/world/iraq-appoints-new-naval-and-air-defense-commanders-amid-heightened-security-alert",
        "bd_mention": false
       },
@@ -8505,13 +8616,13 @@
        "bd_mention": false
       },
       {
-       "title": "مصعد تزلج يتعطّل في الهواء بتركيا.. كيف نجا 64 عالقاً فوق ثلوج أولوداغ؟",
-       "url": "https://www.okaz.com.sa/variety/na/2282963",
+       "title": "تكليف الغامدي رئيساً لجامعة طيبة",
+       "url": "https://www.okaz.com.sa/people-situations/na/2282969",
        "bd_mention": false
       },
       {
-       "title": "سورية تدين الاعتداء الحوثي على الرياض وتؤكد تضامنها الكامل مع المملكة",
-       "url": "https://www.okaz.com.sa/politics/na/2282962",
+       "title": "محمد صلاح أمام القضاء.. لماذا أرجأت المحكمة حكمها في 255 ألف جنيه؟",
+       "url": "https://www.okaz.com.sa/variety/na/2282968",
        "bd_mention": false
       }
      ]
