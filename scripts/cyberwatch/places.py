@@ -24,6 +24,14 @@ COUNTRIES = [
     "Switzerland", "Syria", "Taiwan", "Thailand", "Tunisia", "Turkey", "Ukraine",
     "United Arab Emirates", "United Kingdom", "UK", "Britain", "England", "United States", "US", "USA", "Vietnam",
     "Yemen",
+    # added 27 Dec 2026: "Libya" was missing, so its news counted for the paper's own country
+    "Angola", "Bahrain", "Benin", "Bhutan", "Bolivia", "Bosnia", "Botswana", "Brunei", "Burkina Faso", "Cambodia", "Cameroon",
+    "Costa Rica", "Cuba", "Dominican Republic", "Ecuador", "El Salvador", "Ethiopia", "Fiji", "Guatemala", "Haiti", "Honduras",
+    "Hong Kong", "Iceland", "Ivory Coast", "Jamaica", "Kazakhstan", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Libya",
+    "Luxembourg", "Madagascar", "Malawi", "Maldives", "Mali", "Malta", "Mauritius", "Mongolia", "Montenegro", "Mozambique",
+    "Namibia", "Nicaragua", "Niger", "North Macedonia", "Oman", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru",
+    "Rwanda", "Senegal", "Sierra Leone", "Somalia", "Sudan", "Tajikistan", "Tanzania", "Togo", "Trinidad and Tobago",
+    "Turkmenistan", "Uganda", "Uruguay", "Uzbekistan", "Venezuela", "Zambia", "Zimbabwe",
 ]
 
 
@@ -49,6 +57,10 @@ DEMONYMS = {
     "Swiss": "Switzerland", "Syrian": "Syria", "Taiwanese": "Taiwan", "Thai": "Thailand",
     "Tunisian": "Tunisia", "Turkish": "Turkey", "Ukrainian": "Ukraine", "Emirati": "United Arab Emirates",
     "British": "United Kingdom", "American": "United States", "Vietnamese": "Vietnam", "Yemeni": "Yemen",
+    "Libyan": "Libya", "Cambodian": "Cambodia", "Kuwaiti": "Kuwait", "Omani": "Oman", "Bahraini": "Bahrain", "Palestinian": "Palestine",
+    "Peruvian": "Peru", "Venezuelan": "Venezuela", "Ecuadorian": "Ecuador", "Ethiopian": "Ethiopia", "Sudanese": "Sudan",
+    "Ugandan": "Uganda", "Zambian": "Zambia", "Zimbabwean": "Zimbabwe", "Maldivian": "Maldives", "Bhutanese": "Bhutan",
+    "Icelandic": "Iceland", "Uzbek": "Uzbekistan", "Mongolian": "Mongolia", "Cuban": "Cuba",
 }
 
 

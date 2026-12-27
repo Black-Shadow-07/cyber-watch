@@ -194,6 +194,7 @@ function snSweep(ctx, start, f1, f2, dur, vol) {
   o.start(start); o.stop(start + dur + 0.05);
 }
 
+const SN_LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);   // the PC's own site needs no button
 let snUnlocked = false;
 
 function snEnsureCtx() {
@@ -201,6 +202,7 @@ function snEnsureCtx() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     snCtx = new AC();
+    snCtx.addEventListener('statechange', snRingWaiting);
   }
   if (snCtx.state !== 'running') {
     snCtx.resume().then(snMarkUnlocked).catch(() => {});
@@ -232,8 +234,7 @@ function snInitUnlockBtn() {
   // On the Cyber Watch PC (localhost/127.0.0.1), sound already worked fine without this button -
   // it exists only for the public GitHub Pages site, where the index.html is the same file but a
   // fresh visitor has never clicked anything yet. So never show it on the local copy.
-  const h = location.hostname;
-  if (h === 'localhost' || h === '127.0.0.1' || h === '::1') return;
+  if (SN_LOCAL) return;
   // Show it only when sound is on and not yet unlocked for this page load - a fresh page load
   // always needs a new click, even if it was unlocked before an earlier reload.
   if (snPrefs.on && !snUnlocked) btn.classList.remove('hidden');
@@ -260,8 +261,31 @@ function soundOnNewAlerts(count, level) {
   const lvl = (level && SN_LEVELS.includes(level)) ? level : 'Medium';
   if (lvl !== 'Low') snNewsAt = Date.now();
   else if (Date.now() - snNewsAt < 18000) { setTimeout(() => soundOnNewAlerts(count, 'Low'), 18000); return; }   // never talk over a news alarm
-  snPlayKey(snSaved[lvl], snSaved['vol' + lvl], true);
+  const ctx = snEnsureCtx();
+  if (!ctx || ctx.state === 'running') return snPlayKey(snSaved[lvl], snSaved['vol' + lvl], true);
+  setTimeout(() => {                         // the browser may need a moment to start the sound
+    if (ctx.state === 'running') snPlayKey(snSaved[lvl], snSaved['vol' + lvl], true);
+    else snKeepRing(lvl);
+  }, 400);
 }
+
+// After a refresh the browser blocks sound until the first click. An alarm that comes in that time used to be lost (and all
+// lost ones played at once on the next click). Now the most serious one waits: it rings once, on the first click here or at
+// once in another open Cyber Watch page whose sound works.
+const SN_RING = 'cw_sound_waiting', SN_RING_KEEP = { Low: 5 * 60000, Medium: 6 * 3600000, High: 6 * 3600000 };
+function snRingRead() { try { const w = JSON.parse(localStorage.getItem(SN_RING)); return w && Date.now() - w.t < (SN_RING_KEEP[w.lvl] || 0) ? w : null; } catch (e) { return null; } }
+function snKeepRing(lvl) {
+  const old = snRingRead();
+  if (old && SN_LEVELS.indexOf(old.lvl) > SN_LEVELS.indexOf(lvl)) return;
+  try { localStorage.setItem(SN_RING, JSON.stringify({ lvl, t: Date.now() })); } catch (e) { /* no storage: nothing can wait */ }
+}
+function snRingWaiting() {
+  if (!snCtx || snCtx.state !== 'running') return;
+  const w = snRingRead();
+  try { localStorage.removeItem(SN_RING); } catch (e) { /* nothing kept */ }
+  if (w && snSaved.on) { if (w.lvl !== 'Low') snNewsAt = Date.now(); snPlayKey(snSaved[w.lvl], snSaved['vol' + w.lvl], true); }
+}
+window.addEventListener('storage', (e) => { if (e.key === SN_RING && e.newValue) snRingWaiting(); });
 
 // ---------- Settings panel controls ----------
 function snShow() {   // put the current choices into the Settings panel
@@ -276,7 +300,7 @@ function snShow() {   // put the current choices into the Settings panel
     document.getElementById('snVol' + lvl + 'Txt').textContent = snLevelVol(lvl) + '%';
   });
   const btn = document.getElementById('soundUnlockBtn');
-  if (btn) btn.classList.toggle('hidden', !(snPrefs.on && !snUnlocked));
+  if (btn) btn.classList.toggle('hidden', SN_LOCAL || !snPrefs.on || snUnlocked);
 }
 function snInitSettings() {
   const on = document.getElementById('snOn');

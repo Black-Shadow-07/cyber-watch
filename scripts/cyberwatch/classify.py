@@ -270,6 +270,9 @@ CLAIM_RE = re.compile(
 # "Hacked" with a blade, extortion by people: crime news from South Asia, not a cyber attack.
 VIOLENCE_RE = re.compile(
     r"\bhacked (?:to death|to pieces|dead|off|by (?:neighbou?rs?|relatives?|brothers?|husband|son|miscreants|rivals?|assailants))\b|"
+    r"\bhacked by (?:\w+ ){0,3}(?:activists?|muggers?|robbers?|criminals gang|assailants?|attackers with)\b|\bhacked by ['‘\"]muggers|"
+    r"\bhacked\b.{0,25}\b(?:looted|pistol|snatched)\b|\bhacking of (?:a |the )?(?:trader|man|woman|youth|student|leader|activist|farmer|businessman)\b|"
+    r"\b(?:snack|life|beauty|kitchen|travel|parenting|style|outfit) hacks?\b|\bhack to add\b|\bobituary\b|"
     r"\b(?:man|men|woman|youths?|boy|girl|farmer|trader|couple|brothers|jawan|teenager)\s+hacked\b|"
     r"\bhacked\b.{0,40}\b(?:body|killed|machete|sharp weapons?|injured|murder\w*)\b|"
     r"\b(?:held|arrested|detained|nabbed)\b.{0,20}\bextortion\b|\bextortion\b.{0,30}\b(?:held|arrested|detained|nabbed)\b", re.I)

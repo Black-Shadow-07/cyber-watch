@@ -351,3 +351,16 @@ select option{background:#2f4a75}
 .export-shot .ltable col:nth-child(3){width:19%!important}
 .export-shot .ltable col:nth-child(4){width:10%!important}
 .export-shot .ltable col:nth-child(5){width:11%!important}
+/* Same event and Edit, under a card */
+.card-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.card-tools button{background:transparent;color:#bcd6ff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:600;cursor:pointer;text-align:left;width:auto;flex:0 0 auto;margin:0;min-width:0}
+.card-tools button:hover{background:var(--label);color:var(--ink)}
+.ct-box{width:min(720px,94vw);max-height:86vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ct-box::backdrop{background:rgba(10,18,34,.65)}
+.ct-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ct-head h3{margin:0;font-size:1.1rem;line-height:1.35}
+.ct-box .ct-x{background:transparent;border:0;color:var(--ink);font-size:1.6rem;line-height:1;padding:0 6px;cursor:pointer;width:auto;min-width:0;flex:0 0 auto}
+.ct-sub{color:var(--muted);font-size:.9rem;margin:6px 0 12px}
+.ct-list{margin:0;padding-left:28px}.ct-list li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.4}.ct-list a{color:var(--ink)}.ct-box *{word-break:normal;overflow-wrap:anywhere}.ct-date{color:#7fd0ff;font-weight:600;white-space:nowrap}
+.ct-box label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.ct-box input,.ct-box textarea,.ct-box select{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:16px}
+.ct-msg{color:#ffc857;min-height:1.3em;margin:4px 0}.ct-acts{display:flex;gap:10px;justify-content:flex-end}

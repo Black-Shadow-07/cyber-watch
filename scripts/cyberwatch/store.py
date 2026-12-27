@@ -40,7 +40,7 @@ KEEP_DAYS = 90
 KEEP_SEEN_DAYS = 400
 
 STATUS_KEYS = ("last_run", "last_new_count", "runs", "feed_stats")
-STATE_KEYS = ("seen", "pending")  # pending: new items waiting for their article (collect.py)  # the old-filter comparison log ("filter_shadow") ended with filter v2 on 16 Dec 2026
+STATE_KEYS = ("seen", "pending", "days_due", "gaps_listed", "days_wait")  # pending: new items waiting for their article (collect.py)  # the old-filter comparison log ("filter_shadow") ended with filter v2 on 16 Dec 2026
 
 
 def load_json(path, default):

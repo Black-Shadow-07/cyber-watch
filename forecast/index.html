@@ -22,7 +22,9 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .badge b{color:#ffd27a}
 .warn{background:#5a3b1e;border:1px solid #c08a45;color:#ffe9c7;border-radius:10px;padding:14px 18px;margin-top:14px;font-size:18px;line-height:1.45}
 .warn b{color:#fff}
-.hero{grid-template-columns:minmax(330px,1.15fr) repeat(4,1fr)}
+.hero{grid-template-columns:minmax(320px,1.3fr) repeat(5,1fr)}
+.role{border-radius:12px;padding:1px 10px;font-size:13px;white-space:nowrap;background:#6b4024;color:#ffd9b8}.role.hit{background:#1f4a7a;color:#d5e9ff}
+.bdmil{border-left:5px solid #f42a41}
 .big{font-size:54px;font-weight:700;line-height:1.05;margin:4px 0}
 .fact{display:flex;flex-direction:column;text-align:left;width:100%}
 .fact .ic{font-size:26px;line-height:1.2}.fact .k{color:var(--muted);font-size:14px}.fact .v{font-size:19px;font-weight:650;line-height:1.25;margin:2px 0 6px}
@@ -32,6 +34,8 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .sc .m{color:var(--muted);font-size:14px}.sc .u{color:var(--muted);font-size:13px;text-align:right}
 button.card:hover{border-color:#8fb0e6}
 .chip{display:inline-block;border-radius:12px;padding:1px 10px;font-size:13px;white-space:nowrap;background:var(--label);color:var(--ink)}
+.sh{width:100%;border-collapse:collapse;font-size:16px}.sh th{font-size:13px;font-weight:600;color:var(--muted);text-align:left;padding:4px 8px 6px 0}.sh td{padding:8px 8px 8px 0;border-top:1px solid var(--line)}.sh .hit{cursor:pointer}.sh td.ln{width:34%;position:relative;min-width:90px}.sh td.ln::before{content:'';position:absolute;left:0;right:8px;top:50%;border-top:1px solid var(--line)}.sh i{position:absolute;top:calc(50% - 2px);height:5px;border-radius:3px}.sh u{position:absolute;top:calc(50% - 6px);width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2.5px solid;background:var(--card);box-sizing:border-box}.sh .pc{white-space:nowrap}
+.badge summary{cursor:pointer;list-style:none}.badge summary::after{content:' ⓘ'}.conf{position:relative}.conf[open] summary{margin-bottom:0}.conf>div{position:absolute;right:0;top:38px;z-index:5;width:min(460px,86vw);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.4)}.conf p{margin:0 0 8px}.conf p:last-child{margin:0}
 .chip.rising{background:#6b4024;color:#ffd9b8}.chip.falling{background:#1f5a50;color:#c9f5e8}
 svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{fill:var(--ink);font-family:inherit}
@@ -70,8 +74,9 @@ details.how{padding:12px 18px}.how summary{cursor:pointer;font-size:16px;font-we
 ul{margin:6px 0 0;padding-left:20px}li{margin:6px 0}
 #tip{position:absolute;pointer-events:none;background:#13233d;border:1px solid #5b7fb8;border-radius:8px;padding:8px 12px;font-size:14px;max-width:320px;z-index:9;display:none;white-space:pre-line}
 :focus-visible{outline:2px solid #cfe0ff;outline-offset:2px}
-@media(max-width:1150px){.hero{grid-template-columns:1fr 1fr}.hero>:first-child{grid-column:1/-1}.r3{grid-template-columns:1fr 1fr}}
-@media(max-width:820px){.how td{display:block;border:0;padding:0 0 4px}.how td:first-child{border-top:1px solid var(--line);padding-top:8px;white-space:normal;width:auto}.r2,.r3,.hero,.pie{grid-template-columns:1fr}.big{font-size:42px}}
+@media(max-width:1400px){.hero{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1150px){.hero{grid-template-columns:1fr 1fr}.hero>:first-child,.hero>:last-child{grid-column:1/-1}.r3{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.sh .ln{display:none}.sh{font-size:15px}.conf>div{right:auto;left:0}.how td{display:block;border:0;padding:0 0 4px}.how td:first-child{border-top:1px solid var(--line);padding-top:8px;white-space:normal;width:auto}.r2,.r3,.hero,.pie{grid-template-columns:1fr}.ml td{display:block;border:0;padding:2px 4px}.ml tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.ml th{display:none}.big{font-size:42px}}
 </style></head><body class=""><div class="wrap" id="app"></div><div id="tip"></div>
 <script id="data" type="application/json"></script>
 <script>
@@ -99,7 +104,7 @@ const PLAIN = {'Data breach & leak':'Private data is stolen or made public','Ser
 const AT = {'Bank & finance':'a bank or finance company','Government':'a government office','Telecom & technology':'a technology company','Shops & business':'a shop or business','Health':'a health service','Energy & water':'an energy or water supplier','Transport & travel':'a transport or travel company','Education':'a school or university','Media':'a media outlet',[MIL]:'a military or intelligence body'};
 const DOES = {'Data breach & leak':'Data breach at','Services knocked offline':'Services knocked offline at','Ransomware & extortion':'Ransomware attack on','Phishing & scams':'Phishing or scam aimed at','Malware & supply chain':'Malware attack on','Website & account takeover':'Website or account takeover at','Software flaw exploited':'Software flaw used against','Spying':'Spying on','DDoS (flooding a site)':'DDoS attack on'};
 const BDF = '<svg class="flag" viewBox="0 0 30 18" aria-hidden="true"><rect width="30" height="18" rx="2" fill="#006a4e"/><circle cx="13.5" cy="9" r="6" fill="#f42a41"/></svg>';
-const LAB = {rising:'▲ Rising', falling:'▼ Falling', steady:'● Steady', few:'Too few to tell'};
+const LAB = {rising:'▲ Rising', falling:'▼ Falling', steady:'● No clear change', few:'Too few to tell'};
 const UP = '<button type="button" class="up" data-up aria-label="Back to the top of the forecast">↑ Top</button>';
 const chip = r => `<span class="chip ${r.trend}">${LAB[r.trend]}</span>`;
 let H = '7', F = {type:'', sector:'', country:''};
@@ -117,6 +122,7 @@ function range(r, max){ // the best guess (yellow dot) on the likely range (ligh
   return `<svg viewBox="0 0 ${w} 112" role="img" aria-label="Best guess ${nf(r.point)}, likely between ${nf(r.lo)} and ${nf(r.hi)}">
   <text x="${gx}" y="18" font-size="18" font-weight="700" text-anchor="${ga}" style="fill:#ffd23f">Best guess ${nf(r.point)}</text><line x1="${p}" x2="${p}" y1="25" y2="40" stroke="#ffd23f" stroke-width="2.5"/>
   <line x1="8" x2="${w-8}" y1="52" y2="52" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><rect x="${lo}" y="43" width="${Math.max(4, hi-lo)}" height="18" rx="9" fill="#9ccbff"/>
+  ${lo > 72 ? `<text x="${(10+lo)/2}" y="36" font-size="13.5" text-anchor="middle" class="mut">Unlikely</text>` : ''}${w - 10 - hi > 60 ? `<text x="${(hi+w-10)/2}" y="36" font-size="13.5" text-anchor="middle" class="mut">Unlikely</text>` : ''}${lo > 60 ? `<text x="4" y="84" font-size="15" class="mut">0</text>` : ''}
   <circle cx="${p}" cy="52" r="13" fill="#ffd23f" stroke="#13233d" stroke-width="3.5"/>
   <text x="${la[1]}" y="84" font-size="15" text-anchor="${la[0]}" class="mut">Low</text><text x="${la[1]}" y="104" font-size="18" font-weight="700" text-anchor="${la[0]}">${nf(r.lo)}</text>
   <text x="${ha[1]}" y="84" font-size="15" text-anchor="${ha[0]}" class="mut">High</text><text x="${ha[1]}" y="104" font-size="18" font-weight="700" text-anchor="${ha[0]}">${nf(r.hi)}</text></svg>`;
@@ -127,10 +133,10 @@ function daily(W){
   const all = past.map(p => ({d:p.day, n:p.n})).concat(Array.from({length:h}, (_, i) => ({d:addDay(last, i+1), n:rate, f:1})));
   const w = 1700, ht = 330, pb = 34, pt = 30, slot = w / all.length, bw = Math.min(46, slot - 4), max = Math.max(...all.map(a => a.n), 1), y = v => pt + (ht-pt-pb) * (1 - v/max);
   const fs = Math.min(17, slot * .42 + 3), step = Math.ceil(58 / slot);
-  let s = `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="Reports per day and forecast">`;
+  let s = `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="Events per day and forecast">`;
   s += `<rect x="${past.length*slot}" y="0" width="${h*slot}" height="${ht-pb}" fill="var(--label)" opacity=".45" rx="8"/><text x="${past.length*slot+12}" y="20" font-size="16">Forecast</text>`;
   all.forEach((a, i) => { const x = i*slot + (slot-bw)/2, t = y(a.n), b = ht-pb;
-    s += `<g ${tt(day(a.d) + (a.f ? `\nForecast: about ${nf(a.n)} reports a day` : `\n${nf(a.n)} reports`))}><rect x="${i*slot}" y="0" width="${slot}" height="${b}" fill="transparent"/><path d="M${x} ${b}V${t+4}q0-4 4-4H${x+bw-4}q4 0 4 4V${b}Z" fill="var(--c1)" ${a.f ? 'fill-opacity=".35" stroke="var(--c1)" stroke-dasharray="5 4" stroke-width="1.5"' : ''}/><text x="${x+bw/2}" y="${t-7}" font-size="${fs}" text-anchor="middle" font-weight="600">${nf(a.n)}</text></g>`;
+    s += `<g ${tt(day(a.d) + (a.f ? `\nForecast: about ${nf(a.n)} events a day` : `\n${nf(a.n)} events`))}><rect x="${i*slot}" y="0" width="${slot}" height="${b}" fill="transparent"/><path d="M${x} ${b}V${t+4}q0-4 4-4H${x+bw-4}q4 0 4 4V${b}Z" fill="var(--c1)" ${a.f ? 'fill-opacity=".35" stroke="var(--c1)" stroke-dasharray="5 4" stroke-width="1.5"' : ''}/><text x="${x+bw/2}" y="${t-7}" font-size="${fs}" text-anchor="middle" font-weight="600">${nf(a.n)}</text></g>`;
     if (i % step === 0) s += `<text class="mut" x="${x+bw/2}" y="${ht-10}" font-size="15" text-anchor="middle">${day(a.d)}</text>`; });
   return s + `<line x1="0" x2="${w}" y1="${ht-pb}" y2="${ht-pb}" stroke="var(--line)"/></svg>`;
 }
@@ -141,48 +147,81 @@ function pie(rows, map, none, kind, unit){
   if (sum(rest)) parts.push({n:'Other: ' + rest.map(r => r.name).join(', '), v:sum(rest), c:'var(--other)'});
   const T = sum(parts.map(p => ({point:p.v}))) || 1; let a = -Math.PI/2, s = '<svg viewBox="0 0 240 240" role="img" aria-label="Shares">';
   parts.forEach(p => { const f = p.v / T, b = a + f*Math.PI*2*.99999, P = (r, t) => (120+r*Math.cos(t)).toFixed(2)+' '+(120+r*Math.sin(t)).toFixed(2), L = f > .5 ? 1 : 0, m = (a+b)/2;
-    s += `<g class="${p.r?'hit':''}" ${p.r ? pick(kind==='t'?p.n:'', kind==='s'?p.n:'') : ''} ${tt(`${p.n}\nAbout ${about(p.v)} reports (${pct(f)})`)}><path d="M${P(116,a)}A116 116 0 ${L} 1 ${P(116,b)}L${P(66,b)}A66 66 0 ${L} 0 ${P(66,a)}Z" fill="${p.c}" stroke="var(--card)" stroke-width="2.5"/>${f>.06?`<text x="${120+91*Math.cos(m)}" y="${125+91*Math.sin(m)}" font-size="15" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:rgba(19,35,61,.55);stroke-width:3px">${pct(f)}</text>`:''}</g>`; a = b; });
+    s += `<g class="${p.r?'hit':''}" ${p.r ? pick(kind==='t'?p.n:'', kind==='s'?p.n:'') : ''} ${tt(`${p.n}\nAbout ${about(p.v)} events (${pct(f)})`)}><path d="M${P(116,a)}A116 116 0 ${L} 1 ${P(116,b)}L${P(66,b)}A66 66 0 ${L} 0 ${P(66,a)}Z" fill="${p.c}" stroke="var(--card)" stroke-width="2.5"/>${f>.06?`<text x="${120+91*Math.cos(m)}" y="${125+91*Math.sin(m)}" font-size="15" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:rgba(19,35,61,.55);stroke-width:3px">${pct(f)}</text>`:''}</g>`; a = b; });
   s += `<text x="120" y="118" font-size="34" font-weight="700" text-anchor="middle">${nf(T)}</text><text class="mut" x="120" y="140" font-size="13" text-anchor="middle">${unit}</text></svg>`;
   const lg = parts.map(p => `<tr ${p.r ? pick(kind==='t'?p.n:'', kind==='s'?p.n:'') : 'style="cursor:default"'}><td><span class="dot" style="background:${p.c}"></span>${esc(p.n)}</td><td class="r"><b>${about(p.v)}</b></td><td class="r">${p.r ? chip(p.r) : ''}</td></tr>`).join('');
-  return `<div class="pie">${s}<div><table class="lg">${lg}</table>${un && un.point ? `<p class="sub" style="margin:10px 0 0">Not in the chart: about ${nf(un.point)} more reports whose text does not say this.</p>` : ''}</div></div>`;
+  return `<div class="pie">${s}<div><table class="lg">${lg}</table>${un && un.point ? `<p class="sub" style="margin:10px 0 0">Not in the chart: about ${nf(un.point)} more events whose text does not say this.</p>` : ''}</div></div>`;
 }
 
-function shift(rows, none){ // share of all reports: before -> now
+function shift(rows, none, n){ // share of all events: before -> now, every row written the same way
   const R = rows.filter(r => r.name !== none && r.now + r.before >= 12).sort((a, b) => (b.share_now-b.share_before) - (a.share_now-a.share_before));
-  const w = 820, rh = 40, L = 245, R1 = 130, max = Math.max(...R.map(r => Math.max(r.share_now, r.share_before)), .01), x = v => L + (w-L-R1) * v / max;
-  let s = `<svg viewBox="0 0 ${w} ${R.length*rh+6}" role="img" aria-label="Share before and now">`;
-  R.forEach((r, i) => { const y = i*rh + 22, a = x(r.share_before), b = x(r.share_now), c = r.trend === 'rising' ? 'var(--up)' : r.trend === 'falling' ? 'var(--down)' : 'var(--muted)', right = b >= a;
-    s += `<g class="hit" ${pick(TI[r.name]?r.name:'', SI[r.name]?r.name:'')} ${tt(`${r.name}: ${LAB[r.trend]}\nBefore: ${r.before} reports (${(r.share_before*100).toFixed(1)}%)\nLatest: ${r.now} reports (${(r.share_now*100).toFixed(1)}%)`)}><rect x="0" y="${y-19}" width="${w}" height="${rh-2}" fill="transparent"/><text x="0" y="${y+5}" font-size="16">${esc(r.name)}</text><line x1="${L}" x2="${w-R1}" y1="${y}" y2="${y}" stroke="var(--line)"/><line x1="${a}" x2="${b}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${a}" cy="${y}" r="6" fill="var(--card)" stroke="${c}" stroke-width="2.5"/><circle cx="${b}" cy="${y}" r="8" fill="${c}"/>`;
-    s += Math.abs(b-a) < 46 ? `<text x="${Math.max(a,b)+16}" y="${y+5}" font-size="15">${pct(r.share_before)} → <tspan font-weight="700">${pct(r.share_now)}</tspan></text>` : `<text x="${right?a-12:a+12}" y="${y+5}" font-size="15" text-anchor="${right?'end':'start'}">${pct(r.share_before)}</text><text x="${right?b+14:b-14}" y="${y+5}" font-size="16" font-weight="700" text-anchor="${right?'start':'end'}">${pct(r.share_now)}</text>`;
-    s += '</g>'; });
-  return s + '</svg>';
+  if (!R.length) return '<p class="sub">Too few events to compare yet.</p>';
+  const max = Math.max(...R.map(r => Math.max(r.share_now, r.share_before)), .01), x = v => 3 + 87 * v / max;
+  return `<table class="sh"><tr><th>Name</th><th class="ln"></th><th>${n} days before → Latest ${n} days</th><th>Change</th></tr>${R.map(r => { const a = x(r.share_before), b = x(r.share_now), c = r.trend === 'rising' ? 'var(--up)' : r.trend === 'falling' ? 'var(--down)' : 'var(--muted)';
+    return `<tr class="hit" ${pick(TI[r.name]?r.name:'', SI[r.name]?r.name:'')} ${tt(`${r.name}: ${LAB[r.trend]}\nBefore: ${r.before} events (${(r.share_before*100).toFixed(1)}%)\nLatest: ${r.now} events (${(r.share_now*100).toFixed(1)}%)`)}><td>${esc(r.name)}</td><td class="ln"><i style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%;background:${c}"></i><u style="left:${a}%;border-color:${c}"></u><u class="f" style="left:${b}%;border-color:${c};background:${c}"></u></td><td class="pc">${pct(r.share_before)} → <b>${pct(r.share_now)}</b></td><td>${chip(r)}</td></tr>`; }).join('')}</table>`;
 }
 
 function heat(W){
   const ts = W.types.filter(t => t.name !== NT && W.combos.some(c => c.type === t.name)), ss = W.sectors.filter(t => t.name !== NS && W.combos.some(c => c.sector === t.name)), max = Math.max(...W.combos.map(c => c.point), 1);
   let s = `<div class="scroll" style="max-height:none"><table class="hm"><tr><th class="l">Kind of attack</th>${ss.map(x => `<th>${SI[x.name]||''}<br>${esc(x.name)}</th>`).join('')}</tr>`;
   ts.forEach(t => { s += `<tr><th class="l">${TI[t.name]||''} ${esc(t.name)}</th>` + ss.map(q => { const c = W.combos.find(c => c.type === t.name && c.sector === q.name); if (!c) return '<td class="mut" style="color:#8398bd">·</td>';
-    const k = Math.sqrt(c.point / max); return `<td class="on" tabindex="0" ${pick(t.name, q.name)} ${tt(`${DOES[t.name]} ${AT[q.name]}\nAbout ${about(c.point)} reports (likely ${c.lo} to ${c.hi})\n${LAB[c.trend]}`)} style="background:color-mix(in oklab,#36537f,#e76624 ${Math.round(k*88)}%);font-weight:${k>.4?700:500}">${nf(c.point) === '0' ? '<1' : nf(c.point)}</td>`; }).join('') + '</tr>'; });
+    const k = Math.sqrt(c.point / max); return `<td class="on" tabindex="0" ${pick(t.name, q.name)} ${tt(`${DOES[t.name]} ${AT[q.name]}\nAbout ${about(c.point)} events (likely ${c.lo} to ${c.hi})\n${LAB[c.trend]}`)} style="background:color-mix(in oklab,#36537f,#e76624 ${Math.round(k*88)}%);font-weight:${k>.4?700:500}">${nf(c.point) === '0' ? '<1' : nf(c.point)}</td>`; }).join('') + '</tr>'; });
   return s + '</table></div>';
 }
 
 function bars(rows, kind){
   const max = Math.max(...rows.map(r => r.point), 1), w = 820, rh = 38, L = 215;
-  return `<svg viewBox="0 0 ${w} ${rows.length*rh+4}" role="img" aria-label="Expected reports">` + rows.map((r, i) => { const y = i*rh + 5, bw = Math.max(4, (w-L-90) * r.point / max);
-    return `<g class="hit" ${pick('', kind==='s'?r.name:'', kind==='c'?r.name:'Bangladesh')} ${tt(`${r.name}\nAbout ${about(r.point)} reports (likely ${r.lo} to ${r.hi})`)}><rect x="0" y="${y-3}" width="${w}" height="${rh}" fill="transparent"/><text x="0" y="${y+20}" font-size="16">${esc(r.name)}</text><path d="M${L} ${y+3}H${L+bw-4}q4 0 4 4V${y+21}q0 4-4 4H${L}Z" fill="var(--c1)"/><text x="${L+bw+10}" y="${y+20}" font-size="16" font-weight="700">${about(r.point)}</text></g>`; }).join('') + '</svg>';
+  return `<svg viewBox="0 0 ${w} ${rows.length*rh+4}" role="img" aria-label="Expected events">` + rows.map((r, i) => { const y = i*rh + 5, bw = Math.max(4, (w-L-90) * r.point / max);
+    return `<g class="hit" ${pick('', kind==='s'?r.name:'', kind==='c'?r.name:'Bangladesh')} ${tt(`${r.name}\nAbout ${about(r.point)} events (likely ${r.lo} to ${r.hi})`)}><rect x="0" y="${y-3}" width="${w}" height="${rh}" fill="transparent"/><text x="0" y="${y+20}" font-size="16">${esc(r.name)}</text><path d="M${L} ${y+3}H${L+bw-4}q4 0 4 4V${y+21}q0 4-4 4H${L}Z" fill="var(--c1)"/><text x="${L+bw+10}" y="${y+20}" font-size="16" font-weight="700">${about(r.point)}</text></g>`; }).join('') + '</svg>';
+}
+
+const ROLE = {hit:'Was hit', attacker:'Attacker', suspected:'Suspected attacker'};
+function milCount(list, key){ // real reports counted by one field, most first
+  const c = {}; list.forEach(i => { const k = key(i); if (k) c[k] = (c[k]||0) + 1; });
+  return Object.entries(c).sort((a, b) => b[1]-a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+}
+function milBars(rows, color, none){
+  if (!rows.length) return `<p class="sub">${none}</p>`;
+  const max = Math.max(...rows.map(r => r[1])), w = 560, rh = 36, L = 210;
+  return `<svg viewBox="0 0 ${w} ${rows.length*rh+4}" role="img" aria-label="${esc(rows.map(r => r[0]+' '+r[1]).join(', '))}">` + rows.map((r, i) => { const y = i*rh + 4, bw = Math.max(6, (w-L-46) * r[1] / max);
+    return `<g ${tt(`${r[0]}: ${r[1]} report${r[1]>1?'s':''}`)}><rect x="0" y="${y-2}" width="${w}" height="${rh}" fill="transparent"/><text x="0" y="${y+20}" font-size="16">${esc(r[0])}</text><path d="M${L} ${y+3}H${L+bw-4}q4 0 4 4V${y+21}q0 4-4 4H${L}Z" fill="var(${color})"/><text x="${L+bw+10}" y="${y+20}" font-size="17" font-weight="700">${r[1]}</text></g>`; }).join('') + '</svg>';
+}
+function milDaily(list){
+  const c = {}; list.forEach(i => { c[i.day] = (c[i.day]||0) + 1; });
+  const p = D.daily.slice(-30), w = 1700, ht = 210, slot = w/p.length, bw = Math.min(46, slot-6), max = Math.max(...p.map(d => c[d.day]||0), 1), b = ht-32, step = Math.ceil(64/slot);
+  return `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="Military and intelligence reports per day">` + p.map((d, i) => { const n = c[d.day]||0, x = i*slot+(slot-bw)/2, t = 26 + (b-26)*(1-n/max);
+    return `<g ${tt(`${day(d.day)}\n${n} report${n===1?'':'s'}`)}><rect x="${i*slot}" y="0" width="${slot}" height="${b}" fill="transparent"/>${n?`<path d="M${x} ${b}V${t+4}q0-4 4-4H${x+bw-4}q4 0 4 4V${b}Z" fill="var(--c7)"/>`:''}<text x="${x+bw/2}" y="${(n?t:b)-7}" font-size="17" font-weight="700" text-anchor="middle" ${n?'':'class="mut"'}>${n}</text></g>${i%step===0?`<text class="mut" x="${x+bw/2}" y="${ht-8}" font-size="15" text-anchor="middle">${day(d.day)}</text>`:''}`; }).join('') + `<line x1="0" x2="${w}" y1="${b}" y2="${b}" stroke="var(--line)"/></svg>`;
+}
+function milTable(list){
+  const url = l => /^https?:\/\//.test(l);
+  return `<div class="scroll" tabindex="0"><table class="list ml"><tr><th>Date</th><th>Incident</th><th>Military or intelligence body</th><th>Role</th><th>Country hit</th><th>Kind of attack</th></tr>${list.map(i => `<tr><td>${day(i.day)}</td><td>${url(i.link)?`<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>`:esc(i.title)}</td><td>${SI[MIL]} ${esc(i.agency)}</td><td><span class="role ${i.role==='hit'?'hit':''}">${ROLE[i.role]||''}</span></td><td>${esc(milCountry(i)||'Not stated')}</td><td>${TI[i.type]||''} ${esc(i.type)}</td></tr>`).join('')}</table></div>`;
+}
+const milCountry = i => i.role === 'hit' && i.home ? i.home : i.country;   // the Pentagon is in the United States, also when the news does not say so
+function milSection(list, mil, h, n){
+  const bd = list.filter(i => i.home === 'Bangladesh' || (i.country === 'Bangladesh' && i.role === 'hit')), hit = list.filter(i => i.role === 'hit'), by = list.filter(i => i.role !== 'hit');
+  return `<h2 id="ml">${SI[MIL]} Military and intelligence${UP}</h2><p class="sub">Reports of attacks on armies, defence ministries and intelligence services, and of attacks where such a body is named as the attacker. Since ${day(D.start)}: ${list.length} reports of ${evs(list)} events. In the next ${h} days, expect about ${about(mil.point)} events (likely ${mil.lo} to ${mil.hi}).</p>
+  <div class="backbar" data-backm></div>
+  <div class="row" style="margin-top:0"><div class="card bdmil"><h3>${BDF} Bangladesh armed forces and intelligence</h3>${bd.length ? milTable(bd) : `<p class="sub" style="margin:0">No news report of an attack since ${day(D.start)}. Watched: Army, Navy, Air Force, DGFI, NSI, BGB and RAB. A report shows here as soon as one is published.</p>`}</div></div>
+  <div class="row r3"><div class="card"><h3>Who was hit</h3><p class="sub">Real reports, by body.</p>${milBars(milCount(hit, i => i.agency), '--c1', 'No report yet.')}</div>
+  <div class="card"><h3>Who is named as the attacker</h3><p class="sub">Real reports. A name in the news is a claim, not proof.</p>${milBars(milCount(by, i => i.agency), '--c2', 'No report yet.')}</div>
+  <div class="card"><h3>Which country was hit</h3><p class="sub">Real reports that name a country.</p>${milBars(milCount(list, milCountry), '--c3', 'No report yet.')}</div></div>
+  <div class="row"><div class="card"><div class="hd"><h3>Military and intelligence reports per day</h3>${UP}</div>${milDaily(list)}</div></div>
+  <div class="row"><div class="card"><div class="hd"><h3>All ${list.length} reports, newest first</h3>${UP}</div>${list.length ? milTable(list) : '<p class="sub">No report yet.</p>'}</div></div>
+  <div class="backbar" data-backm style="margin:12px 0 0"></div>`;
 }
 
 function bdDaily(){
   const p = D.daily.slice(-15), w = 820, ht = 190, slot = w/p.length, max = Math.max(...p.map(x => x.bd), 1);
-  return `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="Bangladesh reports per day">` + p.map((d, i) => { const b = ht-28, t = 24 + (b-24)*(1-d.bd/max), x = i*slot+5, bw = slot-10;
-    return `<g ${tt(`${day(d.day)}\n${d.bd} reports about Bangladesh`)}><rect x="${i*slot}" y="0" width="${slot}" height="${b}" fill="transparent"/><rect x="${x}" y="${d.bd?t:b-2}" width="${bw}" height="${d.bd?b-t:2}" rx="3" fill="var(--c3)"/><text x="${x+bw/2}" y="${t-7}" font-size="16" font-weight="700" text-anchor="middle">${d.bd}</text><text class="mut" x="${x+bw/2}" y="${ht-8}" font-size="13" text-anchor="middle">${day(d.day)}</text></g>`; }).join('') + '</svg>';
+  return `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="Bangladesh events per day">` + p.map((d, i) => { const b = ht-28, t = 24 + (b-24)*(1-d.bd/max), x = i*slot+5, bw = slot-10;
+    return `<g ${tt(`${day(d.day)}\n${d.bd} events in Bangladesh`)}><rect x="${i*slot}" y="0" width="${slot}" height="${b}" fill="transparent"/><rect x="${x}" y="${d.bd?t:b-2}" width="${bw}" height="${d.bd?b-t:2}" rx="3" fill="var(--c3)"/><text x="${x+bw/2}" y="${t-7}" font-size="16" font-weight="700" text-anchor="middle">${d.bd}</text><text class="mut" x="${x+bw/2}" y="${ht-8}" font-size="13" text-anchor="middle">${day(d.day)}</text></g>`; }).join('') + '</svg>';
 }
 
+const evs = L => new Set(L.map((i, k) => i.event ? 'e' + i.event : k)).size;   // reports of one event count once
 function list(){
   const R = D.items.filter(i => (!F.type || i.type === F.type) && (!F.sector || i.sector === F.sector) && (!F.country || i.country === F.country || (F.country === 'Bangladesh' && /bangladesh/i.test(i.title))));
   const opt = (k, all) => `<option value="">${all}</option>` + [...new Set(D.items.map(i => i[k]).filter(Boolean).concat(F[k]||[]))].sort().map(v => `<option ${v===F[k]?'selected':''}>${esc(v)}</option>`).join('');
   const show = R.slice(0, 200), url = l => /^https?:\/\//.test(l);
-  document.getElementById('list').innerHTML = `<div class="filters"><select data-f="type" aria-label="Kind of attack">${opt('type','All kinds of attack')}</select><select data-f="sector" aria-label="Target">${opt('sector','All targets')}</select><select data-f="country" aria-label="Country">${opt('country','All countries')}</select>${F.type||F.sector||F.country?'<button class="clear" id="clr">Show all</button>':''}<span class="sub" style="margin:0">${nf(R.length)} reports${R.length>200?', newest 200 shown':''}</span></div>
+  document.getElementById('list').innerHTML = `<div class="filters"><select data-f="type" aria-label="Kind of attack">${opt('type','All kinds of attack')}</select><select data-f="sector" aria-label="Target">${opt('sector','All targets')}</select><select data-f="country" aria-label="Country">${opt('country','All countries')}</select>${F.type||F.sector||F.country?'<button class="clear" id="clr">Show all</button>':''}<span class="sub" style="margin:0">${nf(R.length)} reports of ${nf(evs(R))} events${R.length>200?', newest 200 shown':''}</span></div>
   <div class="scroll" tabindex="0"><table class="list"><tr><th>Date</th><th>Incident</th><th>Kind of attack</th><th>Who was hit</th><th>Country</th><th>Attacker</th></tr>${show.map(i => `<tr><td>${day(i.day)}</td><td>${url(i.link)?`<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>`:esc(i.title)}</td><td>${TI[i.type]||''} ${esc(i.type)}</td><td>${SI[i.sector]||''} ${esc(i.sector)}${i.agency?`<br><span class="chip">${esc(i.agency)}</span>`:''}</td><td>${esc(i.country||'Not stated')}</td><td>${esc(i.attacker||'Not stated')}</td></tr>`).join('') || '<tr><td colspan="6">No reports match.</td></tr>'}</table></div>`;
 }
 
@@ -191,7 +230,8 @@ let from = null;
 const same = (a, b) => ['t','s','c'].every(k => (a.dataset[k]||'') === (b[k]||''));
 function backs(){
   const name = from && [from.t, from.s, from.c].filter(Boolean).join(', ');
-  document.querySelectorAll('[data-back]').forEach(d => { d.innerHTML = from ? `<button type="button" class="back" data-return>↑ Back to: ${esc(name)}</button>` : ''; });
+  const mine = from && from.s === MIL && !from.t && !from.c;   // the military part has its own list, so its own way back
+  document.querySelectorAll('[data-back],[data-backm]').forEach(d => { d.innerHTML = from && mine === d.hasAttribute('data-backm') ? `<button type="button" class="back" data-return>↑ Back to: ${esc(name)}</button>` : ''; });
 }
 function goBack(){
   if (!from) return;
@@ -214,52 +254,52 @@ function render(){
   const age = Math.floor((Date.now() - Date.parse(D.made_at)) / 864e5), n = W.types[0].compare_days, t = W.test;
   const mil = W.sectors.find(s => s.name === MIL), milList = D.items.filter(i => i.sector === MIL);
   const end = D.to, d1 = day(addDay(end, 1)), d2 = day(addDay(end, h));
-  const tested = t.close != null ? `On ${t.tested} past dates, the forecast was within 1.5 times of the real count ${pct(t.close)} of the time. The average miss was ${nf(t.average_miss)} reports.` : `Not tested yet. ${t.needed} past ${h}-day periods are needed and ${t.tested} exist so far. If the collector keeps running every day, the first test result appears around ${day(t.ready_on)} ${t.ready_on.slice(0,4)}.`;
+  const tested = t.close != null ? `On ${t.tested} past dates, the forecast was within 1.5 times of the real count ${pct(t.close)} of the time. The average miss was ${nf(t.average_miss)} events.` : `Not tested yet. ${t.needed} past ${h}-day periods are needed and ${t.tested} exist so far. If the collector keeps running every day, the first test result appears around ${day(t.ready_on)} ${t.ready_on.slice(0,4)}.`;
   app.innerHTML = `${embed ? '' : '<h1>Risk Forecast</h1>'}
   <div class="top"><div class="seg" role="group" aria-label="Forecast length">${[7,15,30].map(d => `<button data-h="${d}" aria-pressed="${d==H}">Next ${d} days</button>`).join('')}</div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="badge">Confidence: <b>${W.confidence}</b></span><span class="badge">Updated ${day(D.made_at.slice(0,10))}, ${D.made_at.slice(11,16)}</span></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><details class="badge conf"><summary>Confidence: <b>${W.confidence}</b></summary><div><p><b>${W.confidence}</b>: ${{Good:'in tests on past dates it was close to the real count at least 8 times in 10.', Fair:'in tests on past dates it was close to the real count 6 to 8 times in 10.', 'Early estimate':'the numbers are based on enough recent days for a short forecast, but the test on past dates is not finished.', Low: t.close != null ? 'in tests on past dates it was close less than 6 times in 10.' : 'not tested yet, rough guide only.'}[W.confidence]}</p><p><b>Tests done:</b> ${t.tested} of ${t.needed} needed${t.close != null ? `. Within 1.5 times of the real count ${pct(t.close)} of the time` : ''}.</p>${t.close != null ? '' : `<p><b>First result:</b> about ${day(t.ready_on)} ${t.ready_on.slice(0,4)}, if the collector runs every day.</p>`}</div></details><span class="badge">Updated ${day(D.made_at.slice(0,10))}, ${D.made_at.slice(11,16)}</span></div></div>
   ${age >= 2 ? `<div class="warn"><b>This forecast is ${age} days old.</b> The collector may be off. Start it again to refresh the numbers.</div>` : ''}
-  <div class="warn"><b>${W.confidence === 'Low' ? 'Low confidence: use as a rough guide.' : W.confidence === 'Early estimate' ? 'Early estimate.' : 'How to read this.'}</b> The forecast learns from ${D.complete_days} full days of news (${day(D.start)} to ${day(end)}). It counts news reports of attacks, so one big attack can appear several times. It can say which kind of attack is likely, not which company will be hit or on what day.</div>
+  <div class="warn"><b>${W.confidence === 'Low' ? (t.close != null ? 'Low confidence: use as a rough guide.' : `Not tested yet for ${h} days, rough guide only.`) : W.confidence === 'Early estimate' ? 'Early estimate.' : 'How to read this.'}</b> The forecast learns from ${D.complete_days} full days of news (${day(D.start)} to ${day(end)}). ${D.events ? `The ${nf(D.reports)} news reports of these days tell about ${nf(D.events)} events. ` : ''}One event is counted once, however many papers write about it. It can say which kind of attack is likely, not which company will be hit or on what day.</div>
 
-  <div class="row hero"><div class="card"><h3>Reports expected, ${d1} to ${d2}</h3><div class="big">${nf(W.total.point)}</div>${range(W.total, W.total.hi * 1.12)}<div class="key" style="gap:6px 16px;font-size:15px;color:var(--ink)"><span><span class="dot" style="background:#ffd23f;border-radius:50%"></span>Best guess</span><span><span class="dot" style="background:#9ccbff;width:26px;border-radius:6px"></span>Likely range</span></div><p class="sub" style="margin:8px 0 0">We expect about ${nf(W.total.point)} news reports of attacks. It may be fewer or more, but about 8 times in 10 the real number should be between ${nf(W.total.lo)} and ${nf(W.total.hi)}.</p></div>
-  ${[[TI[T0.name],'Most likely kind of attack',T0.name,`${PLAIN[T0.name]}. About ${nf(T0.point)} of the ${nf(W.total.point)} expected reports.`,pick(T0.name)],[SI[S0.name],'Most likely target',S0.name,`Attacks on ${AT[S0.name]}. About ${nf(S0.point)} of the ${nf(W.total.point)} expected reports.`,pick('',S0.name)],
-    up ? ['📈','Rising fastest',up.name,`It was ${per(up.share_before)} of every 100 reports in the ${n} days before. In the latest ${n} days it is ${per(up.share_now)}.`,pick(TI[up.name]?up.name:'',SI[up.name]?up.name:'')] : ['📈','Rising fastest','Nothing clear','No kind of attack or target is clearly rising',null],
-    [BDF,'Bangladesh',`about ${nf(B.point)} reports`,`Best guess ${nf(B.point)}, likely between ${B.lo} and ${B.hi}. The latest ${n} days had ${B.now} reports, the ${n} days before had ${B.before}.`,pick('','','Bangladesh')]].map(f => `<button class="card fact" ${f[4]||'disabled'}><span class="ic">${f[0]}</span><span class="k">${f[1]}</span><span class="v">${esc(f[2])}</span><span class="n">${esc(f[3])}</span>${f[4] ? '<span class="see">See these reports ↓</span>' : ''}</button>`).join('')}</div>
+  <div class="row hero"><div class="card"><h3>Events expected, ${d1} to ${d2}</h3><div class="big">${nf(W.total.point)}</div>${range(W.total, W.total.hi * 1.25)}<div class="key" style="gap:6px 16px;font-size:15px;color:var(--ink)"><span><span class="dot" style="background:#ffd23f;border-radius:50%"></span>Best guess</span><span><span class="dot" style="background:#9ccbff;width:26px;border-radius:6px"></span>Likely range</span></div><p class="sub" style="margin:8px 0 0">We expect about ${nf(W.total.point)} new events (attacks or incidents in the news). It may be fewer or more, but about 8 times in 10 the real number should be between ${nf(W.total.lo)} and ${nf(W.total.hi)}.</p></div>
+  ${[[SI[MIL],'Military & intelligence',`about ${about(mil.point)} event${Math.round(mil.point) === 1 ? '' : 's'}`,`Best guess ${about(mil.point)}, likely between ${mil.lo} and ${mil.hi}. The latest ${n} days had ${mil.now} events, the ${n} days before had ${mil.before}.`,pick('',MIL)],
+    [TI[T0.name],'Most likely kind of attack',T0.name,`${PLAIN[T0.name]}. About ${nf(T0.point)} of the ${nf(W.total.point)} expected events.`,pick(T0.name)],[SI[S0.name],'Most likely target',S0.name,`Attacks on ${AT[S0.name]}. About ${nf(S0.point)} of the ${nf(W.total.point)} expected events.`,pick('',S0.name)],
+    up ? ['📈','Rising fastest',up.name,`It was ${per(up.share_before)} of every 100 events in the ${n} days before. In the latest ${n} days it is ${per(up.share_now)}.`,pick(TI[up.name]?up.name:'',SI[up.name]?up.name:'')] : ['📈','Rising fastest','Nothing clear','No kind of attack or target is clearly rising',null],
+    [BDF,'Bangladesh',`about ${nf(B.point)} events`,`Best guess ${nf(B.point)}, likely between ${B.lo} and ${B.hi}. The latest ${n} days had ${B.now} events, the ${n} days before had ${B.before}.`,pick('','','Bangladesh')]].map(f => `<button class="card fact" ${f[4]||'disabled'}><span class="ic">${f[0]}</span><span class="k">${f[1]}</span><span class="v">${esc(f[2])}</span><span class="n">${esc(f[3])}</span>${f[4] ? '<span class="see">See these reports ↓</span>' : ''}</button>`).join('')}</div>
 
   <div class="row"><details class="card how"><summary>How to read this page</summary><table>
-  <tr><td>Report</td><td>One news story about an attack. One big attack can have many reports, so this is not the number of attacks.</td></tr>
+  <tr><td>Event and report</td><td>An event is one attack or incident. A report is one news story about it. All the reports of one event found within a few days count as one event. Sorting is done by fixed rules and is not perfect.</td></tr>
   <tr><td><span class="dot" style="background:#ffd23f;border-radius:50%"></span>Best guess</td><td>The single most likely number: the recent daily average, carried forward ${h} days.</td></tr>
   <tr><td><span class="dot" style="background:#9ccbff;width:26px;border-radius:6px"></span>Likely range</td><td>From Low to High. About 8 times in 10, the real number should be inside it. A long bar means the forecast is less sure.</td></tr>
-  <tr><td>${chip({trend:'rising'})}</td><td>Its share of all reports has clearly grown.</td></tr><tr><td>${chip({trend:'steady'})}</td><td>No clear change.</td></tr><tr><td>${chip({trend:'falling'})}</td><td>Its share of all reports has clearly become smaller.</td></tr>
+  <tr><td>${chip({trend:'rising'})}</td><td>Its share of all events has clearly grown.</td></tr><tr><td>${chip({trend:'steady'})}</td><td>No clear change.</td></tr><tr><td>${chip({trend:'falling'})}</td><td>Its share of all events has clearly become smaller.</td></tr>
   <tr><td>Confidence</td><td>How far to trust the forecast. "Early estimate" means there are still too few days of news to test it.</td></tr>
   <tr><td>Click and go back</td><td>Click a card or a chart to see its real incidents at the bottom. "↑ Back" returns to the same card, "↑ Top" to the top of this page.</td></tr></table></details></div>
 
-  <h2>What may happen in the next ${h} days${UP}</h2><p class="sub">The six most likely kinds of incident, by attack and target. The number is how many reports to expect. Click a card to see the recent real incidents behind it.</p>
-  <div class="row r3">${W.combos.slice(0,6).map(c => `<button class="card sc" ${pick(c.type,c.sector)}><span class="ic">${SI[c.sector]||''}</span><span class="t">${esc(DOES[c.type]+' '+AT[c.sector])}</span><span class="num">${about(c.point)}</span><span class="m">${chip(c)}</span><span class="u">reports, likely ${c.lo} to ${c.hi}</span></button>`).join('')}</div>
+  <h2>What may happen in the next ${h} days${UP}</h2><p class="sub">The six most likely kinds of incident, by attack and target. The number is how many events to expect. Click a card to see the recent real incidents behind it.</p>
+  <div class="row r3">${W.combos.slice(0,6).map(c => `<button class="card sc" ${pick(c.type,c.sector)}><span class="ic">${SI[c.sector]||''}</span><span class="t">${esc(DOES[c.type]+' '+AT[c.sector])}</span><span class="num">${about(c.point)}</span><span class="m">${chip(c)}</span><span class="u">events, likely ${c.lo} to ${c.hi}</span></button>`).join('')}</div>
 
-  <div class="row"><div class="card"><div class="hd"><h3>Reports per day, and the forecast</h3>${UP}</div><p class="sub">Solid bars are real counts. Dashed bars are the forecast: the average of the latest ${h<=7?Math.min(7,D.complete_days):Math.min(14,D.complete_days)} days, about ${nf(W.daily_rate)} a day. It cannot see a sudden jump coming.</p>${daily(W)}</div></div>
+  <div class="row"><div class="card"><div class="hd"><h3>Events per day, and the forecast</h3>${UP}</div><p class="sub">Solid bars are real counts. An event is counted on the day of its first report. Dashed bars are the forecast: the average of the latest ${h<=7?Math.min(7,D.complete_days):Math.min(14,D.complete_days)} days, about ${nf(W.daily_rate)} a day. It cannot see a sudden jump coming.</p>${daily(W)}</div></div>
 
-  <div class="row r2"><div class="card"><div class="hd"><h3>What kind of attack?</h3>${UP}</div><p class="sub">Expected reports in the next ${h} days, by kind. Click one to see its incidents.</p>${pie(W.types, TC, NT, 't', 'reports')}</div>
-  <div class="card"><div class="hd"><h3>Who may be hit?</h3>${UP}</div><p class="sub">Expected reports in the next ${h} days, by target. Click one to see its incidents.</p>${pie(W.sectors, SC, NS, 's', 'reports')}</div></div>
+  <div class="row r2"><div class="card"><div class="hd"><h3>What kind of attack?</h3>${UP}</div><p class="sub">Expected events in the next ${h} days, by kind. Click one to see its incidents.</p>${pie(W.types, TC, NT, 't', 'events')}</div>
+  <div class="card"><div class="hd"><h3>Who may be hit?</h3>${UP}</div><p class="sub">Expected events in the next ${h} days, by target. Click one to see its incidents.</p>${pie(W.sectors, SC, NS, 's', 'events')}</div></div>
 
-  <h2>What is rising, what is falling${UP}</h2><p class="sub">Share of all reports. The hollow circle is the ${n} days before, the filled circle is the latest ${n} days. Shares are compared, not counts, so finding more news in one week does not look like a rise.</p>
-  <div class="row r2"><div class="card"><div class="hd"><h3>By target</h3>${UP}</div>${shift(W.sectors, NS)}</div><div class="card"><div class="hd"><h3>By kind of attack</h3>${UP}</div>${shift(W.types, NT)}</div></div>
+  <h2>What is rising, what is falling${UP}</h2><p class="sub">Share of all events. The hollow circle is the ${n} days before, the filled circle is the latest ${n} days. Shares are compared, not counts, so finding more news in one week does not look like a rise.</p>
+  <div class="row r2"><div class="card"><div class="hd"><h3>By target</h3>${UP}</div>${shift(W.sectors, NS, n)}</div><div class="card"><div class="hd"><h3>By kind of attack</h3>${UP}</div>${shift(W.types, NT, n)}</div></div>
   <div class="key"><span><span class="dot" style="background:var(--up)"></span>Clearly rising</span><span><span class="dot" style="background:var(--down)"></span>Clearly falling</span><span><span class="dot" style="background:var(--muted)"></span>No clear change</span></div>
 
-  <div class="row"><div class="card"><div class="hd"><h3>Which attack on which target?</h3>${UP}</div><p class="sub">Expected reports in the next ${h} days. A brighter box means more reports. Click a box to see its incidents.</p>${heat(W)}</div></div>
+  <div class="row"><div class="card"><div class="hd"><h3>Which attack on which target?</h3>${UP}</div><p class="sub">Expected events in the next ${h} days. A brighter box means more events. Click a box to see its incidents.</p>${heat(W)}</div></div>
 
-  <div class="row r2"><div class="card"><div class="hd"><h3>Which countries?</h3>${UP}</div><p class="sub">Expected reports in the next ${h} days. Only reports that name a country are counted.</p>${bars(W.countries,'c')}</div>
-  <div class="card"><div class="hd"><h3>${BDF} Bangladesh</h3>${UP}</div><p class="sub">Reports about Bangladesh per day.</p>${bdDaily()}<h3 style="margin-top:16px">Who may be hit in Bangladesh</h3><p class="sub">Expected reports in the next ${h} days.</p>${bars(B.sectors.filter(s => s.name !== NS).slice(0,5),'s')}</div></div>
+  <div class="row r2"><div class="card"><div class="hd"><h3>Which countries?</h3>${UP}</div><p class="sub">Expected events in the next ${h} days. Only events with a known country are counted.</p>${bars(W.countries,'c')}</div>
+  <div class="card"><div class="hd"><h3>${BDF} Bangladesh</h3>${UP}</div><p class="sub">New events in Bangladesh per day.</p>${bdDaily()}<h3 style="margin-top:16px">Who may be hit in Bangladesh</h3><p class="sub">Expected events in the next ${h} days.</p>${bars(B.sectors.filter(s => s.name !== NS).slice(0,5),'s')}</div></div>
 
   <h2 id="lt">The real incidents behind the forecast${UP}</h2><p class="sub">Reports from the last 30 days, since ${day(D.start)}. Choose a kind, target or country, or click any chart above. The title opens the original report.</p>
   <div class="backbar" data-back></div>
   <div class="row" style="margin-top:0"><div class="card" id="list"></div></div><div class="backbar" data-back style="margin:12px 0 0"></div>
 
-  <h2>${SI[MIL]} Military and intelligence${UP}</h2><p class="sub">${milList.length} attack reports name a military or intelligence body in the title or as the attacker. In the next ${h} days, expect about ${about(mil.point)} (likely ${mil.lo} to ${mil.hi}).</p>
-  <button class="clear" ${pick('',MIL)}>Show these reports in the list</button>
+  ${milSection(milList, mil, h, n)}
 
-  <h2>How this forecast is made${UP}</h2><div class="row r2"><div class="card"><div class="hd"><h3>What the words mean</h3>${UP}</div><ul><li><b>Report</b>: one news story or claim about an attack. The same title is counted once in 7 days.</li>${known.map(k => `<li><b>${esc(k.name)}</b>: ${PLAIN[k.name]}.</li>`).join('')}<li><b>Rising or falling</b>: the change in share is too large to be normal day-to-day noise.</li></ul></div>
-  <div class="card"><div class="hd"><h3>How far to trust it</h3>${UP}</div><ul><li><b>Accuracy:</b> ${esc(tested)}</li><li><b>Method:</b> the recent daily average is carried forward. The likely range comes from how much the counts swing from day to day.</li><li><b>Why it starts on ${day(D.start)}:</b> worldwide collection began on 8 Dec. Older days were filled in later with only part of the news, so they are left out.</li><li><b>Sorting:</b> kinds and targets are read from the title and text by fixed word rules. Some reports are sorted wrongly, and ${pct((W.types.find(x => x.name===NT)||{}).share_now||0)} of the latest do not say what kind of attack it was.</li></ul></div></div>`;
+  <h2>How this forecast is made${UP}</h2><div class="row r2"><div class="card"><div class="hd"><h3>What the words mean</h3>${UP}</div><ul><li><b>Event</b>: one attack or incident, counted once on the day of its first report.</li><li><b>Report</b>: one news story or claim about it. The lists show every report.</li>${known.map(k => `<li><b>${esc(k.name)}</b>: ${PLAIN[k.name]}.</li>`).join('')}<li><b>Rising or falling</b>: the change in share is too large to be normal day-to-day noise.</li></ul></div>
+  <div class="card"><div class="hd"><h3>How far to trust it</h3>${UP}</div><ul><li><b>Accuracy:</b> ${esc(tested)}</li><li><b>Method:</b> the recent daily average is carried forward. The likely range comes from how much the counts swing from day to day.</li><li><b>Why it starts on ${day(D.start)}:</b> worldwide collection began on 8 Dec. Older days were filled in later with only part of the news, so they are left out.</li><li><b>Sorting:</b> kinds and targets are read from the title and text by fixed word rules. Some events are sorted wrongly, and ${pct((W.types.find(x => x.name===NT)||{}).share_now||0)} of the latest do not say what kind of attack it was.</li></ul></div></div>`;
   list(); backs(); post();
 }
 
@@ -270,7 +310,8 @@ app.addEventListener('click', e => {
   if (e.target.closest('[data-return]')) return goBack();
   const p = e.target.closest('[data-t]'); if (!p) return;
   from = {el:p, t:p.dataset.t, s:p.dataset.s, c:p.dataset.c};
-  F = {type:p.dataset.t, sector:p.dataset.s, country:p.dataset.c}; list(); backs(); document.getElementById('lt').scrollIntoView({behavior:'smooth'});
+  const mine = p.dataset.s === MIL && !p.dataset.t && !p.dataset.c;
+  F = {type:p.dataset.t, sector:p.dataset.s, country:p.dataset.c}; list(); backs(); document.getElementById(mine ? 'ml' : 'lt').scrollIntoView({behavior:'smooth'});
 });
 app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('td.on')) e.target.click(); });
 app.addEventListener('change', e => { const f = e.target.dataset.f; if (f) { F[f] = e.target.value; list(); } });

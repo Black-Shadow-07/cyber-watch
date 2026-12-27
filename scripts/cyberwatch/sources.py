@@ -110,6 +110,18 @@ GN_QUERIES = [
 ]
 
 
+# Military and intelligence bodies by name, for the Military & intelligence part of the Risk Forecast
+_ACT = "(hacked OR cyberattack OR breach OR leak)"
+MIL_QUERIES = [
+    f'(DGFI OR "Bangladesh Army" OR "Bangladesh Navy" OR "Bangladesh Air Force" OR "Bangladesh armed forces") {_ACT}',
+    f'("Indian Army" OR "Indian Navy" OR DRDO OR "Pakistan Army" OR "Pakistani military") {_ACT}',
+    f'("Myanmar military" OR Tatmadaw OR "Chinese military" OR "People\'s Liberation Army") {_ACT}',
+    f'("Cyber Command" OR Pentagon OR "National Security Agency" OR CIA) {_ACT}',
+    f'(FSB OR GRU OR SVR OR Mossad OR "Unit 8200" OR MI6 OR GCHQ) {_ACT}',
+    f'("defence ministry" OR "defense ministry" OR "armed forces" OR "intelligence agency") {_ACT}',
+]
+
+
 def month_windows(spec):
     """"2026-01..2026-09" or "2026-03" -> ["month:2026-01", ...]: one search window per calendar month."""
     m = re.fullmatch(r"\s*(\d{4})-(\d{2})(?:\s*\.\.\s*(\d{4})-(\d{2}))?\s*", spec or "")
@@ -125,7 +137,12 @@ def month_windows(spec):
 
 
 def gn_url(query, window, hl="en-US", gl="US", ceid="US:en"):
-    """Google News search. window is "2d" (last 2 days) or "month:2026-03" (that calendar month only)."""
+    """Google News search. window is "2d" (last 2 days) or "month:2026-03" (that calendar month only)
+    or "day:2026-12-25" (that day only; Google lists at most 100 items per search, so a day at a time finds far more)."""
+    if window.startswith("day:"):
+        day = dt.date.fromisoformat(window[4:])
+        return "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+            {"q": f"{query} after:{day} before:{day + dt.timedelta(days=1)}", "hl": hl, "gl": gl, "ceid": ceid})
     if window.startswith("month:"):
         y, mo = map(int, window[6:].split("-"))
         nxt = f"{y + 1}-01-01" if mo == 12 else f"{y}-{mo + 1:02d}-01"

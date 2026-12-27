@@ -312,6 +312,8 @@ def estimate_cost(provider, model, prompt, raw_response):
 
 def _log_call(provider, model, prompt, raw):
     """Count the call for the monthly limit and write it to the usage ledger (PC only)."""
+    if model == "test-model":  # the rule checks use a pretend AI; it must never reach the real bill
+        return
     global last_usage
     est = estimate_cost(provider, model, prompt, raw)
     _record_spend(est)
@@ -400,7 +402,7 @@ def describe(title, text, publisher="", summary=""):
             out = second
         last_status = status
     if out:
-        out["loss"] = _whole_sentences(out["loss"])
+        out["loss"] = short_loss(out["loss"])
     return out
 
 
@@ -412,6 +414,23 @@ def _whole_sentences(text, limit=MAX_LOSS_WORDS):
             break
         kept.append(part)
     return " ".join(kept)
+
+
+def short_loss(text, limit=MAX_LOSS_WORDS):
+    """Keep to the card standard's length: whole sentences first, then the first sentence up to its last comma that fits."""
+    text = _whole_sentences(text, limit)
+    if len(text.split()) <= limit:
+        return text
+    parts = re.split(r"(?<=[,;:])\s+|\s+(?=[(–—])", text)
+    kept = []
+    for part in parts:
+        if kept and len(" ".join(kept + [part]).split()) > limit:
+            break
+        kept.append(part)
+    short = " ".join(kept).rstrip(" ,;:(–—-")
+    if not MIN_LOSS_WORDS + 4 <= len(short.split()) <= limit:
+        return text  # no good place to stop: a long line is better than a broken one
+    return short + "."
 
 
 def _one_answer(cfg, prompt):
