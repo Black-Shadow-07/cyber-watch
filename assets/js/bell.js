@@ -94,7 +94,7 @@ function bellLine(i){
   if (a) {
     cls += ` al-row al-${a.level}${a.ack ? ' al-done' : ''}`;
     attr = ` data-alkey="${esc(a.key)}"`;
-    inner = `<span class="al-tag">${a.level === 'High' ? '🚨 HIGH' : '⚠️ BD'}</span>` + inner;
+    inner = `<span class="al-tag">${a.level === 'High' ? '🚨 HIGH' : '⚠️ BD'}${a.rep ? ' · same event' : ''}</span>` + inner;
   }
   return href
     ? `<a class="${cls} bn-link"${attr} href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`
