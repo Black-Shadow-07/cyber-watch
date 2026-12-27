@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-27T05:46:34+06:00",
+  "generated_at": "2026-12-27T06:13:32+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7972
+    "reports": 7973
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7972,
-      "events": 7972,
+      "reports": 7973,
+      "events": 7973,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3835
+        3836
       ],
       "status": "ok",
       "trends": [
@@ -54,15 +54,15 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 722,
+              "last_3_months": 723,
               "previous_3_months": 72,
-              "change_pct": 903,
+              "change_pct": 904,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 665,
+              "last_3_months": 666,
               "previous_3_months": 128,
               "change_pct": 420,
               "direction": "rising",
@@ -147,9 +147,9 @@
             },
             {
               "name": "Education",
-              "last_3_months": 127,
+              "last_3_months": 128,
               "previous_3_months": 31,
-              "change_pct": 310,
+              "change_pct": 313,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7972 events over 12 months, but collection is uneven (fewest 397, most 3835 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7973 events over 12 months, but collection is uneven (fewest 397, most 3836 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7972 events over 12 months, but collection is uneven (fewest 397, most 3835 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7973 events over 12 months, but collection is uneven (fewest 397, most 3836 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4717,
+        "last_3_months": 4718,
         "previous_3_months": 1245,
         "change_pct": 279
       }
