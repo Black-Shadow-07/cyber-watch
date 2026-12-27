@@ -131,7 +131,7 @@ setInterval(async () => {
   if (typeof alertLow === 'function') alertLow();
   updateBell();
 }, 5000);
-setInterval(async () => {
+async function bellRefresh(){
   try { await load(); } catch (e) { return; }   // load() rings for new news (alerts.js)
   updateBell();
   // Redraw the open page with the new data (Daily, Timeline, Report, Country Watch). Dashboard is handled below.
@@ -148,7 +148,14 @@ setInterval(async () => {
     bellSetSeen(runs[runs.length - 1] || Date.now());  // mark latest run as seen
     updateBell();
   }
-}, 5 * 60 * 1000);
+}
+setInterval(bellRefresh, 5 * 60 * 1000);
+// The page was asleep, hidden or offline: look for news at once, not at the next five minutes.
+const bellWake = () => { if (!document.hidden && Date.now() - lastLoadAt > 60 * 1000) bellRefresh(); };
+document.addEventListener('visibilitychange', bellWake);
+document.addEventListener('resume', bellWake);
+window.addEventListener('focus', bellWake);
+window.addEventListener('online', bellWake);
 let bellScrollY = 0;
 function bellOpenBody(){
   if(window.innerWidth <= 620){

@@ -1,27 +1,31 @@
 // Alert marks: shows WHICH news rang the alarm, inside the bell list (icon + colour), and keeps the bell red.
-// Each news item rings only once. Kept in this browser only.
-const AL_SEEN_KEY = 'cw_alerted';   // items already checked
+// Every marked news rings: one alarm for each level in a refresh, however many news of that level came with it.
+// Kept in this browser only.
+const AL_SEEN_KEY = 'cw_alerted_2';   // {news: level it already rang for}, 0 = no alarm news
+const AL_OLD_KEY = 'cw_alerted';      // the list used before 27 Dec 2026
 const AL_LOG_KEY = 'cw_alert_marks';
-const AL_RUNG_KEY = 'cw_alert_rung';   // last time each organisation rang the sound
-const AL_COOLDOWN_MS = 24 * 3600 * 1000;   // one sound per organisation per 24h, however many articles cover it
+const AL_DAY = 24 * 3600 * 1000;      // older news does not ring
 const AL_TITLE = document.title;
 let alSeen = null;                  // null = first visit in this browser
-let alLog = [];                     // {key, level, t, ack} — every matching card is marked, even during cooldown
-let alRung = {};                    // {groupKey: lastRungMs} — controls the SOUND only, not the marks
+let alLog = [];                     // {key, level, t, ack}
 
 function alRead(k){ try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-function alSync(){ alSeen = alRead(AL_SEEN_KEY) || alSeen; alLog = alRead(AL_LOG_KEY) || alLog; alRung = alRead(AL_RUNG_KEY) || alRung; }
+function alOldSeen(){   // news checked by the earlier version does not ring again
+  const old = alRead(AL_OLD_KEY);
+  if (!Array.isArray(old)) return null;
+  const known = new Set(old), out = {};
+  all.forEach(i => { if (known.has(alKey(i))) out[alKey(i)] = AL_RANK[alLevel(i)] || 0; });
+  try { localStorage.removeItem(AL_OLD_KEY); localStorage.removeItem('cw_alert_rung'); } catch (e) {}
+  return out;
+}
+function alSync(){ alSeen = alRead(AL_SEEN_KEY) || alSeen || alOldSeen(); alLog = alRead(AL_LOG_KEY) || alLog; }
 function alSave(){
   try {
     localStorage.setItem(AL_SEEN_KEY, JSON.stringify(alSeen));
     localStorage.setItem(AL_LOG_KEY, JSON.stringify(alLog));
-    localStorage.setItem(AL_RUNG_KEY, JSON.stringify(alRung));
   } catch (e) {}
 }
 const alKey = i => i.title || srcList(i)[0] || [i.target, i.group, i.impact].join('|');
-// Same organisation + country = the same real-world story, even when many separate articles cover it. Without a real
-// name the headline is used: two different attacks on unnamed banks must both ring.
-const alGroupKey = i => ((i.country || '') + '|' + (knownName(i.target) || i.title || '')).toLowerCase().trim();
 const AL_RANK = { High: 2, Medium: 1 };
 // High = big / government / military attack. Medium = Bangladesh. Anything else does not ring.
 const alLevel = i => bellIsHigh(i) ? 'High' : (bellIsBD(i) ? 'Medium' : null);
@@ -32,33 +36,20 @@ const alMarks = items => items.map(i => ({ key: alKey(i), level: alLevel(i), t: 
 function alertCheck(){
   if (!all.length) return;
   alSync();
-  if (!alSeen) {   // first visit: mark the latest run's alarm news, without sound
-    const prevRun = runs.length >= 2 ? runs[runs.length - 2] : 0;
-    const startItems = all.filter(i => foundMs(i) > prevRun);
-    alSeen = all.map(alKey);
-    alLog = alMarks(startItems).slice(0, 200);
-    const now = Date.now();
-    all.filter(i => alLevel(i)).forEach(i => { alRung[alGroupKey(i)] = now; });   // don't ring for day-old coverage on first visit
-    alSave(); alPaint(); return;
-  }
-  const known = new Set(alSeen);
-  const fresh = all.filter(i => !known.has(alKey(i)));
-  if (fresh.length) {
-    alSeen = alSeen.concat(fresh.map(alKey)).slice(-5000);
-    const added = alMarks(fresh.filter(i => foundMs(i) > Date.now() - 24 * 3600 * 1000));
-    alLog = added.concat(alLog).slice(0, 200);
-    // Ring only for a group (organisation + country) that hasn't already rung within the cooldown —
-    // many articles about the same incident (e.g. "Bangladesh Krishi Bank") still ring just once.
-    const now = Date.now();
-    const toRing = added.filter(a => {
-      const src = fresh.find(i => alKey(i) === a.key);
-      const g = src ? alGroupKey(src) : a.key;
-      if (now - (alRung[g] || 0) < AL_COOLDOWN_MS) return false;
-      alRung[g] = now;
-      return true;
-    });
-    alSave();
-    if (toRing.length && typeof soundOnNewAlerts === 'function') soundOnNewAlerts(toRing.length, toRing[0].level);  // one sound, highest level
+  const now = Date.now(), first = !alSeen;
+  // First visit: only the news of the latest run counts as new, not the whole day.
+  const from = first ? Math.max(now - AL_DAY, runs.length >= 2 ? runs[runs.length - 2] : 0) : now - AL_DAY;
+  const before = alSeen || {}, seen = {};
+  const recent = all.filter(i => foundMs(i) > now - 2 * AL_DAY);
+  // New, or known but more serious now: a target that became known later can make a card an alarm.
+  const fresh = recent.filter(i => foundMs(i) > from && (AL_RANK[alLevel(i)] || 0) > (before[alKey(i)] || 0));
+  recent.forEach(i => { const k = alKey(i); seen[k] = Math.max(seen[k] || 0, before[k] || 0, AL_RANK[alLevel(i)] || 0); });
+  const added = alMarks(fresh), keys = new Set(added.map(a => a.key));
+  alSeen = seen;                       // only recent news is remembered: older news never rings, so the list stays small
+  if (added.length || first) alLog = added.concat(alLog.filter(a => !keys.has(a.key))).slice(0, 200);
+  alSave();
+  if (typeof soundOnNewAlerts === 'function') {
+    ['High', 'Medium'].forEach(l => { const n = added.filter(a => a.level === l).length; if (n) soundOnNewAlerts(n, l); });
   }
   alPaint();
 }

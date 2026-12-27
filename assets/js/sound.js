@@ -39,13 +39,13 @@ const snRow = (c, t, v, notes, gap, len, parts) => notes.forEach((f, i) => snNot
 const SN_VOICE_DIR = new URL('../sound/', document.currentScript.src).href;
 const snVoiceData = {};
 let snVoiceNow = null;
-function snVoice(file, c, v) {
+function snVoice(file, c, v) {   // returns the length in seconds once it has started
   if (snVoiceNow) { try { snVoiceNow.stop(); } catch (e) { /* already ended */ } }
   const mine = snVoiceNow = c.createBufferSource(), g = c.createGain();
   g.gain.value = Math.sqrt(v);                     // speech must stay clear at a middle volume
   mine.connect(g); g.connect(c.destination);
   snVoiceData[file] = snVoiceData[file] || fetch(SN_VOICE_DIR + file + '.mp3').then((r) => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then((b) => c.decodeAudioData(b));
-  snVoiceData[file].then((data) => { if (snVoiceNow === mine) { mine.buffer = data; mine.start(); } })
+  return snVoiceData[file].then((data) => { if (snVoiceNow === mine) { mine.buffer = data; mine.start(); } return data.duration; })
     .catch(() => { delete snVoiceData[file]; SN_SOUNDS.gentlealarm.play(c, c.currentTime + 0.05, v); });   // an alarm is never silent
 }
 
@@ -248,44 +248,73 @@ function snLevelVol(lvl) { return Number(snPrefs['vol' + lvl]) || 0; }
 // Play one sound by key at the given volume (0-100). Respects the On/Off switch; volume 0 is silent.
 function snPlayKey(key, vol, alert) {
   if (!(alert || snPrefs.on) || !(vol > 0) || !SN_SOUNDS[key]) return;
+  if (!alert && snRinging) return snMsg('An alarm is playing now. Try again in a moment.', '#ffd58a');   // a test never stops an alarm
   const ctx = snEnsureCtx();
   if (!ctx) return;
-  SN_SOUNDS[key].play(ctx, ctx.currentTime + 0.05, Math.min(1, vol / 100));
+  return SN_SOUNDS[key].play(ctx, ctx.currentTime + 0.05, Math.min(1, vol / 100));
 }
 
-// Called by bell.js when new alerts arrive during auto-refresh.
-// level: 'Low' (hourly ping), 'Medium' (Bangladesh), 'High' (govt/military/big attack).
-let snNewsAt = 0;   // when a news alarm last rang
+// Alarms stand in a line and are played one after another, each to its end: none stops or replaces another.
+// level: 'Low' (hourly ping), 'Medium' (Bangladesh), 'High' (military). The most serious one goes first.
+let snLine = [], snRinging = false;
 function soundOnNewAlerts(count, level) {
   if (!snSaved.on) return;
-  const lvl = (level && SN_LEVELS.includes(level)) ? level : 'Medium';
-  if (lvl !== 'Low') snNewsAt = Date.now();
-  else if (Date.now() - snNewsAt < 18000) { setTimeout(() => soundOnNewAlerts(count, 'Low'), 18000); return; }   // never talk over a news alarm
-  const ctx = snEnsureCtx();
-  if (!ctx || ctx.state === 'running') return snPlayKey(snSaved[lvl], snSaved['vol' + lvl], true);
-  setTimeout(() => {                         // the browser may need a moment to start the sound
-    if (ctx.state === 'running') snPlayKey(snSaved[lvl], snSaved['vol' + lvl], true);
-    else snKeepRing(lvl);
-  }, 400);
+  const lvl = SN_LEVELS.includes(level) ? level : 'Medium';
+  if (!snLine.some((w) => w.lvl === lvl)) snLine.push({ lvl, t: Date.now() });   // the same words are not said twice in a row
+  snNext();
+}
+const snRank = (w) => SN_LEVELS.indexOf(w.lvl);
+const snWait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function snNext() {
+  if (snRinging) return;
+  snRinging = true;
+  try {
+    while (snLine.length) {
+      const ctx = snEnsureCtx();
+      if (!ctx) { snLine = []; break; }
+      if (ctx.state !== 'running') await snWait(400);          // the browser may need a moment to start the sound
+      if (ctx.state !== 'running') { snKeepRing(snLine.splice(0)); break; }
+      snLine.sort((x, y) => snRank(y) - snRank(x));
+      const w = snLine.shift(), from = ctx.currentTime;
+      if (!snSaved.on) continue;
+      const length = await snPlayKey(snSaved[w.lvl], snSaved['vol' + w.lvl], true);
+      await snWait(600);
+      if (ctx.currentTime === from) {      // the sound output has died (after sleep, or headphones taken out): open a new one
+        if (!w.again) snLine.push({ ...w, again: true });
+        snCtx = null; ctx.close().catch(() => {});
+        Object.keys(snVoiceData).forEach((k) => delete snVoiceData[k]);
+        continue;
+      }
+      await snWait(Math.max(0, (length || 3.5) * 1000 - 600) + 700);
+    }
+  } finally { snRinging = false; }
 }
 
-// After a refresh the browser blocks sound until the first click. An alarm that comes in that time used to be lost (and all
-// lost ones played at once on the next click). Now the most serious one waits: it rings once, on the first click here or at
-// once in another open Cyber Watch page whose sound works.
-const SN_RING = 'cw_sound_waiting', SN_RING_KEEP = { Low: 5 * 60000, Medium: 6 * 3600000, High: 6 * 3600000 };
-function snRingRead() { try { const w = JSON.parse(localStorage.getItem(SN_RING)); return w && Date.now() - w.t < (SN_RING_KEEP[w.lvl] || 0) ? w : null; } catch (e) { return null; } }
-function snKeepRing(lvl) {
-  const old = snRingRead();
-  if (old && SN_LEVELS.indexOf(old.lvl) > SN_LEVELS.indexOf(lvl)) return;
-  try { localStorage.setItem(SN_RING, JSON.stringify({ lvl, t: Date.now() })); } catch (e) { /* no storage: nothing can wait */ }
+// After a refresh the browser blocks sound until the first click. Alarms that come in that time wait here, one of each
+// level: they ring on the first click, or at once in another open Cyber Watch page whose sound works.
+const SN_RING = 'cw_sound_waiting', SN_RING_KEEP = { Low: 5 * 60000, Medium: 24 * 3600000, High: 24 * 3600000 };
+function snRingRead() {
+  try { return [].concat(JSON.parse(localStorage.getItem(SN_RING)) || []).filter((w) => Date.now() - w.t < (SN_RING_KEEP[w.lvl] || 0)); }
+  catch (e) { return []; }
+}
+let snKept = [];   // the same list where the browser has no storage
+function snKeepRing(list) {
+  const all = snRingRead().concat(snKept), add = list.filter((w) => !all.some((o) => o.lvl === w.lvl));
+  if (!add.length) return;
+  try { localStorage.setItem(SN_RING, JSON.stringify(snRingRead().concat(add.map(({ lvl, t }) => ({ lvl, t }))))); } catch (e) { snKept = snKept.concat(add); }
 }
 function snRingWaiting() {
   if (!snCtx || snCtx.state !== 'running') return;
-  const w = snRingRead();
-  try { localStorage.removeItem(SN_RING); } catch (e) { /* nothing kept */ }
-  if (w && snSaved.on) { if (w.lvl !== 'Low') snNewsAt = Date.now(); snPlayKey(snSaved[w.lvl], snSaved['vol' + w.lvl], true); }
+  const take = () => {   // only one page takes the waiting alarms
+    const list = snRingRead().concat(snKept.splice(0));
+    try { localStorage.removeItem(SN_RING); } catch (e) { /* nothing kept */ }
+    list.forEach((w) => soundOnNewAlerts(1, w.lvl));
+  };
+  if (navigator.locks) navigator.locks.request('cw_ring', take).catch(take); else take();
 }
 window.addEventListener('storage', (e) => { if (e.key === SN_RING && e.newValue) snRingWaiting(); });
+// Browsers put pages in the background to sleep, and a sleeping page cannot ring. A page that holds a lock is left awake.
+if (navigator.locks) navigator.locks.request('cw_awake', { mode: 'shared' }, () => new Promise(() => {})).catch(() => {});
 
 // ---------- Settings panel controls ----------
 function snShow() {   // put the current choices into the Settings panel
