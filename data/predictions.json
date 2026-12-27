@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-28T02:41:50+06:00",
+  "generated_at": "2026-12-28T03:14:33+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8052
+    "reports": 8053
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8052,
-      "events": 8052,
+      "reports": 8053,
+      "events": 8053,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         460,
         417,
-        3921
+        3922
       ],
       "status": "ok",
       "trends": [
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 775,
+              "last_3_months": 776,
               "previous_3_months": 51,
-              "change_pct": 1420,
+              "change_pct": 1422,
               "direction": "rising",
               "precaution": ""
             },
@@ -192,9 +192,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 526,
+              "last_3_months": 527,
               "previous_3_months": 29,
-              "change_pct": 1714,
+              "change_pct": 1717,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8052 events over 12 months, but collection is uneven (fewest 396, most 3921 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8053 events over 12 months, but collection is uneven (fewest 396, most 3922 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8052 events over 12 months, but collection is uneven (fewest 396, most 3921 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8053 events over 12 months, but collection is uneven (fewest 396, most 3922 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4798,
+        "last_3_months": 4799,
         "previous_3_months": 1244,
         "change_pct": 286
       }
@@ -431,8 +431,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 126,
-      "events": 126,
+      "reports": 128,
+      "events": 128,
       "months": [
         "2026-01",
         "2026-02",
@@ -459,7 +459,7 @@
         2,
         5,
         2,
-        90
+        92
       ],
       "status": "ok",
       "trends": [
@@ -537,9 +537,9 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 50,
+              "last_3_months": 52,
               "previous_3_months": 5,
-              "change_pct": 900,
+              "change_pct": 940,
               "direction": "rising",
               "precaution": ""
             },
@@ -606,9 +606,9 @@
           "rows": [
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 32,
+              "last_3_months": 34,
               "previous_3_months": 1,
-              "change_pct": 3100,
+              "change_pct": 3300,
               "direction": "rising",
               "precaution": ""
             },
@@ -663,13 +663,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (126 events over 12 months, but collection is uneven (fewest 2, most 90 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (128 events over 12 months, but collection is uneven (fewest 2, most 92 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "126 events over 12 months, but collection is uneven (fewest 2, most 90 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "128 events over 12 months, but collection is uneven (fewest 2, most 92 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 97,
+        "last_3_months": 99,
         "previous_3_months": 13,
-        "change_pct": 646
+        "change_pct": 662
       }
     },
     "myanmar": {
