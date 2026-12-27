@@ -34,8 +34,29 @@ function snGlide(c, t, f1, f2, len, v) {
 const SN_WOOD = [[1, 1], [4, 0.18]], SN_BELL = [[1, 0.8], [2.76, 0.22], [5.4, 0.08]], SN_PIANO = [[1, 0.8], [2, 0.28], [3, 0.12]];
 const snRow = (c, t, v, notes, gap, len, parts) => notes.forEach((f, i) => snNote(c, t + i * gap, f, len, v, parts));
 
+// Spoken alarms: recorded files in assets/sound/. The words are spoken once (regular), twice (medium) or three times
+// (high) with a one-second gap, already inside each file.
+const SN_VOICE_DIR = new URL('../sound/', document.currentScript.src).href;
+const snVoiceData = {};
+let snVoiceNow = null;
+function snVoice(file, c, v) {
+  if (snVoiceNow) { try { snVoiceNow.stop(); } catch (e) { /* already ended */ } }
+  const mine = snVoiceNow = c.createBufferSource(), g = c.createGain();
+  g.gain.value = Math.sqrt(v);                     // speech must stay clear at a middle volume
+  mine.connect(g); g.connect(c.destination);
+  snVoiceData[file] = snVoiceData[file] || fetch(SN_VOICE_DIR + file + '.mp3').then((r) => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then((b) => c.decodeAudioData(b));
+  snVoiceData[file].then((data) => { if (snVoiceNow === mine) { mine.buffer = data; mine.start(); } })
+    .catch(() => { delete snVoiceData[file]; SN_SOUNDS.gentlealarm.play(c, c.currentTime + 0.05, v); });   // an alarm is never silent
+}
+
 const SN_SOUNDS = {
   none:        { name: 'Silent', group: '', play: () => {} },
+  voice_regular_male: { name: 'Regular Male', group: 'Voice', play: (c, t, v) => snVoice('regular-male', c, v) },
+  voice_regular_female: { name: 'Regular Female', group: 'Voice', play: (c, t, v) => snVoice('regular-female', c, v) },
+  voice_medium_male: { name: 'Medium Male', group: 'Voice', play: (c, t, v) => snVoice('medium-male', c, v) },
+  voice_medium_female: { name: 'Medium Female', group: 'Voice', play: (c, t, v) => snVoice('medium-female', c, v) },
+  voice_high_male: { name: 'High Male', group: 'Voice', play: (c, t, v) => snVoice('high-male', c, v) },
+  voice_high_female: { name: 'High Female', group: 'Voice', play: (c, t, v) => snVoice('high-female', c, v) },
   softchime:   { name: 'Soft chime',        group: 'Soft', play: (c, t, v) => snRow(c, t, v, [659, 523], 0.32, 1.1, SN_PIANO) },
   softping:    { name: 'Soft ping',         group: 'Soft', play: (c, t, v) => snNote(c, t, 784, 0.9, v) },
   waterdrop:   { name: 'Water drop',        group: 'Soft', play: (c, t, v) => { snGlide(c, t, 500, 1100, 0.18, v); snGlide(c, t + 0.22, 420, 900, 0.2, v * 0.7); } },
