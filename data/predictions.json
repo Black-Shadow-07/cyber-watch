@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-27T18:37:43+06:00",
+  "generated_at": "2026-12-27T19:29:03+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8019
+    "reports": 8022
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8019,
-      "events": 8019,
+      "reports": 8022,
+      "events": 8022,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         460,
         417,
-        3888
+        3891
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2257,
+              "last_3_months": 2258,
               "previous_3_months": 476,
               "change_pct": 374,
               "direction": "rising",
@@ -54,9 +54,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 728,
+              "last_3_months": 729,
               "previous_3_months": 72,
-              "change_pct": 911,
+              "change_pct": 912,
               "direction": "rising",
               "precaution": ""
             },
@@ -123,17 +123,17 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 769,
+              "last_3_months": 770,
               "previous_3_months": 51,
-              "change_pct": 1408,
+              "change_pct": 1410,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 327,
+              "last_3_months": 328,
               "previous_3_months": 9,
-              "change_pct": 3533,
+              "change_pct": 3544,
               "direction": "rising",
               "precaution": ""
             },
@@ -192,9 +192,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 522,
+              "last_3_months": 523,
               "previous_3_months": 29,
-              "change_pct": 1700,
+              "change_pct": 1703,
               "direction": "rising",
               "precaution": ""
             },
@@ -208,9 +208,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 193,
+              "last_3_months": 194,
               "previous_3_months": 26,
-              "change_pct": 642,
+              "change_pct": 646,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8019 events over 12 months, but collection is uneven (fewest 396, most 3888 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8022 events over 12 months, but collection is uneven (fewest 396, most 3891 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8019 events over 12 months, but collection is uneven (fewest 396, most 3888 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8022 events over 12 months, but collection is uneven (fewest 396, most 3891 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4765,
+        "last_3_months": 4768,
         "previous_3_months": 1244,
         "change_pct": 283
       }
@@ -431,8 +431,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 124,
-      "events": 124,
+      "reports": 125,
+      "events": 125,
       "months": [
         "2026-01",
         "2026-02",
@@ -459,7 +459,7 @@
         2,
         5,
         2,
-        88
+        89
       ],
       "status": "ok",
       "trends": [
@@ -630,9 +630,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 7,
+              "last_3_months": 8,
               "previous_3_months": 1,
-              "change_pct": 600,
+              "change_pct": 700,
               "direction": "rising",
               "precaution": ""
             },
@@ -663,13 +663,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (124 events over 12 months, but collection is uneven (fewest 2, most 88 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (125 events over 12 months, but collection is uneven (fewest 2, most 89 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "124 events over 12 months, but collection is uneven (fewest 2, most 88 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "125 events over 12 months, but collection is uneven (fewest 2, most 89 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 95,
+        "last_3_months": 96,
         "previous_3_months": 13,
-        "change_pct": 631
+        "change_pct": 638
       }
     },
     "myanmar": {
