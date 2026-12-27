@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-27T19:29:03+06:00",
+  "generated_at": "2026-12-27T20:08:11+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8022
+    "reports": 8024
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8022,
-      "events": 8022,
+      "reports": 8024,
+      "events": 8024,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         460,
         417,
-        3891
+        3893
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2258,
+              "last_3_months": 2259,
               "previous_3_months": 476,
-              "change_pct": 374,
+              "change_pct": 375,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -70,9 +70,9 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 348,
+              "last_3_months": 349,
               "previous_3_months": 188,
-              "change_pct": 85,
+              "change_pct": 86,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 844,
+              "last_3_months": 845,
               "previous_3_months": 58,
-              "change_pct": 1355,
+              "change_pct": 1357,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,19 +249,19 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8022 events over 12 months, but collection is uneven (fewest 396, most 3891 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8024 events over 12 months, but collection is uneven (fewest 396, most 3893 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8022 events over 12 months, but collection is uneven (fewest 396, most 3891 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8024 events over 12 months, but collection is uneven (fewest 396, most 3893 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4768,
+        "last_3_months": 4770,
         "previous_3_months": 1244,
         "change_pct": 283
       }
     },
     "bangladesh": {
       "label": "Bangladesh",
-      "reports": 101,
-      "events": 101,
+      "reports": 102,
+      "events": 102,
       "months": [
         "2026-01",
         "2026-02",
@@ -288,7 +288,7 @@
         9,
         11,
         7,
-        67
+        68
       ],
       "status": "ok",
       "trends": [
@@ -320,6 +320,14 @@
               "precaution": ""
             },
             {
+              "name": "Ransomware",
+              "last_3_months": 2,
+              "previous_3_months": 1,
+              "change_pct": 100,
+              "direction": "rising",
+              "precaution": "Keep offline backups and apply system updates on time."
+            },
+            {
               "name": "Defacement",
               "last_3_months": 1,
               "previous_3_months": 0,
@@ -334,14 +342,6 @@
               "change_pct": null,
               "direction": "rising",
               "precaution": "Limit access to sensitive files and log every access."
-            },
-            {
-              "name": "Ransomware",
-              "last_3_months": 1,
-              "previous_3_months": 1,
-              "change_pct": 0,
-              "direction": "steady",
-              "precaution": "Keep offline backups and apply system updates on time."
             }
           ]
         },
@@ -420,13 +420,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (101 events over 12 months, but collection is uneven (fewest 1, most 67 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (102 events over 12 months, but collection is uneven (fewest 1, most 68 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "101 events over 12 months, but collection is uneven (fewest 1, most 67 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "102 events over 12 months, but collection is uneven (fewest 1, most 68 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 85,
+        "last_3_months": 86,
         "previous_3_months": 11,
-        "change_pct": 673
+        "change_pct": 682
       }
     },
     "india": {
