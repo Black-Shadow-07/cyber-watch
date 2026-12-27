@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-27T07:14:21+06:00",
+  "generated_at": "2026-12-27T08:06:21+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7973
+    "reports": 7974
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7973,
-      "events": 7973,
+      "reports": 7974,
+      "events": 7974,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3836
+        3837
       ],
       "status": "ok",
       "trends": [
@@ -78,9 +78,9 @@
             },
             {
               "name": "Malware",
-              "last_3_months": 96,
+              "last_3_months": 97,
               "previous_3_months": 24,
-              "change_pct": 300,
+              "change_pct": 304,
               "direction": "rising",
               "precaution": "Install updates and avoid unknown attachments and links."
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7973 events over 12 months, but collection is uneven (fewest 397, most 3836 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (7974 events over 12 months, but collection is uneven (fewest 397, most 3837 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7973 events over 12 months, but collection is uneven (fewest 397, most 3836 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "7974 events over 12 months, but collection is uneven (fewest 397, most 3837 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4718,
+        "last_3_months": 4719,
         "previous_3_months": 1245,
         "change_pct": 279
       }
