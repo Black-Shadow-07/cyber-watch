@@ -254,9 +254,12 @@ function snPlayKey(key, vol, alert) {
 
 // Called by bell.js when new alerts arrive during auto-refresh.
 // level: 'Low' (hourly ping), 'Medium' (Bangladesh), 'High' (govt/military/big attack).
+let snNewsAt = 0;   // when a news alarm last rang
 function soundOnNewAlerts(count, level) {
   if (!snSaved.on) return;
   const lvl = (level && SN_LEVELS.includes(level)) ? level : 'Medium';
+  if (lvl !== 'Low') snNewsAt = Date.now();
+  else if (Date.now() - snNewsAt < 18000) { setTimeout(() => soundOnNewAlerts(count, 'Low'), 18000); return; }   // never talk over a news alarm
   snPlayKey(snSaved[lvl], snSaved['vol' + lvl], true);
 }
 

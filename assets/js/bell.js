@@ -120,16 +120,19 @@ function renderBellPanel(){
 // Also triggers notification sounds automatically:
 //   High  — government/military/critical infrastructure/big attack
 //   Medium — Bangladesh-related new items
-//   Low   — hourly ping (system alive)
-let bellHourlyTick = 0;     // counts 5-min cycles; fires Low ping every 12 cycles (= 60 min)
+//   Low   — hourly ping (system alive), on the clock hour, so every open page rings at the same time
+const bellHour = () => Math.floor(Date.now() / 3600000);
+let bellLastHour = bellHour();
+setInterval(async () => {
+  if (bellHour() === bellLastHour) return;
+  bellLastHour = bellHour();
+  if (Date.now() % 3600000 > 3 * 60 * 1000) return;   // the computer woke up in the middle of an hour: wait for the next one
+  try { await load(); } catch (e) { return; }          // no answer: the system is not alive, so no ping
+  if (typeof alertLow === 'function') alertLow();
+  updateBell();
+}, 5000);
 setInterval(async () => {
   try { await load(); } catch (e) { return; }   // load() rings for new news (alerts.js)
-  // --- Hourly Low ping (system alive) ---
-  bellHourlyTick++;
-  if (bellHourlyTick >= 12) {   // 12 × 5 min = 60 min
-    bellHourlyTick = 0;
-    if (typeof alertLow === 'function') alertLow();
-  }
   updateBell();
   // Redraw the open page with the new data (Daily, Timeline, Report, Country Watch). Dashboard is handled below.
   if (typeof render === 'function' && typeof view !== 'undefined' && view !== 'predict') render();
