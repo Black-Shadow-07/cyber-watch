@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-27T13:35:15+06:00",
+  "generated_at": "2026-12-27T14:19:24+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 7999
+    "reports": 8003
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 7999,
-      "events": 7999,
+      "reports": 8003,
+      "events": 8003,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         463,
         419,
-        3862
+        3866
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2248,
+              "last_3_months": 2249,
               "previous_3_months": 477,
               "change_pct": 371,
               "direction": "rising",
@@ -62,9 +62,9 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 672,
+              "last_3_months": 673,
               "previous_3_months": 128,
-              "change_pct": 425,
+              "change_pct": 426,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,7 +115,7 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 802,
+              "last_3_months": 803,
               "previous_3_months": 221,
               "change_pct": 263,
               "direction": "rising",
@@ -123,9 +123,9 @@
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 761,
+              "last_3_months": 762,
               "previous_3_months": 51,
-              "change_pct": 1392,
+              "change_pct": 1394,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (7999 events over 12 months, but collection is uneven (fewest 397, most 3862 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8003 events over 12 months, but collection is uneven (fewest 397, most 3866 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "7999 events over 12 months, but collection is uneven (fewest 397, most 3862 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8003 events over 12 months, but collection is uneven (fewest 397, most 3866 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4744,
+        "last_3_months": 4748,
         "previous_3_months": 1245,
         "change_pct": 281
       }
@@ -439,8 +439,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 122,
-      "events": 122,
+      "reports": 123,
+      "events": 123,
       "months": [
         "2026-01",
         "2026-02",
@@ -467,7 +467,7 @@
         2,
         5,
         2,
-        86
+        87
       ],
       "status": "ok",
       "trends": [
@@ -491,20 +491,20 @@
               "precaution": ""
             },
             {
+              "name": "AI-assisted attack",
+              "last_3_months": 14,
+              "previous_3_months": 0,
+              "change_pct": null,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
               "name": "Ransomware",
               "last_3_months": 14,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
-            },
-            {
-              "name": "AI-assisted attack",
-              "last_3_months": 13,
-              "previous_3_months": 0,
-              "change_pct": null,
-              "direction": "rising",
-              "precaution": ""
             },
             {
               "name": "Defacement",
@@ -671,13 +671,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (122 events over 12 months, but collection is uneven (fewest 2, most 86 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (123 events over 12 months, but collection is uneven (fewest 2, most 87 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "122 events over 12 months, but collection is uneven (fewest 2, most 86 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "123 events over 12 months, but collection is uneven (fewest 2, most 87 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 93,
+        "last_3_months": 94,
         "previous_3_months": 13,
-        "change_pct": 615
+        "change_pct": 623
       }
     },
     "myanmar": {
