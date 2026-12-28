@@ -111,5 +111,15 @@ ok("first run", c.due(T))
 c.OUT.write_text(json.dumps({"updated": "2026-12-24T09:00:00Z"}))
 ok("not twice in an hour", not c.due(T + timedelta(minutes=50)))
 ok("again after an hour", c.due(T + timedelta(minutes=57)))
+# menu names go behind the news, and no news is lost
+html = "".join(f'<a href="{u}">{x}</a>' for u, x in [
+    ("/", "British Broadcasting Corporation"), ("/topic/iran/", "Israel-US strikes on Iran"), ("/politics", "Russian Politics & Diplomacy"),
+    ("/bangladesh/iedr5sd81y", "US asked Iran for direct talks"), ("/info/policy.html", "Privacy policy and personal data"),
+    ("/news/peace-talks-fail/", "Peace talks fail again today"), ("/a/33928245.html", "Iraqi delegation in Tehran now")])
+got = [i["title"] for i in c.top_headlines("https://example.com/", html, 60)]
+ok("news first", got[:3] == ["US asked Iran for direct talks", "Peace talks fail again today", "Iraqi delegation in Tehran now"])
+ok("menu names last, nothing lost", len(got) == 6)
+mirror = '<a href="/one-on-one-with-ayanthi-philip/380">One on One with Ayanthi Philip</a><a href="/breaking-news/IGP-urged/108-358120">IGP urged to submit report</a>'
+ok("columns of Daily Mirror", [i["title"] for i in c.top_headlines("https://www.dailymirror.lk/", mirror)] == ["IGP urged to submit report"])
 print("cpm: all passed" if not bad else f"cpm: {len(bad)} failed")
 sys.exit(1 if bad else 0)

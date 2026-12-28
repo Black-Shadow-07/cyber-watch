@@ -133,15 +133,40 @@ NOT_NEWS = {
     "jns.org": re.compile(r"^/(?:[a-z-]+/?$|jns-tv/|opinion/)"),
     "en.radiofarda.com": re.compile(r"^/(?!a/)"),
     "indiatoday.in": re.compile(r"^/elections/.*schedule"),
+    "ft.lk": re.compile(r"^/[^/]+/\d{1,5}/?$"),              # news: /<section>/<title>/<number>-<number>
+    "hindustantimes.com": re.compile(r"^/brandstories/"),
+    "latimes.com": re.compile(r"^/(?:newsletters|things-to-do|streaming|business/?$|food/list|about|b2b|homeless-housing/newsletter)|howtosubmit|/0000[0-9a-f]{4}-", re.I),
     "deccanherald.com": re.compile(r"^/premium/?$"),
 }
+
+
+# Menu entries, sections and service pages. They go to the end of the list, so a wrong guess never loses a story.
+MENU_PATH_RE = re.compile(r"/(?:topics?|tags?|category|categories|sections?|authors?|columnists?|writers?|search|subscri\w*|newsletters?|login|"
+                          r"sign-?in|about(?:-us)?|contact(?:-us)?|privacy[\w-]*|terms[\w-]*|advertis\w*|conferences?|live-?tv|e-?paper|donate|schedule|morearticles)(?:/|$)", re.I)
+
+
+def looks_like_menu(title, parsed):
+    """A short name whose address is only a section: no number, no date and no long name of a story."""
+    path = parsed.path.rstrip("/")
+    if not path or MENU_PATH_RE.search(path + "/"):
+        return True
+    if re.search(r"\d{3,}", path + parsed.query) or path.lower().endswith((".html", ".htm", ".ece", ".cms", ".article")):
+        return False
+    slug = re.findall(r"[a-z0-9]+", path.rsplit("/", 1)[-1].lower())
+    words = re.findall(r"[a-z0-9]+", title.lower())
+    return len(slug) <= 4 and len(title.split()) <= 8 and any(w in words for w in slug)   # the address repeats the name
+
+
+# Texts that are no headline: photo credits, service pages, own events.
+MENU_TITLE_RE = re.compile(r"^[^.!?]{0,60}(?:/ ?(?:AP|AFP|Reuters|Getty|Pool)\b|via Getty|Getty Images)|^(?:The .{3,25} )?Best Places to Work$|\bTerms of (?:Use|Service)\b|\bPrivacy (?:and|policy)\b|^Advertising\b|\bHelp us keep\b|прямой эфир|"
+                           r"^(?:Submit|Media Kit|Air Quality in|Выпуск газеты|This Evening.s Big)\b|\bReal Estate Expo\b|^Search for\b", re.I)
 
 
 def top_headlines(page_url, html, limit=TOP_N):
     host = urlparse(page_url).netloc.lower().removeprefix("www.")
     parser = LinkParser()
     parser.feed(html)
-    seen, items = set(), []
+    seen, items, menu = set(), [], []
     for href, text in parser.links:
         text = re.sub(r"^LIVE\s*", "", text).strip()
         if len(text) < MIN_TITLE_CHARS or "@" in text or re.search(r"[{};]|function\s*\(", text):
@@ -159,12 +184,13 @@ def top_headlines(page_url, html, limit=TOP_N):
         if absolute in seen or absolute.rstrip("/") == page_url.rstrip("/"):
             continue
         seen.add(absolute)
-        items.append({"title": text, "url": absolute, "bd_mention": mentions_bangladesh(text)})
+        item = {"title": text, "url": absolute, "bd_mention": mentions_bangladesh(text)}
         if text in parser.headlines:
-            items[-1]["headline"] = parser.headlines[text]
+            item["headline"] = parser.headlines[text]
+        (menu if MENU_TITLE_RE.search(text) or looks_like_menu(text, parsed) else items).append(item)
         if len(items) == limit:
             break
-    return items
+    return (items + menu)[:limit]
 
 
 def crawl_portal(name, url):
