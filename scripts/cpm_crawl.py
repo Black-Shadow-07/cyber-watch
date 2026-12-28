@@ -129,7 +129,7 @@ def fetch(url):
 
 # Links of these papers that are not news: writers' pages, columns and sections. By address, so no other paper loses news.
 NOT_NEWS = {
-    "dailymirror.lk": re.compile(r"^/Weekend_Online/|^/[^/]+/\d{1,3}/?$", re.I)   # news: /breaking-news/<title>/<number>,
+    "dailymirror.lk": re.compile(r"^/Weekend_Online/|^/[^/]+/\d{1,3}/?$", re.I),   # news: /breaking-news/<title>/<number>
     "jns.org": re.compile(r"^/(?:[a-z-]+/?$|jns-tv/|opinion/)"),
     "en.radiofarda.com": re.compile(r"^/(?!a/)"),
     "indiatoday.in": re.compile(r"^/elections/.*schedule"),
