@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:59:25Z",
+ "updated": "2026-12-28T02:51:36Z",
  "countries": {
   "BD": {
    "portals": [
@@ -19,18 +19,18 @@
        "bd_mention": false
       },
       {
+       "title": "শেখ হাসিনার দেশে ফেরার ঘোষণা পেট্রাপোলে বড় প্যান্ডেল, চাপা উত্তেজনা",
+       "url": "https://www.prothomalo.com/bangladesh/myzbhpmk1n",
+       "bd_mention": false
+      },
+      {
        "title": "বেনাপোলমুখী যাত্রা ঠেকাতে সর্বোচ্চ বলপ্রয়োগের সিদ্ধান্ত",
        "url": "https://www.prothomalo.com/bangladesh/4jjg121un8",
        "bd_mention": false
       },
       {
-       "title": "কালনা সেতুতেই হাসিনার সমর্থকদের ঠেকাতে সর্বোচ্চ প্রস্তুতি",
-       "url": "https://www.prothomalo.com/politics/zz7ab7ksjj",
-       "bd_mention": false
-      },
-      {
-       "title": "শেখ হাসিনার দেশে ফেরার ঘোষণা পেট্রাপোলে বড় প্যান্ডেল, চাপা উত্তেজনা",
-       "url": "https://www.prothomalo.com/bangladesh/myzbhpmk1n",
+       "title": "ক্যামেরার সামনেই খুন হলেন রাজা, কিন্তু ষড়যন্ত্রের জাল ছিল আরও গভীরে",
+       "url": "https://www.prothomalo.com/world/europe/f7ekvxqa9s",
        "bd_mention": false
       }
      ]
@@ -56,13 +56,13 @@
        "bd_mention": false
       },
       {
-       "title": "PM Tarique calls all-party meeting at Jamuna today",
-       "url": "https://www.thedailystar.net/news/governance/news/pm-tarique-calls-all-party-meeting-jamuna-today-4371456",
+       "title": "Hackers breached Samsung Electronics' systems by infiltrating vendor, MP says",
+       "url": "https://www.thedailystar.net/news/technology/news/hackers-breached-samsung-electronics-systems-infiltrating-vendor-mp-says-4371576",
        "bd_mention": false
       },
       {
-       "title": "Govt leaving nothing to chance",
-       "url": "https://www.thedailystar.net/news/bangladesh/news/govt-leaving-nothing-chance-4371501",
+       "title": "Trump will not sign China AI chip bill but will let it become law",
+       "url": "https://www.thedailystar.net/news/world/news/trump-will-not-sign-china-ai-chip-bill-will-let-it-become-law-4371581",
        "bd_mention": false
       }
      ]
@@ -73,9 +73,14 @@
      "status": "ok",
      "items": [
       {
-       "title": "Will Hasina return? Bangladesh braces for mounting tension Conflicting reports and preparations on both sides of the border are keeping the country on edge",
-       "url": "https://bdnews24.com/bangladesh/za7euqnp9d",
+       "title": "Live: All eyes turn to possible return of Hasina The ousted prime minister, who was sentenced to death for crimes against humanity, could return to Bangladesh from India",
+       "url": "https://bdnews24.com/bangladesh/iedr5sd81y",
        "bd_mention": true
+      },
+      {
+       "title": "PM to meet with political parties today “I will attend the meeting at 11am,” says AB Party Chairman Mojibur Rahman",
+       "url": "https://bdnews24.com/politics/t3biixllw3",
+       "bd_mention": false
       },
       {
        "title": "BNP leader killed in Rajbari AL attack A late-night assault turns a political event violent",
@@ -83,18 +88,13 @@
        "bd_mention": false
       },
       {
-       "title": "Fear of fresh clashes puts livelihoods on edge From transport workers to shopkeepers, anxiety is changing how people work and spend",
+       "title": "Trump will not sign China AI chip bill Trump says bill needlessly harms trade relations with China as he reverses position on signing taken three days ago",
+       "url": "https://bdnews24.com/world/americas/q6j6yjc9e9",
+       "bd_mention": false
+      },
+      {
+       "title": "Fear of fresh clashes puts livelihoods on edge",
        "url": "https://bdnews24.com/bangladesh/qkh3ixp8q4",
-       "bd_mention": false
-      },
-      {
-       "title": "Army to be deployed in Jashore, 2 bridges Security concerns are mounting around key infrastructure and public safety",
-       "url": "https://bdnews24.com/bangladesh/3zakbugo4u",
-       "bd_mention": false
-      },
-      {
-       "title": "Roadside ‘security’ turns into ‘harassment, assault’",
-       "url": "https://bdnews24.com/bangladesh/g0y8ogn2wf",
        "bd_mention": false
       }
      ]
@@ -105,6 +105,21 @@
      "status": "ok",
      "items": [
       {
+       "title": "Sheikh Hasina likely to address media at Benapole before entering Bangladesh",
+       "url": "https://www.tbsnews.net/bangladesh/hasina-plans-return-bangladesh-through-benapole-border-despite-death-sentence-1644896",
+       "bd_mention": true
+      },
+      {
+       "title": "PM calls all-party meeting amid tensions over Hasina's announced return",
+       "url": "https://www.tbsnews.net/bangladesh/tarique-rahman-calls-all-party-meeting-amid-tensions-over-hasinas-announced-return",
+       "bd_mention": false
+      },
+      {
+       "title": "Army to be deployed in Jashore amid deteriorating law and order",
+       "url": "https://www.tbsnews.net/bangladesh/law-order/army-be-deployed-jashore-amid-deteriorating-law-and-order-1644906",
+       "bd_mention": false
+      },
+      {
        "title": "World’s second-largest zipper maker SBS begins export from Mirsarai factory",
        "url": "https://www.tbsnews.net/economy/worlds-second-largest-zipper-maker-sbs-begins-export-mirsarai-factory-1644876",
        "bd_mention": false
@@ -113,21 +128,6 @@
        "title": "12 police injured, 2 vehicles vandalised as tension persists in Faridpur's Bhanga",
        "url": "https://www.tbsnews.net/bangladesh/crime/12-police-injured-2-vehicles-vandalised-tension-persists-faridpurs-bhanga-1644706",
        "bd_mention": false
-      },
-      {
-       "title": "Bangladesh receives 69% of Maldives' outward remittances in 2025",
-       "url": "https://www.tbsnews.net/economy/bangladesh-receives-69-maldives-outward-remittances-2025-1644791",
-       "bd_mention": true
-      },
-      {
-       "title": "Scrip Netting debut fails to lift stocks amid political uncertainty",
-       "url": "https://www.tbsnews.net/economy/stocks/scrip-netting-debut-fails-lift-stocks-amid-political-uncertainty-1644751",
-       "bd_mention": false
-      },
-      {
-       "title": "Hasina becomes 'uninvited and irritant guest' as Bangladesh-India ties improve: Humaiun",
-       "url": "https://www.tbsnews.net/bangladesh/hasina-becomes-uninvited-and-irritant-guest-bangladesh-india-ties-improve-humaiun-1644671",
-       "bd_mention": true
       }
      ]
     },
@@ -173,17 +173,37 @@
       "portal": "Prothom Alo",
       "media": [
        "Prothom Alo",
+       "The Business Standard",
        "Dhaka Post",
        "Channel i",
        "Manab Zamin",
        "Dhaka Mail",
        "Naya Diganta",
-       "Ajker Patrika"
+       "Ajker Patrika",
+       "NTV"
       ],
       "day": "2026-12-28",
-      "newest": "2026-12-28T06:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 7.912
+      "newest": "2026-12-28T08:00:00+06:00",
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 9.63
+     },
+     {
+      "title": "যশোরে কার্যক্রম নিষিদ্ধ আ.লীগের গুলিতে পুলিশের উপ-পরিদর্শক নিহত",
+      "url": "https://www.dhakapost.com/country/508479",
+      "portal": "Dhaka Post",
+      "media": [
+       "Prothom Alo",
+       "The Financial Express",
+       "Dhaka Post",
+       "Channel i",
+       "Manab Zamin",
+       "Ajker Patrika",
+       "NTV"
+      ],
+      "day": "2026-12-28",
+      "newest": "2026-12-28T00:00:00+06:00",
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 7.328
      },
      {
       "title": "আইনশৃঙ্খলার অবনতি যশোর জেলায় সেনা মোতায়েনের সিদ্ধান্ত",
@@ -192,44 +212,13 @@
       "media": [
        "Prothom Alo",
        "Manab Zamin",
-       "BBC Bangla",
        "Naya Diganta",
        "Ajker Patrika"
       ],
       "day": "2026-12-28",
-      "newest": "2026-12-28T07:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 5.81
-     },
-     {
-      "title": "যশোরে কার্যক্রম নিষিদ্ধ আ.লীগের গুলিতে পুলিশের উপ-পরিদর্শক নিহত",
-      "url": "https://www.dhakapost.com/country/508479",
-      "portal": "Dhaka Post",
-      "media": [
-       "The Financial Express",
-       "Dhaka Post",
-       "NTV"
-      ],
-      "day": "2026-12-27",
-      "newest": "2026-12-27T21:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 5.73
-     },
-     {
-      "title": "যশোরে আওয়ামী লীগের নেতাকর্মীদের গুলি–বোমা বিস্ফোরণ, ডিবির এসআই নিহত",
-      "url": "https://www.prothomalo.com/bangladesh/crime/i2ah9qjx15",
-      "portal": "Prothom Alo",
-      "media": [
-       "Prothom Alo",
-       "Channel i",
-       "Manab Zamin",
-       "Dhaka Mail",
-       "Ajker Patrika"
-      ],
-      "day": "2026-12-28",
-      "newest": "2026-12-28T07:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 5.64
+      "newest": "2026-12-28T02:00:00+06:00",
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 5.403
      },
      {
       "title": "পাবনায় বিএনপি নেতাকে গুলি করে ও কুপিয়ে হত্যা",
@@ -237,28 +226,25 @@
       "portal": "Dhaka Post",
       "media": [
        "Dhaka Post",
-       "Dhaka Mail",
        "NTV"
       ],
       "day": "2026-12-27",
       "newest": "2026-12-27T22:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 5.086
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 4.73
      },
      {
-      "title": "যশোরে এমপির ভাই গুলিবিদ্ধ",
-      "url": "https://dhakamail.com/country/352488",
-      "portal": "Dhaka Mail",
+      "title": "যশোরে সহিংসতায় আটকে পড়া শিক্ষার্থীদের উদ্ধারে গিয়ে জামায়াত এমপির ভাই গুলিবিদ্ধ",
+      "url": "https://dailynayadiganta.com/post/country/1082634",
+      "portal": "Naya Diganta",
       "media": [
-       "Prothom Alo",
-       "Dhaka Mail",
        "Naya Diganta",
        "Ajker Patrika"
       ],
       "day": "2026-12-28",
       "newest": "2026-12-28T04:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 4.92
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 4.576
      },
      {
       "title": "12 police injured, 2 vehicles vandalised as tension persists in Faridpur's Bhanga",
@@ -272,36 +258,49 @@
       ],
       "day": "2026-12-27",
       "newest": "2026-12-27T23:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 4.486
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 4.357
      },
      {
-      "title": "পদ্মা-যমুনা সেতুর নিরাপত্তা জোরদার করা হয়েছে: আইএসপিআর",
-      "url": "https://dhakamail.com/national/352407",
-      "portal": "Dhaka Mail",
+      "title": "PM to meet with political parties today",
+      "url": "https://bdnews24.com/politics/t3biixllw3",
+      "portal": "bdnews24.com",
+      "media": [
+       "The Daily Star",
+       "bdnews24.com",
+       "The Business Standard"
+      ],
+      "day": "2026-12-28",
+      "newest": "2026-12-28T08:00:00+06:00",
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 3.684
+     },
+     {
+      "title": "পদ্মা ও যমুনা সেতুর নিরাপত্তা জোরদার করা হয়েছে",
+      "url": "https://www.mzamin.com/article/74618",
+      "portal": "Manab Zamin",
       "media": [
        "Manab Zamin",
-       "Dhaka Mail",
        "NTV"
       ],
       "day": "2026-12-28",
       "newest": "2026-12-28T00:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 3.848
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 3.579
      },
      {
-      "title": "Attacks on law enforcers on duty won’t be tolerated: Home minister",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/home-minister-vows-exemplary-punishment-over-killing-db-officer-jashore-4371176",
-      "portal": "The Daily Star",
+      "title": "Army to be deployed in Jashore amid deteriorating law and order",
+      "url": "https://www.tbsnews.net/bangladesh/law-order/army-be-deployed-jashore-amid-deteriorating-law-and-order-1644906",
+      "portal": "The Business Standard",
       "media": [
        "The Daily Star",
        "bdnews24.com",
-       "UNB"
+       "The Business Standard"
       ],
       "day": "2026-12-28",
-      "newest": "2026-12-28T00:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 3.543
+      "newest": "2026-12-28T08:00:00+06:00",
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 3.516
      },
      {
       "title": "শেখ হাসিনার দেশে ফেরার ঘোষণা পেট্রাপোলে বড় প্যান্ডেল, চাপা উত্তেজনা",
@@ -309,16 +308,16 @@
       "portal": "Prothom Alo",
       "media": [
        "Prothom Alo",
-       "Channel i",
+       "Manab Zamin",
        "Dhaka Mail"
       ],
-      "day": "2026-12-27",
-      "newest": "2026-12-27T23:00:00+06:00",
-      "scored": "2026-12-28T07:59:32+06:00",
-      "score": 3.537
+      "day": "2026-12-28",
+      "newest": "2026-12-28T00:00:00+06:00",
+      "scored": "2026-12-28T08:51:44+06:00",
+      "score": 3.496
      }
     ],
-    "checked_at": "2026-12-28T07:59:32+06:00",
+    "checked_at": "2026-12-28T08:51:44+06:00",
     "links": {
      "dd65521080": 499473,
      "4b1fb28758": 499473,
@@ -6384,7 +6383,55 @@
      "b3a9d3add1": 499561,
      "55ac9bfda9": 499561,
      "dcb9534519": 499561,
-     "b21830f2bc": 499561
+     "b21830f2bc": 499561,
+     "695075e24f": 499562,
+     "e989699829": 499562,
+     "5946d76706": 499562,
+     "3374e7c3ca": 499562,
+     "f203c9e839": 499562,
+     "a070698413": 499562,
+     "965e1310a4": 499562,
+     "37eae9aea8": 499562,
+     "3dfaeeef60": 499562,
+     "05e1167bd4": 499562,
+     "cfaf829a81": 499562,
+     "2d88a8fb2a": 499562,
+     "e5790b165c": 499562,
+     "7d8aea5ed7": 499562,
+     "b7c1629132": 499562,
+     "c20cb623ce": 499562,
+     "2040ad6098": 499562,
+     "86bc7e2a90": 499562,
+     "e71037f06b": 499562,
+     "c84948bb1b": 499562,
+     "51c8e6ffed": 499562,
+     "581103d914": 499562,
+     "607b86bd5b": 499562,
+     "2e6ef67485": 499562,
+     "c0c872bbfb": 499562,
+     "e89a49d6e3": 499562,
+     "1f2da730ad": 499562,
+     "5814dad476": 499562,
+     "1678fa6350": 499562,
+     "f522676266": 499562,
+     "3089e26a59": 499562,
+     "7b44fff728": 499562,
+     "f31ebc9edb": 499562,
+     "1cf8f737c4": 499562,
+     "fd1ba1eb7b": 499562,
+     "7380776b5d": 499562,
+     "e432513c93": 499562,
+     "bb052d5649": 499562,
+     "ba7563d521": 499562,
+     "51034eb547": 499562,
+     "fb4553e312": 499562,
+     "d1d6a6c689": 499562,
+     "19c2a12046": 499562,
+     "cd5e644a13": 499562,
+     "44d626fafb": 499562,
+     "96d84925a5": 499562,
+     "3686f9cdf1": 499562,
+     "2d5d366908": 499562
     },
     "media_read": [
      "Prothom Alo",
@@ -6428,24 +6475,24 @@
        "bd_mention": false
       },
       {
-       "title": "Hasina's Bangladesh return bid: Normalisation of ties with Dhaka a priority",
-       "url": "https://timesofindia.indiatimes.com/india/hasinas-bangladesh-return-row-normalisation-of-ties-with-dhaka-a-priority-for-delhi/articleshow/137089942.cms",
+       "title": "'Can start WW-3, Taiwan attack inevitable': Trump warns Republicans over chip",
+       "url": "https://timesofindia.indiatimes.com/world/us/can-start-ww-3-taiwan-attack-inevitable-trump-warns-republicans-over-chip-bill/articleshow/137095036.cms",
+       "bd_mention": false
+      },
+      {
+       "title": "For whom the code tolls: India must reinvent its tech advantage",
+       "url": "https://timesofindia.indiatimes.com/toi-plus/technology/for-whom-the-code-tolls/articleshow/137084875.cms",
+       "bd_mention": false
+      },
+      {
+       "title": "6 young cricketers killed, 10 injured as lorry rams Toofan vehicle in Andhra",
+       "url": "https://timesofindia.indiatimes.com/city/vijayawada/six-young-cricketers-killed-10-injured-as-lorry-rams-toofan-vehicle-in-andhra-pradesh/articleshow/137094765.cms",
+       "bd_mention": false
+      },
+      {
+       "title": "Hasina may give speech at Petrapole border before entering Bangladesh: Report",
+       "url": "https://timesofindia.indiatimes.com/world/south-asia/bangladesh-braces-for-hasinas-return-amid-political-unrest-dhaka-on-high-alert-top-developments/articleshow/137094895.cms",
        "bd_mention": true
-      },
-      {
-       "title": "Facing problems in a relationship? Write to the experts",
-       "url": "https://timesofindia.indiatimes.com/toi-plus/society-culture/facing-problems-in-a-relationship-write-to-the-experts/articleshow/131510907.cms",
-       "bd_mention": false
-      },
-      {
-       "title": "US 'vastly underestimated' Iran war campaign, secret report flags major",
-       "url": "https://timesofindia.indiatimes.com/world/middle-east/us-vastly-underestimated-iran-war-campaign-secret-report-flags-major-failures/articleshow/137091351.cms",
-       "bd_mention": false
-      },
-      {
-       "title": "Obscene images, videos of 25 minors found in devices of US couple held in",
-       "url": "https://timesofindia.indiatimes.com/city/jaipur/obscene-images-videos-of-25-minors-found-in-devices-of-us-couple-held-in-city/articleshow/137090444.cms",
-       "bd_mention": false
       }
      ]
     },
@@ -6571,28 +6618,28 @@
      "status": "ok",
      "items": [
       {
+       "title": "SBP chief says Pakistan's economy now better placed to sustain growth",
+       "url": "https://www.dawn.com/news/2054298",
+       "bd_mention": false
+      },
+      {
+       "title": "Kabul hasn’t pulled out of Pakistan peace talks, says Muttaqi",
+       "url": "https://www.dawn.com/news/2054299/kabul-hasnt-pulled-out-of-pakistan-peace-talks-says-muttaqi",
+       "bd_mention": false
+      },
+      {
        "title": "'Karachi jugular vein of Sindh': President Zardari breaks silence on ongoing provinces debate",
        "url": "https://www.dawn.com/news/2054154/karachi-jugular-vein-of-sindh-president-zardari-breaks-silence-on-ongoing-provinces-debate",
        "bd_mention": false
       },
       {
-       "title": "Explained: Why is everyone so mad about Karachi province?",
-       "url": "https://www.dawn.com/news/2028603/explained-why-is-everyone-so-mad-about-karachi-province",
-       "bd_mention": false
-      },
-      {
-       "title": "Amid talk of new provinces, Sindh CM announces consultations on local govt empowerment",
-       "url": "https://www.dawn.com/news/2047338/amid-talk-of-new-provinces-sindh-cm-announces-consultations-on-local-govt-empowerment",
+       "title": "Regu­latory fram­ework after Discos privatisation proposed",
+       "url": "https://www.dawn.com/news/2054295/regulatory-framework-after-discos-privatisation-proposed",
        "bd_mention": false
       },
       {
        "title": "Asif, Tarar take exception to 'emotional' PPP speeches against possible Karachi province",
        "url": "https://www.dawn.com/news/2054183/asif-tarar-take-exception-to-emotional-ppp-speeches-against-possible-karachi-province",
-       "bd_mention": false
-      },
-      {
-       "title": "Saudi-led coalition says targeted 'vital' Houthi assets in airstrikes",
-       "url": "https://www.dawn.com/live/iran-israel-war",
        "bd_mention": false
       }
      ]
@@ -6603,8 +6650,18 @@
      "status": "ok",
      "items": [
       {
+       "title": "Trump sparks fresh fears of military action in Cuba despite opposition from Congress",
+       "url": "https://www.thenews.com.pk/latest/1429360-trump-sparks-fresh-fears-of-military-action-in-cuba-despite-opposition-from-congress",
+       "bd_mention": false
+      },
+      {
        "title": "Trump refuses to veto AI chip bill despite national security concerns",
        "url": "https://www.thenews.com.pk/latest/1429359-trump-refuses-to-veto-ai-chip-bill-despite-national-security-concerns",
+       "bd_mention": false
+      },
+      {
+       "title": "Gunfire sends shoppers scrambling for safety at New Jersey’s American Dream mall",
+       "url": "https://www.thenews.com.pk/latest/1429361-gunfire-sends-shoppers-scrambling-for-safety-at-new-jerseys-american-dream-mall",
        "bd_mention": false
       },
       {
@@ -6615,16 +6672,6 @@
       {
        "title": "Young Chinese return to handwritten notebooks amid the rise of AI",
        "url": "https://www.thenews.com.pk/latest/1429348-young-chinese-return-to-handwritten-notebooks-amid-the-rise-of-ai",
-       "bd_mention": false
-      },
-      {
-       "title": "UFOs beyond human technology? What French officials told UK in secret documents",
-       "url": "https://www.thenews.com.pk/latest/1429336-ufos-beyond-human-technology-what-french-officials-told-uk-in-secret-documents",
-       "bd_mention": false
-      },
-      {
-       "title": "Vodafone cyberattack exposes limited customer data: what to know",
-       "url": "https://www.thenews.com.pk/latest/1429331-vodafone-cyberattack-exposes-limited-customer-data-what-to-know",
        "bd_mention": false
       }
      ]
@@ -6764,8 +6811,8 @@
        "bd_mention": false
       },
       {
-       "title": "New growth drivers lift China's industrial profits 14.8 pct in first 11 months",
-       "url": "https://english.news.cn/20261227/101531ea12584c6887719bf5f7a0689d/c.html",
+       "title": "China's top legislature mulls draft AI law",
+       "url": "https://english.news.cn/20261228/f9ecb3c5299e4b539426ea96ad0bc638/c.html",
        "bd_mention": false
       },
       {
@@ -6813,11 +6860,6 @@
      "status": "ok",
      "items": [
       {
-       "title": "China steps up year-end tax scrutiny, hitting firms with surprise bills",
-       "url": "https://www.scmp.com/economy/china-economy/article/3378287/china-tightens-year-end-tax-scrutiny-over-outdated-incentives-and-online-revenue?module=top_story&pgtype=homepage",
-       "bd_mention": false
-      },
-      {
        "title": "Trump won’t sign ‘misguided’ China chip bill, reversing pledge from 3 days ago",
        "url": "https://www.scmp.com/news/us/politics/article/3379474/trump-says-he-wont-sign-misguided-china-chip-bill-will-let-it-become-law?module=top_story&pgtype=homepage",
        "bd_mention": false
@@ -6828,13 +6870,18 @@
        "bd_mention": false
       },
       {
-       "title": "Just 10 pull-ups? US Navy Seal’s fitness test goes viral on Chinese social media",
-       "url": "https://www.scmp.com/news/china/science/article/3379439/just-10-pull-ups-us-navy-seals-fitness-test-goes-viral-chinese-social-media?module=top_story&pgtype=homepage",
+       "title": "China steps up year-end tax scrutiny, hitting firms with surprise bills",
+       "url": "https://www.scmp.com/economy/china-economy/article/3378287/china-tightens-year-end-tax-scrutiny-over-outdated-incentives-and-online-revenue?module=top_story&pgtype=homepage",
        "bd_mention": false
       },
       {
        "title": "Mainland Chinese firms seeking US IPO falls to multi-year low amid uncertainty",
        "url": "https://www.scmp.com/business/markets/article/3379344/mainland-chinese-firms-fundraising-us-sinks-multi-year-low-amid-bilateral-uncertainty?module=top_story&pgtype=homepage",
+       "bd_mention": false
+      },
+      {
+       "title": "Choi murder trial, scams and a space first: who and what shaped city in 2026",
+       "url": "https://www.scmp.com/news/hong-kong/society/article/3379443/choi-murder-trial-scams-and-space-first-who-and-what-shaped-hong-kong-2026?module=top_story&pgtype=homepage",
        "bd_mention": false
       }
      ]
@@ -7118,7 +7165,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Air Quality in Kathmandu: 163",
+       "title": "Air Quality in Kathmandu: 173",
        "url": "https://kathmandupost.com/airquality",
        "bd_mention": false
       },
@@ -7133,7 +7180,7 @@
        "bd_mention": false
       },
       {
-       "title": "Police name former chief justice Rana as ‘shadow operator’ in alleged court-fixing network",
+       "title": "Inam Sapkota probe: Police name former chief justice Rana as ‘shadow operator’ in court-fixing network",
        "url": "https://kathmandupost.com/national/2026/12/28/police-name-former-chief-justice-rana-as-shadow-operator-in-alleged-court-fixing-network",
        "bd_mention": false
       },
@@ -7182,28 +7229,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Nepal’s El Niño risk goes far beyond the weather Nepal’s El Niño risk goes far beyond the weather",
-       "url": "https://myrepublica.nagariknetwork.com/news/nepals-el-nino-risk-goes-far-beyond-the-weather-11-89.html",
+       "title": "Construction costs rise nearly 9 percent in first quarter as labour wages surge Construction costs rise nearly 9 percent in first quarter as labour wages surge",
+       "url": "https://myrepublica.nagariknetwork.com/news/construction-costs-in-q1-increase-9-percent-with-surge-in-wage-rates-77-48.html",
        "bd_mention": false
       },
       {
-       "title": "Four ki*lled in Simrik Air helicopter crash in Dolakha Four ki*lled in Simrik Air helicopter crash in Dolakha",
-       "url": "https://myrepublica.nagariknetwork.com/news/four-killed-in-simrik-air-helicopter-crash-in-dolakha-89-67.html",
+       "title": "Bangladesh’s ousted leader Hasina to return home today as tensions rise Bangladesh’s ousted leader Hasina to return home today as tensions rise",
+       "url": "https://myrepublica.nagariknetwork.com/news/bangladeshs-ousted-leader-hasina-to-return-home-today-as-tensions-rise-86-45.html",
+       "bd_mention": true
+      },
+      {
+       "title": "Govt mulls removing non-performing National Pride Projects from priority list Govt mulls removing non-performing National Pride Projects from priority list",
+       "url": "https://myrepublica.nagariknetwork.com/news/govt-mulling-removing-non-performing-national-pride-projects-from-priority--37-67.html",
        "bd_mention": false
       },
       {
-       "title": "NFL Offers Hope Amid Football Crisis NFL Offers Hope Amid Football Crisis",
-       "url": "https://myrepublica.nagariknetwork.com/news/nfl-offers-hope-amid-football-crisis-11-22.html",
+       "title": "Two important proposals to be presented in HoR on Monday Two important proposals to be presented in HoR on Monday",
+       "url": "https://myrepublica.nagariknetwork.com/news/two-important-proposals-to-be-presented-in-hor-on-monday-49-36.html",
        "bd_mention": false
       },
       {
-       "title": "Dolakha helicopter crash: Engineer Bibek Lakandri, family’s main support, dies at 34 Dolakha helicopter crash: Engineer Bibek Lakandri, family’s main support, dies at 34",
-       "url": "https://myrepublica.nagariknetwork.com/news/dolakha-helicopter-crash-engineer-bibek-lakandri-familys-main-support-dies--56-68.html",
-       "bd_mention": false
-      },
-      {
-       "title": "SOCIETY Three arrested with brown heroin in Kailali",
-       "url": "https://myrepublica.nagariknetwork.com/news/three-arrested-with-brown-heroin-in-kailali-37-47.html",
+       "title": "POLITICS Minister gives Dr Singh 24 hours to substantiate Rs 50 million bribery claim",
+       "url": "https://myrepublica.nagariknetwork.com/news/minister-gives-dr-singh-24-hours-to-substantiate-rs-50-million-bribery-clai-57-94.html",
        "bd_mention": false
       }
      ]
@@ -7610,22 +7657,22 @@
        "bd_mention": false
       },
       {
-       "title": "Trump says he will not sign bill that puts tight limits on AI chip exports Donald Trump said the bill will damage the US relationship with China, but that he will still allow it to move forward without his signature. 3 hrs agoUS & Canada",
+       "title": "Trump says he will not sign bill that puts tight limits on AI chip exports Donald Trump said the bill will damage the US relationship with China, but that he will still allow it to move forward without his signature. 4 hrs agoUS & Canada",
        "url": "https://www.bbc.com/news/articles/cr4ggw79p2qvo",
        "bd_mention": false
       },
       {
-       "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missilesUkraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year. 3 hrs agoEurope",
+       "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missilesUkraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year. 4 hrs agoEurope",
        "url": "https://www.bbc.com/news/articles/cx2447z85m8do",
        "bd_mention": false
       },
       {
-       "title": "Astronauts complete six-hour spacewalk to fix faulty pump on ISSAnil Menon and Joshua Kutryk spent several hours trying to fix a faulty pump on the International Space Station.7 hrs agoWorld",
+       "title": "Astronauts complete six-hour spacewalk to fix faulty pump on ISSAnil Menon and Joshua Kutryk spent several hours trying to fix a faulty pump on the International Space Station.8 hrs agoWorld",
        "url": "https://www.bbc.com/news/videos/cm700qxlwqylo",
        "bd_mention": false
       },
       {
-       "title": "US northeast braces for another powerful winter storm Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region. 4 hrs agoUS & Canada",
+       "title": "US northeast braces for another powerful winter storm Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region. 5 hrs agoUS & Canada",
        "url": "https://www.bbc.com/news/articles/c3x22jev7rpqo",
        "bd_mention": false
       }
@@ -7733,6 +7780,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "EXCLUSIVEDad suffers unimaginable loss after 'sweet' three-year-old daughter is killed on Christmas Day, as her stepfather is charged with murder",
+       "url": "https://www.dailymail.co.uk/crime-desk/article-16396737/James-Leiland-Silver-arrested-stepfather-murder-three-year-old.html",
+       "bd_mention": false
+      },
+      {
        "title": "Travis Kelce aims obscene gesture at 49ers star Nick Bosa after fiery clash breaks out during battle of NFL heavyweights",
        "url": "https://www.dailymail.co.uk/sport/nfl/article-16396597/travis-kelce-nick-bosa-gesture.html",
        "bd_mention": false
@@ -7743,18 +7795,13 @@
        "bd_mention": false
       },
       {
-       "title": "Doctor dad-of-two, 51, fell off cliff and died while taking family on Oregon road trip for daughter's 16th birthday",
-       "url": "https://www.dailymail.co.uk/news/article-16396007/Doctor-dad-two-51-fell-cliff-death-road-trip.html",
-       "bd_mention": false
-      },
-      {
        "title": "Trump says he wants to 'free' Cuba and warns they're developing drones that could strike US, as disastrous Iran invasion drags on",
        "url": "https://www.dailymail.co.uk/news/article-16396523/Donald-Trump-wants-free-Cuba.html",
        "bd_mention": false
       },
       {
-       "title": "Top St Louis public official spent vast sums of taxpayer cash on luxurious steaks... and Florida beach hotel booked for two adults and two children",
-       "url": "https://www.dailymail.co.uk/news/article-16396531/Michael-Butler-St-Louis-spending.html",
+       "title": "Doctor dad-of-two, 51, fell off cliff and died while taking family on Oregon road trip for daughter's 16th birthday",
+       "url": "https://www.dailymail.co.uk/news/article-16396007/Doctor-dad-two-51-fell-cliff-death-road-trip.html",
        "bd_mention": false
       }
      ]
@@ -7893,18 +7940,18 @@
        "bd_mention": false
       },
       {
-       "title": "Ученые призвали OpenAI и Anthropic объяснить решения задач тысячелетия",
-       "url": "https://www.kommersant.ru/doc/9225337",
+       "title": "Демократы пообещали помешать возможным военным планам Трампа против Кубы",
+       "url": "https://www.kommersant.ru/doc/9225341",
        "bd_mention": false
       },
       {
-       "title": "Сын «крабового короля» Кана заочно приговорен к 12 годам колонии",
-       "url": "https://www.kommersant.ru/doc/9225338",
+       "title": "Трамп: США и Иран продолжают вести переговоры через посредников",
+       "url": "https://www.kommersant.ru/doc/9225330",
        "bd_mention": false
       },
       {
-       "title": "Беспилотники ударили по промзоне Невинномысска",
-       "url": "https://www.kommersant.ru/doc/9225336",
+       "title": "В Краснодаре включили сирены из-за атаки БПЛА",
+       "url": "https://www.kommersant.ru/doc/9225339",
        "bd_mention": false
       }
      ]
@@ -7956,8 +8003,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "The 'Death to Arabs' Generation Looks Beyond Netanyahu",
-       "url": "https://www.haaretz.com/israel-news/haaretz-today/2026-12-27/ty-article/.highlight/the-death-to-arabs-generation-looks-beyond-netanyahu/000001a2-b8bc-dcd0-adbf-bcbdcfbc0000",
+       "title": "After Years of War, Lebanon Is Caught in Another Conflict It Never Wanted",
+       "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-28/ty-article/.premium/after-years-of-war-lebanon-is-caught-in-another-conflict-it-never-wanted/000001a2-b660-dba8-a5f6-bffa88a20000",
        "bd_mention": false
       },
       {
@@ -8020,13 +8067,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Sex becomes a duty, intimacy becomes traumaSex therapist explains how sex out of obligation can cause pain and loss of desire, and why the freedom to refuse is essentialShulamit Sperber",
-       "url": "https://www.ynetnews.com/culture/article/hyaj8ekzqx",
+       "title": "Lebanese president cites Israeli think tankAlma’s viral video thanking Joseph Aoun fuels criticism from Hezbollah supporters who accuse him of Israel collaborationLior Ben Ari",
+       "url": "https://www.ynetnews.com/article/ski5a4ygxx",
        "bd_mention": false
       },
       {
-       "title": "Ukraine’s wartime New Year through foodNearly 5 years into Russia’s invasion, 3 festive recipes reflect Ukraine’s evolving culinary traditions and national identityNira Rousso, Ruthie Rousso",
-       "url": "https://www.ynetnews.com/food/article/b1itylaz7x",
+       "title": "Sex becomes a duty, intimacy becomes traumaSex therapist explains how sex out of obligation can cause pain and loss of desire, and why the freedom to refuse is essentialShulamit Sperber",
+       "url": "https://www.ynetnews.com/culture/article/hyaj8ekzqx",
        "bd_mention": false
       },
       {
@@ -8278,6 +8325,11 @@
        "bd_mention": false
       },
       {
+       "title": "Belgian MoD: Spare parts from Arizona ‘aircraft boneyard’ could speed up maintenance of Ukrainian F-16s",
+       "url": "https://www.ukrinform.net/rubric-ato/4199349-belgian-mod-spare-parts-from-arizona-aircraft-boneyard-could-speed-up-maintenance-of-ukrainian-f16s.html",
+       "bd_mention": false
+      },
+      {
        "title": "Too few Russian troops in Belarus to form even a small strike force – Border Guard spokesperson",
        "url": "https://www.ukrinform.net/rubric-ato/4199325-too-few-russian-troops-in-belarus-to-form-even-a-small-strike-force-border-guard-spokesperson.html",
        "bd_mention": false
@@ -8285,11 +8337,6 @@
       {
        "title": "Russian forces launch almost daily assaults on Kharkiv region’s Vovchansk and Vilkhuvatka communities",
        "url": "https://www.ukrinform.net/rubric-ato/4199306-russian-forces-launch-almost-daily-assaults-on-kharkiv-regions-vovchansk-and-vilkhuvatka-communities.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Major Russian industrial companies warn of worst economic crisis since Soviet collapse",
-       "url": "https://www.ukrinform.net/rubric-economy/4199238-major-russian-industrial-companies-warn-of-worst-economic-crisis-since-soviet-collapse.html",
        "bd_mention": false
       }
      ]
@@ -8642,22 +8689,22 @@
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack 10 h ago",
+       "title": "SAUDI ARABIA Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack 11 h ago",
        "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack",
        "bd_mention": false
       },
       {
-       "title": "World Senior Hezbollah military commander killed in Israeli airstrike 13 h ago",
+       "title": "World Senior Hezbollah military commander killed in Israeli airstrike 14 h ago",
        "url": "https://saudigazette.com.sa/article/667245/world/senior-hezbollah-military-commander-killed-in-israeli-airstrike",
        "bd_mention": false
       },
       {
-       "title": "World Iraq appoints new naval and air defense commanders 10 h ago",
+       "title": "World Iraq appoints new naval and air defense commanders 11 h ago",
        "url": "https://saudigazette.com.sa/article/667253/world/iraq-appoints-new-naval-and-air-defense-commanders-amid-heightened-security-alert",
        "bd_mention": false
       },
       {
-       "title": "Coalition intercepts three Houthi drones, destroys resources supporting militia operations 2 h ago",
+       "title": "Coalition intercepts three Houthi drones, destroys resources supporting militia operations 3 h ago",
        "url": "https://saudigazette.com.sa/article/667261/saudi-arabia/coalition-intercepts-three-houthi-drones-destroys-resources-supporting-militia-operations",
        "bd_mention": false
       }
@@ -8669,6 +8716,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "Explosions at 'Shoe Factory' Spark Panic in Beirut’s Southern Suburbs",
+       "url": "https://english.aawsat.com/arab-world/5357570-explosions-shoe-factory%C2%A0spark-panic-beirut%E2%80%99s-southern-suburbs",
+       "bd_mention": false
+      },
+      {
        "title": "The Tech Shifts That Defined 2026 through Asharq Al-Awsat’s Interviews with Industry Leaders",
        "url": "https://english.aawsat.com/features/5357566-tech-shifts-defined-2026-through-asharq-al-awsat%E2%80%99s-interviews-industry-leaders",
        "bd_mention": false
@@ -8679,18 +8731,13 @@
        "bd_mention": false
       },
       {
-       "title": "Saudi Arabia, Syria Agree on Partnership to Boost Agriculture and Food Security Investment",
-       "url": "https://english.aawsat.com/business/5357563-saudi-arabia-syria-agree-partnership-boost-agriculture-and-food-security",
+       "title": "Coalition Denies Houthi Militia Claims of Targeting Republican Palace in Sanaa",
+       "url": "https://english.aawsat.com/gulf/5357562-coalition-denies-houthi-militia-claims-targeting-republican-palace-sanaa",
        "bd_mention": false
       },
       {
        "title": "What’s on the Saudi Defense Minister’s Agenda as He Tours World Capitals?",
        "url": "https://english.aawsat.com/gulf/5357396-what%E2%80%99s-saudi-defense-minister%E2%80%99s-agenda-he-tours-world-capitals",
-       "bd_mention": false
-      },
-      {
-       "title": "Sudan Declares Ethiopia 'Aggressor State'",
-       "url": "https://english.aawsat.com/arab-world/5357472-sudan-declares-ethiopia-aggressor-state",
        "bd_mention": false
       }
      ]
@@ -8716,13 +8763,13 @@
        "bd_mention": false
       },
       {
-       "title": "6 وفيات و14 مصابًا.. مشروبات «مغشوشة» تحوّل حفل زفاف في القاهرة إلى مأساة",
-       "url": "https://www.okaz.com.sa/variety/na/2283023",
+       "title": "«غوغل» تُطبق إجراءات وقائية للحد من مخاطر التشفير",
+       "url": "https://www.okaz.com.sa/variety/na/2283026",
        "bd_mention": false
       },
       {
-       "title": "قنبلة تصيب 8 من رجال الأمن خلال احتجاجات حزب الله في بيروت",
-       "url": "https://www.okaz.com.sa/politics/na/2283022",
+       "title": "«مثل السجائر».. لماذا يريد رئيس وزراء بريطانيا إبعاد الهواتف الذكية عن الأطفال دون 11 عاماً؟",
+       "url": "https://www.okaz.com.sa/variety/na/2283025",
        "bd_mention": false
       }
      ]
