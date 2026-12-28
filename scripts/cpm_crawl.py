@@ -154,7 +154,8 @@ def looks_like_menu(title, parsed):
         return False
     slug = re.findall(r"[a-z0-9]+", path.rsplit("/", 1)[-1].lower())
     words = re.findall(r"[a-z0-9]+", title.lower())
-    return len(slug) <= 4 and len(title.split()) <= 8 and any(w in words for w in slug)   # the address repeats the name
+    # the address repeats the name; a longer address with a longer title is a short story
+    return any(w in words for w in slug) and (len(slug) <= 2 and len(title.split()) <= 8 or len(slug) <= 4 and len(words) <= 4)
 
 
 # Texts that are no headline: photo credits, service pages, own events.
