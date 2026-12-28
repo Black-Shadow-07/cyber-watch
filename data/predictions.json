@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-29T02:55:34+06:00",
+  "generated_at": "2026-12-29T03:29:37+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8235
+    "reports": 8237
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8235,
-      "events": 8235,
+      "reports": 8237,
+      "events": 8237,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         403,
         460,
         417,
-        4104
+        4106
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2384,
+              "last_3_months": 2385,
               "previous_3_months": 476,
               "change_pct": 401,
               "direction": "rising",
@@ -139,9 +139,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 275,
+              "last_3_months": 277,
               "previous_3_months": 102,
-              "change_pct": 170,
+              "change_pct": 172,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 901,
+              "last_3_months": 902,
               "previous_3_months": 58,
-              "change_pct": 1453,
+              "change_pct": 1455,
               "direction": "rising",
               "precaution": ""
             },
@@ -224,9 +224,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 136,
+              "last_3_months": 137,
               "previous_3_months": 54,
-              "change_pct": 152,
+              "change_pct": 154,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8235 events over 12 months, but collection is uneven (fewest 396, most 4104 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8237 events over 12 months, but collection is uneven (fewest 396, most 4106 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8235 events over 12 months, but collection is uneven (fewest 396, most 4104 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8237 events over 12 months, but collection is uneven (fewest 396, most 4106 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 4981,
+        "last_3_months": 4983,
         "previous_3_months": 1244,
-        "change_pct": 300
+        "change_pct": 301
       }
     },
     "bangladesh": {
