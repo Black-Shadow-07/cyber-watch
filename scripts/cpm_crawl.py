@@ -57,17 +57,17 @@ def mentions_bangladesh(text):
 # country code -> list of (portal name shown on the page, news page URL or None if not set yet)
 SOURCES = {
     "BD": [("Prothom Alo", "https://www.prothomalo.com/"), ("The Daily Star", "https://www.thedailystar.net/"), ("bdnews24.com", "https://bdnews24.com/"), ("The Business Standard", "https://www.tbsnews.net/"), ("The Financial Express", "https://thefinancialexpress.com.bd/")],
-    "IN": [("Times of India", "https://timesofindia.indiatimes.com/"), ("The Hindu", "https://www.thehindu.com/"), ("Hindustan Times", "https://www.hindustantimes.com/"), ("The Indian Express", "https://indianexpress.com/"), ("The Print", "https://theprint.in/")],
+    "IN": [("Times of India", "https://timesofindia.indiatimes.com/"), ("The Hindu", "https://www.thehindu.com/"), ("Hindustan Times", "https://www.hindustantimes.com/"), ("India Today", "https://www.indiatoday.in/"), ("Deccan Herald", "https://www.deccanherald.com/")],
     "PK": [("Dawn", "https://www.dawn.com/"), ("The News International", "https://www.thenews.com.pk/"), ("Geo News", "https://www.geo.tv/"), ("Express Tribune", "https://tribune.com.pk/"), ("Samaa", "https://www.samaa.tv/")],
     "CN": [("Xinhua", "https://english.news.cn/"), ("CGTN", "https://www.cgtn.com/"), ("South China Morning Post", "https://www.scmp.com/"), ("China Daily", "https://www.chinadaily.com.cn/"), ("Global Times", "https://www.globaltimes.cn/")],
     "MM": [("The Irrawaddy", "https://www.irrawaddy.com/"), ("Myanmar Now", "https://myanmar-now.org/"), ("DVB", "https://english.dvb.no/"), ("Eleven Myanmar", "https://elevenmyanmar.com/"), ("Global New Light of Myanmar", "https://www.gnlm.com.mm/")],
     "NP": [("The Kathmandu Post", "https://kathmandupost.com/"), ("The Himalayan Times", "https://thehimalayantimes.com/"), ("Republica", "https://myrepublica.nagariknetwork.com/"), ("Onlinekhabar English", "https://english.onlinekhabar.com/"), ("Nepali Times", "https://www.nepalitimes.com/")],
-    "LK": [("Daily Mirror", "https://www.dailymirror.lk/"), ("Daily FT", "https://www.ft.lk/"), ("The Island", "https://island.lk/"), ("Sunday Times Sri Lanka", "https://www.sundaytimes.lk/"), ("Ada Derana", "https://www.adaderana.lk/")],
+    "LK": [("Daily Mirror", "https://www.dailymirror.lk/"), ("Daily FT", "https://www.ft.lk/"), ("The Island", "https://island.lk/"), ("Sunday Times Sri Lanka", "https://www.sundaytimes.lk/"), ("Newswire", "https://www.newswire.lk/")],
     "US": [("CNN", "https://edition.cnn.com/"), ("NBC News", "https://www.nbcnews.com/"), ("LA Times", "https://www.latimes.com/"), ("Newsweek", "https://www.newsweek.com/")],
     "GB": [("BBC News", "https://www.bbc.com/news"), ("The Guardian", "https://www.theguardian.com/international"), ("The Independent", "https://www.independent.co.uk/"), ("Evening Standard", "https://www.standard.co.uk/"), ("Daily Mail", "https://www.dailymail.co.uk/")],
     "RU": [("TASS", "https://tass.com/"), ("RIA Novosti", "https://ria.ru/"), ("Interfax", "https://www.interfax.com/"), ("Kommersant", "https://www.kommersant.ru/"), ("Meduza", "https://meduza.io/")],
-    "IL": [("Haaretz", "https://www.haaretz.com/"), ("The Jerusalem Post", "https://www.jpost.com/"), ("Ynetnews", "https://www.ynetnews.com/"), ("Israel National News", "https://www.israelnationalnews.com/"), ("i24NEWS", "https://www.i24news.tv/en")],
-    "IR": [("Tehran Times", "https://www.tehrantimes.com/"), ("IranWire", "https://iranwire.com/en/"), ("Kayhan Life", "https://kayhanlife.com/"), ("Iran International", "https://www.iranintl.com/"), ("Tasnim", "https://www.tasnimnews.com/en")],
+    "IL": [("Haaretz", "https://www.haaretz.com/"), ("The Jerusalem Post", "https://www.jpost.com/"), ("Ynetnews", "https://www.ynetnews.com/"), ("JNS", "https://www.jns.org/"), ("i24NEWS", "https://www.i24news.tv/en")],
+    "IR": [("Tehran Times", "https://www.tehrantimes.com/"), ("IranWire", "https://iranwire.com/en/"), ("Kayhan Life", "https://kayhanlife.com/"), ("Iran International", "https://www.iranintl.com/"), ("Radio Farda", "https://en.radiofarda.com/")],
     "UA": [("Ukrinform", "https://www.ukrinform.net/"), ("The Kyiv Independent", "https://kyivindependent.com/"), ("Kyiv Post", "https://www.kyivpost.com/"), ("RFE/RL", "https://www.rferl.org/"), ("Euromaidan Press", "https://euromaidanpress.com/")],
     "TR": [("Hurriyet Daily News", "https://www.hurriyetdailynews.com/"), ("Daily Sabah", "https://www.dailysabah.com/"), ("Anadolu Agency", "https://www.aa.com.tr/en"), ("TRT World", "https://www.trtworld.com/"), ("Turkish Minute", "https://www.turkishminute.com/")],
     "SA": [("Saudi Gazette", "https://saudigazette.com.sa/"), ("Asharq Al-Awsat English", "https://english.aawsat.com/"), ("Okaz", "https://www.okaz.com.sa/"), ("Sabq", "https://sabq.org/en")],
@@ -127,6 +127,16 @@ def fetch(url):
         return r.read(MAX_BYTES).decode(charset, errors="replace")
 
 
+# Links of these papers that are not news: writers' pages, columns and sections. By address, so no other paper loses news.
+NOT_NEWS = {
+    "dailymirror.lk": re.compile(r"^/Weekend_Online/|^/[^/]+/\d{1,3}/?$", re.I)   # news: /breaking-news/<title>/<number>,
+    "jns.org": re.compile(r"^/(?:[a-z-]+/?$|jns-tv/|opinion/)"),
+    "en.radiofarda.com": re.compile(r"^/(?!a/)"),
+    "indiatoday.in": re.compile(r"^/elections/.*schedule"),
+    "deccanherald.com": re.compile(r"^/premium/?$"),
+}
+
+
 def top_headlines(page_url, html, limit=TOP_N):
     host = urlparse(page_url).netloc.lower().removeprefix("www.")
     parser = LinkParser()
@@ -143,6 +153,8 @@ def top_headlines(page_url, html, limit=TOP_N):
         if parsed.netloc.lower().removeprefix("www.") != host:
             continue
         if re.search(r"/(podcasts?|audio|shows?)(/|$)", parsed.path, re.I):
+            continue
+        if host in NOT_NEWS and NOT_NEWS[host].search(parsed.path):
             continue
         if absolute in seen or absolute.rstrip("/") == page_url.rstrip("/"):
             continue
