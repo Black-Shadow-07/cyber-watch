@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:45:05Z",
+ "updated": "2026-12-28T17:42:19Z",
  "countries": {
   "BD": {
    "portals": [
@@ -56,14 +56,14 @@
        "bd_mention": false
       },
       {
+       "title": "Mushfiqur's DRS fury, walk-off drama in Seven Rings' win over Fortune",
+       "url": "https://www.thedailystar.net/sports/cricket/news/mushfiqurs-drs-fury-walk-drama-seven-rings-win-over-fortune-4372076",
+       "bd_mention": false
+      },
+      {
        "title": "India should use its influence over Hasina to prevent further escalation in Bangladesh: International Crisis Group",
        "url": "https://www.thedailystar.net/business/global-economy/south-asia/news/india-should-use-its-influence-over-hasina-prevent-further-escalation-bangladesh-international-4372061",
        "bd_mention": true
-      },
-      {
-       "title": "Attacks on branches threaten borrowers' financial security, says Grameen Bank",
-       "url": "https://www.thedailystar.net/business/news/attacks-branches-threaten-borrowers-financial-security-says-grameen-bank-4371986",
-       "bd_mention": false
       }
      ]
     },
@@ -73,8 +73,18 @@
      "status": "ok",
      "items": [
       {
+       "title": "Day of turmoil leaves 17 dead across Bangladesh Political tensions spill onto streets, disrupting travel and leaving public life on edge amid Hasina’s failed attempt to return",
+       "url": "https://bdnews24.com/bangladesh/t1alit1ha7",
+       "bd_mention": true
+      },
+      {
        "title": "5 foreign ministers honour Khaleda Zia Her first death anniversary draws tributes from across the region",
        "url": "https://bdnews24.com/politics/z7bzxdzh1l",
+       "bd_mention": false
+      },
+      {
+       "title": "Pathak Shamabesh vandalised, Patwary accused Computers, CCTV equipment, mobile phones and Tk 600,000 in cash were taken, managing editor alleges",
+       "url": "https://bdnews24.com/bangladesh/7yrbzo9o7a",
        "bd_mention": false
       },
       {
@@ -83,18 +93,8 @@
        "bd_mention": false
       },
       {
-       "title": "2 inmates killed in unrest at Kushtia jail An afternoon uprising leaves guards injured and the prison under lockdown",
+       "title": "2 inmates killed in unrest at Kushtia jail",
        "url": "https://bdnews24.com/bangladesh/adcc3a7hoh",
-       "bd_mention": false
-      },
-      {
-       "title": "DSCC chief ‘unaware’ of excavators used to demolish AL office An operator says he was directed to bring two excavators to the site",
-       "url": "https://bdnews24.com/bangladesh/zpc0ckgje7",
-       "bd_mention": false
-      },
-      {
-       "title": "2 killed in German building blast",
-       "url": "https://bdnews24.com/world/europe/1k88re5p27",
        "bd_mention": false
       }
      ]
@@ -142,6 +142,11 @@
        "bd_mention": false
       },
       {
+       "title": "Pathak Shamabesh vandalised, Patwary accused",
+       "url": "https://thefinancialexpress.com.bd/national/nasiruddin-patwary-named-in-vandalism-theft-allegations-at-pathak-shamabesh",
+       "bd_mention": false
+      },
+      {
        "title": "NCP activists move to demolish Jatiya Party office",
        "url": "https://thefinancialexpress.com.bd/politics/ncp-activists-move-to-demolish-jatiya-party-office",
        "bd_mention": false
@@ -154,11 +159,6 @@
       {
        "title": "BIMSTEC members committed to regional cooperation despite various challenges",
        "url": "https://thefinancialexpress.com.bd/national/bimstec-members-committed-to-regional-cooperation-despite-various-challenges",
-       "bd_mention": false
-      },
-      {
-       "title": "Ferry services resume on Aricha-Kazirhat route after 5.5hrs",
-       "url": "https://thefinancialexpress.com.bd/national/ferry-services-resume-on-aricha-kazirhat-route-after-55hrs",
        "bd_mention": false
       }
      ]
@@ -183,46 +183,32 @@
        "Dhaka Mail",
        "Naya Diganta",
        "Ajker Patrika",
-       "NTV"
+       "NTV",
+       "Banglanews24"
       ],
       "day": "2026-12-28",
-      "newest": "2026-12-28T21:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 12.73
+      "newest": "2026-12-28T23:00:00+06:00",
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 13.675
      },
      {
-      "title": "এবার জাতীয় পার্টির কার্যালয়ে ভাঙচুরের পর আগুন",
-      "url": "https://www.prothomalo.com/politics/gingumauov",
-      "portal": "Prothom Alo",
+      "title": "Pathak Shamabesh vandalised, Patwary accused",
+      "url": "https://bdnews24.com/bangladesh/7yrbzo9o7a",
+      "portal": "bdnews24.com",
       "media": [
-       "Prothom Alo",
-       "Channel i",
-       "Manab Zamin",
-       "Dhaka Mail",
-       "Ajker Patrika"
-      ],
-      "day": "2026-12-28",
-      "newest": "2026-12-28T22:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 7.712
-     },
-     {
-      "title": "গোপালগঞ্জ থেকে বেনাপোল যাওয়ার পথে কালনা সেতু এলাকায় সংঘর্ষ, নিহতের সংখ্যা বেড়ে ৭",
-      "url": "https://www.prothomalo.com/bangladesh/district/zz50u1rrfs",
-      "portal": "Prothom Alo",
-      "media": [
-       "Prothom Alo",
        "The Daily Star",
        "bdnews24.com",
+       "The Business Standard",
        "The Financial Express",
-       "Dhaka Post",
+       "UNB",
+       "Channel i",
        "Dhaka Mail",
        "Ajker Patrika"
       ],
       "day": "2026-12-28",
-      "newest": "2026-12-28T20:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 7.563
+      "newest": "2026-12-28T23:00:00+06:00",
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 8.362
      },
      {
       "title": "পদ্মা ও যমুনা সেতু এলাকায় সেনা কর্মকর্তারা বিশেষ নির্বাহী ম্যাজিস্ট্রেটের ক্ষমতা পেলেন",
@@ -239,8 +225,57 @@
       ],
       "day": "2026-12-28",
       "newest": "2026-12-28T18:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 7.475
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 7.293
+     },
+     {
+      "title": "এবার জাতীয় পার্টির কার্যালয়ে ভাঙচুরের পর আগুন",
+      "url": "https://www.prothomalo.com/politics/gingumauov",
+      "portal": "Prothom Alo",
+      "media": [
+       "Prothom Alo",
+       "Channel i",
+       "Manab Zamin",
+       "Dhaka Mail",
+       "Banglanews24"
+      ],
+      "day": "2026-12-28",
+      "newest": "2026-12-28T23:00:00+06:00",
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 7.12
+     },
+     {
+      "title": "গোপালগঞ্জ থেকে বেনাপোল যাওয়ার পথে কালনা সেতু এলাকায় সংঘর্ষ, নিহতের সংখ্যা বেড়ে ৭",
+      "url": "https://www.prothomalo.com/bangladesh/district/zz50u1rrfs",
+      "portal": "Prothom Alo",
+      "media": [
+       "Prothom Alo",
+       "Dhaka Post",
+       "Dhaka Mail",
+       "Ajker Patrika",
+       "Banglanews24"
+      ],
+      "day": "2026-12-28",
+      "newest": "2026-12-28T20:00:00+06:00",
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 6.982
+     },
+     {
+      "title": "খালেদা জিয়ার স্মরণসভায় ভারতীয় হাইকমিশনার",
+      "url": "https://www.channelionline.com/khaleda-zia-memorial-meeting-indian-high-commissioner/",
+      "portal": "Channel i",
+      "media": [
+       "Channel i",
+       "Manab Zamin",
+       "Dhaka Mail",
+       "Naya Diganta",
+       "NTV",
+       "Banglanews24"
+      ],
+      "day": "2026-12-28",
+      "newest": "2026-12-28T23:00:00+06:00",
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 6.346
      },
      {
       "title": "কুষ্টিয়া কারাগারে বন্দিদের বিশৃঙ্খলা, নিহত ২",
@@ -251,38 +286,28 @@
        "Dhaka Post",
        "Manab Zamin",
        "Dhaka Mail",
-       "Naya Diganta",
-       "Ajker Patrika"
+       "Naya Diganta"
       ],
       "day": "2026-12-28",
       "newest": "2026-12-28T19:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 6.744
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 6.226
      },
      {
-      "title": "Update | Narail clash death toll rises to 7, over 50 injured: BBC Bangla",
-      "url": "https://www.tbsnews.net/bangladesh/2-killed-firing-near-kalna-bridge-1645011",
-      "portal": "The Business Standard",
+      "title": "শাহবাগ থানার ভেতরে হাতকড়া পরিয়ে সাংবাদিককে বেধড়ক মারধর",
+      "url": "https://www.dhakapost.com/national/508749",
+      "portal": "Dhaka Post",
       "media": [
-       "The Business Standard"
+       "Dhaka Post",
+       "Channel i",
+       "Manab Zamin",
+       "Dhaka Mail",
+       "Banglanews24"
       ],
       "day": "2026-12-28",
-      "newest": "2026-12-28T11:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 5.845
-     },
-     {
-      "title": "গুলিস্তানে আওয়ামী লীগের কার্যালয়ে ভাঙচুরের পর দেওয়া হলো আগুন",
-      "url": "https://www.prothomalo.com/bangladesh/crime/aliomdf8cr",
-      "portal": "Prothom Alo",
-      "media": [
-       "Prothom Alo",
-       "Dhaka Mail"
-      ],
-      "day": "2026-12-28",
-      "newest": "2026-12-28T21:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 5.663
+      "newest": "2026-12-28T23:00:00+06:00",
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 5.643
      },
      {
       "title": "DSCC chief ‘unaware’ of excavators used to demolish AL office",
@@ -296,39 +321,24 @@
        "UNB"
       ],
       "day": "2026-12-28",
-      "newest": "2026-12-28T22:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 5.633
+      "newest": "2026-12-28T23:00:00+06:00",
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 5.432
      },
      {
-      "title": "5 foreign ministers meet PM after Khaleda memorial",
-      "url": "https://bdnews24.com/bangladesh/aj4l1qyd8l",
-      "portal": "bdnews24.com",
+      "title": "Update | Narail clash death toll rises to 7, over 50 injured: BBC Bangla",
+      "url": "https://www.tbsnews.net/bangladesh/2-killed-firing-near-kalna-bridge-1645011",
+      "portal": "The Business Standard",
       "media": [
-       "bdnews24.com"
+       "The Business Standard"
       ],
       "day": "2026-12-28",
-      "newest": "2026-12-28T21:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 5.485
-     },
-     {
-      "title": "কিউবায় হামলার তথ্য জানালেন ট্রাম্প",
-      "url": "https://www.bbc.com/bengali/articles/c6eqq9px041zo",
-      "portal": "BBC Bangla",
-      "media": [
-       "Prothom Alo",
-       "Manab Zamin",
-       "BBC Bangla",
-       "Naya Diganta"
-      ],
-      "day": "2026-12-28",
-      "newest": "2026-12-28T14:00:00+06:00",
-      "scored": "2026-12-28T22:45:15+06:00",
-      "score": 5.006
+      "newest": "2026-12-28T11:00:00+06:00",
+      "scored": "2026-12-28T23:42:44+06:00",
+      "score": 5.396
      }
     ],
-    "checked_at": "2026-12-28T22:45:15+06:00",
+    "checked_at": "2026-12-28T23:42:44+06:00",
     "links": {
      "dd65521080": 499473,
      "4b1fb28758": 499473,
@@ -7735,7 +7745,75 @@
      "603254e0f2": 499576,
      "da4fd5a3d7": 499576,
      "571ac46142": 499576,
-     "3ff2a6b7a7": 499576
+     "3ff2a6b7a7": 499576,
+     "11b7bccd46": 499577,
+     "96298c2f3c": 499577,
+     "90bb304678": 499577,
+     "dca6d4ebbf": 499577,
+     "00715b87e7": 499577,
+     "1b6506ea18": 499577,
+     "1416ee8050": 499577,
+     "f32515348c": 499577,
+     "a3d7fe6e8a": 499577,
+     "c5bd3c990d": 499577,
+     "36fdb32efd": 499577,
+     "4662678708": 499577,
+     "034f65f72b": 499577,
+     "96fb3803ff": 499577,
+     "0d1e665ea1": 499577,
+     "5408315c74": 499577,
+     "bf7f08fa81": 499577,
+     "d263dd9054": 499577,
+     "950f1b4474": 499577,
+     "0bb6886b64": 499577,
+     "e421d6e0a2": 499577,
+     "a26826b365": 499577,
+     "e3bd2ff25b": 499577,
+     "41b97b58c6": 499577,
+     "89babe9bf2": 499577,
+     "995e791d68": 499577,
+     "76d4245e61": 499577,
+     "77bb88aa9e": 499577,
+     "c5b7af1a84": 499577,
+     "eac818be72": 499577,
+     "48e5bdd231": 499577,
+     "7b9282e875": 499577,
+     "61b2d0b6e4": 499577,
+     "04ac4fea26": 499577,
+     "feb5611dc4": 499577,
+     "8f1f06bbf6": 499577,
+     "62b80484f6": 499577,
+     "da517d72b8": 499577,
+     "69d44b953e": 499577,
+     "c87785ec9b": 499577,
+     "bcaca2f9c6": 499577,
+     "e202668429": 499577,
+     "6725bc7045": 499577,
+     "fe15f919e5": 499577,
+     "2c3987651d": 499577,
+     "214ed32c96": 499577,
+     "80ee74c0dc": 499577,
+     "6ba8db1d24": 499577,
+     "f089c2da10": 499577,
+     "bf8adb166a": 499577,
+     "5a31b235db": 499577,
+     "b090970d31": 499577,
+     "6460f5ee17": 499577,
+     "adf99891cf": 499577,
+     "ce2744d2a7": 499577,
+     "0020b0a84d": 499577,
+     "0da1a66633": 499577,
+     "fc0b911b10": 499577,
+     "8e6a2c0287": 499577,
+     "af94aec0f2": 499577,
+     "dff1732f85": 499577,
+     "d57804a536": 499577,
+     "479a67ab2b": 499577,
+     "fe56f3a96f": 499577,
+     "2f3d1394be": 499577,
+     "c16b71957b": 499577,
+     "67c39fe99b": 499577,
+     "b49d6e208e": 499577
     },
     "media_read": [
      "Prothom Alo",
@@ -7751,10 +7829,10 @@
      "Dhaka Mail",
      "Naya Diganta",
      "Ajker Patrika",
-     "NTV"
+     "NTV",
+     "Banglanews24"
     ],
     "media_refused": [
-     "Banglanews24",
      "Jugantor",
      "Samakal",
      "Kaler Kantho",
@@ -7774,8 +7852,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "Hellfire on Havana: After Venezuela and Iran, Trump turns his guns on Cuba",
-       "url": "https://timesofindia.indiatimes.com/world/us/hellfire-on-havana-after-venezuela-and-iran-trump-turns-his-guns-on-cuba/articleshow/137111706.cms",
+       "title": "Rubio’s Cuba: Trump’s man for Havana",
+       "url": "https://timesofindia.indiatimes.com/world/us/rubios-cuba-trumps-man-for-havana/articleshow/137113335.cms",
        "bd_mention": false
       },
       {
@@ -7784,9 +7862,9 @@
        "bd_mention": false
       },
       {
-       "title": "‘No one can stop me from returning’: Hasina’s defiance after denial of entry",
-       "url": "https://timesofindia.indiatimes.com/toi-plus/international/no-one-can-stop-me-from-returning-how-hasina-sent-a-message-despite-being-denied-entry-to-bangladesh/articleshow/137105648.cms",
-       "bd_mention": false
+       "title": "Can Bangladesh move forward by keeping Hasina and Awami League out?",
+       "url": "https://timesofindia.indiatimes.com/toi-plus/international/can-bangladesh-move-forward-by-keeping-hasina-and-awami-league-out/articleshow/137114379.cms",
+       "bd_mention": true
       },
       {
        "title": "Hasina's return bid: CCTV shows armed men with gun, machetes near Bangladesh",
@@ -7794,9 +7872,9 @@
        "bd_mention": true
       },
       {
-       "title": "Ex-Bangladesh captain, Sheikh Hasina's party MP Mashrafe Mortaza arrested in",
-       "url": "https://timesofindia.indiatimes.com/sports/cricket/news/former-bangladesh-cricket-captain-and-sheikh-hasinas-party-mp-mashrafe-mortaza-arrested-in-dhaka/articleshow/137116213.cms",
-       "bd_mention": true
+       "title": "Pranav V dethrones Carlsen to become 1st Indian after Anand to win World Rapid",
+       "url": "https://timesofindia.indiatimes.com/sports/chess/indias-pranav-v-dethrones-magnus-carlsen-to-become-new-world-rapid-champion/articleshow/137116875.cms",
+       "bd_mention": false
       }
      ]
     },
@@ -7838,8 +7916,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "‘Most foolish thing they could do is retaliate’: Trump warns Cuba after overnight military strikes",
-       "url": "https://www.hindustantimes.com/world-news/most-foolish-thing-they-could-do-is-retaliate-trump-warns-cuba-after-us-military-strikes-target-havana-101798469083766.html",
+       "title": "‘US is the only aggressor’: Cuba’s UN envoy says Havana never planned to attack Washington",
+       "url": "https://www.hindustantimes.com/world-news/us-news/us-is-the-only-aggressor-cuba-s-un-envoy-says-havana-never-planned-to-attack-washington-101798475662060.html",
        "bd_mention": false
       },
       {
@@ -7848,8 +7926,8 @@
        "bd_mention": false
       },
       {
-       "title": "Cuba's envoy to UN calls US ‘the only aggressor’ after Trump defends strikes",
-       "url": "https://www.hindustantimes.com/world-news/us-attacks-cuba-live-updates-donald-trump-havana-naval-shipyard-drones-weapons-destroyed-miguel-diaz-canel-pete-hegseth-101798443699504.html",
+       "title": "7 killed in gunfire in Manipur’s Kamjong district, says police official",
+       "url": "https://www.hindustantimes.com/india-news/7-killed-in-gunfire-in-manipur-s-kamjong-district-says-police-official-101798471194134.html",
        "bd_mention": false
       },
       {
@@ -7858,9 +7936,9 @@
        "bd_mention": true
       },
       {
-       "title": "Govt flags Meta's automated content takedowns on Facebook and Instagram, seeks manual reviews",
-       "url": "https://www.hindustantimes.com/india-news/government-flags-metas-automated-content-takedowns-on-facebook-and-instagram-seeks-manual-reviews-101798463550060.html",
-       "bd_mention": false
+       "title": "Awami League office in Dhaka vandalised, set on fire as Hasina's Bangladesh return bid blocked",
+       "url": "https://www.hindustantimes.com/world-news/bulldozers-demolish-awami-league-headquarters-in-dhaka-after-sheikh-hasinas-bid-to-return-blocked-101798460310978.html",
+       "bd_mention": true
       }
      ]
     },
@@ -7870,7 +7948,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Chess: 20-year-old Pranav is World Rapid champion, leaves Carlsen and Pragg behind",
+       "title": "Chess: Pranav ends India's 9-year wait for World Rapid title, leaves Carlsen behind",
        "url": "https://www.indiatoday.in/sports/other-sports/story/chess-world-rapid-championship-pranav-v-title-pragg-magnus-carlsen-3070420-2026-12-28",
        "bd_mention": false
       },
@@ -7880,14 +7958,14 @@
        "bd_mention": true
       },
       {
-       "title": "Trump threatens 'devastating, overwhelming attack' if Cuba retaliates after US strike",
-       "url": "https://www.indiatoday.in/world/story/cuba-will-be-met-with-a-force-like-theyve-never-seen-trump-warns-against-retaliation-after-us-strike-3070339-2026-12-28",
-       "bd_mention": false
+       "title": "Mashrafe Mortaza, former Bangladesh captain, arrested along with father in Dhaka",
+       "url": "https://www.indiatoday.in/sports/cricket/story/mashrafe-mortaza-father-arrested-dhaka-case-allegations-undisclosed-3070387-2026-12-28",
+       "bd_mention": true
       },
       {
-       "title": "Guns, Pak jersey: Mob storms Bangladesh border, officials flee as Hasina turns back",
-       "url": "https://www.indiatoday.in/world/story/benapole-immigration-cctv-armed-mob-storms-centre-sheikh-hasina-turns-back-3070371-2026-12-28",
-       "bd_mention": true
+       "title": "8th Pay Commission: Centre clears air over pensioners' inclusion",
+       "url": "https://www.indiatoday.in/business/personal-finance/story/8th-pay-commission-centre-clears-air-over-pensioners-inclusion-in-lok-sabha-3070305-2026-12-28",
+       "bd_mention": false
       },
       {
        "title": "She won SRK's Rs 95 lakh scholarship. Now, Keralam woman earns PhD in Australia",
@@ -7899,34 +7977,8 @@
     {
      "name": "Deccan Herald",
      "url": "https://www.deccanherald.com/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Hasina’s bid to return gives India pretext to stall extradition",
-       "url": "https://www.deccanherald.com/india/sheikh-hasinas-bid-to-return-on-her-own-gives-india-pretext-to-stall-her-extradition-to-bangladesh-4270227",
-       "bd_mention": false
-      },
-      {
-       "title": "DH Changemakers 2027 | Celebrating the Power of Good",
-       "url": "https://www.deccanherald.com/india/karnataka/dh-changemakers-2027-celebrating-the-power-of-good-4270404",
-       "bd_mention": false
-      },
-      {
-       "title": "38 deaths due to heart ailments this pilgrimage season spark debate over medical facilities at Sabarimala",
-       "url": "https://www.deccanherald.com/india/keralam/38-deaths-due-to-heart-ailments-this-pilgrimage-season-spark-debate-over-medical-facilities-at-sabarimala-4270428",
-       "bd_mention": false
-      },
-      {
-       "title": "Explained | Has Kashmir’s railway finally ended it’s winter isolation?",
-       "url": "https://www.deccanherald.com/india/jammu-and-kashmir/explained-has-kashmirs-railway-finally-ended-its-winter-isolation-4269834",
-       "bd_mention": false
-      },
-      {
-       "title": "Equities may remain in consolidation mode during year-end holiday season",
-       "url": "https://www.deccanherald.com/business/markets/equities-may-remain-in-consolidation-mode-during-year-end-holiday-season-4269320",
-       "bd_mention": false
-      }
-     ]
+     "status": "error_TimeoutError",
+     "items": []
     }
    ],
    "bd_coverage": {
@@ -7989,13 +8041,13 @@
        "bd_mention": false
       },
       {
-       "title": "Counter-terrorism assurances must translate into concrete steps, FO says on Afghan minister's remarks",
-       "url": "https://www.dawn.com/news/2054373/counter-terrorism-assurances-must-translate-into-concrete-steps-fo-says-on-afghan-ministers-remarks",
+       "title": "Iran war in its final period and 'we’re just hanging around': Trump",
+       "url": "https://www.dawn.com/live/iran-israel-war",
        "bd_mention": false
       },
       {
-       "title": "Direct talks with US meaningless without addressing sanctions: Iran",
-       "url": "https://www.dawn.com/live/iran-israel-war",
+       "title": "Govt keeps petrol, diesel rates unchanged",
+       "url": "https://www.dawn.com/news/2054376/govt-keeps-petrol-diesel-rates-unchanged",
        "bd_mention": false
       }
      ]
@@ -8003,34 +8055,8 @@
     {
      "name": "The News International",
      "url": "https://www.thenews.com.pk/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Trump calls Taiwan part of China",
-       "url": "https://www.thenews.com.pk/latest/1429428-donald-trump-calls-taiwan-part-of-china",
-       "bd_mention": false
-      },
-      {
-       "title": "Dave Bautista reacts to questions about Sam Altman's doomsday preparations",
-       "url": "https://www.thenews.com.pk/latest/1429429-dave-bautista-reacts-to-doomsday-preparation-post-against-sam-altman",
-       "bd_mention": false
-      },
-      {
-       "title": "WhatsApp brings new media hub on iOS to find recent photos, videos and links",
-       "url": "https://www.thenews.com.pk/latest/1429433-whatsapp-brings-new-media-hub-on-ios-to-find-recent-photos-videos-and-links",
-       "bd_mention": false
-      },
-      {
-       "title": "Callum Ferris breathes his last at 25: Cause of death, more",
-       "url": "https://www.thenews.com.pk/latest/1429426-callum-ferris-breathes-his-last-at-25-cause-of-death-more",
-       "bd_mention": false
-      },
-      {
-       "title": "Quadrantids meteor shower to be visible from TONIGHT: Everything to know",
-       "url": "https://www.thenews.com.pk/latest/1429422-quadrantids-meteor-shower-to-be-visible-from-tonight-everything-to-know",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_403",
+     "items": []
     },
     {
      "name": "Geo News",
@@ -8040,6 +8066,11 @@
       {
        "title": "Pakistan links ‘meaningful talks' with Taliban regime to verifiable action against terrorists",
        "url": "https://www.geo.tv/latest/696816-meaningful-progress-in-talks-requires-verifiable-action-against-terrorists-islamabad-tells-taliban-regime",
+       "bd_mention": false
+      },
+      {
+       "title": "Govt keeps petrol, diesel prices unchanged",
+       "url": "https://www.geo.tv/latest/673967-petroleum-rates-in-pakistan-today",
        "bd_mention": false
       },
       {
@@ -8055,11 +8086,6 @@
       {
        "title": "PM's aide Sanaullah cautions against extremes as new provinces debate heats up",
        "url": "https://www.geo.tv/latest/696783-pms-aide-sanaullah-cautions-against-extremes-as-new-provinces-debate-heats-up",
-       "bd_mention": false
-      },
-      {
-       "title": "'Ball is now in state's court', MQM-P lambasts Zardari over explosive speech against Sindh division",
-       "url": "https://www.geo.tv/latest/696761-ball-is-now-in-states-court-mqm-p-lambasts-zardari-over-explosive-speech-against-sindh-division",
        "bd_mention": false
       }
      ]
@@ -8085,13 +8111,13 @@
        "bd_mention": false
       },
       {
-       "title": "Six dead, 11 injured as coach falls into ravine in Lower Chitral",
-       "url": "https://tribune.com.pk/story/2647820/six-dead-11-injured-as-coach-falls-into-ravine-in-lower-chitral",
+       "title": "Petrol, diesel prices to remain unchanged for December 29",
+       "url": "https://tribune.com.pk/story/2647851/petrol-diesel-prices-to-remain-unchanged-for-december-29",
        "bd_mention": false
       },
       {
-       "title": "NCCIA summons podcaster Shehzad Ghias over remarks about deceased women",
-       "url": "https://tribune.com.pk/story/2647822/nccia-summons-podcaster-shehzad-ghias-over-remarks-about-deceased-women",
+       "title": "Six dead, 11 injured as coach falls into ravine in Lower Chitral",
+       "url": "https://tribune.com.pk/story/2647820/six-dead-11-injured-as-coach-falls-into-ravine-in-lower-chitral",
        "bd_mention": false
       }
      ]
@@ -8238,13 +8264,13 @@
        "bd_mention": false
       },
       {
-       "title": "China condemns US strikes on Cuba as military hits out at ‘naked’ imperialism",
-       "url": "https://www.scmp.com/news/china/diplomacy/article/3379571/chinas-military-condemns-naked-imperial-ambitions-after-us-strikes-cuba?module=top_story&pgtype=homepage",
+       "title": "Trump’s Cuba strikes trigger global backlash",
+       "url": "https://www.scmp.com/news/us/diplomacy/article/3379596/trumps-cuba-strikes-trigger-global-backlash?module=top_story&pgtype=homepage",
        "bd_mention": false
       },
       {
-       "title": "Inside the US chip bill: what it targets, how China may hit back and what’s next",
-       "url": "https://www.scmp.com/tech/tech-war/article/3379576/inside-new-us-chip-bill-what-it-targets-how-china-might-retaliate-and-whats-next?module=top_story&pgtype=homepage",
+       "title": "China condemns US strikes on Cuba as military hits out at ‘naked’ imperialism",
+       "url": "https://www.scmp.com/news/china/diplomacy/article/3379571/chinas-military-condemns-naked-imperial-ambitions-after-us-strikes-cuba?module=top_story&pgtype=homepage",
        "bd_mention": false
       },
       {
@@ -8367,34 +8393,8 @@
     {
      "name": "Myanmar Now",
      "url": "https://myanmar-now.org/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Myanmar’s conflict economy and China’s access to strategic mineral resources",
-       "url": "https://myanmar-now.org/news/myanmars-conflict-economy-and-chinas-access-to-strategic-mineral-resources/",
-       "bd_mention": false
-      },
-      {
-       "title": "At least eight Myanmar military-owned businesses established since 2021",
-       "url": "https://myanmar-now.org/news/at-least-eight-myanmar-military-owned-businesses-established-since-2021/",
-       "bd_mention": false
-      },
-      {
-       "title": "Myanmar junta chief to visit China amid border trade disagreements",
-       "url": "https://myanmar-now.org/news/myanmar-junta-chief-to-visit-china-amid-border-trade-disagreements/",
-       "bd_mention": false
-      },
-      {
-       "title": "Myanmar junta announces Christmas truce amid escalating attacks on civilians",
-       "url": "https://myanmar-now.org/news/myanmar-junta-announces-christmas-truce-amid-escalating-attacks-on-civilians/",
-       "bd_mention": false
-      },
-      {
-       "title": "Alleged Myanmar scam boss extradited to US after Japan arrest",
-       "url": "https://myanmar-now.org/news/alleged-myanmar-scam-boss-extradited-to-us-after-japan-arrest/",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_403",
+     "items": []
     },
     {
      "name": "DVB",
@@ -8466,28 +8466,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Pwintbyu’s banana growers enjoy profitable harvests, favourable market prices",
-       "url": "https://www.gnlm.com.mm/pwintbyus-banana-growers-enjoy-profitable-harvests-favourable-market-prices/",
+       "title": "Over 100 million tonnes of crude oil transported as of September 2026",
+       "url": "https://www.gnlm.com.mm/over-100-million-tonnes-of-crude-oil-transported-as-of-september-2026/",
        "bd_mention": false
       },
       {
-       "title": "Players tested for Myanmar U22 team selection",
-       "url": "https://www.gnlm.com.mm/players-tested-for-myanmar-u22-team-selection/",
+       "title": "Myanmar Fight 2026 finals produce five champions",
+       "url": "https://www.gnlm.com.mm/myanmar-fight-2026-finals-produce-five-champions/",
        "bd_mention": false
       },
       {
-       "title": "Forging peace, stability and prosperity",
-       "url": "https://www.gnlm.com.mm/forging-peace-stability-and-prosperity/",
+       "title": "Advancing mechanized farming through coordinated efforts",
+       "url": "https://www.gnlm.com.mm/advancing-mechanized-farming-through-coordinated-efforts/",
        "bd_mention": false
       },
       {
-       "title": "MoBA provides basic foodstuffs to IDPs",
-       "url": "https://www.gnlm.com.mm/moba-provides-basic-foodstuffs-to-idps/",
+       "title": "Myanmar Steps Up Fight Against Online Scams, Gambling",
+       "url": "https://www.gnlm.com.mm/myanmar-steps-up-fight-against-online-scams-gambling/",
        "bd_mention": false
       },
       {
-       "title": "December mass walk & sports activities enter 4th week",
-       "url": "https://www.gnlm.com.mm/december-mass-walk-sports-activities-enter-4th-week/",
+       "title": "Yangon Workers’ Hospital to expand services for insured workers",
+       "url": "https://www.gnlm.com.mm/yangon-workers-hospital-to-expand-services-for-insured-workers/",
        "bd_mention": false
       }
      ]
@@ -8975,7 +8975,7 @@
        "bd_mention": false
       },
       {
-       "title": "Rubio has been in contact with Cuban government, president says",
+       "title": "President says Phase 1 of military strikes ‘is not the end’",
        "url": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709",
        "bd_mention": false
       },
@@ -9007,7 +9007,7 @@
        "bd_mention": false
       },
       {
-       "title": "U.S. launches airstrikes on Cuba, a major escalation after threatening the island for months",
+       "title": "U.S. strikes Cuba in a major escalation leading to a diplomatic rupture",
        "url": "https://www.latimes.com/world-nation/story/2026-12-27/la-fg-cuba-attack",
        "bd_mention": false
       },
@@ -9034,13 +9034,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "The LatestUS Strikes Cuba: What China and Russia Said Could Happen Next",
-       "url": "https://www.newsweek.com/cuba-strikes-what-china-russia-said-would-happen-us-12879151",
+       "title": "The Trump Administration’s Case for Attacking Cuba",
+       "url": "https://www.newsweek.com/why-us-attack-cuba-trump-rubio-tensions-communist-12882254",
        "bd_mention": false
       },
       {
-       "title": "Trump Announces US Strike on Cuba, Third Nation Attacked This Year",
-       "url": "https://www.newsweek.com/trump-announces-us-strike-on-cuba-12879084",
+       "title": "US Strikes Cuba: What China and Russia Said Could Happen Next",
+       "url": "https://www.newsweek.com/cuba-strikes-what-china-russia-said-would-happen-us-12879151",
        "bd_mention": false
       },
       {
@@ -9093,8 +9093,8 @@
        "bd_mention": false
       },
       {
-       "title": "'Everyone woke up': Witnesses in Havana say they saw drones and felt explosionsTwo witnesses describe hearing drones and impacts from Havana after Donald Trump said the US had carried out a 'precision strike' on the country.",
-       "url": "https://www.bbc.com/news/videos/c6evvem420gro",
+       "title": "'It's bombs, not thunder': Cubans at home and abroad react to US attackThe Cuban government told its citizens to prepare for a possible US attack for years, but when it came, official reaction was slow.",
+       "url": "https://www.bbc.com/news/articles/ckn88ye6e4v5o",
        "bd_mention": false
       },
       {
@@ -9125,8 +9125,13 @@
        "bd_mention": false
       },
       {
-       "title": "Full reportCuba’s president accuses US of ‘unjustified’ attack as world leaders condemn strike",
+       "title": "Full reportUS ‘may go all the way’ says Trump as world leaders condemn strikes on Cuba",
        "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+       "bd_mention": false
+      },
+      {
+       "title": "Donald TrumpTrump claims Cuba posed ‘direct threat’ to US as he defends airstrikes",
+       "url": "https://www.theguardian.com/us-news/2026/dec/28/trump-cuba-press-conference",
        "bd_mention": false
       },
       {
@@ -9137,11 +9142,6 @@
       {
        "title": "ExplainerWhy has the US attacked Cuba, and what might happen next?",
        "url": "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next",
-       "bd_mention": false
-      },
-      {
-       "title": "AnalysisTrump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
-       "url": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
        "bd_mention": false
       }
      ]
@@ -9172,8 +9172,8 @@
        "bd_mention": false
       },
       {
-       "title": "Trump shares AI of himself playing in the NFL as Cuba tensions mount",
-       "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-ai-nfl-video-cuba-b3108845.html",
+       "title": "Trump knows Congress will try and hem him in – Cuba is him acting out",
+       "url": "https://www.independent.co.uk/voices/donald-trump-cuba-strike-congress-democrats-b3109024.html",
        "bd_mention": false
       }
      ]
@@ -9296,8 +9296,8 @@
        "bd_mention": false
       },
       {
-       "title": "IN BRIEF: What we know about US strike against Cuba",
-       "url": "https://tass.com/world/2241931",
+       "title": "IN BRIEF: Global outcry over US attack on Cuba",
+       "url": "https://tass.com/world/2242429",
        "bd_mention": false
       }
      ]
@@ -9372,28 +9372,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Трамп: Мексику контролируют наркокартели",
-       "url": "https://www.kommersant.ru/doc/9225967",
+       "title": "Новые автомобильные марки наращивают рекламную активность, а гибриды и электромобили занимают все большую долю рекламного рынка",
+       "url": "https://www.kommersant.ru/doc/9225946",
        "bd_mention": false
       },
       {
-       "title": "Путин раскрыл подробности инцидента с ракетой Х-101 в небе над Финляндией",
-       "url": "https://www.kommersant.ru/doc/9225971",
+       "title": "Россия и КНР запросили экстренное заседание Совбеза ООН из-за атаки США на Кубу",
+       "url": "https://www.kommersant.ru/doc/9225986",
        "bd_mention": false
       },
       {
-       "title": "Путин назвал вопиющим случаем и халатностью коммунальную аварию в Дудинке",
-       "url": "https://www.kommersant.ru/doc/9225970",
+       "title": "Какие данные собирал Anthropic без ведома пользователей",
+       "url": "https://www.kommersant.ru/doc/9225984",
        "bd_mention": false
       },
       {
-       "title": "Чего добивается Дональд Трамп от Гаваны",
-       "url": "https://www.kommersant.ru/doc/9225957",
+       "title": "Более 158 тыс. крымчан получили компенсацию за отсутствие света в домах",
+       "url": "https://www.kommersant.ru/doc/9225975",
        "bd_mention": false
       },
       {
-       "title": "Причины ударов США по Кубе и предупреждение Мексике: главные заявления Трампа",
-       "url": "https://www.kommersant.ru/doc/9225938",
+       "title": "Путин освободил сделки со стейблкоином USDT от НДС",
+       "url": "https://www.kommersant.ru/doc/9225982",
        "bd_mention": false
       }
      ]
@@ -9442,8 +9442,34 @@
     {
      "name": "Haaretz",
      "url": "https://www.haaretz.com/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "Headphones Off, Check the Route: The New Calculations of Arab Students in Israel",
+       "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-28/ty-article-magazine/.premium/headphones-off-check-the-route-the-new-calculations-of-arab-students-in-israel/000001a2-b7b9-da91-afeb-ffbfd0940000",
+       "bd_mention": false
+      },
+      {
+       "title": "Trump: U.S. Strikes in Cuba a 'Complete Success,' Warns of Further Attacks",
+       "url": "https://www.haaretz.com/us-news/2026-12-28/ty-article/trump-u-s-strikes-in-cuba-a-complete-success-warns-of-further-attacks/000001a2-bd13-dcd0-adbf-bd17a0cf0000",
+       "bd_mention": false
+      },
+      {
+       "title": "Far-Right MK Tally Gotliv Reindicted for Revealing Shin Bet Operative's Name",
+       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-28/ty-article/.premium/tally-gotliv-reindicted-for-revealing-shin-bet-operatives-name/000001a2-bd94-dcd0-adbf-bd9522a00000",
+       "bd_mention": false
+      },
+      {
+       "title": "Eisenkot: Pro-Netanyahu Protests Fuel Divisions Our Enemies Could Exploit",
+       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-28/ty-article/.premium/netanyahu-calls-government-dictatorial-as-arab-leaders-warn-of-incitement/000001a2-bd77-dcd0-adbf-bd77ca390000",
+       "bd_mention": false
+      },
+      {
+       "title": "No Coincidence: Why Israel's Central Bank Chief Is Leaving Now",
+       "url": "https://www.haaretz.com/israel-news/2026-12-28/ty-article/.premium/no-coincidence-why-israels-central-bank-chief-is-leaving-now/000001a2-bbbd-de37-a5b6-bfbf10d90000",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "The Jerusalem Post",
@@ -9461,6 +9487,11 @@
        "bd_mention": false
       },
       {
+       "title": "'They can't do a damn thing about it': Trump renews threat to strike Iran's Pickaxe Mountain",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-919604",
+       "bd_mention": false
+      },
+      {
        "title": "Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
        "url": "https://www.jpost.com/middle-east/iran-news/article-919585",
        "bd_mention": false
@@ -9468,11 +9499,6 @@
       {
        "title": "IDF names first female corps head, new Defense Min. military secretary, CO Judea Samaria Division",
        "url": "https://www.jpost.com/israel-news/defense-news/article-919591",
-       "bd_mention": false
-      },
-      {
-       "title": "Trump says US strikes eliminated Cuban drone program, threatens 'more powerful' attack",
-       "url": "https://www.jpost.com/international/article-919594",
        "bd_mention": false
       }
      ]
@@ -9482,6 +9508,11 @@
      "url": "https://www.ynetnews.com/",
      "status": "ok",
      "items": [
+      {
+       "title": "Netanyahu warns democracy is in dangerOpposition leader accuses government of suppressing protests, Eisenkot: Israel’s enemies are exploiting internal divisionsMoran Azulay",
+       "url": "https://www.ynetnews.com/article/rypbpzgm7l",
+       "bd_mention": false
+      },
       {
        "title": "Nir Oz reverses decision to demolish Oct. 7 homesKibbutz members remain divided over preserving historical evidence and rebuilding a community scarred by traumaRoni Green Shaulov",
        "url": "https://www.ynetnews.com/article/rkigf11lfmx",
@@ -9493,13 +9524,8 @@
        "bd_mention": false
       },
       {
-       "title": "Inside Rambam hospital's expansion planProposed expansion of Haifa’s Rambam Medical Center puts emergency preparedness at the heart of its designEitan Glickman",
-       "url": "https://www.ynetnews.com/health_science/article/rj2i3gezqx",
-       "bd_mention": false
-      },
-      {
-       "title": "ALL CAPS Ep. 41: The Devirs turn fear into strengthMaya and Yehuda Devir reveal how Oct. 7 cost them nearly 2 million followers and gave new purpose to Jewish superheroynet Global",
-       "url": "https://www.ynetnews.com/culture/allcaps/article/ryieijjmml",
+       "title": "25 years of challenging anti-Israel narrativesNGO Monitor's outgoing head Gerald Steinberg reflects on political influence of international human rights groupsMarcy Oster",
+       "url": "https://www.ynetnews.com/jewish-world/article/hy5orq1m7e",
        "bd_mention": false
       },
       {
@@ -9562,13 +9588,13 @@
        "bd_mention": false
       },
       {
-       "title": "3 minDiplomacyLapid sets new rules for Israeli diplomats’ contacts with foreign political groupsThe guidelines limit public contacts to elected governments, officials and opposition leaders and require diplomats to consult local Jewish communities when weighing ties with extremist groupsRead time: 3 min.",
-       "url": "https://www.i24news.tv/en/news/israel/diplomacy/artc-lapid-sets-new-rules-for-israeli-diplomats-contacts-with-foreign-political-groups",
+       "title": "3 minPoliticsAttorney general resubmits indictment against MK Gotliv for allegedly exposing Shin Bet operativeThe previous Knesset granted the lawmaker immunity, but that protection expired when the current parliament was sworn in, and she may now ask for it againRead time: 3 min.",
+       "url": "https://www.i24news.tv/en/news/israel/politics/artc-attorney-general-resubmits-indictment-against-mk-gotliv-for-allegedly-exposing-shin-bet-operative",
        "bd_mention": false
       },
       {
-       "title": "3 minSocietyData revealed: 149 police officers injured in opposition protests, 20 of whom were beatenAt least 30 officers were injured during Saturday’s protest in Tel Aviv, where demonstrators blocked the Ayalon Highway for seven hours and police arrested about 100 peopleRead time: 3 min.",
-       "url": "https://www.i24news.tv/en/news/israel/society/artc-data-revealed-127-police-officers-injured-in-opposition-protests-20-of-whom-were-beaten",
+       "title": "3 minLevant & TurkeySyria denies imminent normalization with Israel despite Trump’s push for Abraham AccordsSyrian Foreign Minister Asaad al-Shaibani says Damascus is nowhere near joining the Abraham Accords, with Israel’s military presence in southern Syria remaining the main sticking pointRead time: 3 min.",
+       "url": "https://www.i24news.tv/en/news/middle-east/levant-turkey/artc-syria-denies-imminent-normalization-with-israel-despite-trump-s-push-for-abraham-accords",
        "bd_mention": false
       }
      ]
@@ -9588,28 +9614,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "24/7 Missiles and Drones. Production Never Sleeps",
-       "url": "https://www.tehrantimes.com/news/533551/24-7-Missiles-and-Drones-Production-Never-Sleeps",
+       "title": "US bombs Cuba to make it \"free, joyous, and successful\"",
+       "url": "https://www.tehrantimes.com/news/533582/US-bombs-Cuba-to-make-it-free-joyous-and-successful",
        "bd_mention": false
       },
       {
-       "title": "Iran expands retaliatory campaign against satanic enemy",
-       "url": "https://www.tehrantimes.com/news/528465/Iran-expands-retaliatory-campaign-against-satanic-enemy",
+       "title": "Cuban schoolchildren drill under desks as Trump weighs another war",
+       "url": "https://www.tehrantimes.com/news/533465/Cuban-schoolchildren-drill-under-desks-as-Trump-weighs-another",
        "bd_mention": false
       },
       {
-       "title": "Iran unveils nuclear advances in cancer treatment and agriculture, challenges IAEA inspection plans",
-       "url": "https://www.tehrantimes.com/news/533545/Iran-unveils-nuclear-advances-in-cancer-treatment-and-agriculture",
+       "title": "The Iran war’s toll on US military readiness, according to a RAND assessment",
+       "url": "https://www.tehrantimes.com/news/533583/The-costly-price-of-miscalculation",
        "bd_mention": false
       },
       {
-       "title": "Iran condemns Israeli strike in Beirut, calls for int'l action",
-       "url": "https://www.tehrantimes.com/news/533544/Iran-condemns-Israeli-strike-in-Beirut-calls-for-int-l-action",
+       "title": "Baqaei: Direct talks with US meaningless without addressing sanctions",
+       "url": "https://www.tehrantimes.com/news/533588/Baqaei-Direct-talks-with-US-meaningless-without-addressing-sanctions",
        "bd_mention": false
       },
       {
-       "title": "US, Israel have failed to achieve goals in confrontation with Iran, Qalibaf says",
-       "url": "https://www.tehrantimes.com/news/533547/US-Israel-have-failed-to-achieve-goals-in-confrontation-with",
+       "title": "Araghchi briefs cabinet on latest political developments in Iraq",
+       "url": "https://www.tehrantimes.com/news/533589/Araghchi-briefs-cabinet-on-latest-political-developments-in",
        "bd_mention": false
       }
      ]
@@ -9617,34 +9643,8 @@
     {
      "name": "IranWire",
      "url": "https://iranwire.com/en/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Iran in 2026: A Year Haunted by the January Massacre",
-       "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/",
-       "bd_mention": false
-      },
-      {
-       "title": "Today in the Iranian Cybersphere: December 24, 2026",
-       "url": "https://iranwire.com/en/news/162001-today-in-the-iranian-cybersphere-december-24-2026/",
-       "bd_mention": false
-      },
-      {
-       "title": "Iranian Activist Threatened After Filing Complaint Against MP",
-       "url": "https://iranwire.com/en/news/162000-iranian-activist-threatened-after-filing-complaint-against-mp/",
-       "bd_mention": false
-      },
-      {
-       "title": "Turkey’s New Customs Rules to Raise Transit Costs for Iranian Trucks",
-       "url": "https://iranwire.com/en/news/161999-turkeys-new-customs-rules-to-raise-transit-costs-for-iranian-trucks/",
-       "bd_mention": false
-      },
-      {
-       "title": "IRGC Spokesman Warns Opposition Forces Against Entering Iran Through Northwestern Borders",
-       "url": "https://iranwire.com/en/news/161983-irgc-spokesman-warns-opposition-forces-against-entering-iran-through-northwestern-borders/",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_403",
+     "items": []
     },
     {
      "name": "Kayhan Life",
@@ -9684,28 +9684,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "شاهزاده رضا پهلوی مردم ایران را به «اعتصاب و عدم همکاری» در ۱۸ و ۱۹ دی فراخواند",
-       "url": "https://www.iranintl.com/202612289463",
-       "bd_mention": false
-      },
-      {
-       "title": "دی‌ماه پیش از دی‌ماه؛ سال‌های از دست‌رفته ایرانیان",
-       "url": "https://www.iranintl.com/202612283236",
-       "bd_mention": false
-      },
-      {
-       "title": "روایت یک معترض دی‌ماه از اولین لحظات اعتراضات، از پاساژ علاء‌الدین تا سوگ همکاران",
-       "url": "https://www.iranintl.com/202612265434",
-       "bd_mention": false
-      },
-      {
-       "title": "کشتار دی‌ماه؛ اهمیت دادخواهی و بازخوانی قتل‌عام",
-       "url": "https://www.iranintl.com/202612282824",
-       "bd_mention": false
-      },
-      {
        "title": "ترامپ احتمال حملات نظامی بیشتر به کوبا را رد نکرد",
        "url": "https://www.iranintl.com/fa/liveblog/us-attack-on-cuba",
+       "bd_mention": false
+      },
+      {
+       "title": "از خاندان کاسترو تا فرماندهان نظامی؛ چه کسانی در کوبا قدرت را در دست دارند؟",
+       "url": "https://www.iranintl.com/202612289281",
+       "bd_mention": false
+      },
+      {
+       "title": "حمله آمریکا به کوبا با محکومیت گسترده و استقبال برخی کشورها روبه‌رو شد",
+       "url": "https://www.iranintl.com/202612288227",
+       "bd_mention": false
+      },
+      {
+       "title": "ارتش آمریکا تاسیسات نظامی کوبا را در بندر هاوانا بمباران کرد",
+       "url": "https://www.iranintl.com/202612285120",
+       "bd_mention": false
+      },
+      {
+       "title": "از تهران تا هاوانا؛ حمله آمریکا به کوبا چه تاثیری بر سرنوشت جنگ با جمهوری اسلامی دارد؟",
+       "url": "https://www.iranintl.com/202612284138",
        "bd_mention": false
       }
      ]
@@ -9757,6 +9757,21 @@
      "status": "ok",
      "items": [
       {
+       "title": "Zelensky congratulates Saičić on election as President of Serbia",
+       "url": "https://www.ukrinform.net/rubric-polytics/4199688-zelensky-congratulates-saicic-on-election-as-president-of-serbia.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Putin tells Stubb Russian missile entered Finnish airspace due to technical malfunction",
+       "url": "https://www.ukrinform.net/rubric-polytics/4199683-putin-tells-stubb-russian-missile-entered-finnish-airspace-due-to-technical-malfunction.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Four people killed in Russian strike on Kharkiv region",
+       "url": "https://www.ukrinform.net/rubric-ato/4199679-four-people-killed-in-russian-strike-on-kharkiv-region.html",
+       "bd_mention": false
+      },
+      {
        "title": "Kyiv and region unable to quickly restore power supply due to extensive damage – Ukrenergo",
        "url": "https://www.ukrinform.net/rubric-economy/4199676-kyiv-and-region-unable-to-quickly-restore-power-supply-due-to-extensive-damage-ukrenergo.html",
        "bd_mention": false
@@ -9764,21 +9779,6 @@
       {
        "title": "Ukraine-Russia POW swap set for December 30, 700 defenders to return home – Arakhamia",
        "url": "https://www.ukrinform.net/rubric-society/4199667-ukrainerussia-pow-swap-set-for-december-30-700-defenders-to-return-home-arakhamia.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Russian attack on Kropyvnytskyi injures one person",
-       "url": "https://www.ukrinform.net/rubric-ato/4199664-russian-attack-on-kropyvnytskyi-injures-one-person.html",
-       "bd_mention": false
-      },
-      {
-       "title": "General Staff confirms strike on Smolensk aircraft factory producing missiles used to attack Ukraine",
-       "url": "https://www.ukrinform.net/rubric-ato/4199653-general-staff-confirms-strike-on-smolensk-aircraft-factory-producing-missiles-used-to-attack-ukraine.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Cuba cuts diplomatic ties with US",
-       "url": "https://www.ukrinform.net/rubric-polytics/4199649-cuba-cuts-diplomatic-ties-with-us.html",
        "bd_mention": false
       }
      ]
@@ -9789,7 +9789,17 @@
      "status": "ok",
      "items": [
       {
-       "title": "Man beaten by SUV driver while crossing street in Kyiv dies in hospital, sparking public outcry.",
+       "title": "700 Ukrainian POWs to return home in Dec. 30 exchange, top negotiator says.",
+       "url": "https://kyivindependent.com/700-ukrainian-pows-to-return-home-in-dec-30-exchange-top-negotiator-says/",
+       "bd_mention": false
+      },
+      {
+       "title": "Putin tells Finnish president Russian missile entered its airspace by mistake.",
+       "url": "https://kyivindependent.com/putin-tells-finnish-president-russian-missile-entered-its-airspace-by-mistake/",
+       "bd_mention": false
+      },
+      {
+       "title": "In wartime Kyiv, used to sudden death, a road rage killing strikes a nerve.",
        "url": "https://kyivindependent.com/man-beaten-by-suv-driver-while-crossing-street-in-kyiv-dies-in-hospital-sparking-public-outcry/",
        "bd_mention": false
       },
@@ -9802,16 +9812,6 @@
        "title": "Ukraine strikes Russian aerospace plant in Smolensk, General Staff confirms.",
        "url": "https://kyivindependent.com/ukrainian-missiles-reportedly-strike-russian-aerospace-plant-in-smolensk/",
        "bd_mention": false
-      },
-      {
-       "title": "Le Pen, Meloni, Tusk — Key European elections to watch in 2027",
-       "url": "https://kyivindependent.com/le-pen-meloni-tusk-key-european-elections-to-watch-in-2027/",
-       "bd_mention": false
-      },
-      {
-       "title": "Ukraine reports Starshield disruptions on Zaporizhzhia front, Russian electronic warfare suspected.",
-       "url": "https://kyivindependent.com/ukraine-reports-starshield-disruptions-on-zaporizhzhia-front-russian-electronic-warfare-suspected/",
-       "bd_mention": false
       }
      ]
     },
@@ -9821,8 +9821,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "New Year Ceasefire Between Ukraine and Russia Set to Begin Dec. 30",
-       "url": "https://www.kyivpost.com/post/94109",
+       "title": "Russian Missile Entered Finland, Putin Says, Citing ‘Technical Malfunction’",
+       "url": "https://www.kyivpost.com/post/94119",
        "bd_mention": false
       },
       {
@@ -9963,8 +9963,13 @@
        "bd_mention": false
       },
       {
-       "title": "Trump's US launches airstrikes on Cuba in major escalation",
-       "url": "https://www.dailysabah.com/world/americas/trumps-us-launches-airstrikes-on-cuba-in-major-escalation",
+       "title": "From China to France, nations denounce US' attack on Cuba",
+       "url": "https://www.dailysabah.com/world/americas/from-china-to-france-nations-denounce-us-attack-on-cuba",
+       "bd_mention": false
+      },
+      {
+       "title": "Cuba cuts diplomatic ties with US after strikes",
+       "url": "https://www.dailysabah.com/world/americas/cuba-cuts-diplomatic-ties-with-us-after-strikes",
        "bd_mention": false
       },
       {
@@ -9973,13 +9978,8 @@
        "bd_mention": false
       },
       {
-       "title": "Türkiye's AK Party condemns US strike on Cuba",
-       "url": "https://www.dailysabah.com/politics/turkiyes-ak-party-condemns-us-strike-on-cuba/news",
-       "bd_mention": false
-      },
-      {
-       "title": "In a year of lingering conflicts, Türkiye raised profile",
-       "url": "https://www.dailysabah.com/politics/diplomacy/in-a-year-of-lingering-conflicts-turkiye-raised-profile",
+       "title": "Russians trim New Year feasts as war drives up costs",
+       "url": "https://www.dailysabah.com/business/economy/russians-trim-new-year-feasts-as-war-drives-up-costs",
        "bd_mention": false
       }
      ]
@@ -10131,12 +10131,12 @@
        "bd_mention": false
       },
       {
-       "title": "World Trump says US launched 'precision strike' against Cuba 7 h ago",
+       "title": "World Trump says US launched 'precision strike' against Cuba 8 h ago",
        "url": "https://saudigazette.com.sa/article/667270/world/trump-says-us-launched-precision-strike-against-cuba",
        "bd_mention": false
       },
       {
-       "title": "World Ousted Bangladesh PM Sheikh Hasina fails to return home 7 h ago",
+       "title": "World Ousted Bangladesh PM Sheikh Hasina fails to return home 8 h ago",
        "url": "https://saudigazette.com.sa/article/667269/world/ousted-bangladesh-pm-sheikh-hasina-fails-to-return-home",
        "bd_mention": true
       },
@@ -10146,7 +10146,7 @@
        "bd_mention": false
       },
       {
-       "title": "Saudi FM, Arab League chief discuss regional developments in phone call 8 m ago",
+       "title": "Saudi FM, Arab League chief discuss regional developments in phone call 1 h ago",
        "url": "https://saudigazette.com.sa/article/667280/saudi-arabia/saudi-fm-arab-league-chief-discuss-regional-developments-in-phone-call",
        "bd_mention": false
       }
@@ -10158,18 +10158,18 @@
      "status": "ok",
      "items": [
       {
-       "title": "Aden Rallies in Solidarity with Taiz and Al-Subaiha",
-       "url": "https://english.aawsat.com/arab-world/5357824-aden-rallies-solidarity-taiz-and-al-subaiha",
+       "title": "Tehran Warns Baghdad Against Confronting Factions",
+       "url": "https://english.aawsat.com/arab-world/5357844-tehran-warns-baghdad-against-confronting-factions",
        "bd_mention": false
       },
       {
-       "title": "Saudi Foreign Minister, Arab League Secretary-General Discuss Regional Developments",
-       "url": "https://english.aawsat.com/gulf/5357805-saudi-foreign-minister-arab-league-secretary-general-discuss-regional-developments",
+       "title": "Aoun: State Will Not Allow Beirut to Become an Arena for Settling Political Scores",
+       "url": "https://english.aawsat.com/arab-world/5357838-aoun-state-will-not-allow-beirut-become-arena-settling-political-scores",
        "bd_mention": false
       },
       {
-       "title": "Al-Nassr Opens Contract Talks With Al-Mas as Al-Aqidi’s Future Remains Uncertain",
-       "url": "https://english.aawsat.com/sports/5357802-al-nassr-opens-contract-talks-al-mas-al-aqidi%E2%80%99s-future-remains-uncertain",
+       "title": "Saddam Haftar Sworn in as Commander-in-Chief of Eastern Libyan National Army",
+       "url": "https://english.aawsat.com/arab-world/5357830-saddam-haftar-sworn-commander-chief-eastern-libyan-national-army",
        "bd_mention": false
       },
       {
@@ -10205,13 +10205,13 @@
        "bd_mention": false
       },
       {
-       "title": "هافانا تطلب اجتماعاً طارئاً لمجلس الأمن.. وترمب يلوّح بضربة «غير مسبوقة» إذا ردت كوبا",
-       "url": "https://www.okaz.com.sa/politics/na/2283139",
+       "title": "النصر يتجاوز قارتين.. ويتصدر العالم خارج أوروبا على «إنستغرام»",
+       "url": "https://www.okaz.com.sa/sport/saudi/2283149",
        "bd_mention": false
       },
       {
-       "title": "جرائم الحوثي في تعز تتصاعد.. وعدن تؤكد وحدة الجبهة ضد إرهاب المليشيا",
-       "url": "https://www.okaz.com.sa/politics/na/2283138",
+       "title": "«واحة الأمن».. إعلاميون يستكشفون مستقبل العمل الأمني في مهرجان الإبل",
+       "url": "https://www.okaz.com.sa/local/saudi-arabia/2283148",
        "bd_mention": false
       }
      ]
