@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-30T04:02:19+06:00",
+  "generated_at": "2026-12-30T04:39:38+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8420
+    "reports": 8421
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8420,
-      "events": 8420,
+      "reports": 8421,
+      "events": 8421,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         401,
         460,
         417,
-        4312
+        4313
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2509,
+              "last_3_months": 2510,
               "previous_3_months": 476,
               "change_pct": 427,
               "direction": "rising",
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8420 events over 12 months, but collection is uneven (fewest 394, most 4312 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8421 events over 12 months, but collection is uneven (fewest 394, most 4313 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8420 events over 12 months, but collection is uneven (fewest 394, most 4312 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8421 events over 12 months, but collection is uneven (fewest 394, most 4313 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5189,
+        "last_3_months": 5190,
         "previous_3_months": 1240,
-        "change_pct": 318
+        "change_pct": 319
       }
     },
     "bangladesh": {
