@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-29T15:40:24+06:00",
+  "generated_at": "2026-12-29T16:00:26+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8319
+    "reports": 8303
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8319,
-      "events": 8319,
+      "reports": 8303,
+      "events": 8303,
       "months": [
         "2026-01",
         "2026-02",
@@ -26,15 +26,15 @@
         "2026-12"
       ],
       "monthly_events": [
-        339,
-        303,
-        367,
-        308,
-        323,
-        364,
-        396,
+        337,
+        302,
+        365,
+        307,
+        319,
+        361,
+        394,
         445,
-        402,
+        401,
         460,
         417,
         4195
@@ -124,16 +124,16 @@
             {
               "name": "Government / military",
               "last_3_months": 829,
-              "previous_3_months": 221,
-              "change_pct": 275,
+              "previous_3_months": 220,
+              "change_pct": 277,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Retail / e-commerce",
               "last_3_months": 338,
-              "previous_3_months": 9,
-              "change_pct": 3656,
+              "previous_3_months": 8,
+              "change_pct": 4125,
               "direction": "rising",
               "precaution": ""
             },
@@ -148,8 +148,8 @@
             {
               "name": "Education",
               "last_3_months": 141,
-              "previous_3_months": 31,
-              "change_pct": 355,
+              "previous_3_months": 30,
+              "change_pct": 370,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8319 events over 12 months, but collection is uneven (fewest 396, most 4195 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8303 events over 12 months, but collection is uneven (fewest 394, most 4195 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8319 events over 12 months, but collection is uneven (fewest 396, most 4195 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8303 events over 12 months, but collection is uneven (fewest 394, most 4195 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
         "last_3_months": 5072,
-        "previous_3_months": 1243,
-        "change_pct": 308
+        "previous_3_months": 1240,
+        "change_pct": 309
       }
     },
     "bangladesh": {
