@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-29T21:23:06+06:00",
+  "generated_at": "2026-12-29T22:11:51+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8359
+    "reports": 8366
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8359,
-      "events": 8359,
+      "reports": 8366,
+      "events": 8366,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         401,
         460,
         417,
-        4251
+        4258
       ],
       "status": "ok",
       "trends": [
@@ -46,17 +46,17 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2475,
+              "last_3_months": 2478,
               "previous_3_months": 476,
-              "change_pct": 420,
+              "change_pct": 421,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "Service disruption",
-              "last_3_months": 764,
+              "last_3_months": 765,
               "previous_3_months": 72,
-              "change_pct": 961,
+              "change_pct": 962,
               "direction": "rising",
               "precaution": ""
             },
@@ -70,7 +70,7 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 362,
+              "last_3_months": 363,
               "previous_3_months": 188,
               "change_pct": 93,
               "direction": "rising",
@@ -86,9 +86,9 @@
             },
             {
               "name": "Intrusion / account takeover",
-              "last_3_months": 86,
+              "last_3_months": 87,
               "previous_3_months": 1,
-              "change_pct": 8500,
+              "change_pct": 8600,
               "direction": "rising",
               "precaution": ""
             },
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 859,
+              "last_3_months": 862,
               "previous_3_months": 51,
-              "change_pct": 1584,
+              "change_pct": 1590,
               "direction": "rising",
               "precaution": ""
             },
@@ -131,9 +131,9 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 340,
+              "last_3_months": 341,
               "previous_3_months": 8,
-              "change_pct": 4150,
+              "change_pct": 4162,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,25 +184,25 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 942,
+              "last_3_months": 943,
               "previous_3_months": 58,
-              "change_pct": 1524,
+              "change_pct": 1526,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 598,
+              "last_3_months": 600,
               "previous_3_months": 29,
-              "change_pct": 1962,
+              "change_pct": 1969,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Login credentials",
-              "last_3_months": 254,
+              "last_3_months": 253,
               "previous_3_months": 14,
-              "change_pct": 1714,
+              "change_pct": 1707,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8359 events over 12 months, but collection is uneven (fewest 394, most 4251 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8366 events over 12 months, but collection is uneven (fewest 394, most 4258 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8359 events over 12 months, but collection is uneven (fewest 394, most 4251 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8366 events over 12 months, but collection is uneven (fewest 394, most 4258 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5128,
+        "last_3_months": 5135,
         "previous_3_months": 1240,
         "change_pct": 314
       }
@@ -427,8 +427,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 151,
-      "events": 151,
+      "reports": 155,
+      "events": 155,
       "months": [
         "2026-01",
         "2026-02",
@@ -455,7 +455,7 @@
         2,
         5,
         2,
-        115
+        119
       ],
       "status": "ok",
       "trends": [
@@ -464,15 +464,15 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 50,
+              "last_3_months": 52,
               "previous_3_months": 6,
-              "change_pct": 733,
+              "change_pct": 767,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "Service disruption",
-              "last_3_months": 26,
+              "last_3_months": 27,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
@@ -533,9 +533,9 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 68,
+              "last_3_months": 71,
               "previous_3_months": 5,
-              "change_pct": 1260,
+              "change_pct": 1320,
               "direction": "rising",
               "precaution": ""
             },
@@ -602,9 +602,9 @@
           "rows": [
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 43,
+              "last_3_months": 45,
               "previous_3_months": 1,
-              "change_pct": 4200,
+              "change_pct": 4400,
               "direction": "rising",
               "precaution": ""
             },
@@ -618,9 +618,9 @@
             },
             {
               "name": "Login credentials",
-              "last_3_months": 12,
+              "last_3_months": 13,
               "previous_3_months": 1,
-              "change_pct": 1100,
+              "change_pct": 1200,
               "direction": "rising",
               "precaution": ""
             },
@@ -659,13 +659,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (151 events over 12 months, but collection is uneven (fewest 2, most 115 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (155 events over 12 months, but collection is uneven (fewest 2, most 119 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "151 events over 12 months, but collection is uneven (fewest 2, most 115 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "155 events over 12 months, but collection is uneven (fewest 2, most 119 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 122,
+        "last_3_months": 126,
         "previous_3_months": 13,
-        "change_pct": 838
+        "change_pct": 869
       }
     },
     "myanmar": {
