@@ -157,6 +157,7 @@ const dshPct = (n, total) => {
   const v = total ? n / total * 100 : 0;
   return v > 0 && v < 1 ? '<1%' : Math.round(v) + '%';
 };
+const dshTotal = n => ` · Total ${numSpan(n.toLocaleString('en-US'), 1)}`;
 // Ring charts: one legend line per slice with its name, number and share, in the colour of the slice.
 function dshLegend(names, counts, colours, total){
   const narrow = window.innerWidth < 700;
@@ -186,7 +187,7 @@ function dshRingNumbers(counts, total, word){
     ctx.restore();
   } };
 }
-// Bar charts: the number at the end of each bar. With a total, its share stands below the number.
+// Bar charts: the number at the end of each bar. With a total, its share stands below the number (beside it on flat bars).
 function dshBarNumbers(total){
   return { id: 'dshBarNumbers', afterDatasetsDraw(chart){
     const { ctx } = chart, set = chart.data.datasets[0], flat = chart.options.indexAxis === 'y';
@@ -203,7 +204,11 @@ function dshBarNumbers(total){
     bars.forEach((bar, i) => {
       const n = set.data[i], text = n.toLocaleString('en-US');
       ctx.fillStyle = '#eef3fb'; ctx.font = `800 ${size}px ${Chart.defaults.font.family}`;
-      if (flat){ ctx.fillText(text, bar.x + 6, bar.y); return; }
+      if (flat){
+        ctx.fillText(text, bar.x + 6, bar.y);
+        if (total){ const w = ctx.measureText(text).width; ctx.fillStyle = '#b4c3dc'; ctx.font = `600 11px ${face}`; ctx.fillText(`(${dshPct(n, total)})`, bar.x + 10 + w, bar.y); }
+        return;
+      }
       ctx.fillText(text, bar.x, bar.y - (total ? size + 10 : 10));
       if (total){ ctx.fillStyle = '#b4c3dc'; ctx.font = `600 ${Math.max(7, size - 2)}px ${face}`; ctx.fillText(dshPct(n, total), bar.x, bar.y - 9); }
     });
@@ -423,7 +428,7 @@ function dshSection(key){
     if (P !== 'live') range = dshPeriodLabel(P, 'weekly');
     else if (byMonth){ const [yy, mm] = monthKey(nowMs).split('-').map(Number); range = dshRangeLabel(new Date(Date.UTC(yy, mm - 12, 1)).toISOString().slice(0, 10), dhakaYMD(nowMs)); }
     else range = dshRangeLabel(weekKey(nowMs - 7 * 7 * DSH_DAY_MS), dhakaYMD(nowMs));
-    const title = 'Attack timeline · all countries · ' + range;
+    const title = 'Attack timeline · all countries · ' + range + dshTotal(counts.reduce((a, b) => a + b, 0));
     if (!counts.some(Boolean)) return { title, body: '<div class="dsh-empty">No attacks in this range.</div>', canvas: null };
     // Each month (or week) has its own colour, on the bar and on its name below the bar.
     const colours = counts.map((_, n) => DSH_COLORS[n % DSH_COLORS.length]);
@@ -438,8 +443,9 @@ function dshSection(key){
     const items = base.filter(i => (i.country || '').trim() && dshWithin(i, P, M));
     const hiddenCountry = base.filter(i => !(i.country || '').trim() && dshWithin(i, P, M)).length;
     const top = dshTally(items.map(i => i.country)).slice(0, 10);
-    const title = 'Attacked countries · ' + dshPeriodLabel(P, M);
-    const note = `Countries where the attacks hit (the victims), all countries, highest first. Hidden, meaning the news does not state the country: <span class="dc-num">${hiddenCountry}</span>.`;
+    const beyond = items.length - top.reduce((sum, c) => sum + c[1], 0);
+    const title = 'Attacked countries · ' + dshPeriodLabel(P, M) + dshTotal(items.length + hiddenCountry);
+    const note = `Countries where the attacks hit (the victims), all countries, highest first. Hidden, meaning the news does not state the country: <span class="dc-num">${hiddenCountry}</span>.${beyond ? ` Countries after the top 10: <span class="dc-num">${beyond}</span>.` : ''}`;
     if (!top.length && !hiddenCountry) return { title, body: '<div class="dsh-empty">No attacks in this period.</div>', note, canvas: null };
     const labels = top.map(c => c[0]), data = top.map(c => c[1]);
     const colours = top.map((c, n) => c[0] === 'Bangladesh' ? DSH_BD_COLOR : DSH_COLORS[n % DSH_COLORS.length]);
@@ -473,9 +479,9 @@ function dshSection(key){
     if (unnamed) rows.push(['Hidden (not named in the news)', unnamed, '#7ba7bd']);
     const opts = dshBarOptions(false);
     opts.indexAxis = 'y';
-    opts.scales.x.grace = '6%';
+    opts.scales.x.grace = '14%';
     opts.scales.y.ticks = { color: 'transparent', font: { size: 12, weight: '600' } };
-    return { title, body: dshCanvas('dshAttackers'), note, canvas: 'dshAttackers', cfg: { type: 'bar', plugins: [dshSplitLabels, dshBarNumbers(0)], data: { labels: rows.map(r => r[0]), datasets: [{ label: 'Items', data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[2]) }] }, options: opts } };
+    return { title, body: dshCanvas('dshAttackers'), note, canvas: 'dshAttackers', cfg: { type: 'bar', plugins: [dshSplitLabels, dshBarNumbers(items.length)], data: { labels: rows.map(r => r[0]), datasets: [{ label: 'Items', data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[2]) }] }, options: opts } };
   }
   if (key === 'status'){
     const mode = (P !== 'live' && M === 'weekly') ? 'monthly' : M;
@@ -513,7 +519,8 @@ function dshSection(key){
   const title = 'Attacks by sector and organisation · all countries · ' + dshPeriodLabel(P, M);
   const bySeg = {};
   let unclassified = 0;
-  base.filter(i => dshWithin(i, P, M)).forEach(i => {
+  const inPeriod = base.filter(i => dshWithin(i, P, M));
+  inPeriod.forEach(i => {
     const s = dshSegment(i);
     if (!s){ unclassified++; return; }
     bySeg[s.sub] = bySeg[s.sub] || { main: s.main, total: 0, names: {} };
@@ -522,7 +529,8 @@ function dshSection(key){
     bySeg[s.sub].names[n] = (bySeg[s.sub].names[n] || 0) + 1;
   });
   const segs = Object.entries(bySeg).sort((x, y) => y[1].total - x[1].total).slice(0, 16);
-  const note = `Sector and organisation come from the named target and words in the headline, so this is an estimate. Hidden, meaning no sector can be named from the news: <span class="dc-num">${unclassified}</span>.`;
+  const smaller = inPeriod.length - unclassified - segs.reduce((sum, x) => sum + x[1].total, 0);
+  const note = `Sector and organisation come from the named target and words in the headline, so this is an estimate. Hidden, meaning no sector can be named from the news: <span class="dc-num">${unclassified}</span>.${smaller ? ` Smaller sectors not shown: <span class="dc-num">${smaller}</span>.` : ''} The share is of all <span class="dc-num">${inPeriod.length}</span> attacks.`;
   if (!segs.length) return { title, body: '<div class="dsh-empty">No classified sector attacks in this period.</div>', note, canvas: null };
   // Bar length is relative to the largest count shown, so it always fills the row for the top segment.
   const max = segs[0][1].total;
@@ -541,9 +549,9 @@ function dshSection(key){
         return `<span class="dc-target" style="color:${k}">${esc(n)}</span> (<span class="sg-n" style="color:${k}">${c}</span>)`;
       }).join(', ');
       rowN++;
-      const pct = Math.max(4, Math.round(v.total / max * 100));
+      const pct = Math.max(4, Math.round(v.total / max * 92));   // room for the number at the end
       return `<div class="dsh-seg-row"><div class="dsh-seg-text"><b class="dc-kw">${esc(sub)}</b><span>${names}</span></div>` +
-        `<div class="dsh-seg-bar"><i style="width:${pct}%;background:${color}"></i><em class="sg-n" style="color:${color}">${v.total}</em></div></div>`;
+        `<div class="dsh-seg-bar"><i style="width:${pct}%;background:${color}"></i><em class="sg-n" style="color:${color}">${v.total}&nbsp;(${dshPct(v.total, inPeriod.length)})</em></div></div>`;
     }).join('') + '</div>';
   }).join('');
   return { title, body, note, canvas: null };
@@ -580,7 +588,7 @@ function dshNotifyBody(){
   dshNotePage = Math.min(Math.max(1, dshNotePage), pages);
   const page = items.slice((dshNotePage - 1) * DSH_NOTE_PAGE, dshNotePage * DSH_NOTE_PAGE);
   const bd = items.filter(bellIsBD).slice(0, 10);
-  const latest = page.length ? page.map(bellLine).join('') : '<div class="bn-empty">No news in the last ${numSpan(3, 2)} days.</div>';
+  const latest = page.length ? page.map(bellLine).join('') : `<div class="bn-empty">No news in the last ${numSpan(3, 2)} days.</div>`;
   const bdHtml = bd.length ? bd.map(bellLine).join('') : '<div class="bn-empty">Nothing recent about Bangladesh.</div>';
   return `<h4><span>Latest (last ${numSpan(3, 3)} days) · ${items.length} total</span></h4><div id="dshNoteList">${latest}</div>${dshNotePager(pages)}` +
     `<h4>Bangladesh</h4>${bdHtml}<div class="bn-empty" style="margin-top:8px">New since last read: <span class="rc3"><b>${bellNew().length}</b></span></div>`;

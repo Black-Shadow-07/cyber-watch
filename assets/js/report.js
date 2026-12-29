@@ -30,13 +30,16 @@ function cleanTarget(t){
 function reportLines(items, mode){
   const total = items.length;
   const kinds = topN(items.map(kindOf), 3);
+  // The rest is named too, so the numbers of the line add up to the total.
+  const otherKinds = total - kinds.reduce((sum, k) => sum + k[1], 0);
+  const kindList = otherKinds ? [...kinds, ['Other types', otherKinds]] : kinds;
   const groups = topN(items.map(i => knownGroup(i.group)).filter(Boolean), 5);
   const top = kinds.length ? kinds[0] : null;
   if (mode === 'weekly' || mode === 'daily'){
     const when = mode === 'daily' ? 'on this day' : 'this week';
     return [
       `Total incidents ${when}: ${total}`,
-      `Types of attack: ${listOf(kinds)}`,
+      `Types of attack: ${listOf(kindList)}`,
       `Groups active: ${listOf(groups)}`,
       top ? `Overall: ${when} ${total} incidents were reported. Most were ${top[0].toLowerCase()} (${top[1]} of ${total}).` : `Overall: no incidents ${when} yet.`
     ];
@@ -45,7 +48,7 @@ function reportLines(items, mode){
   const countries = topN(items.map(i => i.country), 5);
   return [
     `Total incidents this month: ${total}`,
-    `Most common types: ${listOf(kinds)}`,
+    `Most common types: ${listOf(kindList)}`,
     `Most targeted institutions: ${listOf(targets)}`,
     `Most affected countries: ${listOf(countries)}`,
     `Groups carrying out attacks: ${listOf(groups)}`

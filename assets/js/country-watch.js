@@ -20,6 +20,11 @@ function cwPlace(name, i){
   const text = (i.title || '') + ' ' + (i.impact || '');
   return (CW_CITIES[name] || []).find(c => new RegExp('\\b' + c + '\\b', 'i').test(text)) || '';
 }
+// What the target types are counted from: every loaded incident of the country, and since when.
+function cwSpan(list){
+  const first = Math.min(...list.map(whenOf).filter(Boolean));
+  return `all ${list.length} incidents` + (isFinite(first) ? ` since ${fmtYMD(dhakaYMD(first))}` : '');
+}
 // Plain text of one country's report, used by Copy text and Share.
 function cwText(key){
   const name = CW_COUNTRIES[key];
@@ -27,7 +32,7 @@ function cwText(key){
   const week = list.filter(cwThisWeek).length;
   const month = list.filter(cwThisMonth).length;
   const groups = cwTally(list.map(i => knownGroup(i.group))).slice(0, 3).map(g => `${g[0]} (${g[1]})`).join(', ') || 'Not confirmed';
-  const types = cwTally(list.filter(i => i.target).map(i => cwTargetType(i.target))).map(t => `${t[0]} (${t[1]}) - ${CW_MOTIVE[t[0]]}`).join('; ') || 'Not confirmed';
+  const types = cwTally(list.filter(i => i.target).map(i => cwTargetType(i.target))).map(t => `${t[0]} (${t[1]}) - ${CW_MOTIVE[t[0]]}`).concat(list.some(i => !i.target) ? [`Not stated (${list.filter(i => !i.target).length})`] : []).join('; ') || 'Not confirmed';
   const rows = list.slice().sort((a, b) => cwAgeDays(a) - cwAgeDays(b)).slice(0, 20).map(i => {
     const parts = [i.date || (i.found_iso || '').slice(0, 10), i.target ? `${i.target} (${cwTargetType(i.target)})` : 'Target: Not confirmed'];
     const place = cwPlace(name, i);
@@ -36,7 +41,7 @@ function cwText(key){
     parts.push((i.impact || '').slice(0, 140));
     return '- ' + parts.join(' | ');
   });
-  return ['Cyber Watch - ' + name, 'Attacks this week: ' + week, 'Attacks this month: ' + month, 'Attacker groups: ' + groups, 'Target types: ' + types, '', 'Recent Incidents (latest 20):', ...(rows.length ? rows : ['No attacks yet.']), '', 'Note: this is based only on past trends, not a certain forecast.'].join('\n');
+  return ['Cyber Watch - ' + name, 'Attacks this week: ' + week, 'Attacks this month: ' + month, 'Attacker groups: ' + groups, (list.length ? `Target types (${cwSpan(list)}): ` : 'Target types: ') + types, '', 'Recent Incidents (latest 20):', ...(rows.length ? rows : ['No attacks yet.']), '', 'Note: this is based only on past trends, not a certain forecast.'].join('\n');
 }
 document.getElementById('reports').addEventListener('click', async e => {
   const t = e.target.closest('.cw-cpt, .cw-shr');
@@ -82,7 +87,7 @@ function countryWatchHtml(key){
       <li>Attacks this week: <b class="cw-n1">${week}</b></li>
       <li>Attacks this month: <b class="cw-n2">${month}</b></li>
       <li>Attacker groups: ${groups.length ? groups.slice(0, 3).map((g, k) => '<span class="rc' + (k % 8) + '">' + esc(g[0]) + ' (' + g[1] + ')</span>').join(', ') : 'Not confirmed'}</li>
-      <li>Target types: ${types.length ? types.map((t, k) => '<span class="rc' + (k % 8) + '">' + esc(t[0]) + ' (' + t[1] + ')</span> — <span class="rc' + ((k + 4) % 8) + '">' + CW_MOTIVE[t[0]] + '</span>').join('; ') : 'Not confirmed'}</li>
+      <li>Target types${list.length ? ` (${esc(cwSpan(list))})` : ''}: ${list.length ? types.map((t, k) => '<span class="rc' + (k % 8) + '">' + esc(t[0]) + ' (' + t[1] + ')</span> — <span class="rc' + ((k + 4) % 8) + '">' + CW_MOTIVE[t[0]] + '</span>').concat(list.length > typed.length ? [`Not stated (${list.length - typed.length})`] : []).join('; ') : 'Not confirmed'}</li>
     </ul>
     <h4>Recent Incidents (${numSpan(sorted.length, 0)})</h4>
     <ul>${rows.length ? rows.join('') : '<li>No attacks yet.</li>'}</ul>${pagerHtml(sorted.length, size)}`;

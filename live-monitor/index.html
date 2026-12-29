@@ -177,6 +177,17 @@ const sliceShares = { id: 'sliceShares', afterDatasetsDraw(ch) {
   });
 } };
 
+// Doughnut: the total of the slices that are switched on, in the middle.
+const ringTotal = { id: 'ringTotal', afterDatasetsDraw(ch) {
+  const arc = ch.getDatasetMeta(0).data[0]; if (!arc) return;
+  const total = ch.data.datasets[0].data.reduce((a, b, n) => a + (ch.getDataVisibility(n) ? b : 0), 0), size = Math.max(15, Math.min(26, arc.innerRadius / 2)), c = ch.ctx;
+  c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = '#eef4ff'; c.font = 'bold ' + size + 'px system-ui, "Segoe UI", sans-serif'; c.fillText(total.toLocaleString('en-US'), arc.x, arc.y - size * .3);
+  c.fillStyle = '#b4c3dc'; c.font = '600 11px system-ui, "Segoe UI", sans-serif'; c.fillText('incidents', arc.x, arc.y + size * .55); c.restore();
+} };
+const share = (n, total) => { const v = total ? n / total * 100 : 0; return v > 0 && v < 1 ? '<1%' : Math.round(v) + '%'; };
+const SMALL = 'font-size:12px;font-weight:600;color:var(--muted)';
+
 // Notification card: Bangladesh-related items from the last 24 hours, plus a warning if data is older than 15 minutes.
 const ALERT_KEY = 'cw_alert_dismissed';
 const STALE_KEY = 'cw_alert_stale_dismissed';
@@ -345,7 +356,7 @@ function load() { return Promise.all([
   const sectorChart = mk('cSector', {
     type: 'doughnut',
     data: { labels: sectors.map(s => s[0] + ' ' + s[1]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: sectors.map((s, n) => s[0] === 'Unclassified' ? GREY : PAL[n % PAL.length]), borderColor: '#2a4068' }] },
-    plugins: [sliceShares],
+    plugins: [sliceShares, ringTotal],
     options: { maintainAspectRatio: false, cutout: '45%', layout: { padding: { top: 24, bottom: 8 } }, plugins: {
       legend: { display: false }, // names and counts are in the list under the chart, so none is cut off
       tooltip: { callbacks: { label: c => {
@@ -369,16 +380,21 @@ function load() { return Promise.all([
   const notStated = week.filter(i => !countryOf(i)).length;
   const otherCty = Object.entries(ctyCount).filter(([c]) => !PINNED.includes(c)).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const ctyRows = PINNED.map(c => [c, ctyCount[c] || 0]).concat(otherCty);
+  const restCty = week.length - notStated - ctyRows.reduce((a, r) => a + r[1], 0);
+  if (restCty > 0) ctyRows.push(['Other countries', restCty]);   // so the numbers add up to all reports
+  const ctyNum = n => `<em style="width:92px">${n} <span style="${SMALL}">(${share(n, week.length).replace('<', '&lt;')})</span></em>`;
   const cMax = Math.max(...ctyRows.map(r => r[1]), notStated, 1);
   document.getElementById('bars').innerHTML = ctyRows.map((c, n) =>
-    `<div class="row"><b>${esc(c[0])}${PINNED.includes(c[0]) ? ' <span style="color:var(--green)">★</span>' : ''}</b><div class="meter"><span style="background:${PAL[n % PAL.length]};width:${pct(c[1], cMax)}%"></span></div><em>${c[1]}</em></div>`
-  ).join('') + `<div class="row"><b style="color:var(--muted)">Not stated</b><div class="meter"><span style="background:${GREY};width:${pct(notStated, cMax)}%"></span></div><em>${notStated}</em></div>`;
+    `<div class="row"><b>${esc(c[0])}${PINNED.includes(c[0]) ? ' <span style="color:var(--green)">★</span>' : ''}</b><div class="meter"><span style="background:${PAL[n % PAL.length]};width:${pct(c[1], cMax)}%"></span></div>${ctyNum(c[1])}</div>`
+  ).join('') + `<div class="row"><b style="color:var(--muted)">Not stated</b><div class="meter"><span style="background:${GREY};width:${pct(notStated, cMax)}%"></span></div>${ctyNum(notStated)}</div>`;
   setT('ctyNote', '★ Bangladesh and its neighbours (India, Myanmar, Nepal, Bhutan) are always shown, even at 0. Country comes from the country field; if empty, it is guessed from the headline.');
 
   // Advisory issuers (all)
   const issCount = {};
   adv.forEach(a => { const k = issuerOf(a); issCount[k] = (issCount[k] || 0) + 1; });
   const iss = Object.entries(issCount).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  const restIss = adv.length - iss.reduce((a, x) => a + x[1], 0);
+  if (restIss > 0) iss.push(['Smaller sources', restIss]);
   mk('cIssuer', {
     type: 'bar',
     data: { labels: iss.map(x => x[0]), datasets: [{ data: iss.map(x => x[1]), backgroundColor: iss.map((_, n) => PAL[n % PAL.length]) }] },
@@ -390,11 +406,11 @@ function load() { return Promise.all([
         ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(ch.data.datasets[0].data[n]), bar.x + 6, bar.y);
+        const v = ch.data.datasets[0].data[n]; ctx.fillText(v + ' (' + share(v, adv.length) + ')', bar.x + 6, bar.y);
         ctx.restore();
       });
     } }],
-    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, suggestedMax: Math.max(...iss.map(x => x[1]), 1) * 1.15 } } }
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, suggestedMax: Math.max(...iss.map(x => x[1]), 1) * 1.28 } } }
   });
 
   // Live status: Bangladesh today, threat level, last hour, 7 triggers, active groups
