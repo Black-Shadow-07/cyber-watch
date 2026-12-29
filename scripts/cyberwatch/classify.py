@@ -299,9 +299,37 @@ PLAIN_NEWS_RE = re.compile(
 AIRSPACE_RE = re.compile(r"\bair ?space\b", re.I)  # kept by decision of the owner, 27 Dec 2026
 
 
+# "Hacked" with a blade. The headline names a person, a killing, an injury or toll money and nothing about computers.
+HACK_WORD_RE = re.compile(r"\bhack(?:s|ed|ing)?\b", re.I)
+_PERSON = (r"(?:expatriates?|m[ae]n|wom[ae]n|youths?|boys?|girls?|farmers?|traders?|business(?:man|men)|couple|brothers?|sisters?|sons?|"
+           r"daughters?|wife|husband|mothers?(?:-of-\w+)?|fathers?|parents?|uncle|nephew|teen(?:ager)?s?|jawan|labou?rers?|workers?|drivers?|"
+           r"shopkeepers?|villagers?|school(?:boy|girl|teacher)s?|teachers?|imam|priest|freedom fighter|"
+           r"(?:jubo|juba|chhatra|sramik|swechchhasebak) ?(?:dal|league)(?: (?:leader|activist|man|men)s?)?|"
+           r"(?:bnp|al|awami league|jamaat|bcl|jcd|shibir) (?:leader|activist|man|men|worker)s?|up (?:member|chairman))")
+BLADE_RE = re.compile(
+    r"\bhack(?:s|ed|ing)?\b.{0,60}\b(?:to death|dead|ablaze|killed|injur\w+|machete|sharp weapons?|chopped|over (?:land|dispute|enmity|extortion)|"
+    r"extortion money|toll)\b|\b(?:to death|machete|sharp weapons?|stabb\w+|slaughter\w*|beheaded)\b.{0,60}\bhack|"
+    r"\b" + _PERSON + r"(?: \w+){0,2} (?:being )?hacked\b(?! (?:into|the|their|his|her|its|\d))|"
+    r"\bhack(?:s|ed|ing) (?:\w+ ){0,2}" + _PERSON + r"\b(?!['\u2019]s)", re.I)
+NOT_BLADE_RE = re.compile(
+    CYBER_WORD_RE.pattern + r"|\bbanks?\b|treasury|networks?|platform|passports?|spyware|\bX\b|channels?|portal|\bspies\b|routers?|breach|"
+    r"\bleak|\brecords\b|\bfiles\b|government|scammers?|computers?|software|passwords?|\bapps?\b|instagram|youtube|telegram|iphone", re.I)
+
+
+def is_blade_news(title, text=""):
+    """True for "Expatriate hacked in Noakhali for refusing to pay extortion money": an attack on a person, not on a computer.
+    An article that was read and speaks of computers has the last word."""
+    t = title or ""
+    if not HACK_WORD_RE.search(t) or not BLADE_RE.search(t) or NOT_BLADE_RE.search(t):
+        return False
+    return not (len(text or "") >= 400 and ARTICLE_COMPUTER_RE.search(text))
+
+
 def not_cyber(title, text=""):
     """True for news that only shares a word with cyber news: extortion by people, a gas leak, breach of contract."""
     t = title or ""
+    if is_blade_news(t, text):
+        return True
     if CYBER_STRONG_RE.search(t) or TITLE_COMPUTER_RE.search(t) or AIRSPACE_RE.search(t):
         return False
     if len(text or "") >= 400:
@@ -319,7 +347,7 @@ def classify_incident(title):
     cyber = bool(CYBER_STRONG_RE.search(t) or CYBER_WEAK_RE.search(t))
     if not cyber:
         return ""
-    if VIOLENCE_RE.search(t) and not CYBER_WORD_RE.search(t):
+    if VIOLENCE_RE.search(t) and not CYBER_WORD_RE.search(t) or is_blade_news(t):
         return ""
     # A named attacker claiming an attack is a single-source claim: it is an incident even in a lawsuit story.
     if CLAIM_RE.search(t) and not re.search(r"\b(?:may|might|could|would|can|will|should|warns?)\b", t, re.I):

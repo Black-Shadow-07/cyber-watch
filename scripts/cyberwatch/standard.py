@@ -207,6 +207,8 @@ def loss(title, text="", target="", country=""):
         who += place
     # The headline decides the kind of attack. A headline that only says "hacked" is made more exact by the article's start.
     what = next((w for rx, w in KINDS if rx.search(title)), "was hit by a cyberattack")
+    if not text and what == "was hit by a cyberattack" and not re.search(r"cyber|intrusion|hackers?\b", title, re.I):
+        what = "was reported hacked"   # only the word "hacked" is known: nothing more is claimed
     # Facts of this attack only: later parts of an article, sentences about other victims and denials are left out.
     sents = [s for s in _sentences(text)[:7] if not CONTEXT_RE.search(s) and not NOT_RE.search(s) and not OTHERS_RE.search(s)]
     facts = [title] + sents

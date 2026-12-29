@@ -47,6 +47,20 @@ for t in ("NRB Bank hacked, Tk 21 crore stolen", "Website of student group hacke
           "Trader accounts hacked in crypto breach"):
     check("not crime: " + t, not is_crime_news(t))
 
+from cyberwatch import standard  # noqa: E402
+from cyberwatch.classify import classify_incident, not_cyber  # noqa: E402
+for t in ("Expatriate hacked in Noakhali for refusing to pay extortion money", "Man arrested for hacking wife, son to death in MP's Damoh",
+          "Man hacked dead \u2018by wife\u2019 in Khulna", "Mother, daughter hacked dead inside home in Chittagong", "Jubo Dal leader hacked in Feni",
+          "Youth hacked over extortion in Savar", "Teacher hacked by miscreants in Cumilla", "Motorcycle-borne assailants hack man to death in Khulna",
+          "Attackers dance after hacking Bengaluru man 68 times with iron straps"):
+    check("blade: " + t, not_cyber(t) and not classify_incident(t))
+for t in ("Bangladesh Bank hacked", "Farmer's Facebook account hacked", "Expatriates' portal hacked", "Extortion Group Claims It Hacked AstraZeneca",
+          "Hacked Russian Records Put War Dead at Up to 450,000", "Student hacked university website", "Kaliti Hacked: Homebuyers' Data Exposed",
+          "Official interdicted over $2.5M treasury hack, found dead", "Man who hacked the US government reveals five predictions for 2027"):
+    check("not blade: " + t, not not_cyber(t))
+check("the article has the last word", not not_cyber("Teacher hacked in Cumilla", "Thieves took her password and emptied the account. " * 12))
+check("no attack is invented", "cyberattack" not in standard.loss("Biman hacked", target="Biman"))
+
 wrong = [card("Cyberattacks disrupt services, govt websites in Libya", 20, "Bangladesh"), card("Canadians rush to withdraw cash", 25, "Bangladesh"),
          card("Cyberattacks hit banks, agencies worldwide", 21, "Bangladesh"), card("Bangladesh and Libya hit", 21, "Bangladesh")]
 fill_bangladesh(wrong)
