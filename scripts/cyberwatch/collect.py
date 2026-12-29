@@ -13,7 +13,7 @@ from .places import BD_NAME_RE, MM_NAME_RE
 from .sources import month_windows, publisher_of
 from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QUERIES, MIL_QUERIES, MM_QUERIES,
                       bangladeshi_publisher, fetch, gn_url, normal_date, parse_items, tidy_title)
-from .classify import CYBER_WORD_RE, VIOLENCE_RE, WARN_RE, advisory_issuer, classify_incident, not_cyber
+from .classify import CYBER_WORD_RE, VIOLENCE_RE, WARN_RE, advisory_issuer, classify_incident, is_name_only, not_cyber
 from .extract import extract_fields
 from . import ai, card_edits, events, standard
 from .article import fetch_article
@@ -604,7 +604,7 @@ def main():
             continue
         if not text:
             note = "full article could not be read: " + (item.get("note") or "not tried")
-        if is_other_news(item["title"], text):  # the word is there, the news is not about computers: no card, no alarm
+        if is_other_news(item["title"], text) or not text and is_name_only(item["title"]):  # the word is there, the news is not about computers: no card, no alarm
             print(f"  not cyber news: {item['title'][:110]}")
             continue
         rec = new_card(item, now, run_time)

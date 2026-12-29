@@ -58,6 +58,21 @@ for t in ("Bangladesh Bank hacked", "Farmer's Facebook account hacked", "Expatri
           "Hacked Russian Records Put War Dead at Up to 450,000", "Student hacked university website", "Kaliti Hacked: Homebuyers' Data Exposed",
           "Official interdicted over $2.5M treasury hack, found dead", "Man who hacked the US government reveals five predictions for 2027"):
     check("not blade: " + t, not not_cyber(t))
+for t in ("7 BNP leaders, activists hacked by attackers arriving on speedboats in Manikganj", "Youth hacked to death by friend in Habiganj for a iPhone",
+          "Police inspector hacked, AL activists block roads, vandalise offices in Gopalganj", "Muktijoddha Sainik Dal leader hacked in Khulna",
+          "Prothom Alo photojournalist hacked and beaten in Munshiganj, BNP leader detained", "Juba Dal leader hacked to death in Bogura",
+          "Caught On Camera: Karnataka Woman Waiting For Bus, Hacked To Death With Machete", "Gilbert Hack Obituary - Wolseley, SK",
+          "Where is K Suraj, the migrant worker from Odisha who was hacked with sickle in Tamil Nadu", "Castlevania Gets A Complete Overhaul In NEW ROM Hack",
+          "McDonald's Fries Get An In-N-Out-Style Upgrade With This Simple Hack"):
+    check("other hack: " + t, not_cyber(t) and not classify_incident(t))
+for t in ("BJP Leader Murli Manohar Joshi Says X Account Hacked", "Bloc Qu\u00e9b\u00e9cois leader's X account hacked in apparent crypto scam",
+          "Quest Diagnostics: Healthcare Giant Serving Half of America's Hospitals and Doctors Has Been Hacked", "College Board gets hacked before major deadlines",
+          "Sixteen teachers hacked after cybersecurity breach", "Why are US water systems so easy to hack? Exposed controllers, small utilities and weak rules",
+          "Biman hacked", "Dhaka University hacked", "The Massive Madison Square Garden Hack Exposed Celebrities and Customers"):
+    check("real hack: " + t, not not_cyber(t))
+from cyberwatch.classify import is_name_only  # noqa: E402
+check("a name and a place", is_name_only("Rahim hacked in Feni") and is_name_only("Ariful Islam hacked in Bogura"))
+check("an organisation and a place", not any(map(is_name_only, ("NCTB hacked in Dhaka", "Sonali Bank hacked in Dhaka", "Rajshahi University hacked in Bangladesh"))))
 check("the article has the last word", not not_cyber("Teacher hacked in Cumilla", "Thieves took her password and emptied the account. " * 12))
 check("no attack is invented", "cyberattack" not in standard.loss("Biman hacked", target="Biman"))
 

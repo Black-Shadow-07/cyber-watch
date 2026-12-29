@@ -303,32 +303,79 @@ AIRSPACE_RE = re.compile(r"\bair ?space\b", re.I)  # kept by decision of the own
 HACK_WORD_RE = re.compile(r"\bhack(?:s|ed|ing)?\b", re.I)
 _PERSON = (r"(?:expatriates?|m[ae]n|wom[ae]n|youths?|boys?|girls?|farmers?|traders?|business(?:man|men)|couple|brothers?|sisters?|sons?|"
            r"daughters?|wife|husband|mothers?(?:-of-\w+)?|fathers?|parents?|uncle|nephew|teen(?:ager)?s?|jawan|labou?rers?|workers?|drivers?|"
-           r"shopkeepers?|villagers?|school(?:boy|girl|teacher)s?|teachers?|imam|priest|freedom fighter|"
-           r"(?:jubo|juba|chhatra|sramik|swechchhasebak) ?(?:dal|league)(?: (?:leader|activist|man|men)s?)?|"
-           r"(?:bnp|al|awami league|jamaat|bcl|jcd|shibir) (?:leader|activist|man|men|worker)s?|up (?:member|chairman))")
+           r"shopkeepers?|villagers?|school(?:boy|girl|teacher)s?|teachers?|imam|priest|monk|freedom fighters?|students?|(?:photo)?journalists?|"
+           r"reporters?|lawyers?|doctors?|masons?|vendors?|fish(?:erman|ermen)|leaders?|activists?|cadres?|supporters?|members?|chairman|councill?ors?|"
+           r"constables?|inspectors?|police(?:man|men)|cops?|officers?|guards?|accountants?|elderly|siblings|cousins?|neighbou?rs?|friends?|"
+           r"(?:\w+ )?(?:dal|league|shibir)|(?:bnp|al|jamaat|bcl|jcd) (?:leader|activist|man|men|worker)s?)")
+_WEAPON = r"(?:machetes?|sickles?|axes?|hatchets?|cleavers?|sharp weapons?|knives|knife|swords?|billhooks?|daos?)"
+# Certain, whatever else the headline says ("hacked to death for an iPhone").
+BLADE_SURE_RE = re.compile(
+    r"\bhack(?:s|ed|ing)?\b(?: [\w'\u2019-]+){0,6} to death\b|\bhack(?:s|ed|ing)?\b.{0,40}\bwith (?:an? |the )?(?:\w+ )?" + _WEAPON + r"\b|"
+    r"\b" + _WEAPON + r"\b.{0,40}\bhack(?:s|ed|ing)\b|\bhacked and (?:beaten|shot|stabbed|killed)\b|\b(?:beaten|shot|stabbed)(?: and|,) hacked\b|"
+    r"\bhacked (?:dead|(?:\w+ )?times\b)|\bhack(?:s|ed|ing)?\b.{0,60}\b(?:machete|sickle)\b|\bbod(?:y|ies)\b.{0,30}\bhacked\b", re.I)
 BLADE_RE = re.compile(
-    r"\bhack(?:s|ed|ing)?\b.{0,60}\b(?:to death|dead|ablaze|killed|injur\w+|machete|sharp weapons?|chopped|over (?:land|dispute|enmity|extortion)|"
-    r"extortion money|toll)\b|\b(?:to death|machete|sharp weapons?|stabb\w+|slaughter\w*|beheaded)\b.{0,60}\bhack|"
-    r"\b" + _PERSON + r"(?: \w+){0,2} (?:being )?hacked\b(?! (?:into|the|their|his|her|its|\d))|"
-    r"\bhack(?:s|ed|ing) (?:\w+ ){0,2}" + _PERSON + r"\b(?!['\u2019]s)", re.I)
+    r"\bhack(?:s|ed|ing)?\b.{0,60}\b(?:dead|ablaze|killed|injur\w+|chopped|bloody|over (?:\w+ )?(?:land|dispute|enmity|extortion|feud|rivalry)|extortion money|toll)\b|"
+    r"\b(?:to death|stabb\w+|slaughter\w*|beheaded|turns bloody|clash(?:es)?)\b.{0,60}\bhack|"
+    r"\b" + _PERSON + r"(?: (?!ha[sd]\b|have\b|gets?\b|says?\b)\w+){0,2} (?:being |critically |brutally )?hacked\b(?! (?:into|the|their|his|her|its|\d))|"
+    r"\b" + _PERSON + r"(?:, | and )(?:\w+ ){0,2}hacked\b(?! (?:into|the|their|his|her|its|\d))|"
+    r"\bhack(?:s|ed|ing) (?:\w+ ){0,2}" + _PERSON + r"\b(?!['\u2019]s)|"
+    r"\bhacked by (?:\w+ ){0,2}(?:attackers|miscreants|assailants|rivals|neighbou?rs|relatives|robbers|muggers|terrorists|goons|criminals)\b", re.I)
 NOT_BLADE_RE = re.compile(
     CYBER_WORD_RE.pattern + r"|\bbanks?\b|treasury|networks?|platform|passports?|spyware|\bX\b|channels?|portal|\bspies\b|routers?|breach|"
-    r"\bleak|\brecords\b|\bfiles\b|government|scammers?|computers?|software|passwords?|\bapps?\b|instagram|youtube|telegram|iphone", re.I)
+    r"\bleak|\brecords\b|\bfiles\b|government|scammers?|computers?|software|passwords?|\bapps?\b|instagram|youtube|telegram|iphone|"
+    r"healthcare|hospitals?|\bcameras?\b|\bCCTV\b|\bTV\b|\bwallets?\b|\bchats?\b|\bmessages?\b|\bprofiles?\b|\bwi-?fi\b|\bcards?\b|\bgroup\b|\bchinese|\brussian?s?\b|"
+    r"\biranian?\b|north korean?|\bagents?\b|\bprivate photos\b|\bpress card\b|\bdatabase|\bvideo\b|\bsignal\b", re.I)
+# "Hack" as a clever trick, a game, a contest or a family name.
+TRICK_RE = re.compile(
+    r"\b(?:life|parenting|cooking|cleaning|kitchen|beauty|laundry|gardening|fuell?ing|isa|investing|(?:space|money|time)-saving|diet|sleep|doordash|ikea) hacks?\b|"
+    r"\b(?:genius|simple|clever|cheap|tasty|handy|nifty|viral|tiktok)(?: (?!to\b)\w+){0,2} hacks?\b|"
+    r"\b\d+ (?:\w+ ){0,2}hacks (?:for|to|we|you|that|every)\b|\bhacks? on investing\b|"
+    r"\bROM hack|\bhack\W{0,3}n\W{0,3}(?:slash|strat)|\bhack ?(?:fest|athons?)\b|\bgod mode hack\b|\bpolitical hack\b|\bmind be hacked\b|"
+    r"\bhack obituary\b|\bobituary\b.{0,30}\bhack\b|\bhacked .{0,25}\bpolitics\b", re.I)
 
 
 def is_blade_news(title, text=""):
     """True for "Expatriate hacked in Noakhali for refusing to pay extortion money": an attack on a person, not on a computer.
-    An article that was read and speaks of computers has the last word."""
+    An article that was read and speaks of computers has the last word, except where the headline leaves no doubt."""
     t = title or ""
-    if not HACK_WORD_RE.search(t) or not BLADE_RE.search(t) or NOT_BLADE_RE.search(t):
+    if not HACK_WORD_RE.search(t):
+        return False
+    if BLADE_SURE_RE.search(t):
+        return True
+    if not BLADE_RE.search(t) or NOT_BLADE_RE.search(t):
         return False
     return not (len(text or "") >= 400 and ARTICLE_COMPUTER_RE.search(text))
+
+
+# "Rahim hacked in Feni": only a name and a place of South Asia. Nearly always a person; asked only when no article could be read.
+_ORG = (r"(?:bank|university|college|school|ministry|department|agency|authority|board|commission|corporation|company|group|limited|ltd|airlines?|"
+        r"airport|railways?|police|army|navy|force|court|council|office|institute|hospital|exchange|station|city|club|union|party|embassy|power|gas)")
+NAME_HACKED_RE = re.compile(
+    r"^(?:[A-Z][a-z.\u2019'-]+ ){1,4}hacked (?:in|at|near|inside|outside|beside|on) (?:[\w'\u2019-]+ ){0,4}?(?:Bangladesh|Dhaka|Chatt?ogram|Chittagong|"
+    r"Khulna|Rajshahi|Sylhet|Bari[sh]+al|Rangpur|Mymensingh|C[ou]milla|Narayanganj|Gazipur|Bogura|Bogra|Feni|Noakhali|Jashore|Jessore|Pabna|Natore|"
+    r"Kushtia|Satkhira|Bagerhat|Jhenai?dah|Magura|Narail|Meherpur|Chuadanga|Faridpur|Madaripur|Shariatpur|Gopalganj|Rajbari|Munshiganj|Manikganj|"
+    r"Narsingdi|Tangail|Kishoreganj|Netrokona|Sherpur|Jamalpur|Habiganj|Moulvibazar|Sunamganj|Brahmanbaria|Chandpur|Lakshmipur|Cox.s Bazar|"
+    r"Khagrachh?ari|Rangamati|Bandarban|Patuakhali|Bhola|Pirojpur|Jhalak?[ao]thi|Barguna|Dinajpur|Thakurgaon|Panchagarh|Nilphamari|Lalmonirhat|"
+    r"Kurigram|Gaibandha|Joypurhat|Naogaon|Chapai\w*|Sirajganj|Savar|Ashulia|Keraniganj|Teknaf|Tamil Nadu|Kerala|Odisha|Bihar|Punjab|Haryana|"
+    r"Telangana|Andhra|Karnataka|Bengal|Assam|Tripura|Chennai|Hyderabad|Bengaluru|Kolkata|Karachi|Lahore|Sindh)\b")
+
+
+def is_name_only(title):
+    t = title or ""
+    return bool(NAME_HACKED_RE.search(t)) and not NOT_BLADE_RE.search(t) and not re.search(r"\b" + _ORG + r"\b", t, re.I)
+
+
+def is_trick_news(title):
+    """True for kitchen, money and game "hacks" and for people named Hack."""
+    t = title or ""
+    return bool(TRICK_RE.search(t)) and not re.search(r"cyber|hackers?\b|\bdata\b|breach|ransom|malware|\bstolen\b|\bleak|expos|attack|security|vulnerab|"
+                                                  r"\bvictims?\b|\baccounts?\b|password|\bbanks?\b|hospital|government|ministry", t, re.I)
 
 
 def not_cyber(title, text=""):
     """True for news that only shares a word with cyber news: extortion by people, a gas leak, breach of contract."""
     t = title or ""
-    if is_blade_news(t, text):
+    if is_blade_news(t, text) or is_trick_news(t):
         return True
     if CYBER_STRONG_RE.search(t) or TITLE_COMPUTER_RE.search(t) or AIRSPACE_RE.search(t):
         return False
@@ -347,7 +394,7 @@ def classify_incident(title):
     cyber = bool(CYBER_STRONG_RE.search(t) or CYBER_WEAK_RE.search(t))
     if not cyber:
         return ""
-    if VIOLENCE_RE.search(t) and not CYBER_WORD_RE.search(t) or is_blade_news(t):
+    if VIOLENCE_RE.search(t) and not CYBER_WORD_RE.search(t) or is_blade_news(t) or is_trick_news(t):
         return ""
     # A named attacker claiming an attack is a single-source claim: it is an incident even in a lawsuit story.
     if CLAIM_RE.search(t) and not re.search(r"\b(?:may|might|could|would|can|will|should|warns?)\b", t, re.I):
