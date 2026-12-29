@@ -6,7 +6,8 @@
 
 const SN_KEY = 'cw_sound_prefs';
 const SN_LEVELS = ['Low', 'Medium', 'High'];
-const SN_DEFAULTS = { on: true, Low: 'none', Medium: 'softchime', High: 'gentlealarm', volLow: 60, volMedium: 60, volHigh: 60 };
+// A computer that has never saved a choice: the three female voices at full volume (owner's decision, 29 Dec 2026).
+const SN_DEFAULTS = { on: true, Low: 'voice_regular_female', Medium: 'voice_medium_female', High: 'voice_high_female', volLow: 100, volMedium: 100, volHigh: 100 };
 
 // One soft note: a quick, smooth start and a long natural fade. parts = [frequency multiple, loudness] overtones.
 function snNote(c, t, f, len, v, parts) {
