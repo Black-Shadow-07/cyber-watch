@@ -1,8 +1,7 @@
 {
-  "last_run": "30 Dec 2026, 14:30 (Dhaka)",
-  "last_new_count": 17,
+  "last_run": "30 Dec 2026, 15:17 (Dhaka)",
+  "last_new_count": 6,
   "runs": [
-    "2026-12-24T09:48:47.424241+00:00",
     "2026-12-24T10:19:43.802555+00:00",
     "2026-12-24T11:12:18.534923+00:00",
     "2026-12-24T11:53:38.336370+00:00",
@@ -201,7 +200,8 @@
     "2026-12-30T05:30:23.375118+00:00",
     "2026-12-30T06:20:19.425319+00:00",
     "2026-12-30T07:35:41.886587+00:00",
-    "2026-12-30T08:30:12.424137+00:00"
+    "2026-12-30T08:30:12.424137+00:00",
+    "2026-12-30T09:17:53.895273+00:00"
   ],
   "feed_stats": {
     "www.bleepingcomputer.com": {
@@ -211,7 +211,7 @@
     },
     "feeds.feedburner.com": {
       "items": 50,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "dig.watch": {
@@ -226,11 +226,11 @@
     },
     "www.securityweek.com": {
       "items": 10,
-      "new": 0,
+      "new": 1,
       "error": ""
     },
     "hackread.com": {
-      "items": 10,
+      "items": 0,
       "new": 0,
       "error": ""
     },
@@ -260,37 +260,37 @@
       "error": ""
     },
     "GN government cyberattack": {
-      "items": 51,
-      "new": 2,
+      "items": 48,
+      "new": 3,
       "error": ""
     },
     "GN ministry hacked": {
-      "items": 9,
-      "new": 1,
+      "items": 13,
+      "new": 3,
       "error": ""
     },
     "GN military cyberattack": {
-      "items": 2,
-      "new": 0,
+      "items": 6,
+      "new": 1,
       "error": ""
     },
     "GN defence ministry hackers": {
-      "items": 14,
-      "new": 0,
+      "items": 15,
+      "new": 1,
       "error": ""
     },
     "GN government website hacked": {
       "items": 3,
-      "new": 1,
-      "error": ""
-    },
-    "GN hackers target government": {
-      "items": 13,
       "new": 0,
       "error": ""
     },
+    "GN hackers target government": {
+      "items": 12,
+      "new": 1,
+      "error": ""
+    },
     "GN army hacked": {
-      "items": 1,
+      "items": 0,
       "new": 0,
       "error": ""
     },
@@ -300,7 +300,7 @@
       "error": ""
     },
     "GN air force hackers": {
-      "items": 1,
+      "items": 0,
       "new": 0,
       "error": ""
     },
@@ -311,12 +311,12 @@
     },
     "GN India government website hacked": {
       "items": 1,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "GN Pakistan government hackers": {
       "items": 10,
-      "new": 0,
+      "new": 1,
       "error": ""
     },
     "GN Ukraine government cyberattack": {
@@ -325,28 +325,28 @@
       "error": ""
     },
     "GN Ukraine military hackers": {
-      "items": 4,
-      "new": 0,
+      "items": 10,
+      "new": 1,
       "error": ""
     },
     "GN cyberattack": {
       "items": 100,
-      "new": 16,
+      "new": 15,
       "error": ""
     },
     "GN data breach": {
       "items": 100,
-      "new": 22,
+      "new": 12,
       "error": ""
     },
     "GN ransomware attack": {
-      "items": 10,
-      "new": 0,
+      "items": 9,
+      "new": 1,
       "error": ""
     },
     "GN hackers breach": {
-      "items": 25,
-      "new": 7,
+      "items": 27,
+      "new": 3,
       "error": ""
     },
     "GN (DGFI OR \"Bangladesh Army\" OR \"Bangladesh Navy\" OR \"Bangladesh Air Force\" OR \"Bangladesh armed forces\") (hacked OR cyberattack OR breach OR leak)": {
@@ -365,7 +365,7 @@
       "error": ""
     },
     "GN (\"Cyber Command\" OR Pentagon OR \"National Security Agency\" OR CIA) (hacked OR cyberattack OR breach OR leak)": {
-      "items": 4,
+      "items": 3,
       "new": 0,
       "error": ""
     },
@@ -375,8 +375,8 @@
       "error": ""
     },
     "GN (\"defence ministry\" OR \"defense ministry\" OR \"armed forces\" OR \"intelligence agency\") (hacked OR cyberattack OR breach OR leak)": {
-      "items": 1,
-      "new": 0,
+      "items": 3,
+      "new": 1,
       "error": ""
     },
     "GN Bangladesh cyberattack": {
@@ -385,17 +385,17 @@
       "error": ""
     },
     "GN Bangladesh hackers": {
-      "items": 1,
+      "items": 4,
       "new": 0,
       "error": ""
     },
     "GN Bangladesh data breach": {
-      "items": 10,
+      "items": 6,
       "new": 0,
       "error": ""
     },
     "GN Dhaka cyberattack": {
-      "items": 0,
+      "items": 2,
       "new": 0,
       "error": ""
     },
@@ -405,7 +405,7 @@
       "error": ""
     },
     "GN Bangladesh website hacked": {
-      "items": 1,
+      "items": 2,
       "new": 0,
       "error": ""
     },
@@ -415,7 +415,7 @@
       "error": ""
     },
     "GN Bangladesh Bank cyber": {
-      "items": 14,
+      "items": 16,
       "new": 0,
       "error": ""
     },
@@ -440,7 +440,7 @@
       "error": ""
     },
     "GN gov.bd hacked": {
-      "items": 2,
+      "items": 6,
       "new": 0,
       "error": ""
     },
@@ -455,7 +455,7 @@
       "error": ""
     },
     "GN Bangladesh cyber alert": {
-      "items": 2,
+      "items": 3,
       "new": 0,
       "error": ""
     },
@@ -465,7 +465,7 @@
       "error": ""
     },
     "GN National Savings cyberattack": {
-      "items": 1,
+      "items": 2,
       "new": 0,
       "error": ""
     },
@@ -480,17 +480,17 @@
       "error": ""
     },
     "GN Myanmar cyberattack": {
-      "items": 0,
+      "items": 1,
       "new": 0,
       "error": ""
     },
     "GN Myanmar hackers": {
-      "items": 0,
+      "items": 1,
       "new": 0,
       "error": ""
     },
     "GN Myanmar data breach": {
-      "items": 0,
+      "items": 1,
       "new": 0,
       "error": ""
     },
@@ -501,7 +501,7 @@
     },
     "ADV FBI warns cyber": {
       "items": 9,
-      "new": 3,
+      "new": 1,
       "error": ""
     },
     "ADV CISA warns": {
@@ -535,8 +535,8 @@
       "error": ""
     },
     "ADV cyber security alert government": {
-      "items": 48,
-      "new": 1,
+      "items": 46,
+      "new": 0,
       "error": ""
     }
   }
