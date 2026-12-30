@@ -71,6 +71,15 @@ SOURCES = {
     "UA": [("Ukrinform", "https://www.ukrinform.net/"), ("The Kyiv Independent", "https://kyivindependent.com/"), ("Kyiv Post", "https://www.kyivpost.com/"), ("RFE/RL", "https://www.rferl.org/"), ("Euromaidan Press", "https://euromaidanpress.com/")],
     "TR": [("Hurriyet Daily News", "https://www.hurriyetdailynews.com/"), ("Daily Sabah", "https://www.dailysabah.com/"), ("Anadolu Agency", "https://www.aa.com.tr/en"), ("TRT World", "https://www.trtworld.com/"), ("Turkish Minute", "https://www.turkishminute.com/")],
     "SA": [("Saudi Gazette", "https://saudigazette.com.sa/"), ("Asharq Al-Awsat English", "https://english.aawsat.com/"), ("Okaz", "https://www.okaz.com.sa/"), ("Sabq", "https://sabq.org/en")],
+    # Second row of Top Global Sources (added 30 Dec 2026). Each portal was tested: it lets us read it and shows real news.
+    "JP": [("The Japan Times", "https://www.japantimes.co.jp/"), ("Kyodo News", "https://english.kyodonews.net/"), ("The Mainichi", "https://mainichi.jp/english/"), ("Nikkei Asia", "https://asia.nikkei.com/"), ("The Asahi Shimbun", "https://www.asahi.com/ajw/")],
+    "DE": [("DW", "https://www.dw.com/en/"), ("Der Spiegel International", "https://www.spiegel.de/international/"), ("The Local Germany", "https://www.thelocal.de/"), ("Frankfurter Rundschau", "https://www.fr.de/"), ("Tagesspiegel", "https://www.tagesspiegel.de/")],
+    "FR": [("Euronews", "https://www.euronews.com/"), ("Le Monde in English", "https://www.lemonde.fr/en/"), ("The Connexion", "https://www.connexionfrance.com/"), ("The Local France", "https://www.thelocal.fr/"), ("Le Figaro", "https://www.lefigaro.fr/")],
+    "QA": [("Al Jazeera", "https://www.aljazeera.com/"), ("The Peninsula", "https://thepeninsulaqatar.com/"), ("Gulf Times", "https://www.gulf-times.com/"), ("Qatar Tribune", "https://www.qatar-tribune.com/"), ("Doha News", "https://dohanews.co/")],
+    "KR": [("The Korea Herald", "https://www.koreaherald.com/"), ("The Korea Times", "https://www.koreatimes.co.kr/"), ("JoongAng Daily", "https://koreajoongangdaily.joins.com/"), ("Hankyoreh", "https://english.hani.co.kr/"), ("Chosun Ilbo English", "https://www.chosun.com/english/")],
+    "CA": [("CBC News", "https://www.cbc.ca/news"), ("The Globe and Mail", "https://www.theglobeandmail.com/"), ("Toronto Star", "https://www.thestar.com/"), ("Global News", "https://globalnews.ca/"), ("National Post", "https://nationalpost.com/")],
+    "AU": [("ABC News", "https://www.abc.net.au/news"), ("The Sydney Morning Herald", "https://www.smh.com.au/"), ("The Age", "https://www.theage.com.au/"), ("The Guardian Australia", "https://www.theguardian.com/au"), ("9News", "https://www.9news.com.au/")],
+    "AE": [("Gulf News", "https://gulfnews.com/"), ("Khaleej Times", "https://www.khaleejtimes.com/"), ("The National", "https://www.thenationalnews.com/"), ("Gulf Today", "https://www.gulftoday.ae/"), ("Emirates 24|7", "https://www.emirates247.com/")],
 }
 
 # More Bangladeshi media, read only for the top 10 of Bangladesh Coverage (they have no button on the page).
@@ -160,7 +169,8 @@ def looks_like_menu(title, parsed):
 
 # Texts that are no headline: photo credits, service pages, own events.
 MENU_TITLE_RE = re.compile(r"^[^.!?]{0,60}(?:/ ?(?:AP|AFP|Reuters|Getty|Pool)\b|via Getty|Getty Images)|^(?:The .{3,25} )?Best Places to Work$|\bTerms of (?:Use|Service)\b|\bPrivacy (?:and|policy)\b|^Advertising\b|\bHelp us keep\b|прямой эфир|"
-                           r"^(?:Submit|Media Kit|Air Quality in|Выпуск газеты|This Evening.s Big)\b|\bReal Estate Expo\b|^Search for\b", re.I)
+                           r"^(?:Submit|Media Kit|Air Quality in|Выпуск газеты|This Evening.s Big)\b|\bReal Estate Expo\b|^Search for\b|"
+                           r"^Subscribe (?:for|to|now)\b|\bcustomer service\b|editorial guiding principles|^Interactive: Search\b|^Horoscopes\b|^Breaking News Alerts\b", re.I)
 
 
 def top_headlines(page_url, html, limit=TOP_N):

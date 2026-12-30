@@ -109,7 +109,17 @@
 .cpm-g{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .cpm-gh{font-size:13px;color:#9fb2d4;margin:4px 0 2px}
 body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foot,body.cpm-on #predictNote,body.cpm-on #disclaimer,body.cpm-on #timelineBar,body.cpm-on #dailyBar,body.cpm-on #reportBar,body.cpm-on #predictBar,body.cpm-on #countryBar,body.cpm-on #searchBar{display:none !important}
-@media(max-width:700px){.cpm-split{grid-template-columns:1fr !important}}
+/* The Bangladesh Coverage box is as tall as the news list beside it (no empty space below the 5 news); its list scrolls inside. */
+.cpm-split{align-items:stretch !important}
+/* Top Global Sources: always 8 in a row (two even rows of 8), 4 on mid screens, 2 on phones. */
+#cpmWd{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:1200px){#cpmWd{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){#cpmWd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cpm-split .cpm-g:last-child{margin-bottom:0}
+.cpm-side{position:relative;min-height:260px}
+.cpm-side-in{position:absolute;inset:0;display:flex;flex-direction:column;background:#1f3354;border-radius:12px;padding:12px}
+.cpm-side-in #cpmBd{flex:1 1 auto;min-height:0;max-height:none}
+@media(max-width:700px){.cpm-split{grid-template-columns:1fr !important}.cpm-side{min-height:0}.cpm-side-in{position:static}.cpm-side-in #cpmBd{max-height:440px}}
 </style>
 <h2 style="margin:0 0 4px;font-size:22px;text-align:center">CPM — Country Print Media</h2>
 <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#dbe6f7;text-align:center">Country news monitor. Pick a country to see its five news portals.</p>
@@ -127,11 +137,11 @@ body.cpm-on #statsLabel,body.cpm-on #stats,body.cpm-on #reports,body.cpm-on #foo
 <div id="cpmPortals" class="cpm-grid" style="margin-bottom:14px"></div>
 <div class="cpm-split" style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start">
 <div id="cpmNews" style="display:flex;flex-direction:column;gap:8px"></div>
-<div style="background:#1f3354;border-radius:12px;padding:12px">
+<div class="cpm-side"><div class="cpm-side-in">
 <div id="cpmBdHead" class="cpm-h" style="color:#ff9f43;font-size:17px;white-space:nowrap">Bangladesh Coverage</div>
 <div id="cpmBdAt" style="font-size:13px;color:#dbe6f7;margin:-4px 0 8px"></div>
 <div id="cpmBd" style="font-size:14px;line-height:1.6;word-break:normal;overflow-wrap:break-word"></div>
-</div>
+</div></div>
 </div>
 </div>
 <div id="settingsView" class="hidden" style="margin:12px 0;padding:18px;border-radius:12px;background:#2a4068;color:#fff">
@@ -332,7 +342,8 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
 // CPM: country news monitor view (layout placeholder until the news crawler is connected).
 (function () {
   var NB = [['BD','Bangladesh','#006a4e'],['IN','India','#ff9933'],['PK','Pakistan','#01411c'],['CN','China','#de2910'],['MM','Myanmar','#fecb00'],['NP','Nepal','#003893'],['LK','Sri Lanka','#8d153a']];
-  var WD = [['US','USA','#3c3b6e'],['GB','UK','#012169'],['RU','Russia','#0039a6'],['IL','Israel','#0038b8'],['IR','Iran','#239f40'],['UA','Ukraine','#005bbb'],['TR','Turkey','#e30a17'],['SA','Saudi Arabia','#006c35']];
+  var WD = [['US','USA','#3c3b6e'],['GB','UK','#012169'],['RU','Russia','#0039a6'],['IL','Israel','#0038b8'],['IR','Iran','#239f40'],['UA','Ukraine','#005bbb'],['TR','Turkey','#e30a17'],['SA','Saudi Arabia','#006c35'],
+            ['JP','Japan','#bc002d'],['DE','Germany','#dd0000'],['FR','France','#002395'],['QA','Qatar','#8a1538'],['KR','South Korea','#0047a0'],['CA','Canada','#d52b1e'],['AU','Australia','#012169'],['AE','UAE','#00732f']];
   var PORTALS = {
     BD: ['Prothom Alo','The Daily Star','bdnews24.com','Dhaka Tribune','The Business Standard'],
     IN: ['Times of India','NDTV','The Hindu','Hindustan Times','India Today'],
@@ -348,7 +359,15 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
     IR: ['Tehran Times','IRNA English','Press TV','Iran International','Radio Farda'],
     UA: ['Ukrinform','The Kyiv Independent','Ukrainska Pravda','Kyiv Post','Radio Free Europe/Radio Liberty'],
     TR: ['Hurriyet Daily News','Daily Sabah','Anadolu Agency','TRT World','Turkish Minute'],
-    SA: ['Arab News','Saudi Gazette','Al Arabiya English','Asharq Al-Awsat English','SPA']
+    SA: ['Arab News','Saudi Gazette','Al Arabiya English','Asharq Al-Awsat English','SPA'],
+    JP: ['The Japan Times','Kyodo News','The Mainichi','Nikkei Asia','The Asahi Shimbun'],
+    DE: ['DW','Der Spiegel International','The Local Germany','Frankfurter Rundschau','Tagesspiegel'],
+    FR: ['Euronews','Le Monde in English','The Connexion','The Local France','Le Figaro'],
+    QA: ['Al Jazeera','The Peninsula','Gulf Times','Qatar Tribune','Doha News'],
+    KR: ['The Korea Herald','The Korea Times','JoongAng Daily','Hankyoreh','Chosun Ilbo English'],
+    CA: ['CBC News','The Globe and Mail','Toronto Star','Global News','National Post'],
+    AU: ['ABC News','The Sydney Morning Herald','The Age','The Guardian Australia','9News'],
+    AE: ['Gulf News','Khaleej Times','The National','Gulf Today','Emirates 24|7']
   };
   var NAMES = {};
   NB.concat(WD).forEach(function (c) { NAMES[c[0]] = c; });
@@ -409,7 +428,7 @@ document.getElementById('btnLiveMon').addEventListener('click', function () { wi
       var media = it.media && it.media.length > 1 ? ' · in ' + it.media.length + ' media' : '';
       return '<li><span style="opacity:.85;font-size:13px"' + (media ? ' title="' + esc(it.media.join(', ')) + '"' : '') + '>' + esc(it.day || '') + ' · ' + esc(it.portal || '') + media + '</span><br>' + link(it) + '</li>';
     }).join('') + '</ul>';
-    var scroll = bd.length > 5;   // ten stories scroll inside the box, so the page does not grow
+    var scroll = bd.length > 0;   // the list scrolls inside the box, which is as tall as the news beside it
     bdBox.classList.toggle('cpm-scroll', scroll);
     if (scroll) bdBox.setAttribute('tabindex', '0'); else bdBox.removeAttribute('tabindex');
     if (bdBox.dataset.code !== curCode) { bdBox.scrollTop = 0; bdBox.dataset.code = curCode; }
