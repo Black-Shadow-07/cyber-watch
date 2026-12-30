@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-30T06:13:51+06:00",
+  "generated_at": "2026-12-30T07:12:10+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8436
+    "reports": 8438
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8436,
-      "events": 8436,
+      "reports": 8438,
+      "events": 8438,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         401,
         460,
         417,
-        4328
+        4330
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2520,
+              "last_3_months": 2522,
               "previous_3_months": 476,
-              "change_pct": 429,
+              "change_pct": 430,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 959,
+              "last_3_months": 960,
               "previous_3_months": 58,
-              "change_pct": 1553,
+              "change_pct": 1555,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8436 events over 12 months, but collection is uneven (fewest 394, most 4328 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8438 events over 12 months, but collection is uneven (fewest 394, most 4330 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8436 events over 12 months, but collection is uneven (fewest 394, most 4328 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8438 events over 12 months, but collection is uneven (fewest 394, most 4330 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5205,
+        "last_3_months": 5207,
         "previous_3_months": 1240,
         "change_pct": 320
       }
