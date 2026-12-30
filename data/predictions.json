@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-30T05:40:29+06:00",
+  "generated_at": "2026-12-30T06:13:51+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8430
+    "reports": 8436
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8430,
-      "events": 8430,
+      "reports": 8436,
+      "events": 8436,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         401,
         460,
         417,
-        4322
+        4328
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2516,
+              "last_3_months": 2520,
               "previous_3_months": 476,
               "change_pct": 429,
               "direction": "rising",
@@ -54,17 +54,17 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 773,
+              "last_3_months": 774,
               "previous_3_months": 72,
-              "change_pct": 974,
+              "change_pct": 975,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 726,
+              "last_3_months": 727,
               "previous_3_months": 128,
-              "change_pct": 467,
+              "change_pct": 468,
               "direction": "rising",
               "precaution": ""
             },
@@ -139,9 +139,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 298,
+              "last_3_months": 299,
               "previous_3_months": 102,
-              "change_pct": 192,
+              "change_pct": 193,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 957,
+              "last_3_months": 959,
               "previous_3_months": 58,
-              "change_pct": 1550,
+              "change_pct": 1553,
               "direction": "rising",
               "precaution": ""
             },
@@ -224,9 +224,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 151,
+              "last_3_months": 152,
               "previous_3_months": 54,
-              "change_pct": 180,
+              "change_pct": 181,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8430 events over 12 months, but collection is uneven (fewest 394, most 4322 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8436 events over 12 months, but collection is uneven (fewest 394, most 4328 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8430 events over 12 months, but collection is uneven (fewest 394, most 4322 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8436 events over 12 months, but collection is uneven (fewest 394, most 4328 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5199,
+        "last_3_months": 5205,
         "previous_3_months": 1240,
-        "change_pct": 319
+        "change_pct": 320
       }
     },
     "bangladesh": {
