@@ -50,21 +50,29 @@ a.back:hover{background:#34507d;border-color:#5b7fb8}
 .card.hit{border-color:var(--red);background:#5a2b45}
 .up{color:var(--red)}.down{color:var(--green)}
 .top5{list-style:none;margin:0;padding:0}
-.top5 li{display:grid;grid-template-columns:34px 150px minmax(0,1fr) 110px 110px;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.top5 li{display:grid;grid-template-columns:28px 130px minmax(0,1fr) 92px 104px;gap:4px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .top5 li:last-child{border-bottom:0;padding-bottom:0}
-.top5 .n{font-size:22px;font-weight:800;color:var(--purple)}
+.top5 .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top5 .n{font-size:19px;font-weight:800;color:var(--purple)}
 .top5 .c{color:var(--yellow);font-weight:700;overflow-wrap:anywhere}
 .top5 a{color:var(--ink);font-weight:700;text-decoration:none}
 .top5 a:hover{color:var(--cyan);text-decoration:underline}
-.top5 p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
 .top5 .s{color:var(--green);font-weight:700;font-size:14px}
 .top5 .w{color:var(--cyan);font-size:14px;text-align:right}
 @media(max-width:1100px){.c3{grid-column:span 6}}
 @media(max-width:900px){.c3,.c4,.c6,.c8,.c12{grid-column:span 12}}
-@media(max-width:700px){.top5 li{grid-template-columns:28px minmax(0,1fr) auto}.top5 .t{grid-column:2/4;grid-row:2}.top5 .s{grid-column:2;grid-row:3}.top5 .w{grid-column:3;grid-row:1}}
+@media(max-width:700px){.top5 li{grid-template-columns:28px minmax(0,1fr) auto}.top5 .t{grid-column:2/4;grid-row:2;white-space:normal}.top5 .s{grid-column:2;grid-row:3}.top5 .w{grid-column:3;grid-row:1}}
 @media(max-width:600px){body{padding:14px 24px}.row b{width:112px}.big{font-size:30px}.chartbox{height:220px}}
 @media(prefers-reduced-motion:reduce){.state.live::before{animation:none}}
-#bars .row b{width:112px}
+/* The four small cards: name, bar, number; all numbers in one straight column */
+.small .row{margin:0;padding:5px 0;gap:8px}
+.small .row b{width:112px}
+.small .row em,.trig em{width:auto;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.trig{display:flex;gap:9px;align-items:center;padding:5px 0;font-size:14px;line-height:1.3}
+.trig i{width:11px;height:11px;border-radius:50%;flex:none;border:2px solid var(--muted)}
+.trig span{flex:1;min-width:0;color:var(--muted)}
+.trig.on span{color:var(--ink);font-weight:600}
+.trig em{font-style:normal;font-weight:700;font-size:15px}
 
 /* Every number has a colour; numbers that say how bad an attack was stand out most. */
 #kHour{color:var(--orange)}#kToday{color:var(--cyan)}#kConf{color:var(--purple)}#kCty{color:var(--yellow)}
@@ -87,22 +95,25 @@ body.wall{--u:min(calc(100vw / 1920),calc(100vh / 1080));height:100vh;overflow:h
 .wall #clock{font-size:calc(var(--u)*34)}
 .wall .back{font-size:calc(var(--u)*16);padding:calc(var(--u)*7) calc(var(--u)*14);border-radius:calc(var(--u)*10)}
 .wall .arr,.wall .arr svg{width:calc(var(--u)*20);height:calc(var(--u)*20)}
-.wall .grid{flex:1;min-height:0;gap:calc(var(--u)*12);grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:minmax(0,222fr) minmax(0,364fr) minmax(0,346fr)}
-.wall .card{padding:calc(var(--u)*14) calc(var(--u)*18);border-radius:calc(var(--u)*14);display:flex;flex-direction:column;overflow:hidden}
+.wall .grid{flex:1;min-height:0;gap:calc(var(--u)*12);grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:minmax(0,214fr) minmax(0,262fr) minmax(0,276fr) minmax(0,194fr)}
+.wall .card{padding:calc(var(--u)*11) calc(var(--u)*18);border-radius:calc(var(--u)*14);display:flex;flex-direction:column;overflow:hidden}
 .wall .c4{grid-column:span 4}.wall #lvlCard{grid-column:span 5}.wall #bdCard{grid-column:span 7}.wall .kp{grid-column:span 3}
-.wall .c6{grid-column:span 10}.wall .c3{grid-column:span 6}.wall #secCard{grid-column:span 8}.wall .c12{grid-column:span 24}
+.wall #trendCard{grid-column:span 15}.wall .c3{grid-column:span 6}.wall #secCard{grid-column:span 9}.wall .c12{grid-column:span 24}
 .wall .label{font-size:calc(var(--u)*16)}
 .wall .kp .why{font-size:calc(var(--u)*18);line-height:1.3}
-.wall .kp .big{font-size:calc(var(--u)*60)}
-.wall .ct{font-size:calc(var(--u)*21);margin-bottom:calc(var(--u)*8)}
-.wall .big,.wall .lvl{font-size:calc(var(--u)*66);line-height:1.1;margin:calc(var(--u)*4) 0 0}
+.wall .kp .big{font-size:calc(var(--u)*50);margin-top:0}
+.wall .kp .label{line-height:1.15}
+.wall .ct{font-size:calc(var(--u)*19);margin-bottom:calc(var(--u)*6)}
+.wall .big,.wall .lvl{font-size:calc(var(--u)*60);line-height:1.1;margin:calc(var(--u)*4) 0 0}
 .wall .why{font-size:calc(var(--u)*20);line-height:1.35;margin-top:calc(var(--u)*6);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .wall .chartbox{flex:1;min-height:0;height:auto !important}
-.wall #bars{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
-.wall .row{margin:0;font-size:calc(var(--u)*21);gap:calc(var(--u)*12)}
-.wall #bars .row b{width:calc(var(--u)*170);white-space:nowrap}
-.wall .row em{font-size:calc(var(--u)*23);width:calc(var(--u)*64)}
-.wall .meter{height:calc(var(--u)*15);border-radius:calc(var(--u)*8)}
+.wall .list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+.wall .row,.wall .trig{padding:0;font-size:calc(var(--u)*18);line-height:1.15;gap:calc(var(--u)*10)}
+.wall .trig span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wall .trig i{width:calc(var(--u)*14);height:calc(var(--u)*14);border-width:calc(var(--u)*2)}
+.wall .row b{width:calc(var(--u)*150);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wall .row em,.wall .trig em{font-size:calc(var(--u)*20);min-width:calc(var(--u)*46)}
+.wall .meter{height:calc(var(--u)*13);border-radius:calc(var(--u)*8)}
 .wall #secCard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:calc(var(--u)*24)}
 .wall #secCard .label{grid-column:1/3}
 .wall #secCard .chartbox{height:100% !important}
@@ -113,11 +124,10 @@ body.wall{--u:min(calc(100vw / 1920),calc(100vh / 1080));height:100vh;overflow:h
 .wall .key small{display:block;width:calc(var(--u)*46);text-align:right}
 .wall .key i{width:calc(var(--u)*22);height:calc(var(--u)*13)}
 .wall .top5{flex:1;min-height:0;display:grid;grid-template-rows:repeat(5,minmax(0,1fr))}
-.wall .top5 li{grid-template-columns:calc(var(--u)*40) calc(var(--u)*200) minmax(0,1fr) calc(var(--u)*150) calc(var(--u)*160);gap:0 calc(var(--u)*16);padding:0;font-size:calc(var(--u)*22)}
-.wall .top5 .n{font-size:calc(var(--u)*32)}
+.wall .top5 li{line-height:1.15;grid-template-columns:calc(var(--u)*30) calc(var(--u)*170) minmax(0,1fr) calc(var(--u)*150) calc(var(--u)*160);gap:0 calc(var(--u)*16);padding:0;font-size:calc(var(--u)*21)}
+.wall .top5 .n{font-size:calc(var(--u)*24)}
 .wall .top5 .c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wall .top5 .t{line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wall .top5 p{font-size:calc(var(--u)*17);line-height:1.25;margin:0;overflow:hidden;text-overflow:ellipsis}
 .wall .top5 .s,.wall .top5 .w{font-size:calc(var(--u)*20);white-space:nowrap}
 .wall .site-footer{margin:0 !important;padding:0 !important;border:0 !important;font-size:calc(var(--u)*14) !important;line-height:1.3 !important;display:flex;justify-content:center;gap:1em}
 </style>
@@ -139,9 +149,13 @@ body.wall{--u:min(calc(100vw / 1920),calc(100vh / 1080));height:100vh;overflow:h
   <div class="card c4 kp"><div class="label">Confirmed by 2+ sources (today)</div><div class="big" id="kConf">–</div><div class="why" id="nConf"></div></div>
   <div class="card c4 kp"><div class="label">Countries affected (today)</div><div class="big" id="kCty">–</div><div class="why" id="nCty"></div></div>
 
-  <div class="card c6 sec"><div class="label ct" style="color:#7fd1ff">7-day trend</div><div class="chartbox" style="height:290px"><canvas id="cTrend"></canvas></div></div>
-  <div class="card c3 sec"><div class="label ct" style="color:#ff8fa3">Countries (7 days)</div><div id="bars"></div></div>
-  <div class="card c3 sec" id="secCard"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox" style="height:210px"><canvas id="cSector"></canvas></div><div id="sectorKey" class="key"></div></div>
+  <div class="card c8 sec" id="trendCard"><div class="label ct" style="color:#7fd1ff">7-day trend</div><div class="chartbox" style="height:290px"><canvas id="cTrend"></canvas></div></div>
+  <div class="card c4 sec" id="secCard"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox" style="height:210px"><canvas id="cSector"></canvas></div><div id="sectorKey" class="key"></div></div>
+
+  <div class="card c3 sec small"><div class="label ct" style="color:#ff8fa3">Incidents by country (7 days)</div><div id="bars" class="list"></div></div>
+  <div class="card c3 sec small"><div class="label ct" style="color:#9ee6a0">Warning sources (7 days)</div><div id="issuers" class="list"></div></div>
+  <div class="card c3 sec small"><div class="label ct" style="color:#ffc857">Alert triggers (<span id="trigOn">0</span> of 7 on)</div><div id="triggers" class="list"></div></div>
+  <div class="card c3 sec small"><div class="label ct" style="color:#c9a7ff">Active groups (7 days)</div><div id="groups" class="list"></div></div>
 
   <div class="card c12 sec" id="topCard"><div class="label ct" style="color:#c9a7ff">Top 5 attacks (<span id="topSpan">last 24 hours</span>)</div><ol class="top5" id="top5"></ol></div>
 </div>
@@ -245,6 +259,17 @@ const SECTOR_RULES = [
   ['Tech & software', /software|microsoft|google|apple|cloud|saas|vendor|platform|\bapps?\b/i],
   ['Media', /media|news|broadcast|newspaper|journalist/i]
 ];
+const ISSUER_RULES = [
+  ['CERT-In', /cert-?in\b/i],
+  ['CISA', /\bcisa\b/i],
+  ['NCSC', /\bncsc\b/i],
+  ['FBI', /\bfbi\b/i],
+  ['NSA', /\bnsa\b/i],
+  ['Microsoft', /microsoft/i],
+  ['Google', /google/i],
+  ['Police', /police/i],
+  ['BGD e-GOV CIRT', /e-?gov|\bcirt\b/i]
+];
 const COUNTRY_RULES = [
   ['Bangladesh', BD_RE],
   ['India', /\bindia\b|indian/i],
@@ -275,7 +300,12 @@ function countryOf(i) {
 function sectorOf(i) {
   const t = [i.target_key, i.target, i.title].join(' ');
   const m = SECTOR_RULES.find(([, re]) => re.test(t));
-  return m ? m[0] : 'Not stated';
+  return m ? m[0] : 'Unknown';
+}
+function issuerOf(a) {
+  if (a.issuer && a.issuer !== 'Other') return a.issuer;
+  const m = ISSUER_RULES.find(([, re]) => re.test(a.title || ''));
+  return m ? m[0] : 'Other';
 }
 // A card about advice, a trend or a warning is not an attack.
 const isAttack = i => !/^No single attack is reported/i.test(i.impact || '');
@@ -358,8 +388,35 @@ function topFive(inc, span) {
   }
   return out;
 }
-// The loss in words, without the sentences that only say what is not known.
-const lossText = i => (i.impact || '').split(/(?<=[.!?])\s+(?=[A-Z0-9])/).filter(s => !/not state|not stated|^Confirmed by|^Claimed by/i.test(s)).slice(0, 3).join(' ');
+// Rows of a small card: [name, number, colour?]. The bars are measured against the largest named row.
+function listRows(id, rows, empty) {
+  const big = Math.max(1, ...rows.filter(r => !r[2]).map(r => r[1]));
+  document.getElementById(id).innerHTML = rows.map((r, n) => {
+    const col = r[2] || (r[0] === 'Bangladesh' ? 'var(--red)' : PAL[n % PAL.length]);
+    return '<div class="row"><b title="' + esc(r[0]) + '">' + esc(r[0]) + '</b><div class="meter"><span style="background:' + col + ';width:' + pct(r[1], big) + '%"></span></div><em style="color:' + col + '">' + r[1].toLocaleString('en-US') + '</em></div>';
+  }).join('') || '<div class="sub">' + empty + '</div>';
+}
+const GREY_TEXT = '#8fa3c7', LIGHT = '#b4c3dc';   // for "Unknown" and "Other"
+
+// What to look at, each with its count now. The threat level at the top has its own rules.
+function triggers(inc, adv, todayCount, usual) {
+  const d = inc.filter(i => ageOf(effIso(i)) <= DAY), a = adv.filter(x => ageOf(effIso(x)) <= DAY);
+  const bd = d.filter(i => isAttack(i) && countryOf(i) === 'Bangladesh').length + a.filter(x => x.bangladesh || BD_RE.test(x.title || '')).length;
+  const conf = inc.filter(i => ageOf(effIso(i)) <= HOUR && (i.source_count || 0) >= 2).length;
+  const gov = d.filter(i => sectorOf(i) === 'Government & military').length;
+  const crit = d.filter(i => sectorOf(i) !== 'Government & military' && CRITICAL.includes(sectorOf(i))).length;
+  const cert = a.filter(x => ['CERT-In', 'BGD e-GOV CIRT', 'NCSC'].includes(issuerOf(x))).length;
+  const late = Math.round(ageOf(lastRun) / MIN);
+  return [
+    ['Bangladesh, last 24 hours', bd > 0, bd, 'var(--red)'],
+    ['2+ sources: 3 in one hour', conf >= 3, conf, 'var(--red)'],
+    ['Government, military: 5 a day', gov >= 5, gov, 'var(--red)'],
+    ['Bank, health, energy: 10 a day', crit >= 10, crit, 'var(--orange)'],
+    ['Today over 1.5 × usual', todayCount >= 5 && usual > 0 && todayCount > 1.5 * usual, todayCount, 'var(--orange)'],
+    ['CERT or NCSC warning', cert > 0, cert, 'var(--orange)'],
+    ['News collection is late', dataState() !== 'LIVE', late < 100 ? late + 'm' : Math.round(late / 60) + 'h', 'var(--yellow)']
+  ];
+}
 
 function draw(inc, adv) {
   const days = [];
@@ -403,7 +460,7 @@ function draw(inc, adv) {
   if (top.length < 5) { top = topFive(inc, 7 * DAY); span = 'last 7 days'; }
   setT('topSpan', span);
   document.getElementById('top5').innerHTML = top.map((i, n) => '<li><span class="n">' + (n + 1) + '</span><span class="c">' + esc(countryOf(i) || 'Country not stated') + '</span><div class="t">' + linkTo(i) +
-    '<p>' + colourNumbers(lossText(i), true) + '</p></div><span class="s">' + plural(i.source_count || 1, 'source') + '</span><span class="w">' + ago(ageOf(effIso(i))) + '</span></li>').join('') || '<li>No attack in the last 7 days.</li>';
+    '</div><span class="s">' + plural(i.source_count || 1, 'source') + '</span><span class="w">' + ago(ageOf(effIso(i))) + '</span></li>').join('') || '<li>No attack in the last 7 days.</li>';
 
   if (HAS_CHARTS) Chart.defaults.font.size = 12 * zoom();
 
@@ -415,31 +472,55 @@ function draw(inc, adv) {
         { label: 'Incidents', data: perDay, borderColor: '#7fd1ff', backgroundColor: 'rgba(127,209,255,.18)', fill: true, tension: .35 },
         { label: 'Warnings', data: warnPerDay, borderColor: '#ffc857', backgroundColor: 'transparent', tension: .35 }] },
     plugins: [pointValues],
-    options: { maintainAspectRatio: false, animation: false, elements: { line: { borderWidth: 3 * zoom() }, point: { radius: 3 * zoom() } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 40 * zoom(), boxHeight: 12 * zoom() } } }, scales: { y: { beginAtZero: true, grace: '12%' } } }
+    options: { maintainAspectRatio: false, animation: false, layout: { padding: { top: isWall() ? 14 * zoom() : 0 } }, elements: { line: { borderWidth: 3 * zoom() }, point: { radius: 3 * zoom() } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 40 * zoom(), boxHeight: 12 * zoom() } } }, scales: { y: { beginAtZero: true, grace: '12%' } } }
   });
 
-  // Countries: Bangladesh always first, then the five most hit
+  // Countries: Bangladesh always first, then from the most to the least hit. Other = known countries without a row; Unknown = not told by the news.
   const count = {}; week.forEach(i => { const c = countryOf(i); if (c) count[c] = (count[c] || 0) + 1; });
-  const rows = [['Bangladesh', count.Bangladesh || 0]].concat(Object.entries(count).filter(([c]) => c !== 'Bangladesh' && c !== 'Multiple countries').sort((a, b) => b[1] - a[1]).slice(0, 5));
+  const rows = [['Bangladesh', count.Bangladesh || 0]].concat(Object.entries(count).filter(([c]) => c !== 'Bangladesh' && c !== 'Multiple countries').sort((a, b) => b[1] - a[1]).slice(0, 6));
   const none = week.filter(i => !countryOf(i)).length, rest = week.length - none - rows.reduce((a, r) => a + r[1], 0);
-  if (rest > 0) rows.push(['Other countries', rest]);
-  if (none) rows.push(['Not stated', none]);
-  const big = Math.max(1, ...rows.map(r => r[1]));
-  document.getElementById('bars').innerHTML = rows.map((r, n) => {
-    const col = r[0] === 'Not stated' ? '#b4c3dc' : r[0] === 'Bangladesh' ? 'var(--red)' : PAL[n % PAL.length];
-    return '<div class="row"><b>' + esc(r[0]) + '</b><div class="meter"><span style="background:' + col + ';width:' + pct(r[1], big) + '%"></span></div><em style="color:' + col + '">' + r[1] + '</em></div>';
-  }).join('');
+  if (rest > 0) rows.push(['Other', rest, LIGHT]);
+  if (none) rows.push(['Unknown', none, GREY_TEXT]);
+  listRows('bars', rows);
+
+  // Warning sources: who warned in the last 7 days. "Unknown" stands last: the headline does not name the authority.
+  const iss = {}; adv.forEach(a => { if (days.includes(dayKey(effIso(a)))) { const k = issuerOf(a); iss[k] = (iss[k] || 0) + 1; } });
+  const named = Object.entries(iss).filter(x => x[0] !== 'Other').sort((a, b) => b[1] - a[1]), small = named.slice(7).reduce((a, x) => a + x[1], 0);
+  const issRows = named.slice(0, 7);
+  if (small) issRows.push(['Other', small, LIGHT]);
+  if (iss.Other) issRows.push(['Unknown', iss.Other, GREY_TEXT]);
+  listRows('issuers', issRows, 'No warning in the last 7 days.');
+
+  // Alert triggers
+  const usual = perDay.slice(0, 6).reduce((a, b) => a + b, 0) / (perDay.slice(0, 6).filter(Boolean).length || 1);
+  const trig = triggers(inc, adv, todayInc.length, usual), on = trig.filter(t => t[1]).length;
+  document.getElementById('trigOn').innerHTML = '<b style="color:' + (on ? 'var(--red)' : 'var(--green)') + '">' + on + '</b>';
+  document.getElementById('triggers').innerHTML = trig.map(t => '<div class="trig' + (t[1] ? ' on' : '') + '"><i' + (t[1] ? ' style="background:' + t[3] + ';border-color:' + t[3] + '"' : '') + '></i><span>' + esc(t[0]) +
+    '</span><em style="color:' + (t[1] ? t[3] : 'var(--green)') + '">' + esc(t[2]) + '</em></div>').join('');
+
+  // Active groups
+  const gc = {};
+  week.forEach(i => {
+    const raw = i.group || '';
+    if (!raw || /^(unknown|suspected|not confirmed)|\b(group|team)$|not a cyber actor/i.test(raw)) return;
+    const name = raw.replace(/\s*\(.*$/, '').trim(), key = name.toLowerCase(); // "SAFEPAY (ransomware group)" and "SafePay" are one
+    if (!name || /^(claims?|no group|names?|hackers?)$|\b(group|team)$/.test(key)) return;
+    gc[key] = gc[key] || [name, 0]; gc[key][1]++;
+    if (gc[key][0] === gc[key][0].toUpperCase()) gc[key][0] = name; // "SafePay" reads better than "SAFEPAY"
+  });
+  const grp = Object.values(gc).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  listRows('groups', grp, 'No group named in the last 7 days.');
 
   // Sectors: the five most hit, the others together, and the cards that name no sector
   const sec = {}; week.forEach(i => { const s = sectorOf(i); sec[s] = (sec[s] || 0) + 1; });
-  const known = Object.entries(sec).filter(s => s[0] !== 'Not stated').sort((a, b) => b[1] - a[1]), sectors = known.slice(0, 5);
+  const known = Object.entries(sec).filter(s => s[0] !== 'Unknown').sort((a, b) => b[1] - a[1]), sectors = known.slice(0, 5);
   const other = known.slice(5).reduce((a, s) => a + s[1], 0);
-  if (other) sectors.push(['Other sectors', other]);
-  if (sec['Not stated']) sectors.push(['Not stated', sec['Not stated']]);
-  const colours = sectors.map((s, n) => s[0] === 'Not stated' ? GREY : PAL[n % PAL.length]);
+  if (other) sectors.push(['Other', other]);
+  if (sec['Unknown']) sectors.push(['Unknown', sec['Unknown']]);
+  const colours = sectors.map((s, n) => s[0] === 'Unknown' ? GREY : PAL[n % PAL.length]);
   mk('cSector', { type: 'doughnut', data: { labels: sectors.map(s => s[0]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: colours, borderColor: '#2a4068' }] },
     plugins: [sliceShares, ringTotal], options: { maintainAspectRatio: false, animation: false, cutout: '45%', layout: { padding: isWall() ? 4 * zoom() : { top: 22, bottom: 8 } }, plugins: { legend: { display: false } } } });
-  document.getElementById('sectorKey').innerHTML = sectors.map((s, n) => '<span><i style="background:' + colours[n] + '"></i>' + esc(s[0]) + ' <b style="color:' + (s[0] === 'Not stated' ? '#b4c3dc' : colours[n]) + '">' + s[1] + '</b><small>' + esc(share(s[1], week.length)) + '</small></span>').join('');
+  document.getElementById('sectorKey').innerHTML = sectors.map((s, n) => '<span><i style="background:' + colours[n] + '"></i>' + esc(s[0]) + ' <b style="color:' + (s[0] === 'Unknown' ? '#b4c3dc' : colours[n]) + '">' + s[1] + '</b><small>' + esc(share(s[1], week.length)) + '</small></span>').join('');
 }
 
 // ---- Always on ----
