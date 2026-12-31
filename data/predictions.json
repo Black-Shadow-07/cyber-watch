@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-31T18:28:08+06:00",
+  "generated_at": "2026-12-31T19:30:19+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8731
+    "reports": 8740
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8731,
-      "events": 8731,
+      "reports": 8740,
+      "events": 8740,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         401,
         460,
         417,
-        4623
+        4632
       ],
       "status": "ok",
       "trends": [
@@ -46,23 +46,23 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2698,
+              "last_3_months": 2702,
               "previous_3_months": 476,
-              "change_pct": 467,
+              "change_pct": 468,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
             {
               "name": "Service disruption",
-              "last_3_months": 799,
+              "last_3_months": 801,
               "previous_3_months": 72,
-              "change_pct": 1010,
+              "change_pct": 1012,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 761,
+              "last_3_months": 762,
               "previous_3_months": 128,
               "change_pct": 495,
               "direction": "rising",
@@ -70,7 +70,7 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 377,
+              "last_3_months": 378,
               "previous_3_months": 188,
               "change_pct": 101,
               "direction": "rising",
@@ -115,9 +115,9 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 945,
+              "last_3_months": 946,
               "previous_3_months": 51,
-              "change_pct": 1753,
+              "change_pct": 1755,
               "direction": "rising",
               "precaution": ""
             },
@@ -131,9 +131,9 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 365,
+              "last_3_months": 366,
               "previous_3_months": 8,
-              "change_pct": 4462,
+              "change_pct": 4475,
               "direction": "rising",
               "precaution": ""
             },
@@ -184,17 +184,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 1040,
+              "last_3_months": 1042,
               "previous_3_months": 58,
-              "change_pct": 1693,
+              "change_pct": 1697,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 674,
+              "last_3_months": 675,
               "previous_3_months": 29,
-              "change_pct": 2224,
+              "change_pct": 2228,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8731 events over 12 months, but collection is uneven (fewest 394, most 4623 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8740 events over 12 months, but collection is uneven (fewest 394, most 4632 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8731 events over 12 months, but collection is uneven (fewest 394, most 4623 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8740 events over 12 months, but collection is uneven (fewest 394, most 4632 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5500,
+        "last_3_months": 5509,
         "previous_3_months": 1240,
         "change_pct": 344
       }
