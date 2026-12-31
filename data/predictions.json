@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-31T17:45:16+06:00",
+  "generated_at": "2026-12-31T18:28:08+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8726
+    "reports": 8731
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8726,
-      "events": 8726,
+      "reports": 8731,
+      "events": 8731,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         401,
         460,
         417,
-        4618
+        4623
       ],
       "status": "ok",
       "trends": [
@@ -46,9 +46,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2695,
+              "last_3_months": 2698,
               "previous_3_months": 476,
-              "change_pct": 466,
+              "change_pct": 467,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -62,9 +62,9 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 759,
+              "last_3_months": 761,
               "previous_3_months": 128,
-              "change_pct": 493,
+              "change_pct": 495,
               "direction": "rising",
               "precaution": ""
             },
@@ -131,9 +131,9 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 364,
+              "last_3_months": 365,
               "previous_3_months": 8,
-              "change_pct": 4450,
+              "change_pct": 4462,
               "direction": "rising",
               "precaution": ""
             },
@@ -147,9 +147,9 @@
             },
             {
               "name": "Education",
-              "last_3_months": 148,
+              "last_3_months": 150,
               "previous_3_months": 30,
-              "change_pct": 393,
+              "change_pct": 400,
               "direction": "rising",
               "precaution": ""
             },
@@ -163,9 +163,9 @@
             },
             {
               "name": "Transport & logistics",
-              "last_3_months": 91,
+              "last_3_months": 92,
               "previous_3_months": 26,
-              "change_pct": 250,
+              "change_pct": 254,
               "direction": "rising",
               "precaution": ""
             },
@@ -208,9 +208,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 215,
+              "last_3_months": 216,
               "previous_3_months": 26,
-              "change_pct": 727,
+              "change_pct": 731,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,13 +249,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8726 events over 12 months, but collection is uneven (fewest 394, most 4618 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8731 events over 12 months, but collection is uneven (fewest 394, most 4623 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8726 events over 12 months, but collection is uneven (fewest 394, most 4618 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8731 events over 12 months, but collection is uneven (fewest 394, most 4623 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5495,
+        "last_3_months": 5500,
         "previous_3_months": 1240,
-        "change_pct": 343
+        "change_pct": 344
       }
     },
     "bangladesh": {
