@@ -8,6 +8,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+from .net import read_all
+
 
 FEEDS = [
     "https://www.bleepingcomputer.com/feed/",
@@ -160,7 +162,7 @@ MAX_FEED_BYTES = 10_000_000  # a feed is a few hundred KB; this only stops a bro
 def fetch(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read(MAX_FEED_BYTES)
+        return read_all(r, MAX_FEED_BYTES, 60)
 
 
 def web_link(link):

@@ -127,12 +127,14 @@ function selRow(i, inline){
 function card(i){
   return `<div class="cell${picked.has(keyOfCard(i)) ? ' selected' : ''}">` + cardInner(i) + selRow(i) + cardTools(i) + `</div>`;
 }
+// An attack that is still in the news also shows the date of its latest report.
+const latestNews = i => i.last_date && i.last_date !== i.date ? `<span class="collected">Latest news ${esc(i.last_date)}</span>` : '';
 function cardInner(i){
   return `
 <section class="report">
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
-<tr><th>Date</th><td>${i.date ? esc(i.date) : '<span class="nc">Date not confirmed</span>'}${i.backfill ? `<span class="collected">Added by backfill${i.found_iso ? ' on ' + esc(fmtYMD(dhakaYMD(Date.parse(i.found_iso)))) : ''}</span>` : (i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '')}</td></tr>
+<tr><th>Date</th><td>${i.date ? esc(i.date) : '<span class="nc">Date not confirmed</span>'}${i.backfill ? `<span class="collected">Added by backfill${i.found_iso ? ' on ' + esc(fmtYMD(dhakaYMD(Date.parse(i.found_iso)))) : ''}</span>` : (i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '')}${latestNews(i)}</td></tr>
 <tr><th>Headline</th><td>${markMulti(i.title, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact'], ...numGroups(i)])}</td></tr>
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}${likely(i)}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
@@ -167,7 +169,8 @@ function textOf(i){
   ].join('\n');
 }
 
-let all = [];
+let all = [];      // every news card, as collected (bell, alarms, Show all)
+let attacks = [];  // one card per attack, the one with the latest news first (lists, reports, counts)
 let advisories = []; // warnings from authorities (FBI, CISA, NCSC, CERT-In, BGD e-GOV CIRT, ...); never counted as incidents
 let view = 'daily';      // daily | weekly | monthly | all | report | country | predict
 let dailyMode = 'latest'; // latest | live  (Daily only)
@@ -194,6 +197,7 @@ function periodOfItems(items){
 }
 function statsFor(items, period){
   document.getElementById('sTotal').textContent = items.length;
+  document.getElementById('sTotalName').textContent = view === 'all' ? 'Total news' : 'Total incidents';
   document.getElementById('sAttacks').textContent = items.filter(i => statusClass(i.status) === 'verified').length;
   document.getElementById('sTotal').style.color = NUM_PAL[1];
   document.getElementById('sAttacks').style.color = NUM_PAL[2];
@@ -226,7 +230,7 @@ function latestRow(i, n){
   const links = srcList(i).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(srcLabel(u, i))}</a>`).join('');
   return `<tr>
 <td class="lt-num" data-label="#">${n}</td>
-<td data-label="Date">${i.date ? esc(i.date) : '<span class="nc">Not confirmed</span>'}${collected}</td>
+<td data-label="Date">${i.date ? esc(i.date) : '<span class="nc">Not confirmed</span>'}${collected}${i.last_date && i.last_date !== i.date ? `<span class="lt-col">Latest news ${esc(i.last_date)}</span>` : ''}</td>
 <td class="lt-head" data-label="Headline">${markMulti(i.title, marks)}${selRow(i, true)}${cardTools(i)}</td>
 <td data-label="Country">${hl(i.country, i.country, 'k-country') || NC}${likely(i)}</td>
 <td data-label="Target">${hl(i.target, i.target_key, 'k-target') || NC}</td>

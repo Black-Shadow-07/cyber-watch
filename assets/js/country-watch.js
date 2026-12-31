@@ -4,9 +4,9 @@
 // Same periods as the rest of the site: publish date, week from Sunday, calendar month.
 // Each country's prediction heading has its own colour.
 const PRED_COLOR = { bd: '#7fd1ff', in: '#ffc857', mm: '#9ee6a0' };
-function cwAgeDays(i){ const t = whenOf(i); return t ? (Date.now() - t) / 86400000 : 9999; }
-const cwThisWeek = i => whenOf(i) && weekKey(whenOf(i)) === weekKey(Date.now());
-const cwThisMonth = i => whenOf(i) && monthKey(whenOf(i)) === monthKey(Date.now());
+function cwAgeDays(i){ const t = i.lastTime || whenOf(i); return t ? (Date.now() - t) / 86400000 : 9999; }
+const cwThisWeek = i => inTime(i, c => whenOf(c) && weekKey(whenOf(c)) === weekKey(Date.now()));
+const cwThisMonth = i => inTime(i, c => whenOf(c) && monthKey(whenOf(c)) === monthKey(Date.now()));
 const cwTally = arr => dshTally(arr);
 function cwTargetType(t){
   const s = (t || '').toLowerCase();
@@ -28,7 +28,7 @@ function cwSpan(list){
 // Plain text of one country's report, used by Copy text and Share.
 function cwText(key){
   const name = CW_COUNTRIES[key];
-  const list = all.filter(i => i.country === name);
+  const list = attacks.filter(i => i.country === name);
   const week = list.filter(cwThisWeek).length;
   const month = list.filter(cwThisMonth).length;
   const groups = cwTally(list.map(i => knownGroup(i.group))).slice(0, 3).map(g => `${g[0]} (${g[1]})`).join(', ') || 'Not confirmed';
@@ -59,7 +59,7 @@ document.getElementById('reports').addEventListener('click', async e => {
 });
 function countryWatchHtml(key){
   const name = CW_COUNTRIES[key];
-  const list = all.filter(i => i.country === name);
+  const list = attacks.filter(i => i.country === name);
   const week = list.filter(cwThisWeek).length;
   const month = list.filter(cwThisMonth).length;
   const groups = cwTally(list.map(i => knownGroup(i.group)));

@@ -21,7 +21,9 @@ let dshLoading = false;
 
 // Main sector and segment. The attacked party (target) is checked first, then the title.
 function dshSegment(i){
-  const passes = [cleanTarget(i.target), [i.title, i.impact, i.group].filter(Boolean).join(' ')];
+  // Our own sentences ("The news does not state ...") say nothing about the victim: "news" made hundreds of cards "media".
+  const told = String(i.impact || '').replace(/\b(?:the|this) (?:news|report|headline|article)\b/gi, '');
+  const passes = [cleanTarget(i.target), [i.title, told, i.group].filter(Boolean).join(' ')];
   for (const text of passes){
     if (!text) continue;
     for (const [main, sub, re] of DSH_SEGMENTS) if (re.test(text)) return { main, sub };
@@ -58,13 +60,13 @@ function dshMonthRange(ym){
 const isYear = p => /^\d{4}$/.test(p);
 const isMonth = p => /^\d{4}-\d{2}$/.test(p);
 function dshBase(p){
-  return p === 'live' ? all.filter(i => dshBackfillOn || !i.backfill) : dshYearPool();
+  return p === 'live' ? attacks.filter(i => dshBackfillOn || !i.backfill) : dshYearPool();
 }
 function dshYearOf(i){ return dhakaYMD(whenOf(i)).slice(0, 4); }
 // Live sections follow their Weekly/Monthly mode; a chosen month or year means all of it.
 function dshWithin(i, p, m){
-  if (p === 'live') return dshInPeriod(i, m);
-  if (isMonth(p)) return monthKey(whenOf(i)) === p;
+  if (p === 'live') return inTime(i, c => dshInPeriod(c, m));
+  if (isMonth(p)) return inTime(i, c => monthKey(whenOf(c)) === p);
   return dshYearOf(i) === p;
 }
 // Loads one archive month on demand.
@@ -80,10 +82,10 @@ async function dshLoadMonth(ym){
   await dshLoadIndex();
   if (!archiveIndex[ym]) { dshArchive[ym] = []; return; }
   const d = await getJson(`data/archive/${ym}.json`, {incidents: []});
-  dshArchive[ym] = d.incidents || [];
+  dshArchive[ym] = attackCards(d.incidents || [], whenOf);
 }
 // Cards of one calendar month: live cards (90 days) plus the archived part from the index summary.
-function dshLiveInMonth(ym){ return all.filter(i => (dshBackfillOn || !i.backfill) && whenOf(i) && monthKey(whenOf(i)) === ym); }
+function dshLiveInMonth(ym){ return attacks.filter(i => (dshBackfillOn || !i.backfill) && inTime(i, c => whenOf(c) && monthKey(whenOf(c)) === ym)); }
 function dshArchivedSummary(ym){
   const m = archiveIndex && archiveIndex[ym];
   if (!m) return { n: 0, kinds: {} };
@@ -303,7 +305,7 @@ function orgFromTitle(title){
 function bdAlertHtml(){
   const weekAgo = Date.now() - DSH_WEEK_MS;
   const recent = i => (whenOf(i) || foundMs(i)) >= weekAgo;  // by publish date
-  const inc = all.filter(i => bellIsBD(i) && recent(i));
+  const inc = attacks.filter(i => bellIsBD(i) && inTime(i, recent));
   const adv = advisories.filter(a => a.bangladesh && recent(a));
   const critical = inc.filter(i => BD_CRITICAL.test([i.title, i.target].join(' ')));
   const lv = critical.length ? 'red' : (inc.length || adv.length) ? 'amber' : 'green';
@@ -374,7 +376,7 @@ function dshThreatHtml(threeCountry){
 // Live cards plus any archive month that was loaded (the month picked in the period list), backfill switch applied.
 function dshYearPool(){
   const seen = new Set(), out = [];
-  [...all, ...Object.values(dshArchive).flat()].forEach(i => {
+  [...attacks, ...Object.values(dshArchive).flat()].forEach(i => {
     if (!dshBackfillOn && i.backfill) return;
     const k = keyOfCard(i);
     if (seen.has(k)) return;
@@ -421,7 +423,7 @@ function dshSection(key){
     const byMonth = P === 'live' ? M === 'monthly' : (isYear(P) || M === 'monthly');
     const b = dshBuckets(P, M);
     // All countries. Months older than the live 90 days come from the archive, so the 12-month view uses the year pool.
-    const counts = byMonth ? b.map(x => dshMonthCount(x.key)) : b.map(x => base.filter(x.test).length);
+    const counts = byMonth ? b.map(x => dshMonthCount(x.key)) : b.map(x => base.filter(i => inTime(i, x.test)).length);
     // Date range shown on the title: 8 weeks or 12 months up to today, or the chosen past month.
     const nowMs = Date.now();
     let range;
@@ -436,7 +438,7 @@ function dshSection(key){
     opts.scales.x.ticks.color = ctx => colours[ctx.index] || '#b4c3dc';
     opts.scales.x.ticks.font = { weight: '700' };
     opts.scales.y.grace = '12%';
-    const note = 'Every collected attack worldwide, by publish date. The pie and threat level show Bangladesh, India and Myanmar only.';
+    const note = 'Every attack worldwide once, on the day of its first report. The pie and threat level show Bangladesh, India and Myanmar only.';
     return { title, body: dshCanvas('dshTimeline'), note, canvas: 'dshTimeline', cfg: { type: 'bar', plugins: [dshBarNumbers(0)], data: { labels: b.map(x => x.label), datasets: [{ label: 'Attacks', data: counts, backgroundColor: colours }] }, options: opts } };
   }
   if (key === 'country'){
@@ -498,7 +500,7 @@ function dshSection(key){
         total += a.n;
       }
     } else {
-      const items = dshYearPool().filter(i => dshStatusInPeriod(i, mode, P));
+      const items = dshYearPool().filter(i => inTime(i, c => dshStatusInPeriod(c, mode, P)));
       items.forEach(i => { c[dshStatusKind(i)]++; });
       total = items.length;
     }
@@ -510,7 +512,7 @@ function dshSection(key){
       `<div class="st-tile" style="border-color:${col[k]}"><span style="color:${col[k]}">${k}</span><b style="color:${col[k]}">${c[k]}</b></div>`).join('') +
       `<div class="st-tile" style="border-color:${col.Total}"><span style="color:${col.Total}">Total</span><b style="color:${col.Total}">${total}</b></div>`;
     return { title, body: `<div class="st-wrap">${dshCanvas('dshStatus')}<div class="st-tiles">${tiles}</div></div>`, canvas: 'dshStatus',
-      cfg: { type: 'doughnut', plugins: [dshRingNumbers(kinds.map(k => c[k]), total, 'news')], data: { labels: kinds, datasets: [{ data: kinds.map(k => c[k]), backgroundColor: kinds.map(k => col[k]), borderColor: '#2a4068', borderWidth: 3 }] },
+      cfg: { type: 'doughnut', plugins: [dshRingNumbers(kinds.map(k => c[k]), total, 'attacks')], data: { labels: kinds, datasets: [{ data: kinds.map(k => c[k]), backgroundColor: kinds.map(k => col[k]), borderColor: '#2a4068', borderWidth: 3 }] },
         options: { maintainAspectRatio: false, cutout: '55%', plugins: { legend: { ...dshLegend(kinds, kinds.map(k => c[k]), kinds.map(k => col[k]), total), position: 'bottom' },
           tooltip: { callbacks: { label: ctx => `${kinds[ctx.dataIndex]}: ${ctx.raw} (${dshPct(ctx.raw, total)})` } } } } } };
   }
@@ -614,7 +616,7 @@ document.getElementById('reports').addEventListener('click', e => {
 function renderDashboard(){
   predictBarOn('dashboard');
   rptText = '';
-  const threeCountry = all.filter(i => DSH_COUNTRIES.includes(i.country));
+  const threeCountry = attacks.filter(i => DSH_COUNTRIES.includes(i.country));
   const desktop = window.matchMedia('(min-width:621px)').matches;
 
   const unread = bellNew().length;

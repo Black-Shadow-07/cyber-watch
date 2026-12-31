@@ -17,10 +17,12 @@ A folder that still has the old single data.json is converted on the first run.
 
 import datetime as dt
 import json
+import os
 import re
 import time
 from pathlib import Path
 
+from . import attacks
 from .dates import publish_date
 from .merge import card_ids, link_id
 
@@ -43,10 +45,27 @@ STATUS_KEYS = ("last_run", "last_new_count", "runs", "feed_stats")
 STATE_KEYS = ("seen", "pending", "days_due", "gaps_listed", "days_wait")  # pending: new items waiting for their article (collect.py)  # the old-filter comparison log ("filter_shadow") ended with filter v2 on 16 Dec 2026
 
 
+# The last good copy of every data file. Not on GitHub (its history has them), and never sent to a browser.
+LAST_GOOD = ROOT / "local_data" / "last-good"
+
+
+def _good_copy(path):
+    return LAST_GOOD / path.relative_to(DATA_DIR) if path.is_relative_to(DATA_DIR) else None
+
+
 def load_json(path, default):
-    if path.exists():
+    """The content of a data file. When it is damaged or gone (a power cut while writing), its last good copy is used."""
+    copy = _good_copy(path)
+    has_copy = copy is not None and copy.exists()
+    if not path.exists() and not has_copy:
+        return default
+    try:
         return json.loads(path.read_text(encoding="utf-8"))
-    return default
+    except (ValueError, FileNotFoundError):
+        if not has_copy:
+            raise
+        print(f"  {path.name} is damaged or missing: its last good copy is used")
+        return json.loads(copy.read_text(encoding="utf-8"))
 
 
 # Big data files are written without indentation (about 15% smaller for visitors); small ones stay readable.
@@ -54,12 +73,26 @@ READABLE = {"status.json", "predictions.json", "index.json"}
 
 
 def write_json(path, obj):
-    """Write through a temporary file so a stopped run can never leave a half-written JSON file."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
+    """Write the file, and after it the last good copy, so that one of the two is always whole."""
     text = (json.dumps(obj, ensure_ascii=False, indent=2) if path.name in READABLE
             else json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
-    tmp.write_text(text, encoding="utf-8")
+    _write_text(path, text)
+    copy = _good_copy(path)
+    if copy is not None and not os.environ.get("GITHUB_ACTIONS"):
+        try:
+            _write_text(copy, text)
+        except OSError as e:
+            print(f"  no copy of {path.name} was kept: {type(e).__name__}")
+
+
+def _write_text(path, text):
+    """Through a temporary file that is on the disk before it takes the place of the old one."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
     for attempt in range(20):  # Windows refuses to replace a file while the site is reading it: wait a moment
         try:
             tmp.replace(path)
@@ -126,9 +159,10 @@ def status_kind(card):
 
 
 def month_summary(cards):
-    """Counts the dashboard needs for a whole month without downloading the month file.
-    n/kinds: every card; nb/kinds_nb: without backfilled cards (the dashboard's backfill switch);
-    countries: cards per country."""
+    """Counts the dashboard needs for a whole month without downloading the month file. An attack counts once.
+    n/kinds: every attack; nb/kinds_nb: without backfilled ones (the dashboard's backfill switch);
+    countries: attacks per country."""
+    cards = attacks.count_once(cards)
     out = {"n": len(cards), "nb": 0, "kinds": {}, "kinds_nb": {}, "countries": {}}
     for c in cards:
         k = status_kind(c)
@@ -145,7 +179,11 @@ def write_archive_index():
     """List the archive months that hold cards, with their counts, so the site loads only what it needs."""
     months = {}
     for f in archive_files():
-        cards = load_json(f, {"incidents": []}).get("incidents", [])
+        month = load_json(f, {"incidents": []})
+        cards = month.get("incidents", [])
+        if cards and month.get("attacks_marked") != len(cards):   # new cards in this month: find the attacks again
+            attacks.mark(cards)
+            write_json(f, {**month, "attacks_marked": len(cards)})
         if cards:
             months[f.stem] = month_summary(cards)
         else:

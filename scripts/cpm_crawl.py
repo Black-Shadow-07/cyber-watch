@@ -22,6 +22,7 @@ from urllib.parse import urljoin, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cpm_top
+from cyberwatch.net import read_all
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "cpm.json"
@@ -133,7 +134,7 @@ def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en,bn;q=0.8"})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         charset = r.headers.get_content_charset() or "utf-8"
-        return r.read(MAX_BYTES).decode(charset, errors="replace")
+        return read_all(r, MAX_BYTES, 60).decode(charset, errors="replace")
 
 
 # Links of these papers that are not news: writers' pages, columns and sections. By address, so no other paper loses news.

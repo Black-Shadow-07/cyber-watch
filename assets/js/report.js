@@ -77,7 +77,7 @@ function boxesHtml(){
   if (_boxCache.all !== all || _boxCache.adv !== advisories || _boxCache.minute !== minute) {
     _boxCache = { all, adv: advisories, minute,
       bd: bdAlertHtml(),
-      th: dshThreatHtml(all.filter(i => DSH_COUNTRIES.includes(i.country))) };
+      th: dshThreatHtml(attacks.filter(i => DSH_COUNTRIES.includes(i.country))) };
   }
   return _boxCache;
 }
@@ -125,17 +125,17 @@ function renderReport(){
   let items, period, title;
   if (reportMode === 'daily'){
     const day = dailyDay(now);
-    items = all.filter(i => whenOf(i) && dhakaYMD(whenOf(i)) === day);
+    items = attacks.filter(i => inTime(i, c => whenOf(c) && dhakaYMD(whenOf(c)) === day));
     period = fmtYMD(day);
     title = 'Daily Summary';
   } else if (reportMode === 'weekly'){
     const wk = weekKey(now);
-    items = all.filter(i => whenOf(i) && weekKey(whenOf(i)) === wk);
+    items = attacks.filter(i => inTime(i, c => whenOf(c) && weekKey(whenOf(c)) === wk));
     period = `${fmtYMD(wk)} – ${fmtYMD(today)}`;
     title = 'Weekly Summary';
   } else {
     const mk = monthKey(now);
-    items = all.filter(i => whenOf(i) && monthKey(whenOf(i)) === mk);
+    items = attacks.filter(i => inTime(i, c => whenOf(c) && monthKey(whenOf(c)) === mk));
     period = `${fmtYMD(mk + '-01')} – ${fmtYMD(today)}`;
     title = 'Monthly Summary';
   }

@@ -11,6 +11,7 @@ import urllib.request
 from html.parser import HTMLParser
 
 from .gnews import is_google_news, real_link
+from .net import read_all
 
 TIMEOUT = 8
 MAX_BYTES = 400_000
@@ -103,7 +104,7 @@ def _read_page(url):
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             final = r.geturl()
             ctype = r.headers.get("Content-Type", "")
-            raw = r.read(MAX_BYTES)
+            raw = read_all(r, MAX_BYTES, 20)
     except Exception as e:  # blocked (403), timeout, DNS, TLS
         return {"ok": False, "text": "", "desc": "", "reason": f"fetch failed: {str(e)[:60]}"}
     if "news.google.com" in final:

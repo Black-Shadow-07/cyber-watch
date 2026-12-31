@@ -275,13 +275,6 @@ def shared_entity_match(ents_a, ents_b, toks_a, toks_b):
     return True
 
 
-def same_entity_story(card_a, card_b, toks_a, toks_b):
-    """Same named organisation, published within a week."""
-    if not within_days(card_a, card_b):
-        return False
-    return shared_entity_match(entities(card_a.get("title", "")), entities(card_b.get("title", "")), toks_a, toks_b)
-
-
 # Second word rule, for the same story told in different words ("Cyberattack hits Canadian government networks"
 # and "Canadian Government Data Compromised by AI-Enabled Hackers"): published within CLOSE_DAYS of each other,
 # sharing at least 3 distinctive words and a quarter of them, and at least 2 of the shared words rare in the news
@@ -360,6 +353,14 @@ class _Sig:
     """What collapse() compares, worked out once per card instead of once per pair of cards."""
     __slots__ = ("card", "tokens", "places", "entities", "published", "victims", "target_key")
 
+    def keys(self):
+        """Everything two reports of one story can have in common."""
+        yield from self.tokens
+        yield from (("name", x) for x in self.entities)
+        yield from (("victim", x) for x in self.victims)
+        if self.target_key:
+            yield ("target", self.target_key)
+
     def __init__(self, card):
         title = card.get("title", "")
         self.card = card
@@ -402,21 +403,25 @@ def collapse(cards):
     """Merge cards that describe the same story. Oldest card stays; input and output are newest first.
 
     Two cards are one story when the headlines overlap by words (same_story), tell the same story in other
-    words within a few days (close_retelling), or name the same organisation within a week (same_entity_story). Each card's words, places, names and date are worked out
-    once, so a run over thousands of cards takes about a second.
+    words within a few days (close_retelling), or name the same organisation within a week (shared_entity_match). Every rule needs a shared
+    word, name or victim, so a card is only compared with the cards that have one in common.
     """
     global _LOWER_WORDS, _RARE_WORDS
     _LOWER_WORDS = lower_vocabulary(cards)
     _RARE_WORDS = rare_vocabulary([distinct_tokens(c.get("title", "")) for c in cards])
     kept = []
     by_title = {}
+    where = {}  # word, name or victim -> positions in kept
     for card in reversed(cards):  # oldest first
         title = card.get("title", "").lower()
         target = by_title.get(title)
         if target is None:
             sig = _Sig(card)
-            target = next((k.card for k in kept if sig.same_story_as(k)), None)
+            near = sorted({n for key in sig.keys() for n in where.get(key, ())})
+            target = next((kept[n].card for n in near if sig.same_story_as(kept[n])), None)
         if target is None:
+            for key in sig.keys():
+                where.setdefault(key, []).append(len(kept))
             kept.append(sig)
             by_title[title] = card
         else:

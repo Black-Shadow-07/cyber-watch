@@ -24,9 +24,16 @@ import site_files
 ROOT = Path(__file__).resolve().parent
 
 
+STEP_MINUTES = 25   # no step takes this long; one that hangs is stopped, so the next round can start
+
+
 def step(name, script):
     print(f"\n== {name}")
-    code = subprocess.call([sys.executable, str(ROOT / script)], cwd=ROOT)
+    try:
+        code = subprocess.call([sys.executable, str(ROOT / script)], cwd=ROOT, timeout=STEP_MINUTES * 60)
+    except subprocess.TimeoutExpired:
+        print(f"{name} was stopped after {STEP_MINUTES} minutes")
+        return False
     if code:
         print(f"{name} stopped with code {code}")
     return code == 0
@@ -40,6 +47,15 @@ def collect():
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    def parse_request(self):
+        """Every request passes here first: one that came by another name than this computer's own is refused."""
+        if not super().parse_request():
+            return False
+        if site_files.own_address(self.headers.get("Host")):
+            return True
+        self.send_error(403, "Open this site as 127.0.0.1")
+        return False
+
     def do_GET(self):
         if self.path.split("?", 1)[0] == "/forecast":  # the Risk Forecast page is part of the PC version only
             body = b"<!doctype html><meta charset='utf-8'><body style='background:#1f3354;color:#fff;font-family:sans-serif'><p>Risk Forecast is coming soon.</p>"

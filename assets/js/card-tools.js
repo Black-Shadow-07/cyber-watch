@@ -1,17 +1,17 @@
-// Under every card: "Same event" (the other reports of the same attack) and Edit (local admin site only).
-// The event number is written by the collector (scripts/cyberwatch/events.py). Copied images leave this line out.
+// Under every card: "Same attack" (its other reports) and Edit (local admin site only).
+// Which reports belong together is written by the collector (see attacks.js). Copied images leave this line out.
 let events = new Map(), canEdit = false, cardEdits = {};
 
 function eventLabel(i){
-  const g = i.event && events.get(i.event);
+  const g = events.get(attackId(i));
   if (!g || g.length < 2) return '';
   const a = fmtYMD(dhakaYMD(whenOf(g[g.length - 1]))).slice(0, 6), b = fmtYMD(dhakaYMD(whenOf(g[0]))).slice(0, 6);
-  return `Same event: ${g.length} reports, ${a === b ? a : a + ' – ' + b}`;
+  return `Same attack: ${g.length} reports, ${a === b ? a : a + ' – ' + b}`;
 }
 function cardTools(i){
   const label = eventLabel(i), key = esc(keyOfCard(i));
   if (!label && !canEdit) return '';
-  return `<div class="card-tools" data-html2canvas-ignore="true">${label ? `<button type="button" class="ev-btn" data-ev="${esc(i.event)}">${label} ›</button>` : ''}${canEdit ? `<button type="button" class="ed-btn" data-ed="${key}">Edit</button>` : ''}</div>`;
+  return `<div class="card-tools" data-html2canvas-ignore="true">${label ? `<button type="button" class="ev-btn" data-ev="${esc(attackId(i))}">${label} ›</button>` : ''}${canEdit ? `<button type="button" class="ed-btn" data-ed="${key}">Edit</button>` : ''}</div>`;
 }
 
 (function () {
@@ -28,7 +28,8 @@ function cardTools(i){
   }
   function groupEvents(){
     events = new Map();
-    all.forEach(i => { if (i.event) { if (!events.has(i.event)) events.set(i.event, []); events.get(i.event).push(i); } });
+    all.forEach(i => { const id = attackId(i); if (events.has(id)) events.get(id).push(i); else events.set(id, [i]); });
+    attacks = attackCards(all, whenOf).sort((a, b) => b.lastTime - a.lastTime || foundMs(b.cards[0]) - foundMs(a.cards[0]));
   }
   const oldLoad = window.load;
   window.load = async function () {
@@ -50,7 +51,7 @@ function cardTools(i){
     const name = g.slice().sort((a, b) => (b.source_count || 1) - (a.source_count || 1))[0];
     if (!name) return;
     box.innerHTML = `<div class="ct-head"><h3>${esc(name.title)}</h3><button type="button" class="ct-x" data-close aria-label="Close">×</button></div>
-      <p class="ct-sub">1 event · ${g.length} reports · newest first. Grouped by fixed rules, so a report may be placed wrongly.</p>
+      <p class="ct-sub">1 attack · ${g.length} reports · newest first. Grouped by fixed rules, so a report may be placed wrongly.</p>
       <ol class="ct-list">${g.map(i => { const u = srcList(i)[0]; return `<li><span class="ct-date">${esc(i.date || 'Date not confirmed')}</span> ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>` : esc(i.title)}</li>`; }).join('')}</ol>`;
     box.showModal(); box.scrollTop = 0;
   }

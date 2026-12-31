@@ -15,7 +15,7 @@ from .sources import (ADVISORY_FEEDS, ADVISORY_QUERIES, BD_QUERIES, FEEDS, GN_QU
                       bangladeshi_publisher, fetch, gn_url, normal_date, parse_items, tidy_title)
 from .classify import CYBER_WORD_RE, VIOLENCE_RE, WARN_RE, advisory_issuer, classify_incident, is_name_only, not_cyber
 from .extract import extract_fields
-from . import ai, card_edits, events, standard
+from . import ai, attacks, card_edits, events, standard
 from .article import fetch_article
 from .reading import article_fields, full_fields
 from .merge import (add_link, card_ids, card_links, collapse, different_places, distinct_tokens, link_id, places_in,
@@ -398,6 +398,25 @@ def drop_other_news(store):
     return gone
 
 
+# A run counts only when at least this share of the searches and feeds answered. Without internet the next run looks back
+# to the last run that counted, so no news of that time is lost, and the site does not call itself live.
+ENOUGH_ANSWERS = 0.5
+MAX_ERRORS = 3          # a news item that breaks a rule this many times is left out
+
+
+def answered(stats):
+    return sum(not s["error"] for s in stats.values()) >= ENOUGH_ANSWERS * len(stats)
+
+
+def safely(what, step, *args):
+    """An extra step: when it fails the run goes on without it."""
+    try:
+        return step(*args)
+    except Exception as e:
+        print(f"  {what} failed: {type(e).__name__}: {e}")
+        return None
+
+
 def main():
     store = load_store()
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
@@ -553,10 +572,17 @@ def main():
             pending.append(dict(queue_item(item, lid, now), late=bool(item.get("late"))))
     pending.sort(key=lambda p: bool(p.get("late")))  # today's news is read before the news of missed days
     waiting = []
-    if not is_backfill:
-        heal_recent(store["incidents"], now)
-        retry_ai(store["incidents"][:1000])
-    for item in pending:
+    online = answered(stats)
+    if not online:
+        print("  too few searches and feeds answered: no internet? Waiting news stays in the queue")
+        waiting, pending = pending, []
+    elif not is_backfill:
+        safely("bringing cards to the standard", heal_recent, store["incidents"], now)
+        safely("asking the AI again", retry_ai, store["incidents"][:1000])
+
+    def make_card(item):
+        """Turn one waiting item into a card, add it to a card that is there, or let it wait for its article."""
+        nonlocal reads
         # A report of a story that already has a card joins it; no need to read it.
         t = item["title"].lower()
         toks = distinct_tokens(item["title"])
@@ -582,7 +608,7 @@ def main():
                     card["read"] = "article"
                     card.pop("read_note", None)
             add_link(card, item["link"], item.get("publisher", ""))
-            continue
+            return
         # Full text: the feed's own body first (no extra request), then the article page.
         text, desc, read, note = "", "", "headline", ""
         if len(item.get("body", "")) > 200:
@@ -599,14 +625,16 @@ def main():
                 note = art["reason"]
                 item["note"] = note
                 item["desc"] = (art["desc"] or item.get("desc", ""))[:500]
-        if not text and not give_up(item, now, is_backfill):
+        if item.get("errors", 0) == MAX_ERRORS - 1:   # its text broke a rule twice: the headline alone is the last try
+            text, desc, read, item["note"] = "", "", "headline", "its text could not be used"
+        elif not text and not give_up(item, now, is_backfill):
             waiting.append(item)
-            continue
+            return
         if not text:
             note = "full article could not be read: " + (item.get("note") or "not tried")
         if is_other_news(item["title"], text) or not text and is_name_only(item["title"]):  # the word is there, the news is not about computers: no card, no alarm
             print(f"  not cyber news: {item['title'][:110]}")
-            continue
+            return
         rec = new_card(item, now, run_time)
         date_late_card(rec, item, now)
         if text:
@@ -624,6 +652,15 @@ def main():
             rec["backfill"] = True
         fresh.append(rec)
         print(f"  + {rec['title'][:110]}  [{rec.get('country') or 'no country'}, {rec['date']}]")
+
+    for item in pending:
+        try:
+            make_card(item)
+        except Exception as e:   # one odd item must not stop the news of all others
+            item["errors"] = item.get("errors", 0) + 1
+            print(f"  item failed ({item['errors']} of {MAX_ERRORS}): {item['title'][:90]}: {type(e).__name__}: {e}")
+            if item["errors"] < MAX_ERRORS:
+                waiting.append(item)
     store["pending"] = waiting
     if waiting:
         print(f"  waiting for their article: {len(waiting)} (read in the next run)")
@@ -645,11 +682,13 @@ def main():
         print(f"archived {archived} older incidents")
     edited = card_edits.apply(store["incidents"])  # last, so nothing in this run writes over a correction made by hand
     print(f"  events with more than one report: {events.mark(store['incidents'])}, cards edited by hand: {edited}")
+    print(f"  attacks told by more than one report: {attacks.mark(store['incidents'])}")
     cut = (now - dt.timedelta(days=KEEP_SEEN_DAYS)).strftime("%Y-%m-%d")
     store["seen"] = dict(sorted((k, v) for k, v in seen.items() if v >= cut))
-    store["last_run"] = run_time
-    store["runs"] = (store.get("runs", []) + [now.astimezone(dt.timezone.utc).isoformat()])[-200:]
-    store["last_new_count"] = len(fresh)
+    if online:
+        store["last_run"] = run_time
+        store["runs"] = (store.get("runs", []) + [now.astimezone(dt.timezone.utc).isoformat()])[-200:]
+        store["last_new_count"] = len(fresh)
     store["feed_stats"] = stats
     adv_cut = now.astimezone(dt.timezone.utc) - dt.timedelta(days=365)  # warnings are kept for a year
     store["advisories"] = [a for a in advisories if (publish_date(a) or adv_cut) >= adv_cut][:1500]

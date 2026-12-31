@@ -17,6 +17,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from .net import read_all
+
 TIMEOUT = 10
 MAX_BYTES = 2_000_000
 PAUSE = 2.0         # seconds between lookups; faster than this Google often answers "too many requests"
@@ -61,7 +63,7 @@ def _from_old_id(article_id):
 def _get(url, data=None, headers=None):
     req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        return r.read(MAX_BYTES).decode("utf-8", "replace")
+        return read_all(r, MAX_BYTES, 20).decode("utf-8", "replace")
 
 
 def _from_batchexecute(article_id):

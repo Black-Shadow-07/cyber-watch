@@ -2,6 +2,8 @@
 
 Only the site's own pages, scripts, pictures and public data are on the list. Everything else (.env, API keys, the
 database, article texts, settings, Python code, admin files) is refused, also when a new private file is added later."""
+import os
+import re
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -29,6 +31,13 @@ def public_file(url_path):
     if full.suffix.lower() not in TYPES or rel.lower() in PRIVATE_DATA or not full.is_file():
         return None
     return full if full.resolve().is_relative_to(ROOT) else None
+
+
+def own_address(host):
+    """True when the page was opened by this computer's own address. Another website can point its name at 127.0.0.1 and
+    would then look like this site to the browser; its name gives it away. More names (a server): CYBER_WATCH_HOSTS=a,b"""
+    name = re.sub(r":\d+$", "", (host or "").strip().lower())
+    return name in {"127.0.0.1", "localhost", "[::1]", *os.environ.get("CYBER_WATCH_HOSTS", "").lower().replace(" ", "").split(",")} - {""}
 
 
 def is_page_address(url_path):
