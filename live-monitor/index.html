@@ -145,14 +145,14 @@ body.wall{--u:min(calc(100vw / 1920),calc(100vh / 1080));height:100vh;overflow:h
   <div class="card c4" id="bdCard"><div class="label">Bangladesh today</div><div class="big" id="kBd">–</div><div class="why" id="nBd"></div></div>
   <div class="card c4 kp"><div class="label">New in the last hour, worldwide</div><div class="big" id="kHour">–</div><div class="why" id="nHour"></div></div>
 
-  <div class="card c4 kp"><div class="label">Today's incidents, worldwide</div><div class="big" id="kToday">–</div><div class="why" id="nToday"></div></div>
+  <div class="card c4 kp"><div class="label">New attacks today, worldwide</div><div class="big" id="kToday">–</div><div class="why" id="nToday"></div></div>
   <div class="card c4 kp"><div class="label">Confirmed by 2+ sources (today)</div><div class="big" id="kConf">–</div><div class="why" id="nConf"></div></div>
   <div class="card c4 kp"><div class="label">Countries affected (today)</div><div class="big" id="kCty">–</div><div class="why" id="nCty"></div></div>
 
   <div class="card c8 sec" id="trendCard"><div class="label ct" style="color:#7fd1ff">7-day trend</div><div class="chartbox" style="height:290px"><canvas id="cTrend"></canvas></div></div>
   <div class="card c4 sec" id="secCard"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox" style="height:210px"><canvas id="cSector"></canvas></div><div id="sectorKey" class="key"></div></div>
 
-  <div class="card c3 sec small"><div class="label ct" style="color:#ff8fa3">Incidents by country (7 days)</div><div id="bars" class="list"></div></div>
+  <div class="card c3 sec small"><div class="label ct" style="color:#ff8fa3">Attacks by country (7 days)</div><div id="bars" class="list"></div></div>
   <div class="card c3 sec small"><div class="label ct" style="color:#9ee6a0">Warning sources (7 days)</div><div id="issuers" class="list"></div></div>
   <div class="card c3 sec small"><div class="label ct" style="color:#ffc857">Alert triggers (<span id="trigOn">0</span> of 7 on)</div><div id="triggers" class="list"></div></div>
   <div class="card c3 sec small"><div class="label ct" style="color:#c9a7ff">Active groups (7 days)</div><div id="groups" class="list"></div></div>
@@ -239,7 +239,7 @@ const ringTotal = { id: 'ringTotal', afterDatasetsDraw(ch) {
   const total = ch.data.datasets[0].data.reduce((a, b, n) => a + (ch.getDataVisibility(n) ? b : 0), 0), size = Math.max(15, Math.min(26 * zoom(), arc.innerRadius / 2)), c = ch.ctx;
   c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillStyle = '#ffc857'; c.font = 'bold ' + size + 'px system-ui, "Segoe UI", sans-serif'; c.fillText(total.toLocaleString('en-US'), arc.x, arc.y - size * .3);
-  c.fillStyle = '#b4c3dc'; c.font = '600 ' + Math.max(11, Math.min(11 * zoom(), arc.innerRadius / 4)) + 'px system-ui, "Segoe UI", sans-serif'; c.fillText('incidents', arc.x, arc.y + size * .55); c.restore();
+  c.fillStyle = '#b4c3dc'; c.font = '600 ' + Math.max(11, Math.min(11 * zoom(), arc.innerRadius / 4)) + 'px system-ui, "Segoe UI", sans-serif'; c.fillText('attacks', arc.x, arc.y + size * .55); c.restore();
 } };
 const share = (n, total) => { const v = total ? n / total * 100 : 0; return v > 0 && v < 1 ? '<1%' : Math.round(v) + '%'; };
 const SMALL = 'font-size:12px;font-weight:600;color:var(--muted)';
@@ -298,6 +298,7 @@ function countryOf(i) {
 }
 // From the target and the headline only: the loss text says "The news does not state...", which made hundreds of cards "Media".
 function sectorOf(i) {
+  if (i.sector) return i.sector;
   const t = [i.target_key, i.target, i.title].join(' ');
   const m = SECTOR_RULES.find(([, re]) => re.test(t));
   return m ? m[0] : 'Unknown';
@@ -318,6 +319,95 @@ function ago(ms) {
   if (ms < DAY) return plural(Math.round(ms / HOUR), 'hour') + ' ago';
   return plural(Math.round(ms / DAY), 'day') + ' ago';
 }
+// ---- One attack, many reports ----
+// The page counts attacks, not news cards. Cards of one attack are put together here, for counting only: no card is changed or removed.
+const STOP = new Set(('cyber cyberattack cyberattacks attack attacks attacked attacker attackers hack hacks hacked hacker hackers hacking breach breaches breached data security ' +
+  'cybersecurity ransomware malware group groups gang claims claim claimed says said after over into from with that this have been amid their more than about million billion thousand ' +
+  'people personal information customer customers user users account accounts records record member members details exposed exposes exposing stolen steal steals theft leak leaked leaks ' +
+  'affected affects affecting impacts impacted report reports reported reportedly confirms confirmed confirm discloses disclosed suffers suffered following hits targeted targets company companies firm firms ' +
+  'service services system systems online website websites government national state federal police bank banks banking financial hospital health healthcare school schools university college ministry minister ' +
+  'council city county court courts department agency office services were what when where which while will your would could should first last latest week weeks month months year years days hours ' +
+  'incident incidents compromised access accessed unauthorized investigation investigates probe warns warning alert alleged allegedly suspected linked major massive wave surge down offline ' +
+  'news today update updates live private public digital internet network networks software server servers platform platforms vendor third party number numbers social names addresses email emails passwords password ' +
+  'group\u2019s january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday east west north south early next back still ' +
+  'some most many other several another including against between under before during through since until being does they them then there these those ' +
+  'source code crore fraud funds fund transfer transfers transaction transactions payment payments card cards malicious cloud workstation employees staff retail site sites app apps shares stock market emergency traveler travelers immigration bureau widespread temporary temporarily suspends suspended halt restored restore reveals revealed login credentials credential data personal suspect suspects hacker thousands hundreds million possible potentially fear feared concern issue issues issued crisis largest second third two three four five six seven eight nine ten group supermarket insurer insurance airline airport airlines telecom crypto cryptocurrency hotel retailer giant biggest chain school medical patient patients').split(' '));
+const plain = t => String(t || '').normalize('NFC').replace(/\s+(?:[|–—-])\s+[^|–—]{2,40}$/, '');   // without the name of the newspaper at the end
+const stem = w => w.length > 5 ? w.replace(/(?:ed|ing|es|s)$/, '').slice(0, 8) : w;
+function tokens(title) {
+  const t = plain(title), out = new Set();
+  for (const w0 of t.match(/[\p{L}\d][\p{L}\d'’]{2,}/gu) || []) {
+    const w = w0.toLowerCase().replace(/['’]s?$/, ''), short = /^[A-Z]{3}$/.test(w0) && !/^(?:THE|AND|FOR|CEO|CTO|SSN|API|NEW|ALL|NOT|WHO|HOW|WHY|USD|CVE|APT|USA)$/.test(w0);   // DGT, BOI
+    if ((w.length > 3 || short) && !STOP.has(w) && !/^\d+$/.test(w)) out.add(stem(w));
+  }
+  return out;
+}
+const bigNumbers = t => new Set((String(t || '').match(/\d[\d,.]*\d/g) || []).map(n => n.replace(/[,.]/g, '')).filter(n => n.length >= 4 && !/^20[23]\d$/.test(n)));
+const shared = (a, b) => [...a].filter(x => b.has(x));
+// Advice, opinions, totals of a year and talk about attacks: news, but not one attack.
+const TALK = new RegExp(['\\b(?:statistics|opinion|explained|how to|what (?:it|to|a|you)|lessons?|guide|webinar|seminar|podcast|predicts?|prediction|outlook|watchlists?|year in review|top stories|tracking|roundup|round-up)\\b',
+  '\\b(?:surges?|jumps?|doubles?|doubled|rises?|rising|increase[sd]?|soar\\w*|record \\$|\\d+ ?(?:%|percent|per cent)|\\d+-fold)\\b(?=.*\\b(?:20\\d\\d|yoy|attacks|breaches|hacks|cyberattacks)\\b)',
+  '\\b(?:cyber ?attacks|breaches|hacks|losses)\\b.*\\b(?:surge|jump|double|rise|soar|increase|in 20\\d\\d)\\b',
+  '\\b(?:wave of|waves of|episode|year of|so far this year|\\d+ (?:major|biggest|top)|attacks? in 20\\d\\d|in 202\\d:|no one was|more than \\d+ in \\d+|ai-era|nothing is safe|lost \\$[\\d.]+ ?(?:b|billion))\\b',
+  '\\b(?:calls? for|urges?|urged|wants? to|vows?|pledges?|strengthen\\w*|tighten\\w*|roll out|ramps? up|shor\\w+ up|new (?:security )?rules|precaution|guardrails|blames?)\\b'].join('|'), 'i');
+const isOneAttack = i => isAttack(i) && !(TALK.test(i.title || '') && (i.source_count || 1) < 8);
+
+const namesIn = t => { const p = plain(t), w = p.match(/[\p{L}\d][\p{L}\d'’]{2,}/gu) || [], shout = w.filter(x => /^\p{Lu}/u.test(x)).length > .75 * w.length; return shout ? null : new Set(w.filter(x => /^\p{Lu}|^\d+\p{L}/u.test(x)).map(x => stem(x.toLowerCase().replace(/['’]s?$/, '')))); };
+function groupAttacks(cards) {
+  const S = cards.map(c => ({ c, t: Date.parse(effIso(c)), w: new Set([...tokens(c.title)].filter(w => !tokens(c.group).has(w))), k: new Set((c.keywords || []).filter(x => !STOP.has(x))), n: bigNumbers((c.title || '') + ' ' + (c.impact || '')), c0: namesIn(c.title), p: countryOf(c), s: sectorOf(c), talk: !isAttack(c) || TALK.test(c.title || '') }));
+  const perPlace = {}; S.forEach(s => { if (s.p) perPlace[s.p] = (perPlace[s.p] || 0) + 1; });
+  const df = {}; S.forEach(s => s.w.forEach(w => { df[w] = (df[w] || 0) + 1; }));
+  const N = S.length || 1, idf = w => Math.log(N / df[w]), rare = w => df[w] <= Math.max(12, N * .006);
+  const up = S.map((_, n) => n), root = n => { while (up[n] !== n) n = up[n] = up[up[n]]; return n; };
+  const join = (a, b) => { a = root(a); b = root(b); if (a !== b) up[Math.max(a, b)] = Math.min(a, b); };
+  const byEvent = {}, byWord = {};
+  S.forEach((s, n) => {
+    if (s.c.event) { if (byEvent[s.c.event] === undefined) byEvent[s.c.event] = n; else join(n, byEvent[s.c.event]); }
+    new Set([...s.w].concat([...s.n])).forEach(w => { (byWord[w] = byWord[w] || []).push(n); });
+  });
+  const seen = new Set(), later = [];
+  for (const w in byWord) {
+    const L = byWord[w]; if (L.length > Math.max(60, N * .03)) continue;
+    for (let x = 0; x < L.length; x++) for (let y = x + 1; y < L.length; y++) {
+      const key = L[x] * 1e5 + L[y]; if (seen.has(key)) continue; seen.add(key);
+      const a = S[L[x]], b = S[L[y]];
+      if (Math.abs(a.t - b.t) > 5 * DAY || root(L[x]) === root(L[y])) continue;
+      const sw = shared(a.w, b.w), sum = q => [...q].reduce((v, z) => v + idf(z), 0), near = sum(sw) / (Math.min(sum(a.w), sum(b.w)) || 1);
+      const sk = shared(a.k, b.k).length, num = shared(a.n, b.n).length, r = sw.filter(rare).length, name = sw.some(w => rare(w) && (!a.c0 || a.c0.has(w)) && (!b.c0 || b.c0.has(w)));
+      if ((a.p === 'Bangladesh') !== (b.p === 'Bangladesh')) continue;   // an attack in Bangladesh never disappears in one elsewhere
+      const same = a.p === b.p || !a.p || !b.p;
+      if (same ? (r >= 2 && near >= (name ? .3 : .5)) || (name && ((near >= .3 && sk >= 2) || sk >= 3)) || (num && (r || sk >= 2)) : (num && (r || sk >= 3)) || (r >= 3 && near >= .6)) { if (a.talk || b.talk) later.push([near, L[x], L[y]]); else join(L[x], L[y]); }
+    }
+  }
+  // A country that is seldom in the news: two reports of an attack on its government within two days are one attack. Never for Bangladesh.
+  const quiet = {};
+  S.forEach((s, n) => { if (s.p && s.p !== 'Bangladesh' && s.p !== 'Multiple countries' && perPlace[s.p] <= 12 && s.s === 'Government & military' && !s.talk) (quiet[s.p + s.s] = quiet[s.p + s.s] || []).push(n); });
+  Object.values(quiet).forEach(L => L.forEach((n, x) => L.slice(x + 1).forEach(m => { if (Math.abs(S[n].t - S[m].t) <= 2 * DAY) join(n, m); })));
+  // Talk about attacks goes with the attack it is most like, but never ties two attacks together.
+  const placed = new Set();
+  later.sort((a, b) => b[0] - a[0]).forEach(([, x, y]) => {
+    const [t, o] = S[x].talk ? [x, y] : [y, x];
+    if (placed.has(t) || (S[o].talk && placed.has(o))) return;
+    placed.add(t); if (root(t) === t && !S.some((_, n) => n !== t && root(n) === t)) join(t, o);
+  });
+  const out = {}; S.forEach((s, n) => { const g = root(n); (out[g] = out[g] || []).push(s.c); });
+  return Object.values(out);
+}
+// One line per attack, in the form of a card: the time of its first report, the sources of all its cards together, and the country and sector most of them name.
+const mostly = list => { const n = {}; list.filter(Boolean).forEach(x => { n[x] = (n[x] || 0) + 1; }); return (Object.entries(n).sort((a, b) => b[1] - a[1])[0] || [''])[0]; };
+const LOOK_BACK = 21;   // days: long enough to see that a story of this week began earlier
+let attackCache = {};
+function attacksOf(inc) {
+  if (attackCache.inc === inc) return attackCache.out;
+  const out = groupAttacks(inc.filter(i => ageOf(effIso(i)) <= LOOK_BACK * DAY)).filter(g => g.some(isOneAttack)).map(g => {
+    const best = g.filter(isOneAttack).sort((a, b) => (b.source_count || 1) - (a.source_count || 1))[0], pub = new Set(g.flatMap(c => c.publishers || []));
+    return { ...best, cards: g, date: '', found_iso: g.map(effIso).sort((a, b) => Date.parse(a) - Date.parse(b))[0], source_count: Math.max(pub.size, best.source_count || 1),
+      country: mostly(g.map(countryOf)), sector: mostly(g.map(sectorOf).filter(s => s !== 'Unknown')) || 'Unknown', group: (g.find(c => c.group && !/^(unknown|suspected|not confirmed)/i.test(c.group)) || best).group };
+  });
+  attackCache = { inc, out };
+  return out;
+}
+
 // Text with its numbers in colour. Split first and escape each part, so an escaped sign such as &#39; is not taken for a number.
 const NUM = /(\d[\d,.]*\d|\d)(\s?(?:million|billion|thousand|bn|[MKB])\b|%)?/g;
 function colourNumbers(text, bad) {
@@ -351,9 +441,15 @@ function showState() {
       '</span>, <span style="color:var(--cyan);font-weight:600">' + esc(hhmm(lastRun)) + ' (Dhaka)</span>, ' + colourNumbers(ago(ageOf(lastRun))) + (offline ? '. Connection lost: showing the last numbers.' : '');
 }
 
+// Attacks in Bangladesh with news in a time: every report there counts, also one that this page would call talk, so nothing is missed.
+function bdAttacks(inc, attacks, when) {
+  const cards = inc.filter(i => isAttack(i) && countryOf(i) === 'Bangladesh' && when(i)), found = new Set(), out = [];
+  cards.forEach(c => { const a = attacks.find(x => x.cards.includes(c)); if (!a) out.push(c); else if (!found.has(a)) { found.add(a); out.push(a); } });
+  return out;
+}
 // ---- Threat level: about Bangladesh, with the reason in words ----
-function threat(inc, adv, avgDay) {
-  const day = inc.filter(i => isAttack(i) && ageOf(effIso(i)) <= DAY), bd = day.filter(i => countryOf(i) === 'Bangladesh');
+function threat(inc, attacks, adv, avgDay) {
+  const day = attacks.filter(i => ageOf(effIso(i)) <= DAY), bd = bdAttacks(inc, attacks, i => ageOf(effIso(i)) <= DAY);
   const strong = bd.filter(i => (i.source_count || 0) >= 2 || CRITICAL.includes(sectorOf(i)));
   const warn = adv.filter(a => ageOf(effIso(a)) <= DAY && (a.bangladesh || BD_RE.test(a.title || '')));
   if (strong.length) return ['HIGH', plural(strong.length, 'confirmed or critical attack') + ' in Bangladesh in the last 24 hours.'];
@@ -380,10 +476,10 @@ function sameStory(a, b) {
   if (countryOf(a) && countryOf(b) && countryOf(a) !== countryOf(b)) return false;
   const w = words(b); return [...words(a)].filter(x => w.has(x)).length >= 2;
 }
-function topFive(inc, span) {
+function topFive(inc, attacks, span) {
   const out = [];
   for (const i of inc.filter(x => isAttack(x) && ageOf(effIso(x)) <= span).sort((a, b) => score(b) - score(a) || (b.found_iso || '').localeCompare(a.found_iso || ''))) {
-    if (!out.some(o => sameStory(o, i))) out.push(i);
+    if (!out.some(o => sameStory(o, i) || attacks.some(a => a.cards.includes(o) && a.cards.includes(i)))) out.push(i);
     if (out.length === 5) break;
   }
   return out;
@@ -399,10 +495,10 @@ function listRows(id, rows, empty) {
 const GREY_TEXT = '#8fa3c7', LIGHT = '#b4c3dc';   // for "Unknown" and "Other"
 
 // What to look at, each with its count now. The threat level at the top has its own rules.
-function triggers(inc, adv, todayCount, usual) {
-  const d = inc.filter(i => ageOf(effIso(i)) <= DAY), a = adv.filter(x => ageOf(effIso(x)) <= DAY);
-  const bd = d.filter(i => isAttack(i) && countryOf(i) === 'Bangladesh').length + a.filter(x => x.bangladesh || BD_RE.test(x.title || '')).length;
-  const conf = inc.filter(i => ageOf(effIso(i)) <= HOUR && (i.source_count || 0) >= 2).length;
+function triggers(inc, attacks, adv, todayCount, usual) {
+  const d = attacks.filter(i => ageOf(effIso(i)) <= DAY), a = adv.filter(x => ageOf(effIso(x)) <= DAY);
+  const bd = bdAttacks(inc, attacks, i => ageOf(effIso(i)) <= DAY).length + a.filter(x => x.bangladesh || BD_RE.test(x.title || '')).length;
+  const conf = attacks.filter(i => ageOf(effIso(i)) <= HOUR && (i.source_count || 0) >= 2).length;
   const gov = d.filter(i => sectorOf(i) === 'Government & military').length;
   const crit = d.filter(i => sectorOf(i) !== 'Government & military' && CRITICAL.includes(sectorOf(i))).length;
   const cert = a.filter(x => ['CERT-In', 'BGD e-GOV CIRT', 'NCSC'].includes(issuerOf(x))).length;
@@ -419,45 +515,46 @@ function triggers(inc, adv, todayCount, usual) {
 }
 
 function draw(inc, adv) {
+  const attacks = attacksOf(inc);   // attacks, not cards; each stands on the day of its first report
   const days = [];
   for (let k = 6; k >= 0; k--) days.push(dayKey(new Date(Date.now() - k * DAY).toISOString()));
   const today = days[6], perDay = days.map(() => 0), warnPerDay = days.map(() => 0), week = [];
   const todayInc = [];
-  inc.forEach(i => { const n = days.indexOf(dayKey(effIso(i))); if (n < 0) return; perDay[n]++; week.push(i); if (n === 6) todayInc.push(i); });
+  attacks.forEach(i => { const n = days.indexOf(dayKey(effIso(i))); if (n < 0) return; perDay[n]++; week.push(i); if (n === 6) todayInc.push(i); });
   adv.forEach(a => { const n = days.indexOf(dayKey(effIso(a))); if (n >= 0) warnPerDay[n]++; });
   const noData = dataState() === 'NO DATA', num = n => noData ? '–' : n.toLocaleString('en-US');
 
   // Threat level
-  const attackDays = days.slice(0, 6).map(d => inc.filter(i => isAttack(i) && dayKey(effIso(i)) === d).length).filter(Boolean);
-  const [lvl, why] = noData ? ['NO DATA', 'No news was collected in the last 6 hours, so no level can be given.'] : threat(inc, adv, attackDays.length ? attackDays.reduce((a, b) => a + b, 0) / attackDays.length : 0);
+  const attackDays = perDay.slice(0, 6).filter(Boolean);
+  const [lvl, why] = noData ? ['NO DATA', 'No news was collected in the last 6 hours, so no level can be given.'] : threat(inc, attacks, adv, attackDays.length ? attackDays.reduce((a, b) => a + b, 0) / attackDays.length : 0);
   setT('kLvl', lvl); setN('nLvl', why);
   document.getElementById('kLvl').style.color = { HIGH: 'var(--red)', MEDIUM: 'var(--orange)', LOW: 'var(--green)' }[lvl] || 'var(--muted)';
 
   // Bangladesh
   const bd = inc.filter(i => isAttack(i) && countryOf(i) === 'Bangladesh').sort((a, b) => effIso(b).localeCompare(effIso(a)));
-  setT('kBd', num(bd.filter(i => dayKey(effIso(i)) === today).length));
+  setT('kBd', num(bdAttacks(inc, attacks, i => dayKey(effIso(i)) === today).length));
   document.getElementById('kBd').style.color = noData ? 'var(--muted)' : bd.some(i => dayKey(effIso(i)) === today) ? 'var(--red)' : 'var(--green)';
   document.getElementById('bdCard').classList.toggle('hit', !noData && bd.some(i => ageOf(effIso(i)) <= DAY));
   document.getElementById('nBd').innerHTML = bd.length ? '<span>Last attack, ' + colourNumbers(ago(ageOf(effIso(bd[0])))) + ':</span> ' + linkTo(bd[0]) : '<span>No attack in the last 90 days.</span>';
 
   // Worldwide
-  const day24 = inc.filter(i => ageOf(effIso(i)) <= DAY).length;
-  setT('kHour', num(inc.filter(i => ageOf(effIso(i)) <= HOUR).length));
-  setN('nHour', noData ? '' : 'Last 24 hours: ' + day24.toLocaleString('en-US'));
+  const day24 = attacks.filter(i => ageOf(effIso(i)) <= DAY).length, reports = inc.filter(i => ageOf(effIso(i)) <= DAY).reduce((a, i) => a + (i.source_count || 1), 0);
+  setT('kHour', num(attacks.filter(i => ageOf(effIso(i)) <= HOUR).length));
+  setN('nHour', noData ? '' : '24 hours: ' + day24.toLocaleString('en-US') + ' attacks, from ' + reports.toLocaleString('en-US') + ' news reports');
   setT('kToday', num(todayInc.length));
   const yStart = Date.parse(days[5] + 'T00:00:00+06:00'), yNow = Date.now() - DAY;
-  const before = inc.filter(i => { const t = Date.parse(effIso(i)); return t >= yStart && t <= yNow; }).length, diff = todayInc.length - before;
+  const before = attacks.filter(i => { const t = Date.parse(effIso(i)); return t >= yStart && t <= yNow; }).length, diff = todayInc.length - before;
   document.getElementById('nToday').innerHTML = noData ? '' : !perDay[5] ? '<span>No data from yesterday to compare with.</span>'
     : (diff ? '<b class="' + (diff > 0 ? 'up">▲ ' : 'down">▼ ') + Math.abs(diff) + '</b> ' + (diff > 0 ? 'more' : 'fewer') + ' than' : 'Same as') + ' yesterday at this time (<b style="color:var(--yellow)">' + before + '</b>)';
   const conf = todayInc.filter(i => (i.source_count || 0) >= 2).length;
-  setT('kConf', num(conf)); setN('nConf', noData || !todayInc.length ? '' : share(conf, todayInc.length) + " of today's incidents");
+  setT('kConf', num(conf)); setN('nConf', noData || !todayInc.length ? '' : share(conf, todayInc.length) + " of today's attacks");
   const cty = {}; todayInc.forEach(i => { const c = countryOf(i); if (c && c !== 'Multiple countries') cty[c] = (cty[c] || 0) + 1; });
   const most = Object.entries(cty).sort((a, b) => b[1] - a[1]).slice(0, 3);
   setT('kCty', num(Object.keys(cty).length)); setN('nCty', noData || !most.length ? '' : 'Most: ' + most.map(c => c[0] + ' ' + c[1]).join(', '));
 
   // Top 5
-  let top = topFive(inc, DAY), span = 'last 24 hours';
-  if (top.length < 5) { top = topFive(inc, 7 * DAY); span = 'last 7 days'; }
+  let top = topFive(inc, attacks, DAY), span = 'last 24 hours';
+  if (top.length < 5) { top = topFive(inc, attacks, 7 * DAY); span = 'last 7 days'; }
   setT('topSpan', span);
   document.getElementById('top5').innerHTML = top.map((i, n) => '<li><span class="n">' + (n + 1) + '</span><span class="c">' + esc(countryOf(i) || 'Country not stated') + '</span><div class="t">' + linkTo(i) +
     '</div><span class="s">' + plural(i.source_count || 1, 'source') + '</span><span class="w">' + ago(ageOf(effIso(i))) + '</span></li>').join('') || '<li>No attack in the last 7 days.</li>';
@@ -469,16 +566,16 @@ function draw(inc, adv) {
     type: 'line',
     data: { labels: days.map((d, n) => n === 6 ? 'Today' : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5, 7) - 1] + '-' + d.slice(8)),
       datasets: [
-        { label: 'Incidents', data: perDay, borderColor: '#7fd1ff', backgroundColor: 'rgba(127,209,255,.18)', fill: true, tension: .35 },
+        { label: 'New attacks', data: perDay, borderColor: '#7fd1ff', backgroundColor: 'rgba(127,209,255,.18)', fill: true, tension: .35 },
         { label: 'Warnings', data: warnPerDay, borderColor: '#ffc857', backgroundColor: 'transparent', tension: .35 }] },
     plugins: [pointValues],
     options: { maintainAspectRatio: false, animation: false, layout: { padding: { top: isWall() ? 14 * zoom() : 0 } }, elements: { line: { borderWidth: 3 * zoom() }, point: { radius: 3 * zoom() } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 40 * zoom(), boxHeight: 12 * zoom() } } }, scales: { y: { beginAtZero: true, grace: '12%' } } }
   });
 
-  // Countries: Bangladesh always first, then from the most to the least hit. Other = known countries without a row; Unknown = not told by the news.
+  // Countries: Bangladesh always first, then from the most to the least hit. Bangladesh also counts an older attack that is still in the news. Other = known countries without a row; Unknown = not told by the news.
   const count = {}; week.forEach(i => { const c = countryOf(i); if (c) count[c] = (count[c] || 0) + 1; });
-  const rows = [['Bangladesh', count.Bangladesh || 0]].concat(Object.entries(count).filter(([c]) => c !== 'Bangladesh' && c !== 'Multiple countries').sort((a, b) => b[1] - a[1]).slice(0, 6));
-  const none = week.filter(i => !countryOf(i)).length, rest = week.length - none - rows.reduce((a, r) => a + r[1], 0);
+  const rows = [['Bangladesh', bdAttacks(inc, attacks, i => days.includes(dayKey(effIso(i)))).length]].concat(Object.entries(count).filter(([c]) => c !== 'Bangladesh' && c !== 'Multiple countries').sort((a, b) => b[1] - a[1]).slice(0, 6));
+  const none = week.filter(i => !countryOf(i)).length, rest = week.length - none - (count.Bangladesh || 0) - rows.slice(1).reduce((a, r) => a + r[1], 0);
   if (rest > 0) rows.push(['Other', rest, LIGHT]);
   if (none) rows.push(['Unknown', none, GREY_TEXT]);
   listRows('bars', rows);
@@ -493,18 +590,21 @@ function draw(inc, adv) {
 
   // Alert triggers
   const usual = perDay.slice(0, 6).reduce((a, b) => a + b, 0) / (perDay.slice(0, 6).filter(Boolean).length || 1);
-  const trig = triggers(inc, adv, todayInc.length, usual), on = trig.filter(t => t[1]).length;
+  const trig = triggers(inc, attacks, adv, todayInc.length, usual), on = trig.filter(t => t[1]).length;
   document.getElementById('trigOn').innerHTML = '<b style="color:' + (on ? 'var(--red)' : 'var(--green)') + '">' + on + '</b>';
   document.getElementById('triggers').innerHTML = trig.map(t => '<div class="trig' + (t[1] ? ' on' : '') + '"><i' + (t[1] ? ' style="background:' + t[3] + ';border-color:' + t[3] + '"' : '') + '></i><span>' + esc(t[0]) +
     '</span><em style="color:' + (t[1] ? t[3] : 'var(--green)') + '">' + esc(t[2]) + '</em></div>').join('');
 
-  // Active groups
-  const gc = {};
-  week.forEach(i => {
+  // Active groups: in how many attacks with news in these 7 days the group is named
+  const gc = {}, told = new Set();
+  inc.filter(i => i.group && days.includes(dayKey(effIso(i)))).forEach(i => {
     const raw = i.group || '';
     if (!raw || /^(unknown|suspected|not confirmed)|\b(group|team)$|not a cyber actor/i.test(raw)) return;
     const name = raw.replace(/\s*\(.*$/, '').trim(), key = name.toLowerCase(); // "SAFEPAY (ransomware group)" and "SafePay" are one
     if (!name || /^(claims?|no group|names?|hackers?)$|\b(group|team)$/.test(key)) return;
+    const a = key + '|' + attacks.findIndex(x => x.cards.includes(i));
+    if (told.has(a)) return;
+    if (!a.endsWith('|-1')) told.add(a);
     gc[key] = gc[key] || [name, 0]; gc[key][1]++;
     if (gc[key][0] === gc[key][0].toUpperCase()) gc[key][0] = name; // "SafePay" reads better than "SAFEPAY"
   });
