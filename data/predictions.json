@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-31T10:48:46+06:00",
+  "generated_at": "2026-12-31T11:40:17+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2026-12",
-    "reports": 8671
+    "reports": 8677
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8671,
-      "events": 8671,
+      "reports": 8677,
+      "events": 8677,
       "months": [
         "2026-01",
         "2026-02",
@@ -37,7 +37,7 @@
         401,
         460,
         417,
-        4563
+        4569
       ],
       "status": "ok",
       "trends": [
@@ -46,7 +46,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2664,
+              "last_3_months": 2666,
               "previous_3_months": 476,
               "change_pct": 460,
               "direction": "rising",
@@ -54,25 +54,25 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 793,
+              "last_3_months": 794,
               "previous_3_months": 72,
-              "change_pct": 1001,
+              "change_pct": 1003,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 755,
+              "last_3_months": 756,
               "previous_3_months": 128,
-              "change_pct": 490,
+              "change_pct": 491,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Ransomware",
-              "last_3_months": 375,
+              "last_3_months": 376,
               "previous_3_months": 188,
-              "change_pct": 99,
+              "change_pct": 100,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -123,7 +123,7 @@
             },
             {
               "name": "Government / military",
-              "last_3_months": 877,
+              "last_3_months": 878,
               "previous_3_months": 220,
               "change_pct": 299,
               "direction": "rising",
@@ -184,9 +184,9 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 1024,
+              "last_3_months": 1026,
               "previous_3_months": 58,
-              "change_pct": 1666,
+              "change_pct": 1669,
               "direction": "rising",
               "precaution": ""
             },
@@ -249,11 +249,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8671 events over 12 months, but collection is uneven (fewest 394, most 4563 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8677 events over 12 months, but collection is uneven (fewest 394, most 4569 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8671 events over 12 months, but collection is uneven (fewest 394, most 4563 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8677 events over 12 months, but collection is uneven (fewest 394, most 4569 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5440,
+        "last_3_months": 5446,
         "previous_3_months": 1240,
         "change_pct": 339
       }
