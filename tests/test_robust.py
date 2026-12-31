@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cyberwatch import collect as c, net, store as s  # noqa: E402
 
+os.environ.pop("GITHUB_ACTIONS", None)   # there no last good copies are kept, and this test needs them
 bad = []
 sys.stderr = open(os.devnull, "w")   # the failed searches of this test are meant to fail
 
