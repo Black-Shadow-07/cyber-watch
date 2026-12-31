@@ -117,12 +117,15 @@ function srcList(i){
 }
 // Stable key of a card: its first link (or title). Positions in the list change when new data arrives.
 const keyOfCard = i => (i.source || '') + '|' + (i.title || '');
-function card(i, selectable){
-  if (selectable) {
-    const key = esc(keyOfCard(i));
-    return `<div class="cell" data-sel="${key}">` + cardInner(i) + `<label class="sel-row"><input type="checkbox" class="sel-cb" data-sel="${key}"><span class="sel-box"></span><span class="sel-label">Select</span></label>${cardTools(i)}</div>`;
-  }
-  return `<div class="cell">` + cardInner(i) + cardTools(i) + `</div>`;
+// News ticked with "Select", by key. Kept here and not in the page, so a choice stays on another page and after new data.
+const picked = new Map();
+// The Select box of one news. inline: a small one inside a table row or a list line.
+function selRow(i, inline){
+  const key = keyOfCard(i), on = picked.has(key);
+  return `<label class="sel-row${inline ? ' sel-in' : ''}" data-html2canvas-ignore="true"><input type="checkbox" class="sel-cb" data-sel="${esc(key)}"${on ? ' checked' : ''}><span class="sel-box"></span><span class="sel-label">${on ? 'Selected' : 'Select'}</span></label>`;
+}
+function card(i){
+  return `<div class="cell${picked.has(keyOfCard(i)) ? ' selected' : ''}">` + cardInner(i) + selRow(i) + cardTools(i) + `</div>`;
 }
 function cardInner(i){
   return `
@@ -224,7 +227,7 @@ function latestRow(i, n){
   return `<tr>
 <td class="lt-num" data-label="#">${n}</td>
 <td data-label="Date">${i.date ? esc(i.date) : '<span class="nc">Not confirmed</span>'}${collected}</td>
-<td class="lt-head" data-label="Headline">${markMulti(i.title, marks)}${cardTools(i)}</td>
+<td class="lt-head" data-label="Headline">${markMulti(i.title, marks)}${selRow(i, true)}${cardTools(i)}</td>
 <td data-label="Country">${hl(i.country, i.country, 'k-country') || NC}${likely(i)}</td>
 <td data-label="Target">${hl(i.target, i.target_key, 'k-target') || NC}</td>
 <td data-label="Hacked by">${hl(i.group, i.group_key, 'k-actor') || '<span class="nc">Unknown</span>'}${i.attacker ? `<span class="lt-how">Attacker (claimed): ${esc(i.attacker)}</span>` : ''}${way ? `<span class="lt-how">Way in: ${esc(way)}</span>` : ''}</td>
@@ -247,5 +250,5 @@ function textOfGroup(items){
   return items.map(i => textOf(i)).join('\n\n');
 }
 function cardWithCopy(i, idx){
-  return `<div class="cell">` + cardInner(i) + cardTools(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
+  return `<div class="cell${picked.has(keyOfCard(i)) ? ' selected' : ''}">` + cardInner(i) + selRow(i) + cardTools(i) + `<div class="foot card-foot"><button class="cpt" data-idx="${idx}">Copy text</button><button class="cpi" data-idx="${idx}">Copy as image</button><button class="shr" data-idx="${idx}">Share</button></div></div>`;
 }

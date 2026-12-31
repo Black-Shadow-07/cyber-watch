@@ -71,7 +71,7 @@ function render(){
 
 function replay(id){ const el = document.getElementById(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
 document.getElementById('q').addEventListener('input', () => { curPage = 1; render(); });
-function go(v){ view = v; curPage = 1; numBlock = 0; if (v === 'daily') dailyMode = 'latest'; document.querySelectorAll('.sel-cb:checked').forEach(cb => { cb.checked = false; const c = cb.closest('.cell'); if (c) c.classList.remove('selected'); }); updateSelFloat(); render(); replay('reports'); replay('stats'); }
+function go(v){ view = v; curPage = 1; numBlock = 0; if (v === 'daily') dailyMode = 'latest'; render(); replay('reports'); replay('stats'); }
 document.getElementById('btnDaily').addEventListener('click', () => go('daily'));
 document.getElementById('btnWeekly').addEventListener('click', () => go('weekly'));
 document.getElementById('btnMonthly').addEventListener('click', () => go('monthly'));

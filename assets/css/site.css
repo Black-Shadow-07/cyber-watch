@@ -166,8 +166,15 @@ a{color:#cfe0ff;word-break:break-all}
 .sel-label{font-size:14px;color:var(--muted);font-weight:500;transition:color .15s}
 .sel-cb:checked~.sel-label{color:#7fd1ff}
 .cell.selected{outline:2px solid var(--accent);border-radius:12px}
-.sel-float{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--ink);font-weight:700;font-size:15px;padding:12px 24px;border:none;border-radius:999px;cursor:pointer;z-index:900;box-shadow:0 4px 16px rgba(0,0,0,.4)}
-.sel-float.show{display:block}
+.sel-in{display:inline-flex;vertical-align:middle;gap:6px;padding:2px 6px;margin:0 0 0 8px;border:0;border-radius:6px}
+.sel-in .sel-box{width:15px;height:15px;border-width:1.5px}
+.sel-in .sel-label{font-size:12px}
+.lt-head .sel-in{display:flex;width:max-content;margin:6px 0 0 -6px}
+.sel-bar{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);gap:8px;z-index:900}
+.sel-bar.show{display:flex}
+body.cpm-on .sel-bar,body:has(#searchView:not(.hidden)) .sel-bar,body:has(#settingsView:not(.hidden)) .sel-bar{display:none}
+.sel-clear{background:var(--card,#2a4068);color:#eef4ff;border:1px solid var(--accent);font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.sel-float{background:var(--accent);color:var(--ink);font-weight:700;font-size:15px;padding:12px 24px;border:none;border-radius:999px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 @media(max-width:620px){.bell-panel{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;max-height:75vh;border-radius:14px 14px 0 0;padding:16px;z-index:9999;border:1px solid var(--line);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}body.bell-open{overflow:hidden;position:fixed;width:100%;height:100%}.bell-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9998}body.bell-open .bell-overlay{display:block}}
 /* Dashboard (Report > Dashboard): uses the site's own colours */
 .dsh h3{margin:0 0 12px}

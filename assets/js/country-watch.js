@@ -80,7 +80,7 @@ function countryWatchHtml(key){
     const headline = href
       ? `<a href="${esc(href)}" target="_blank" rel="noopener" style="color:inherit">${esc(i.title || 'Untitled')}</a>`
       : esc(i.title || 'Untitled');
-    return `<li><span class="rc0">${esc(d)}</span> · ${headline} · ${target}${where}${group}</li>`;
+    return `<li><span class="rc0">${esc(d)}</span> · ${headline} · ${target}${where}${group}${selRow(i, true)}</li>`;
   });
   const analysis = `
     <ul>

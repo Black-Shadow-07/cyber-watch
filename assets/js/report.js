@@ -176,7 +176,7 @@ function renderReport(){
 <div class="foot card-foot"><button class="rpt-text">Text</button><button class="rpt-share">Share</button></div>
 <section class="report rpt" id="rptList">
 <h3>${esc(title.replace(' Summary', ''))} report — ${esc(period)}</h3>
-${items.length ? page.map(i => `<div class="cell">${cardInner(i)}${cardTools(i)}</div>`).join('') : nothing()}
+${items.length ? page.map(card).join('') : nothing()}
 </section>
 ${pagerHtml(items.length, pageSize())}
 ${items.length ? `<div class="foot card-foot rpt-actions">${acts.map(([k, l]) => `<button class="rpt-act" data-fmt="${k}">${l}</button>`).join('')}</div>` : ''}`;

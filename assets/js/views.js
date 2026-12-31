@@ -169,10 +169,9 @@ function renderAll(){
         prev = k;
       }
     }
-    html += card(i, true);
+    html += card(i);
   });
   document.getElementById('reports').innerHTML = (page.length ? html : nothing()) + pagerHtml(shown.length, size);
-  updateSelFloat();
   pageItems = page;
   viewItems = shown;
 }

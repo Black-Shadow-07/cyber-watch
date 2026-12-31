@@ -3,29 +3,26 @@
 
 // ---------- Checkbox Select + Copy Selected ----------
 function updateSelFloat(){
-  const checked = document.querySelectorAll('.sel-cb:checked');
-  const btn = document.getElementById('selFloat');
-  if (!btn) return;
-  btn.textContent = `Copy Selected (${checked.length})`;
-  btn.classList.toggle('show', checked.length > 0);
+  document.getElementById('selFloat').textContent = `Copy Selected (${picked.size})`;
+  document.getElementById('selBar').classList.toggle('show', picked.size > 0);
+}
+// The chosen news as they are now, newest first. One that has left the list since then is kept as it was.
+function pickedItems(){
+  const now = all.filter(i => picked.has(keyOfCard(i))), found = new Set(now.map(keyOfCard));
+  return now.concat([...picked].filter(([key]) => !found.has(key)).map(([, item]) => item));
 }
 document.getElementById('reports').addEventListener('change', (e) => {
   if (!e.target.classList.contains('sel-cb')) return;
-  const cell = e.target.closest('.cell');
-  if (cell) cell.classList.toggle('selected', e.target.checked);
-  const lbl = e.target.parentElement.querySelector('.sel-label');
-  if (lbl) lbl.textContent = e.target.checked ? 'Selected' : 'Select';
+  const {checked, dataset: {sel}} = e.target;
+  const item = all.find(i => keyOfCard(i) === sel);
+  if (checked && item) picked.set(sel, item); else picked.delete(sel);
+  const row = e.target.closest('.sel-row');
+  if (!row.classList.contains('sel-in')) row.closest('.cell').classList.toggle('selected', checked);
+  row.querySelector('.sel-label').textContent = checked ? 'Selected' : 'Select';
   updateSelFloat();
 });
-document.getElementById('selFloat').addEventListener('click', () => {
-  const picked = [];
-  const byKey = new Map(all.map(i => [keyOfCard(i), i]));
-  document.querySelectorAll('.sel-cb:checked').forEach(cb => {
-    const item = byKey.get(cb.dataset.sel);
-    if (item) picked.push(item);
-  });
-  openFmtMenu(picked, 'Selected');
-});
+document.getElementById('selFloat').addEventListener('click', () => openFmtMenu(pickedItems(), 'Selected'));
+document.getElementById('selClear').addEventListener('click', () => { picked.clear(); updateSelFloat(); render(); });
 
 // ---------- Copy menu: Text, PDF, DOC always; Image and Share only up to 10 cards ----------
 const IMG_MAX = 10;
