@@ -45,6 +45,7 @@ for title, kind in kinds.items():
     ok(f"{kind}: {title}", a.kind_of(card(title, "Bangladesh")) == kind)
 general = "No single attack is reported. The news is about cyber risks."
 ok("in doubt, Bangladesh counts", a.kind_of(card("BB investigates cyberattacks at 12 banks", "Bangladesh", impact=general)) == "new")
+ok("no attack, in the AI's words", a.kind_of(card("Leader never compromised on independence: PM", "Bangladesh", impact="No cyber attack is reported in the headline.")) == "talk")
 ok("the AI's word comes first", a.kind_of(card("Krishi Bank hit by cyberattack", "Bangladesh", ai_kind="update")) == "update")
 
 # numbers stay

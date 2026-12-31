@@ -61,7 +61,8 @@ TALK_RE = re.compile("|".join([
     r"more than \d+ in \d+|ai-era|nothing is safe|lost \$[\d.]+ ?(?:b|billion))\b",
     r"\b(?:calls? for|urges?|urged|wants? to|vows?|pledges?|strengthen\w*|tighten\w*|roll out|ramps? up|shor\w+ up|"
     r"new (?:security )?rules|precaution|guardrails|blames?)\b"]), re.I)
-NO_ATTACK_RE = re.compile(r"^No single attack is reported", re.I)
+# Our own line, and the ways the AI words it.
+NO_ATTACK_RE = re.compile(r"^No (?:(?:single|specific|actual|new|cyber)[ -])*(?:cyber[ -]?)?(?:attack|incident|breach) (?:is|was) (?:reported|described|stated)", re.I)
 _OUTLET = re.compile(r"\s+[|–—-]\s+[^|–—]{2,40}$")       # " - Name of the paper" at the end of a headline
 _WORD = re.compile(r"[^\W_][\w'’]{2,}")
 _NUMBER = re.compile(r"\d[\d,.]*\d")

@@ -3,7 +3,7 @@
 // a refund, an arrest, a court case) or "talk" (no attack of its own). Only "new" counts and rings.
 // Used by the site (index.html) and by the Live Monitor.
 const attackId = i => i.attack || i.event || (i.source || '') + '|' + (i.title || '');
-const isNoAttack = i => i.kind ? i.kind === 'talk' : !!i.talk || /^No single attack is reported/i.test(i.impact || '');
+const isNoAttack = i => i.kind ? i.kind === 'talk' : !!i.talk || /^No (?:(?:single|specific|actual|new|cyber)[ -])*(?:cyber[ -]?)?(?:attack|incident|breach) (?:is|was) (?:reported|described|stated)/i.test(i.impact || '');
 const isUpdate = i => i.kind === 'update';
 const isNewAttack = i => !isNoAttack(i) && !isUpdate(i);
 
