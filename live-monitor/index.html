@@ -64,29 +64,86 @@ a.back:hover{background:#34507d;border-color:#5b7fb8}
 @media(max-width:700px){.top5 li{grid-template-columns:28px minmax(0,1fr) auto}.top5 .t{grid-column:2/4;grid-row:2}.top5 .s{grid-column:2;grid-row:3}.top5 .w{grid-column:3;grid-row:1}}
 @media(max-width:600px){body{padding:14px 24px}.row b{width:112px}.big{font-size:30px}.chartbox{height:220px}}
 @media(prefers-reduced-motion:reduce){.state.live::before{animation:none}}
+#bars .row b{width:112px}
+
+/* Every number has a colour; numbers that say how bad an attack was stand out most. */
+#kHour{color:var(--orange)}#kToday{color:var(--cyan)}#kConf{color:var(--purple)}#kCty{color:var(--yellow)}
+.num{font-weight:800}
+.bad{font-weight:800;color:#ff8f9b}
+.top5 li:nth-child(1) .n{color:var(--red)}.top5 li:nth-child(2) .n{color:var(--orange)}.top5 li:nth-child(3) .n{color:var(--yellow)}.top5 li:nth-child(4) .n{color:var(--cyan)}
+
+/* Big screen (video wall, TV): everything on one screen without scrolling. --u is 1/1080 of the height (or 1/1920 of the width),
+   so letters and spaces grow with the screen. */
+.tools{display:flex;gap:10px;align-items:center}
+button.back{display:inline-flex;align-items:center;gap:8px;color:#eef4ff;background:#2a4068;border:1px solid #3d5582;font:inherit;font-size:17px;font-weight:600;padding:10px 18px;border-radius:12px;cursor:pointer}
+button.back:hover{background:#34507d;border-color:#5b7fb8}
+@media(max-width:900px){button.back{display:none}}
+body.wall{--u:min(calc(100vw / 1920),calc(100vh / 1080));height:100vh;overflow:hidden;display:flex;flex-direction:column;gap:calc(var(--u)*12);padding:calc(var(--u)*14) calc(var(--u)*28)}
+.wall header{margin:0;flex-wrap:nowrap}
+.wall h1{font-size:calc(var(--u)*30)}
+.wall .sub{font-size:calc(var(--u)*18);margin-top:0}
+.wall .state{font-size:calc(var(--u)*20);padding:calc(var(--u)*3) calc(var(--u)*16)}
+.wall .state::before{width:calc(var(--u)*13);height:calc(var(--u)*13)}
+.wall #clock{font-size:calc(var(--u)*34)}
+.wall .back{font-size:calc(var(--u)*16);padding:calc(var(--u)*7) calc(var(--u)*14);border-radius:calc(var(--u)*10)}
+.wall .arr,.wall .arr svg{width:calc(var(--u)*20);height:calc(var(--u)*20)}
+.wall .grid{flex:1;min-height:0;gap:calc(var(--u)*12);grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:minmax(0,222fr) minmax(0,364fr) minmax(0,346fr)}
+.wall .card{padding:calc(var(--u)*14) calc(var(--u)*18);border-radius:calc(var(--u)*14);display:flex;flex-direction:column;overflow:hidden}
+.wall .c4{grid-column:span 4}.wall #lvlCard{grid-column:span 5}.wall #bdCard{grid-column:span 7}.wall .kp{grid-column:span 3}
+.wall .c6{grid-column:span 10}.wall .c3{grid-column:span 6}.wall #secCard{grid-column:span 8}.wall .c12{grid-column:span 24}
+.wall .label{font-size:calc(var(--u)*16)}
+.wall .kp .why{font-size:calc(var(--u)*18);line-height:1.3}
+.wall .kp .big{font-size:calc(var(--u)*60)}
+.wall .ct{font-size:calc(var(--u)*21);margin-bottom:calc(var(--u)*8)}
+.wall .big,.wall .lvl{font-size:calc(var(--u)*66);line-height:1.1;margin:calc(var(--u)*4) 0 0}
+.wall .why{font-size:calc(var(--u)*20);line-height:1.35;margin-top:calc(var(--u)*6);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.wall .chartbox{flex:1;min-height:0;height:auto !important}
+.wall #bars{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+.wall .row{margin:0;font-size:calc(var(--u)*21);gap:calc(var(--u)*12)}
+.wall #bars .row b{width:calc(var(--u)*170);white-space:nowrap}
+.wall .row em{font-size:calc(var(--u)*23);width:calc(var(--u)*64)}
+.wall .meter{height:calc(var(--u)*15);border-radius:calc(var(--u)*8)}
+.wall #secCard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:calc(var(--u)*24)}
+.wall #secCard .label{grid-column:1/3}
+.wall #secCard .chartbox{height:100% !important}
+.wall .key{flex-direction:column;flex-wrap:nowrap;justify-content:space-evenly;gap:0;margin:0}
+.wall .key span{font-size:calc(var(--u)*17);gap:calc(var(--u)*7);white-space:nowrap}
+.wall .key b{margin-left:auto;padding-left:calc(var(--u)*10)}
+.key small{display:none;font-size:inherit;color:var(--muted)}
+.wall .key small{display:block;width:calc(var(--u)*46);text-align:right}
+.wall .key i{width:calc(var(--u)*22);height:calc(var(--u)*13)}
+.wall .top5{flex:1;min-height:0;display:grid;grid-template-rows:repeat(5,minmax(0,1fr))}
+.wall .top5 li{grid-template-columns:calc(var(--u)*40) calc(var(--u)*200) minmax(0,1fr) calc(var(--u)*150) calc(var(--u)*160);gap:0 calc(var(--u)*16);padding:0;font-size:calc(var(--u)*22)}
+.wall .top5 .n{font-size:calc(var(--u)*32)}
+.wall .top5 .c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wall .top5 .t{line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wall .top5 p{font-size:calc(var(--u)*17);line-height:1.25;margin:0;overflow:hidden;text-overflow:ellipsis}
+.wall .top5 .s,.wall .top5 .w{font-size:calc(var(--u)*20);white-space:nowrap}
+.wall .site-footer{margin:0 !important;padding:0 !important;border:0 !important;font-size:calc(var(--u)*14) !important;line-height:1.3 !important;display:flex;justify-content:center;gap:1em}
 </style>
 </head>
 <body>
 <header>
   <div><div class="top"><h1>Cyber Watch — Live Monitor</h1><span class="state" id="state" role="status">LOADING</span></div><div class="sub" id="upd">Loading…</div></div>
   <div id="clock"></div>
-  <a class="back" href="../"><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></span>Main page</a>
+  <div class="tools"><button type="button" class="back" id="btnBig" aria-pressed="false">Big screen</button>
+  <a class="back" href="../"><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></span>Main page</a></div>
 </header>
 
 <div class="grid">
-  <div class="card c4"><div class="label">Threat level for Bangladesh</div><div class="lvl" id="kLvl">–</div><div class="why" id="nLvl"></div></div>
+  <div class="card c4" id="lvlCard"><div class="label">Threat level for Bangladesh</div><div class="lvl" id="kLvl">–</div><div class="why" id="nLvl"></div></div>
   <div class="card c4" id="bdCard"><div class="label">Bangladesh today</div><div class="big" id="kBd">–</div><div class="why" id="nBd"></div></div>
-  <div class="card c4"><div class="label">New in the last hour, worldwide</div><div class="big" id="kHour">–</div><div class="why" id="nHour"></div></div>
+  <div class="card c4 kp"><div class="label">New in the last hour, worldwide</div><div class="big" id="kHour">–</div><div class="why" id="nHour"></div></div>
 
-  <div class="card c4"><div class="label">Today's incidents, worldwide</div><div class="big" id="kToday">–</div><div class="why" id="nToday"></div></div>
-  <div class="card c4"><div class="label">Confirmed by 2+ sources (today)</div><div class="big" id="kConf">–</div><div class="why" id="nConf"></div></div>
-  <div class="card c4"><div class="label">Countries affected (today)</div><div class="big" id="kCty">–</div><div class="why" id="nCty"></div></div>
-
-  <div class="card c12 sec"><div class="label ct" style="color:#c9a7ff">Top 5 attacks (<span id="topSpan">last 24 hours</span>)</div><ol class="top5" id="top5"></ol></div>
+  <div class="card c4 kp"><div class="label">Today's incidents, worldwide</div><div class="big" id="kToday">–</div><div class="why" id="nToday"></div></div>
+  <div class="card c4 kp"><div class="label">Confirmed by 2+ sources (today)</div><div class="big" id="kConf">–</div><div class="why" id="nConf"></div></div>
+  <div class="card c4 kp"><div class="label">Countries affected (today)</div><div class="big" id="kCty">–</div><div class="why" id="nCty"></div></div>
 
   <div class="card c6 sec"><div class="label ct" style="color:#7fd1ff">7-day trend</div><div class="chartbox" style="height:290px"><canvas id="cTrend"></canvas></div></div>
   <div class="card c3 sec"><div class="label ct" style="color:#ff8fa3">Countries (7 days)</div><div id="bars"></div></div>
-  <div class="card c3 sec"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox" style="height:210px"><canvas id="cSector"></canvas></div><div id="sectorKey" class="key"></div></div>
+  <div class="card c3 sec" id="secCard"><div class="label ct" style="color:#ffc857">Targeted sectors (7 days)</div><div class="chartbox" style="height:210px"><canvas id="cSector"></canvas></div><div id="sectorKey" class="key"></div></div>
+
+  <div class="card c12 sec" id="topCard"><div class="label ct" style="color:#c9a7ff">Top 5 attacks (<span id="topSpan">last 24 hours</span>)</div><ol class="top5" id="top5"></ol></div>
 </div>
 
 <script>
@@ -123,11 +180,15 @@ const GREY = '#6b7fa3';
 // Re-create a chart on each refresh (destroy the old one first)
 const mk = (id, cfg) => { if (!HAS_CHARTS) return null; const el = document.getElementById(id); const old = Chart.getChart(el); if (old) old.destroy(); return new Chart(el, cfg); };
 
+// 1 on a normal screen; on the big screen, how many times larger than 1920 x 1080 (with somewhat larger letters).
+const isWall = () => document.body.classList.contains('wall');
+const zoom = () => isWall() ? Math.min(innerWidth / 1920, innerHeight / 1080) * 1.4 : 1;
+
 // Numbers written on the charts, so nobody has to hover to read them.
 function chartText(ctx, text, x, y, color, align, halo) {
   ctx.save();
-  ctx.font = 'bold 13px system-ui, "Segoe UI", sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
-  if (halo) { ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = '#2a4068'; ctx.strokeText(text, x, y); }
+  ctx.font = 'bold ' + 13 * zoom() + 'px system-ui, "Segoe UI", sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+  if (halo) { ctx.lineJoin = 'round'; ctx.lineWidth = 4 * zoom(); ctx.strokeStyle = '#2a4068'; ctx.strokeText(text, x, y); }
   ctx.fillStyle = color; ctx.fillText(text, x, y); ctx.restore();
 }
 // Lines: the count beside every point. On each day the higher line has its number above, the lower one below.
@@ -137,8 +198,8 @@ const pointValues = { id: 'pointValues', afterDatasetsDraw(ch) {
     const order = sets.slice().sort((a, b) => ch.data.datasets[b].data[n] - ch.data.datasets[a].data[n]);
     let above = Infinity;
     order.forEach((k, rank) => {
-      const pt = ch.getDatasetMeta(k).data[n]; let y = pt.y + (rank ? 14 : -14);
-      if (rank && y > ch.chartArea.bottom - 7) y = pt.y - 14 > above + 15 ? pt.y - 14 : ch.chartArea.bottom - 7;
+      const pt = ch.getDatasetMeta(k).data[n]; let y = pt.y + (rank ? 14 : -14) * zoom();
+      const z = zoom(); if (rank && y > ch.chartArea.bottom - 7 * z) y = pt.y - 14 * z > above + 15 * z ? pt.y - 14 * z : ch.chartArea.bottom - 7 * z;
       if (!rank) above = y;
       const side = n === 0 ? 'left' : n === last ? 'right' : 'center';
       chartText(ch.ctx, String(ch.data.datasets[k].data[n]), pt.x + (side === 'left' ? 4 : side === 'right' ? -4 : 0), y, ch.data.datasets[k].borderColor, side, true);
@@ -151,8 +212,9 @@ const sliceShares = { id: 'sliceShares', afterDatasetsDraw(ch) {
   ch.getDatasetMeta(0).data.forEach((arc, n) => {
     if (!ch.getDataVisibility(n)) return;
     const share = vals[n] / total, mid = (arc.startAngle + arc.endAngle) / 2, ring = (arc.innerRadius + arc.outerRadius) / 2;
-    const inside = (arc.endAngle - arc.startAngle) * ring >= 26 && arc.outerRadius - arc.innerRadius >= 28;
-    const at = inside ? ring : arc.outerRadius + 15;
+    const inside = (arc.endAngle - arc.startAngle) * ring >= 26 * zoom() && arc.outerRadius - arc.innerRadius >= 28 * zoom();
+    const at = inside ? ring : arc.outerRadius + 15 * zoom();
+    if (!inside && isWall()) return;   // there the share stands in the list beside the chart
     chartText(ch.ctx, share < .01 ? '<1%' : Math.round(share * 100) + '%', arc.x + Math.cos(mid) * at, arc.y + Math.sin(mid) * at, inside ? '#12203a' : '#eef4ff', 'center', false);
   });
 } };
@@ -160,10 +222,10 @@ const sliceShares = { id: 'sliceShares', afterDatasetsDraw(ch) {
 // Doughnut: the total of the slices that are switched on, in the middle.
 const ringTotal = { id: 'ringTotal', afterDatasetsDraw(ch) {
   const arc = ch.getDatasetMeta(0).data[0]; if (!arc) return;
-  const total = ch.data.datasets[0].data.reduce((a, b, n) => a + (ch.getDataVisibility(n) ? b : 0), 0), size = Math.max(15, Math.min(26, arc.innerRadius / 2)), c = ch.ctx;
+  const total = ch.data.datasets[0].data.reduce((a, b, n) => a + (ch.getDataVisibility(n) ? b : 0), 0), size = Math.max(15, Math.min(26 * zoom(), arc.innerRadius / 2)), c = ch.ctx;
   c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillStyle = '#eef4ff'; c.font = 'bold ' + size + 'px system-ui, "Segoe UI", sans-serif'; c.fillText(total.toLocaleString('en-US'), arc.x, arc.y - size * .3);
-  c.fillStyle = '#b4c3dc'; c.font = '600 11px system-ui, "Segoe UI", sans-serif'; c.fillText('incidents', arc.x, arc.y + size * .55); c.restore();
+  c.fillStyle = '#ffc857'; c.font = 'bold ' + size + 'px system-ui, "Segoe UI", sans-serif'; c.fillText(total.toLocaleString('en-US'), arc.x, arc.y - size * .3);
+  c.fillStyle = '#b4c3dc'; c.font = '600 ' + Math.max(11, Math.min(11 * zoom(), arc.innerRadius / 4)) + 'px system-ui, "Segoe UI", sans-serif'; c.fillText('incidents', arc.x, arc.y + size * .55); c.restore();
 } };
 const share = (n, total) => { const v = total ? n / total * 100 : 0; return v > 0 && v < 1 ? '<1%' : Math.round(v) + '%'; };
 const SMALL = 'font-size:12px;font-weight:600;color:var(--muted)';
@@ -226,7 +288,19 @@ function ago(ms) {
   if (ms < DAY) return plural(Math.round(ms / HOUR), 'hour') + ' ago';
   return plural(Math.round(ms / DAY), 'day') + ' ago';
 }
-const linkTo = i => /^https?:\/\//i.test(i.source || '') ? '<a href="' + esc(i.source) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>' : esc(i.title);
+// Text with its numbers in colour. Split first and escape each part, so an escaped sign such as &#39; is not taken for a number.
+const NUM = /(\d[\d,.]*\d|\d)(\s?(?:million|billion|thousand|bn|[MKB])\b|%)?/g;
+function colourNumbers(text, bad) {
+  let out = '', last = 0, k = 0;
+  for (const m of String(text || '').matchAll(NUM)) {
+    if (/[A-Za-z-]/.test(text[m.index - 1] || '') || /[A-Za-z]/.test(text[m.index + m[0].length] || '')) continue;   // part of a name, such as G7 or 7Eleven
+    out += esc(text.slice(last, m.index)) + (bad ? '<b class="bad">' : '<b class="num" style="color:' + PAL[k++ % PAL.length] + '">') + esc(m[0]) + '</b>';
+    last = m.index + m[0].length;
+  }
+  return out + esc(String(text || '').slice(last));
+}
+const setN = (id, t) => { document.getElementById(id).innerHTML = colourNumbers(t); };
+const linkTo = i => /^https?:\/\//i.test(i.source || '') ? '<a href="' + esc(i.source) + '" target="_blank" rel="noopener">' + colourNumbers(i.title, true) + '</a>' : colourNumbers(i.title, true);
 
 // ---- Is the data fresh? ----
 // LIVE: the collector ran within about 3 of its usual rounds (between 30 and 90 minutes). NO DATA: nothing for 6 hours.
@@ -244,7 +318,7 @@ function showState() {
   el.className = 'state ' + s.toLowerCase().replace(' ', '');
   document.getElementById('upd').innerHTML = !lastRun ? (offline ? 'Could not load the data. Trying again by itself.' : 'Loading…')
     : 'News last collected <span style="color:var(--green);font-weight:600">' + esc(new Date(lastRun).toLocaleDateString('en-GB', { timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric' })) +
-      '</span>, <span style="color:var(--cyan);font-weight:600">' + esc(hhmm(lastRun)) + ' (Dhaka)</span>, ' + ago(ageOf(lastRun)) + (offline ? '. Connection lost: showing the last numbers.' : '');
+      '</span>, <span style="color:var(--cyan);font-weight:600">' + esc(hhmm(lastRun)) + ' (Dhaka)</span>, ' + colourNumbers(ago(ageOf(lastRun))) + (offline ? '. Connection lost: showing the last numbers.' : '');
 }
 
 // ---- Threat level: about Bangladesh, with the reason in words ----
@@ -299,36 +373,39 @@ function draw(inc, adv) {
   // Threat level
   const attackDays = days.slice(0, 6).map(d => inc.filter(i => isAttack(i) && dayKey(effIso(i)) === d).length).filter(Boolean);
   const [lvl, why] = noData ? ['NO DATA', 'No news was collected in the last 6 hours, so no level can be given.'] : threat(inc, adv, attackDays.length ? attackDays.reduce((a, b) => a + b, 0) / attackDays.length : 0);
-  setT('kLvl', lvl); setT('nLvl', why);
+  setT('kLvl', lvl); setN('nLvl', why);
   document.getElementById('kLvl').style.color = { HIGH: 'var(--red)', MEDIUM: 'var(--orange)', LOW: 'var(--green)' }[lvl] || 'var(--muted)';
 
   // Bangladesh
   const bd = inc.filter(i => isAttack(i) && countryOf(i) === 'Bangladesh').sort((a, b) => effIso(b).localeCompare(effIso(a)));
   setT('kBd', num(bd.filter(i => dayKey(effIso(i)) === today).length));
+  document.getElementById('kBd').style.color = noData ? 'var(--muted)' : bd.some(i => dayKey(effIso(i)) === today) ? 'var(--red)' : 'var(--green)';
   document.getElementById('bdCard').classList.toggle('hit', !noData && bd.some(i => ageOf(effIso(i)) <= DAY));
-  document.getElementById('nBd').innerHTML = bd.length ? '<span>Last attack, ' + ago(ageOf(effIso(bd[0]))) + ':</span> ' + linkTo(bd[0]) : '<span>No attack in the last 90 days.</span>';
+  document.getElementById('nBd').innerHTML = bd.length ? '<span>Last attack, ' + colourNumbers(ago(ageOf(effIso(bd[0])))) + ':</span> ' + linkTo(bd[0]) : '<span>No attack in the last 90 days.</span>';
 
   // Worldwide
   const day24 = inc.filter(i => ageOf(effIso(i)) <= DAY).length;
   setT('kHour', num(inc.filter(i => ageOf(effIso(i)) <= HOUR).length));
-  setT('nHour', noData ? '' : 'Last 24 hours: ' + day24.toLocaleString('en-US'));
+  setN('nHour', noData ? '' : 'Last 24 hours: ' + day24.toLocaleString('en-US'));
   setT('kToday', num(todayInc.length));
   const yStart = Date.parse(days[5] + 'T00:00:00+06:00'), yNow = Date.now() - DAY;
   const before = inc.filter(i => { const t = Date.parse(effIso(i)); return t >= yStart && t <= yNow; }).length, diff = todayInc.length - before;
   document.getElementById('nToday').innerHTML = noData ? '' : !perDay[5] ? '<span>No data from yesterday to compare with.</span>'
-    : (diff ? '<b class="' + (diff > 0 ? 'up">▲ ' : 'down">▼ ') + Math.abs(diff) + '</b> ' + (diff > 0 ? 'more' : 'fewer') + ' than' : 'Same as') + ' yesterday at this time (' + before + ')';
+    : (diff ? '<b class="' + (diff > 0 ? 'up">▲ ' : 'down">▼ ') + Math.abs(diff) + '</b> ' + (diff > 0 ? 'more' : 'fewer') + ' than' : 'Same as') + ' yesterday at this time (<b style="color:var(--yellow)">' + before + '</b>)';
   const conf = todayInc.filter(i => (i.source_count || 0) >= 2).length;
-  setT('kConf', num(conf)); setT('nConf', noData || !todayInc.length ? '' : share(conf, todayInc.length) + " of today's incidents");
+  setT('kConf', num(conf)); setN('nConf', noData || !todayInc.length ? '' : share(conf, todayInc.length) + " of today's incidents");
   const cty = {}; todayInc.forEach(i => { const c = countryOf(i); if (c && c !== 'Multiple countries') cty[c] = (cty[c] || 0) + 1; });
   const most = Object.entries(cty).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  setT('kCty', num(Object.keys(cty).length)); setT('nCty', noData || !most.length ? '' : 'Most: ' + most.map(c => c[0] + ' ' + c[1]).join(', '));
+  setT('kCty', num(Object.keys(cty).length)); setN('nCty', noData || !most.length ? '' : 'Most: ' + most.map(c => c[0] + ' ' + c[1]).join(', '));
 
   // Top 5
   let top = topFive(inc, DAY), span = 'last 24 hours';
   if (top.length < 5) { top = topFive(inc, 7 * DAY); span = 'last 7 days'; }
   setT('topSpan', span);
   document.getElementById('top5').innerHTML = top.map((i, n) => '<li><span class="n">' + (n + 1) + '</span><span class="c">' + esc(countryOf(i) || 'Country not stated') + '</span><div class="t">' + linkTo(i) +
-    '<p>' + esc(lossText(i)) + '</p></div><span class="s">' + plural(i.source_count || 1, 'source') + '</span><span class="w">' + ago(ageOf(effIso(i))) + '</span></li>').join('') || '<li>No attack in the last 7 days.</li>';
+    '<p>' + colourNumbers(lossText(i), true) + '</p></div><span class="s">' + plural(i.source_count || 1, 'source') + '</span><span class="w">' + ago(ageOf(effIso(i))) + '</span></li>').join('') || '<li>No attack in the last 7 days.</li>';
+
+  if (HAS_CHARTS) Chart.defaults.font.size = 12 * zoom();
 
   // 7-day trend
   mk('cTrend', {
@@ -338,7 +415,7 @@ function draw(inc, adv) {
         { label: 'Incidents', data: perDay, borderColor: '#7fd1ff', backgroundColor: 'rgba(127,209,255,.18)', fill: true, tension: .35 },
         { label: 'Warnings', data: warnPerDay, borderColor: '#ffc857', backgroundColor: 'transparent', tension: .35 }] },
     plugins: [pointValues],
-    options: { maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, grace: '12%' } } }
+    options: { maintainAspectRatio: false, animation: false, elements: { line: { borderWidth: 3 * zoom() }, point: { radius: 3 * zoom() } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 40 * zoom(), boxHeight: 12 * zoom() } } }, scales: { y: { beginAtZero: true, grace: '12%' } } }
   });
 
   // Countries: Bangladesh always first, then the five most hit
@@ -348,8 +425,10 @@ function draw(inc, adv) {
   if (rest > 0) rows.push(['Other countries', rest]);
   if (none) rows.push(['Not stated', none]);
   const big = Math.max(1, ...rows.map(r => r[1]));
-  document.getElementById('bars').innerHTML = rows.map((r, n) => '<div class="row"><b>' + esc(r[0]) + '</b><div class="meter"><span style="background:' + (r[0] === 'Not stated' ? GREY : r[0] === 'Bangladesh' ? 'var(--red)' : PAL[n % PAL.length]) +
-    ';width:' + pct(r[1], big) + '%"></span></div><em>' + r[1] + '</em></div>').join('');
+  document.getElementById('bars').innerHTML = rows.map((r, n) => {
+    const col = r[0] === 'Not stated' ? '#b4c3dc' : r[0] === 'Bangladesh' ? 'var(--red)' : PAL[n % PAL.length];
+    return '<div class="row"><b>' + esc(r[0]) + '</b><div class="meter"><span style="background:' + col + ';width:' + pct(r[1], big) + '%"></span></div><em style="color:' + col + '">' + r[1] + '</em></div>';
+  }).join('');
 
   // Sectors: the five most hit, the others together, and the cards that name no sector
   const sec = {}; week.forEach(i => { const s = sectorOf(i); sec[s] = (sec[s] || 0) + 1; });
@@ -359,8 +438,8 @@ function draw(inc, adv) {
   if (sec['Not stated']) sectors.push(['Not stated', sec['Not stated']]);
   const colours = sectors.map((s, n) => s[0] === 'Not stated' ? GREY : PAL[n % PAL.length]);
   mk('cSector', { type: 'doughnut', data: { labels: sectors.map(s => s[0]), datasets: [{ data: sectors.map(s => s[1]), backgroundColor: colours, borderColor: '#2a4068' }] },
-    plugins: [sliceShares, ringTotal], options: { maintainAspectRatio: false, animation: false, cutout: '45%', layout: { padding: { top: 22, bottom: 8 } }, plugins: { legend: { display: false } } } });
-  document.getElementById('sectorKey').innerHTML = sectors.map((s, n) => '<span><i style="background:' + colours[n] + '"></i>' + esc(s[0]) + ' ' + s[1] + '</span>').join('');
+    plugins: [sliceShares, ringTotal], options: { maintainAspectRatio: false, animation: false, cutout: '45%', layout: { padding: isWall() ? 4 * zoom() : { top: 22, bottom: 8 } }, plugins: { legend: { display: false } } } });
+  document.getElementById('sectorKey').innerHTML = sectors.map((s, n) => '<span><i style="background:' + colours[n] + '"></i>' + esc(s[0]) + ' <b style="color:' + (s[0] === 'Not stated' ? '#b4c3dc' : colours[n]) + '">' + s[1] + '</b><small>' + esc(share(s[1], week.length)) + '</small></span>').join('');
 }
 
 // ---- Always on ----
@@ -380,6 +459,26 @@ async function load() {
   if (data) draw(data.inc, data.adv);
   showState();
 }
+// Big screen: by itself from 2560 pixels wide, or with the button. This computer keeps the choice of the button.
+const BIG_KEY = 'cw_live_big';
+let bigChoice = null;
+try { bigChoice = localStorage.getItem(BIG_KEY); } catch (e) {}
+function setScreen() {
+  const on = innerWidth > 900 && (bigChoice ? bigChoice === '1' : innerWidth >= 2560), btn = document.getElementById('btnBig');
+  document.body.classList.toggle('wall', on);
+  btn.textContent = on ? 'Normal view' : 'Big screen';
+  btn.setAttribute('aria-pressed', on);
+  if (data) draw(data.inc, data.adv);
+}
+document.getElementById('btnBig').addEventListener('click', () => {
+  bigChoice = isWall() ? '0' : '1';
+  try { localStorage.setItem(BIG_KEY, bigChoice); } catch (e) {}
+  setScreen();
+});
+let resizing = 0;
+window.addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(setScreen, 200); });
+setScreen();
+
 load();
 setInterval(load, 5 * MIN);              // new data every 5 minutes, without reloading the page
 setInterval(showState, 30e3);            // the age and the badge go on, also when nothing arrives
