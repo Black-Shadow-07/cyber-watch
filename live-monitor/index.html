@@ -161,7 +161,7 @@ body.wall{--u:min(calc(100vw / 1920),calc(100vh / 1080));height:100vh;overflow:h
   <div class="card c12 sec" id="topCard"><div class="label ct" style="color:#c9a7ff">Top 5 attacks (<span id="topSpan">last 24 hours</span>)</div><ol class="top5" id="top5"></ol></div>
 </div>
 
-<script src="../assets/js/attacks.js?v=20261231b"></script>
+<script src="../assets/js/attacks.js?v=20261231c"></script>
 <script src="../assets/js/connection.js?v=20261231b"></script>
 <script>
 // Live Monitor: made for a screen that stays open. It reads the data again every 5 minutes and redraws in place;
@@ -324,7 +324,7 @@ function ago(ms) {
 let attackCache = {};
 function attacksOf(inc) {
   if (attackCache.inc === inc) return attackCache.out;
-  const out = attackCards(inc, i => Date.parse(effIso(i)) || 0, countryOf).map(a => ({ ...a, date: '', found_iso: effIso(a.first),
+  const out = attackCards(inc, i => Date.parse(effIso(i)) || 0, countryOf).filter(a => !a.update).map(a => ({ ...a, date: '', found_iso: effIso(a.first),
     sector: mostNamed(a.cards.map(sectorOf).filter(s => s !== 'Unknown')) || 'Unknown' }));
   attackCache = { inc, out };
   return out;
@@ -364,7 +364,7 @@ function showState() {
 }
 
 // Attacks in Bangladesh with news in a time, also when the attack itself is older.
-const bdAttacks = (attacks, when) => attacks.filter(a => a.country === 'Bangladesh' && a.cards.some(c => !isNoAttack(c) && when(c)));
+const bdAttacks = (attacks, when) => attacks.filter(a => a.country === 'Bangladesh' && a.cards.some(c => isNewAttack(c) && when(c)));
 // ---- Threat level: about Bangladesh, with the reason in words ----
 function threat(attacks, adv, avgDay) {
   const day = attacks.filter(i => ageOf(effIso(i)) <= DAY), bd = bdAttacks(attacks, i => ageOf(effIso(i)) <= DAY);
@@ -396,7 +396,7 @@ function sameStory(a, b) {
 }
 function topFive(inc, span) {
   const out = [];
-  for (const i of inc.filter(x => !isNoAttack(x) && ageOf(effIso(x)) <= span).sort((a, b) => score(b) - score(a) || (b.found_iso || '').localeCompare(a.found_iso || ''))) {
+  for (const i of inc.filter(x => isNewAttack(x) && ageOf(effIso(x)) <= span).sort((a, b) => score(b) - score(a) || (b.found_iso || '').localeCompare(a.found_iso || ''))) {
     if (!out.some(o => sameStory(o, i))) out.push(i);
     if (out.length === 5) break;
   }
@@ -449,7 +449,7 @@ function draw(inc, adv) {
   document.getElementById('kLvl').style.color = { HIGH: 'var(--red)', MEDIUM: 'var(--orange)', LOW: 'var(--green)' }[lvl] || 'var(--muted)';
 
   // Bangladesh
-  const bd = inc.filter(i => !isNoAttack(i) && countryOf(i) === 'Bangladesh').sort((a, b) => effIso(b).localeCompare(effIso(a)));
+  const bd = inc.filter(i => isNewAttack(i) && countryOf(i) === 'Bangladesh').sort((a, b) => effIso(b).localeCompare(effIso(a)));
   setT('kBd', num(bdAttacks(attacks, i => dayKey(effIso(i)) === today).length));
   document.getElementById('kBd').style.color = noData ? 'var(--muted)' : bd.some(i => dayKey(effIso(i)) === today) ? 'var(--red)' : 'var(--green)';
   document.getElementById('bdCard').classList.toggle('hit', !noData && bd.some(i => ageOf(effIso(i)) <= DAY));

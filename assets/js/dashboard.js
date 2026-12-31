@@ -82,7 +82,7 @@ async function dshLoadMonth(ym){
   await dshLoadIndex();
   if (!archiveIndex[ym]) { dshArchive[ym] = []; return; }
   const d = await getJson(`data/archive/${ym}.json`, {incidents: []});
-  dshArchive[ym] = attackCards(d.incidents || [], whenOf);
+  dshArchive[ym] = attackCards(d.incidents || [], whenOf).filter(i => !i.update);
 }
 // Cards of one calendar month: live cards (90 days) plus the archived part from the index summary.
 function dshLiveInMonth(ym){ return attacks.filter(i => (dshBackfillOn || !i.backfill) && inTime(i, c => whenOf(c) && monthKey(whenOf(c)) === ym)); }

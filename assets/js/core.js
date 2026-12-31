@@ -127,14 +127,28 @@ function selRow(i, inline){
 function card(i){
   return `<div class="cell${picked.has(keyOfCard(i)) ? ' selected' : ''}">` + cardInner(i) + selRow(i) + cardTools(i) + `</div>`;
 }
-// An attack that is still in the news also shows the date of its latest report.
-const latestNews = i => i.last_date && i.last_date !== i.date ? `<span class="collected">Latest news ${esc(i.last_date)}</span>` : '';
+// When: the kind of news, the day of the attack, the day it was published and the time we collected it. They are never mixed up.
+const NEWS_TYPES = { New: 'New attack', Update: 'Update', Old: 'Old news', Other: 'General news' };
+function whenOfNews(i){
+  const m = /^(\d{2} \w{3} \d{4}), (\d{2}:\d{2})/.exec(i.found_at || ''), day = m ? Date.parse(m[1] + ' UTC') : 0;   // found_iso of late news holds its publish time
+  const late = day && i.date ? (day - whenOf(i)) / 86400000 : 0;
+  const type = isUpdate(i) || i.update ? 'Update' : isNoAttack(i) ? 'Other' : late >= 7 && !i.backfill ? 'Old' : 'New';
+  return { type, name: NEWS_TYPES[type],
+    attack: i.attack_date || (i.first_reported && i.last_date !== i.first_reported ? `Not stated (first reported ${i.first_reported})` : 'Not stated'),
+    published: i.date ? i.date + (i.last_date && i.last_date !== i.date ? ` (latest news ${i.last_date})` : '') : 'Not confirmed',
+    collected: m ? `${m[1]}, ${fmtDhakaClock(Date.parse(`${new Date(day).toISOString().slice(0, 10)}T${m[2]}:00+06:00`))}` + (i.backfill ? ' (backfill)' : '') : i.found_at || '' };
+}
+const typeTag = w => `<span class="ntype nt-${w.type.toLowerCase()}">${w.name}</span>`;
 function cardInner(i){
+  const w = whenOfNews(i);
   return `
 <section class="report">
 <div class="report-head"><span><b class="brand-word">Cyber Watch</b> — ${esc(i.date || i.found_at)}</span><span class="tag ${statusClass(i.status)}">${esc(i.status || 'Reported')}</span></div>
 <table>
-<tr><th>Date</th><td>${i.date ? esc(i.date) : '<span class="nc">Date not confirmed</span>'}${i.backfill ? `<span class="collected">Added by backfill${i.found_iso ? ' on ' + esc(fmtYMD(dhakaYMD(Date.parse(i.found_iso)))) : ''}</span>` : (i.found_iso ? `<span class="collected">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '')}${latestNews(i)}</td></tr>
+<tr><th>Type</th><td>${typeTag(w)}</td></tr>
+<tr><th>Attack date</th><td>${esc(w.attack)}</td></tr>
+<tr><th>Published</th><td>${esc(w.published)}</td></tr>
+${w.collected ? `<tr><th>Collected</th><td>${esc(w.collected)}</td></tr>` : ''}
 <tr><th>Headline</th><td>${markMulti(i.title, [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact'], ...numGroups(i)])}</td></tr>
 <tr><th>Country</th><td>${hl(i.country, i.country, 'k-country') || NC}${likely(i)}</td></tr>
 <tr><th>Target</th><td>${hl(i.target, i.target_key, 'k-target') || NC}</td></tr>
@@ -155,9 +169,13 @@ function srcLabel(u, i){
   } catch (e) { return u; }
 }
 function textOf(i){
+  const w = whenOfNews(i);
   return [
     `*Cyber Watch*`,
-    `*Date:* ${i.date || i.found_at}`,
+    `*Type:* ${w.name}`,
+    `*Attack date:* ${w.attack}`,
+    `*Published:* ${w.published}`,
+    ...(w.collected ? [`*Collected:* ${w.collected}`] : []),
     `*Headline:* ${i.title || '—'}`,
     `*Country:* ${i.country || '—'}${likely(i)}`,
     `*Target:* ${i.target || '—'}`,
@@ -170,7 +188,8 @@ function textOf(i){
 }
 
 let all = [];      // every news card, as collected (bell, alarms, Show all)
-let attacks = [];  // one card per attack, the one with the latest news first (lists, reports, counts)
+let attacks = [];  // one card per attack, the one with the latest news first (reports, counts)
+let newsList = []; // the same and the updates (lists)
 let advisories = []; // warnings from authorities (FBI, CISA, NCSC, CERT-In, BGD e-GOV CIRT, ...); never counted as incidents
 let view = 'daily';      // daily | weekly | monthly | all | report | country | predict
 let dailyMode = 'latest'; // latest | live  (Daily only)
@@ -196,6 +215,7 @@ function periodOfItems(items){
   return `${fmtYMD(days[0])} – ${fmtYMD(days[days.length - 1])}`;
 }
 function statsFor(items, period){
+  items = items.filter(i => !i.update);   // updates are in the list, but are no attacks of this time
   document.getElementById('sTotal').textContent = items.length;
   document.getElementById('sTotalName').textContent = view === 'all' ? 'Total news' : 'Total incidents';
   document.getElementById('sAttacks').textContent = items.filter(i => statusClass(i.status) === 'verified').length;
@@ -226,11 +246,11 @@ function latestRow(i, n){
   // Keep the table short; Copy text still gives the whole impact.
   const loss = full.length > LATEST_IMPACT_MAX ? full.slice(0, LATEST_IMPACT_MAX).replace(/\s+\S*$/, '') + '…' : full;
   const marks = [[COUNTRY_WORDS, 'k-country'], [[i.target_key, i.target], 'k-target'], [[i.group_key, i.group], 'k-actor'], [[i.impact_key, ...IMPACT_HINTS], 'k-impact'], ...numGroups(i)];
-  const collected = i.found_iso ? `<span class="lt-col">Collected ${fmtDhakaClock(Date.parse(i.found_iso))}</span>` : '';
+  const w = whenOfNews(i), line = (name, v) => v ? `<span class="lt-col">${name} ${esc(v)}</span>` : '';
   const links = srcList(i).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(srcLabel(u, i))}</a>`).join('');
   return `<tr>
 <td class="lt-num" data-label="#">${n}</td>
-<td data-label="Date">${i.date ? esc(i.date) : '<span class="nc">Not confirmed</span>'}${collected}${i.last_date && i.last_date !== i.date ? `<span class="lt-col">Latest news ${esc(i.last_date)}</span>` : ''}</td>
+<td data-label="Date">${typeTag(w)}<span class="lt-col">Published</span>${esc(w.published)}${line('Attack:', i.attack_date || i.first_reported && i.last_date !== i.first_reported ? w.attack : '')}${line('Collected', w.collected)}</td>
 <td class="lt-head" data-label="Headline">${markMulti(i.title, marks)}${selRow(i, true)}${cardTools(i)}</td>
 <td data-label="Country">${hl(i.country, i.country, 'k-country') || NC}${likely(i)}</td>
 <td data-label="Target">${hl(i.target, i.target_key, 'k-target') || NC}</td>

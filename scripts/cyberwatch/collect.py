@@ -18,6 +18,7 @@ from .extract import extract_fields
 from . import ai, attacks, card_edits, events, standard
 from .article import fetch_article
 from .reading import article_fields, full_fields
+from .newstype import attack_day, read_day
 from .merge import (add_link, card_ids, card_links, collapse, different_places, distinct_tokens, link_id, places_in,
                     publisher_key, same_story, set_sources)
 from .dates import publish_date
@@ -350,6 +351,52 @@ def date_late_card(rec, item, now):
         rec["late"] = True
 
 
+DHAKA = dt.timezone(dt.timedelta(hours=6))
+
+
+def date_by_page(rec, published, found):
+    """The feeds sometimes bring old news with the date of today. The page's own date wins when it is earlier, and news
+    more than a day old counts for the day it was published: it is not new today and rings no alarm."""
+    rec["published"] = ""       # the page was asked, so it is not asked again
+    t, day = read_day(published), publish_date(rec)
+    if t is None or t > found + dt.timedelta(hours=1):
+        return False
+    rec["published"] = t.isoformat()
+    if day is not None and t.astimezone(DHAKA).date() >= day.date():
+        return False
+    rec["date"] = t.astimezone(DHAKA).strftime("%d %b %Y")
+    if found - t > dt.timedelta(hours=24):
+        rec["found_iso"], rec["late"] = t.astimezone(dt.timezone.utc).isoformat(), True
+    return True
+
+
+RECHECK_DAYS = 3
+RECHECK_PER_RUN = 15
+
+
+def recheck_dates(cards, now):
+    """Cards made before the page's own date was read: the newest ones are looked at once more, a few in each run."""
+    since = (now.astimezone(dt.timezone.utc) - dt.timedelta(days=RECHECK_DAYS)).isoformat()
+    todo = [c for c in cards if "published" not in c and c.get("read") == "article" and not c.get("backfill")
+            and (c.get("found_iso") or "") >= since and "news.google.com" not in (c.get("source") or "")]
+    todo.sort(key=lambda c: c.get("country") != "Bangladesh")
+    changed = 0
+    for c in todo[:RECHECK_PER_RUN]:
+        art = fetch_article(c.get("source", ""))
+        changed += date_by_page(c, art.get("published", ""), dt.datetime.fromisoformat(c["found_iso"]))
+        note_attack_day(c, art["text"] if art["ok"] else "")
+    if todo:
+        print(f"  dates checked on the page: {min(len(todo), RECHECK_PER_RUN)}, corrected: {changed}, left: {max(0, len(todo) - RECHECK_PER_RUN)}")
+
+
+def note_attack_day(rec, text):
+    """The day of the attack, when the article says it plainly and the AI has not given it."""
+    day = publish_date(rec)
+    found = attack_day(text, day.date()) if text and day and not rec.get("attack_date") else None
+    if found:
+        rec["attack_date"] = found.strftime("%d %b %Y")
+
+
 def is_crime_news(title):
     return bool(VIOLENCE_RE.search(title or "") and not CYBER_WORD_RE.search(title or ""))
 
@@ -579,6 +626,7 @@ def main():
     elif not is_backfill:
         safely("bringing cards to the standard", heal_recent, store["incidents"], now)
         safely("asking the AI again", retry_ai, store["incidents"][:1000])
+        safely("checking dates", recheck_dates, store["incidents"], now)
 
     def make_card(item):
         """Turn one waiting item into a card, add it to a card that is there, or let it wait for its article."""
@@ -610,7 +658,7 @@ def main():
             add_link(card, item["link"], item.get("publisher", ""))
             return
         # Full text: the feed's own body first (no extra request), then the article page.
-        text, desc, read, note = "", "", "headline", ""
+        text, desc, read, note, published = "", "", "headline", "", None
         if len(item.get("body", "")) > 200:
             text, read = item["body"], "feed"
         elif reads < MAX_ARTICLE_READS and time.time() - reading_since < READ_TIME_LIMIT:
@@ -619,6 +667,7 @@ def main():
             art = fetch_article(item["link"])
             if art["url"]:
                 item["link"] = art["url"]  # the publisher's own link, so a second try does not ask Google again
+            published = art.get("published")
             if art["ok"]:
                 text, desc, read = art["text"], art["desc"], "article"
             else:
@@ -637,9 +686,12 @@ def main():
             return
         rec = new_card(item, now, run_time)
         date_late_card(rec, item, now)
+        if published is not None and not is_backfill:
+            date_by_page(rec, published, now)
         if text:
             apply_article(rec, text, desc)
             save_article_text(item, rec, text, read, now)
+            note_attack_day(rec, text)
         elif not is_backfill:  # no readable article: the AI still reads the headline, the outlet and the page summary
             ai_fill(rec, "", outlet(item.get("publisher", ""), item.get("link", "")), item.get("desc", ""))
         if not rec.get("ai"):

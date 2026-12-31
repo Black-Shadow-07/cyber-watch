@@ -87,7 +87,7 @@ function renderDaily(){
   if (dailyMode === 'live'){
     // Live: incidents found in the 1 hour before the moment Live was clicked.
     const inHour = c => { const t = foundMs(c); return t >= liveStart && t <= liveEnd; };
-    const liveItems = attacks.filter(i => i.cards.some(inHour));
+    const liveItems = newsList.filter(i => i.cards.some(inHour));
     dailyItems = liveItems;
     const period = `${fmtDhakaTime(liveStart)} – ${fmtDhakaTime(liveEnd)}`;
     statsFor(liveItems, period);
@@ -107,14 +107,14 @@ function renderDaily(){
   // LATEST_CARDS cards per page. Total boxes show all of today's incidents.
   const todays = attacks.filter(i => inTime(i, c => whenOf(c) && dhakaYMD(whenOf(c)) === today));
   const size = LATEST_PER_CARD * LATEST_CARDS;
-  const page = pageSlice(attacks, size);
+  const page = pageSlice(newsList, size);
   const from = (curPage - 1) * size;
   dailyItems = [];
   for (let k = 0; k < page.length; k += LATEST_PER_CARD) dailyItems.push(page.slice(k, k + LATEST_PER_CARD));
   viewItems = page; pageItems = page;  // the Copy text button acts on these
   statsFor(todays, fmtYMD(today));
   document.getElementById('reports').innerHTML = page.length
-    ? dailyItems.map((g, k) => latestCard(g, from + k * LATEST_PER_CARD + 1, k)).join('') + pagerHtml(attacks.length, size)
+    ? dailyItems.map((g, k) => latestCard(g, from + k * LATEST_PER_CARD + 1, k)).join('') + pagerHtml(newsList.length, size)
     : nothing();
 }
 
@@ -125,12 +125,12 @@ function renderAll(){
   let shown, period, heading = '';
   if (view === 'weekly'){
     const wk = weekKey(now);
-    shown = attacks.filter(i => inTime(i, c => whenOf(c) && weekKey(whenOf(c)) === wk));
+    shown = newsList.filter(i => inTime(i, c => whenOf(c) && weekKey(whenOf(c)) === wk));
     heading = `${fmtYMD(wk)} – ${fmtYMD(ymdAdd(wk, 6))}`;
     period = `${fmtYMD(wk)} – ${fmtYMD(today)}`;
   } else if (view === 'monthly'){
     const mk = monthKey(now);
-    shown = attacks.filter(i => inTime(i, c => whenOf(c) && monthKey(whenOf(c)) === mk));
+    shown = newsList.filter(i => inTime(i, c => whenOf(c) && monthKey(whenOf(c)) === mk));
     heading = `${fmtYMD(mk + '-01')} – ${fmtYMD(monthEnd(mk + '-01'))}`;
     period = `${fmtYMD(mk + '-01')} – ${fmtYMD(today)}`;
   } else {
@@ -148,7 +148,8 @@ function renderAll(){
 
   const size = pageSize();
   const page = pageSlice(shown, size);
-  const html = (heading && page.length ? `<div class="grp-head">${esc(heading)} <span>· ${shown.length} incidents</span></div>` : '') + page.map(card).join('');
+  const later = shown.filter(i => i.update).length;
+  const html = (heading && page.length ? `<div class="grp-head">${esc(heading)} <span>· ${shown.length - later} incidents${later ? ` · ${later} update${later > 1 ? 's' : ''}` : ''}</span></div>` : '') + page.map(card).join('');
   document.getElementById('reports').innerHTML = (page.length ? html : nothing()) + pagerHtml(shown.length, size);
   pageItems = page;
   viewItems = shown;

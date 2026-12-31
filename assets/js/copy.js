@@ -8,13 +8,13 @@ function updateSelFloat(){
 }
 // The chosen news as they are now, newest first. One that has left the list since then is kept as it was.
 function pickedItems(){
-  const found = new Set(), now = [...attacks, ...all].filter(i => { const k = keyOfCard(i); return picked.has(k) && !found.has(k) && found.add(k); });
+  const found = new Set(), now = [...newsList, ...all].filter(i => { const k = keyOfCard(i); return picked.has(k) && !found.has(k) && found.add(k); });
   return now.concat([...picked].filter(([key]) => !found.has(key)).map(([, item]) => item));
 }
 document.getElementById('reports').addEventListener('change', (e) => {
   if (!e.target.classList.contains('sel-cb')) return;
   const {checked, dataset: {sel}} = e.target;
-  const item = (view === 'all' ? all : attacks).find(i => keyOfCard(i) === sel);
+  const item = (view === 'all' ? all : newsList).find(i => keyOfCard(i) === sel);
   if (checked && item) picked.set(sel, item); else picked.delete(sel);
   const row = e.target.closest('.sel-row');
   if (!row.classList.contains('sel-in')) row.closest('.cell').classList.toggle('selected', checked);

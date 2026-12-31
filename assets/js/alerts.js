@@ -32,8 +32,9 @@ function alSave(){
 }
 const alKey = i => i.title || srcList(i)[0] || [i.target, i.group, i.impact].join('|');
 const AL_RANK = { High: 2, Medium: 1 };
-// High = big / government / military attack. Medium = Bangladesh. Anything else does not ring.
-const alLevel = i => bellIsHigh(i) ? 'High' : (bellIsBD(i) ? 'Medium' : null);
+// High = big / government / military attack. Medium = Bangladesh. Anything else does not ring, and neither do updates and
+// news that is no attack.
+const alLevel = i => !isNewAttack(i) ? null : bellIsHigh(i) ? 'High' : (bellIsBD(i) ? 'Medium' : null);
 const alMarks = items => items.map(i => ({ key: alKey(i), level: alLevel(i), t: foundMs(i), ack: false }))
   .filter(a => a.level).sort((a, b) => AL_RANK[b.level] - AL_RANK[a.level]);
 

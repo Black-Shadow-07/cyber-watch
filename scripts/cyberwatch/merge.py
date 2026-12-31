@@ -157,7 +157,7 @@ def add_link(card, link, name=""):
 
 
 # Fields a merged card takes from the other card when its own value is empty.
-FILL_FIELDS = ("country", "attacker", "target", "target_key", "group", "group_key", "impact", "impact_key")
+FILL_FIELDS = ("country", "attacker", "target", "target_key", "group", "group_key", "impact", "impact_key", "attack_date")
 
 
 # Impact text that is background (other victims, an earlier report), not what this attack did.
@@ -190,7 +190,7 @@ def merge_card(keep, other):
             keep.pop("read_note", None)
         # The AI's fields replace the word rules' fields when only the other card has them.
         if other.get("ai") and (not keep.get("ai") or (keep.get("ai_from") == "headline" and other.get("ai_from") == "article")):
-            for f in ("country", "country_likely", "target", "target_key", "group", "group_key", "impact", "impact_src", "ai", "ai_from", "ai_status"):
+            for f in ("country", "country_likely", "target", "target_key", "group", "group_key", "impact", "impact_src", "ai", "ai_from", "ai_status", "ai_kind", "attack_date"):
                 if other.get(f):
                     keep[f] = other[f]
             keep.pop("ai_try", None)

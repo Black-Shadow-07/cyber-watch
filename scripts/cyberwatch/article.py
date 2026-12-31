@@ -15,6 +15,7 @@ from .net import read_all
 
 TIMEOUT = 8
 MAX_BYTES = 400_000
+PUBLISHED = {"article:published_time", "og:article:published_time", "datepublished", "article.published", "publish-date", "parsely-pub-date"}
 SKIP_TAGS = {"script", "style", "nav", "header", "footer", "aside", "form", "noscript", "svg", "button"}
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
 
@@ -29,11 +30,14 @@ class _Text(HTMLParser):
         self._buf = []
         self.body = ""       # the article text many news pages publish for search engines (JSON-LD)
         self._ld = None
+        self.published, self._ld_dates = "", []   # when the page says it was published
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "meta" and not self.desc and (a.get("name") or a.get("property") or "").lower() in ("description", "og:description"):
             self.desc = (a.get("content") or "").strip()
+        if tag == "meta" and not self.published and (a.get("property") or a.get("name") or a.get("itemprop") or "").lower() in PUBLISHED:
+            self.published = (a.get("content") or "").strip()
         if tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
             self._ld = []
         if tag in SKIP_TAGS:
@@ -64,6 +68,8 @@ class _Text(HTMLParser):
             if isinstance(x, list):
                 todo += x
             elif isinstance(x, dict):
+                if isinstance(x.get("datePublished"), str) and "article" in str(x.get("@type")).lower():
+                    self._ld_dates.append(x["datePublished"])
                 body = x.get("articleBody")
                 if isinstance(body, str) and str(x.get("isAccessibleForFree", True)).lower() != "false":
                     body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
@@ -79,7 +85,7 @@ class _Text(HTMLParser):
 
 
 def fetch_article(url):
-    """Returns {"ok", "text", "desc", "reason", "url"}.
+    """Returns {"ok", "text", "desc", "reason", "url"} and, when the page was read, "published" (its own date, or "").
 
     url is the publisher's own link when a Google News link was resolved (else ""). text is the article
     paragraphs joined; it is used to fill the card and is not stored in the data.
@@ -116,9 +122,11 @@ def _read_page(url):
         p.feed(raw.decode("utf-8", "replace"))
     except Exception:
         pass
+    published = p.published or next(iter(p._ld_dates), "")
     text = " ".join(p.paras)
     if len(text) < 200 and len(p.body) >= 200:
         text = p.body
     if len(text) < 200:
-        return {"ok": False, "text": text, "desc": p.desc, "reason": "too little text (paywall or script page)"}
-    return {"ok": True, "text": text, "desc": p.desc, "reason": ""}
+        return {"ok": False, "text": text, "desc": p.desc, "published": published,
+                "reason": "too little text (paywall or script page)"}
+    return {"ok": True, "text": text, "desc": p.desc, "published": published, "reason": ""}

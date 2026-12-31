@@ -69,7 +69,7 @@ function bellIsHigh(i){
 // Decide the highest alert level among new items
 function bellAlertLevel(items){
   let level = null;
-  for (const i of items) {
+  for (const i of items.filter(isNewAttack)) {
     if (bellIsHigh(i)) return 'High';          // highest — stop immediately
     if (bellIsBD(i) && level !== 'High') level = 'Medium';
   }

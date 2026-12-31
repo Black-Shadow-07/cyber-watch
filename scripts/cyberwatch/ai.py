@@ -22,6 +22,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from .dates import publish_date
+from .newstype import read_day
+
 PROVIDERS = {"openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY", "claude": "ANTHROPIC_API_KEY"}
 MAX_TEXT = 12000       # characters of the article sent to the AI
 MAX_CALLS = 60         # AI calls per collector run
@@ -74,6 +77,10 @@ Answer with JSON only, with exactly these keys. Every row follows the same fixed
   When the article is a warning, a trend or advice and no attack is described, begin "No single attack is reported." and
   say in one sentence what the article warns about, and who is at risk.
 "method" - at most 15 words: how they got in or attacked (flaw, CVE, malware, phishing, stolen login, insider). "" when not said.
+"news_type" - "new attack" (the article tells of an attack or a leak for the first time, or gives new victims or losses), "update" (it
+  is mainly about what came after an attack that was known before: services are back, refunds, arrests, lawsuits, reactions),
+  or "no attack" (a warning, a trend, advice, an opinion). In doubt "new attack".
+"attack_date" - the day the attack happened, as YYYY-MM-DD, only when the article says it. "" when not said. Not the day of the news.
 "confirmation" - "confirmed by victim" (the victim or an authority over it acknowledged it), "claimed by attacker" (only the
   attacker says so), or "reported, not confirmed".
 
@@ -105,12 +112,14 @@ Your last answer did not meet the standard: {problems}. Read the article again a
 FIELDS = ("country", "target", "hacked_by", "method", "loss")
 CONFIRMATIONS = ["confirmed by victim", "claimed by attacker", "reported, not confirmed"]
 BASES = ["stated", "known", "likely"]
+KINDS = {"new attack": "new", "update": "update", "no attack": "talk"}   # as newstype.py names them
 MIN_LOSS_WORDS = 10
 MAX_LOSS_WORDS = 42
 # The answer's shape, enforced by Claude (output_config.format).
-SCHEMA = {"type": "object", "additionalProperties": False, "required": [*FIELDS, "country_basis", "confirmation"],
+SCHEMA = {"type": "object", "additionalProperties": False, "required": [*FIELDS, "country_basis", "confirmation", "news_type", "attack_date"],
           "properties": {**{f: {"type": "string"} for f in FIELDS}, "country_basis": {"type": "string", "enum": BASES},
-                         "confirmation": {"type": "string", "enum": CONFIRMATIONS}}}
+                         "confirmation": {"type": "string", "enum": CONFIRMATIONS},
+                         "news_type": {"type": "string", "enum": list(KINDS)}, "attack_date": {"type": "string"}}}
 
 
 class CutOff(Exception):
@@ -472,6 +481,8 @@ def _one_answer(cfg, prompt):
         last_status = f"{model} ok"
     conf = _clean(data.get("confirmation"), 6).lower()
     out["confirmation"] = conf if conf in CONFIRMATIONS else ""
+    out["kind"] = KINDS.get(_clean(data.get("news_type"), 3).lower(), "")
+    out["attack_date"] = _clean(data.get("attack_date"), 1)
     out["provider"] = provider
     return out
 
@@ -563,4 +574,9 @@ def apply(rec, fields):
         if fields.get("method"):
             impact += " Way in: " + fields["method"].rstrip(".") + "."
         rec["impact"], rec["impact_src"] = impact, "ai"
+    if fields.get("kind"):
+        rec["ai_kind"] = fields["kind"]
+    day, published = read_day(fields.get("attack_date")), publish_date(rec)
+    if day and published and day.date() <= published.date():
+        rec["attack_date"] = day.strftime("%d %b %Y")
     rec["ai"] = fields.get("provider", "")

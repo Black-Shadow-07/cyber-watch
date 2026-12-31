@@ -3,11 +3,15 @@
 Papers tell one attack in many ways, and each becomes its own card. The cards stay as they are; they only get two marks:
 
     "attack"  the same number on every report of one attack (only when there are two reports or more)
-    "talk"    1 on news that is no attack of its own: advice, opinions, totals of a year
+    "kind"    "new", "update" or "talk" (newstype.py). Only "new" counts
+
+The numbers of past days stay as they are: after SETTLED_HOURS a card keeps its kind, whatever the AI writes later, and
+reports that were joined stay joined.
 
 Two reports belong together when they come within a few days and share a rare name, or several rare words, or a large
 number. Reports joined by events.py stay joined. An attack in Bangladesh is never joined with one elsewhere, and news
 about Bangladesh is never marked as talk, so nothing about Bangladesh disappears from a count."""
+import datetime as dt
 import math
 import re
 from collections import Counter, defaultdict
@@ -15,7 +19,9 @@ from collections import Counter, defaultdict
 from .dates import publish_date
 from .forecast.categories import sector
 from .merge import link_id
+from .newstype import FRESH_RE, VICTIM_RE, is_update
 
+SETTLED_HOURS = 48
 NEAR_DAYS = 5         # reports further apart are not compared
 QUIET_CARDS = 12      # a country with this few cards is seldom in the news
 MANY_SOURCES = 8      # news that so many papers bring is an attack, whatever its headline sounds like
@@ -68,6 +74,16 @@ def is_talk(card):
     return bool(TALK_RE.search(card.get("title", ""))) and (card.get("source_count") or 1) < MANY_SOURCES
 
 
+def kind_of(card):
+    """A first look at one card alone. The AI's word when it has read the news."""
+    if card.get("ai_kind"):
+        return card["ai_kind"]
+    if is_talk(card) or NO_ATTACK_RE.match(card.get("impact") or "") and not (
+            card.get("country") == BANGLADESH and VICTIM_RE.search(card.get("title") or "")):
+        return "talk"
+    return "update" if is_update(card) else "new"
+
+
 def _stem(word):
     return re.sub(r"(?:ed|ing|es|s)$", "", word)[:8] if len(word) > 5 else word
 
@@ -104,7 +120,7 @@ class _Report:
         self.keys = {k for k in card.get("keywords") or [] if k not in COMMON}
         self.numbers = _large_numbers(f"{title} {card.get('impact') or ''}")
         self.country = card.get("country") or ""
-        self.talk = bool(NO_ATTACK_RE.match(card.get("impact") or "")) or is_talk(card)
+        self.talk = (card.get("kind") or kind_of(card)) == "talk"
 
 
 class _Groups:
@@ -142,8 +158,8 @@ def _same_attack(a, b, weight, rare):
     return max(alike, .01) if same else 0
 
 
-def group(cards):
-    """Lists of card positions, one list per attack with two reports or more."""
+def group(cards, before=None):
+    """Lists of card positions, one list per attack with two reports or more. before: {position: number of the last run}."""
     reports = [_Report(c) for c in cards]
     size, groups = len(reports), _Groups(len(reports))
     seen_in = Counter(w for r in reports for w in r.words)
@@ -154,6 +170,10 @@ def group(cards):
     for n, card in enumerate(cards):
         if card.get("event"):
             groups.join(n, first_of_event.setdefault(card["event"], n))
+
+    first_of_number = {}
+    for n, number in (before or {}).items():   # joined before: stays joined, unless one of them turned out to be in Bangladesh
+        groups.join(n, first_of_number.setdefault((number, reports[n].country == BANGLADESH), n))
 
     where = defaultdict(list)
     for n, r in enumerate(reports):
@@ -209,14 +229,39 @@ def group(cards):
     return [g for g in out.values() if len(g) > 1]
 
 
-def mark(cards):
+def _settled(card, now):
+    try:
+        return bool(card.get("kind")) and now - dt.datetime.fromisoformat(card["found_iso"]) > dt.timedelta(hours=SETTLED_HOURS)
+    except (KeyError, TypeError, ValueError):
+        return bool(card.get("kind"))
+
+
+def _older_attack(card, first_day):
+    """A later report about Bangladesh that itself says the attack was days ago. Only then: a wave can bring a new victim every day."""
+    try:
+        attack = dt.datetime.strptime(card.get("attack_date") or "", "%d %b %Y").replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return False
+    day = publish_date(card)
+    return bool(day) and (day - attack).days >= 2 and (day - first_day).days >= 2 and not FRESH_RE.search(card.get("title") or "")
+
+
+def mark(cards, now=None):
     """Write the marks on the cards. A known attack keeps its number. Returns the number of attacks with two reports or more."""
+    now = now or dt.datetime.now(dt.timezone.utc)
     before = {n: c.pop("attack") for n, c in enumerate(cards) if c.get("attack")}
-    for c in cards:
-        c.pop("talk", None)
-        if is_talk(c):
-            c["talk"] = 1
-    used, found = set(), sorted(group(cards), key=len, reverse=True)
+    open_ = [not _settled(c, now) for c in cards]
+    for n, c in enumerate(cards):
+        c.pop("talk", None)     # the mark of the first version
+        if open_[n]:
+            c["kind"] = kind_of(c)
+    used, found = set(), sorted(group(cards, before), key=len, reverse=True)
+    for g in found:
+        days = [d for d in (publish_date(cards[n]) for n in g) if d]
+        for n in g:
+            c = cards[n]
+            if open_[n] and c["kind"] == "new" and not c.get("ai_kind") and c.get("country") == BANGLADESH and _older_attack(c, min(days)):
+                c["kind"] = "update"
     for g in found:
         old = [k for k, _ in Counter(before[n] for n in g if n in before).most_common() if k not in used]
         oldest = cards[g[-1]]
@@ -232,15 +277,15 @@ def attack_of(card):
     return card.get("attack") or card.get("event") or f"{card.get('source') or ''}|{card.get('title') or ''}"
 
 
-def no_attack(card):
-    return bool(card.get("talk")) or bool(NO_ATTACK_RE.match(card.get("impact") or ""))
+def counts(card):
+    return (card.get("kind") or kind_of(card)) == "new"
 
 
 def count_once(cards):
-    """One card per attack: the one with the most sources. News that is no attack is left out."""
+    """One card per attack: the one with the most sources. Updates and news that is no attack are left out."""
     best = {}
     for c in cards:
         key = attack_of(c)
-        if not no_attack(c) and (key not in best or (c.get("source_count") or 1) > (best[key].get("source_count") or 1)):
+        if counts(c) and (key not in best or (c.get("source_count") or 1) > (best[key].get("source_count") or 1)):
             best[key] = c
     return list(best.values())

@@ -29,7 +29,8 @@ function cardTools(i){
   function groupEvents(){
     events = new Map();
     all.forEach(i => { const id = attackId(i); if (events.has(id)) events.get(id).push(i); else events.set(id, [i]); });
-    attacks = attackCards(all, whenOf).sort((a, b) => b.lastTime - a.lastTime || foundMs(b.cards[0]) - foundMs(a.cards[0]));
+    newsList = attackCards(all, whenOf).sort((a, b) => b.lastTime - a.lastTime || foundMs(b.cards[0]) - foundMs(a.cards[0]));
+    attacks = newsList.filter(i => !i.update);
   }
   const oldLoad = window.load;
   window.load = async function () {

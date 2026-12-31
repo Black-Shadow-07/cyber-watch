@@ -181,9 +181,10 @@ def write_archive_index():
     for f in archive_files():
         month = load_json(f, {"incidents": []})
         cards = month.get("incidents", [])
-        if cards and month.get("attacks_marked") != len(cards):   # new cards in this month: find the attacks again
+        if cards and month.get("attacks_marked_2") != len(cards):   # new cards in this month: find the attacks again
             attacks.mark(cards)
-            write_json(f, {**month, "attacks_marked": len(cards)})
+            month.pop("attacks_marked", None)   # the count of the first version
+            write_json(f, {**month, "attacks_marked_2": len(cards)})
         if cards:
             months[f.stem] = month_summary(cards)
         else:
