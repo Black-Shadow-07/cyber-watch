@@ -1,16 +1,16 @@
 {
-  "generated_at": "2027-01-01T01:29:45+06:00",
+  "generated_at": "2027-01-01T02:09:32+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2027-01",
-    "reports": 8805
+    "reports": 8809
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8805,
-      "events": 8805,
+      "reports": 8809,
+      "events": 8809,
       "months": [
         "2026-01",
         "2026-02",
@@ -39,7 +39,7 @@
         460,
         417,
         4695,
-        2
+        6
       ],
       "status": "ok",
       "trends": [
@@ -64,9 +64,9 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 716,
+              "last_3_months": 717,
               "previous_3_months": 153,
-              "change_pct": 368,
+              "change_pct": 369,
               "direction": "rising",
               "precaution": ""
             },
@@ -117,9 +117,9 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 932,
+              "last_3_months": 933,
               "previous_3_months": 63,
-              "change_pct": 1379,
+              "change_pct": 1381,
               "direction": "rising",
               "precaution": ""
             },
@@ -141,9 +141,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 301,
+              "last_3_months": 302,
               "previous_3_months": 105,
-              "change_pct": 187,
+              "change_pct": 188,
               "direction": "rising",
               "precaution": ""
             },
@@ -194,9 +194,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 670,
+              "last_3_months": 671,
               "previous_3_months": 39,
-              "change_pct": 1618,
+              "change_pct": 1621,
               "direction": "rising",
               "precaution": ""
             },
@@ -251,11 +251,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8805 events over 13 months, but collection is uneven (fewest 2, most 4695 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8809 events over 13 months, but collection is uneven (fewest 6, most 4695 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8805 events over 13 months, but collection is uneven (fewest 2, most 4695 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8809 events over 13 months, but collection is uneven (fewest 6, most 4695 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5114,
+        "last_3_months": 5118,
         "previous_3_months": 1306,
         "change_pct": 292
       }
