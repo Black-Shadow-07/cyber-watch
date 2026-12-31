@@ -1,16 +1,16 @@
 {
-  "generated_at": "2027-01-01T04:30:35+06:00",
+  "generated_at": "2027-01-01T05:07:33+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2027-01",
-    "reports": 8825
+    "reports": 8826
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8825,
-      "events": 8825,
+      "reports": 8826,
+      "events": 8826,
       "months": [
         "2026-01",
         "2026-02",
@@ -39,7 +39,7 @@
         460,
         417,
         4698,
-        19
+        20
       ],
       "status": "ok",
       "trends": [
@@ -56,9 +56,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 778,
+              "last_3_months": 779,
               "previous_3_months": 82,
-              "change_pct": 849,
+              "change_pct": 850,
               "direction": "rising",
               "precaution": ""
             },
@@ -251,11 +251,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8825 events over 13 months, but collection is uneven (fewest 19, most 4698 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8826 events over 13 months, but collection is uneven (fewest 20, most 4698 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8825 events over 13 months, but collection is uneven (fewest 19, most 4698 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8826 events over 13 months, but collection is uneven (fewest 20, most 4698 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5134,
+        "last_3_months": 5135,
         "previous_3_months": 1306,
         "change_pct": 293
       }
