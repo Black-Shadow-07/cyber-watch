@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="page-version" content="20261231e">
 <title>Cyber Watch — Live Monitor</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
 <style>
@@ -86,6 +87,15 @@ a.back:hover{background:#34507d;border-color:#5b7fb8}
 button.back{display:inline-flex;align-items:center;gap:8px;color:#eef4ff;background:#2a4068;border:1px solid #3d5582;font:inherit;font-size:17px;font-weight:600;padding:10px 18px;border-radius:12px;cursor:pointer}
 button.back:hover{background:#34507d;border-color:#5b7fb8}
 @media(max-width:900px){button.back{display:none}}
+.hist{width:100%;border-collapse:collapse;font-size:15px}
+.hist th,.hist td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-weight:600}
+.hist th{color:var(--muted);font-size:13px}
+.hist th:first-child,.hist td:first-child{text-align:left;color:var(--cyan)}
+.hist .up{color:var(--red)}.hist .down{color:var(--green)}.hist .same,.added .same{color:var(--muted)}
+.added{list-style:none;margin:14px 0 0;padding:0;font-size:14px;line-height:1.5}
+.added li{padding:3px 0;overflow-wrap:anywhere}.added b{color:var(--cyan)}.added a{color:var(--ink)}
+@media(max-width:700px){.hist th,.hist td{padding:7px 4px;font-size:13px}}
+.wall #histCard{display:none}
 body.wall #connBar{position:fixed!important;left:0;right:0}
 body.wall{--u:min(calc(100vw / 1920),calc(100vh / 1080));height:100vh;overflow:hidden;display:flex;flex-direction:column;gap:calc(var(--u)*12);padding:calc(var(--u)*14) calc(var(--u)*28)}
 .wall header{margin:0;flex-wrap:nowrap}
@@ -159,6 +169,8 @@ body.wall{--u:min(calc(100vw / 1920),calc(100vh / 1080));height:100vh;overflow:h
   <div class="card c3 sec small"><div class="label ct" style="color:#c9a7ff">Active groups (7 days)</div><div id="groups" class="list"></div></div>
 
   <div class="card c12 sec" id="topCard"><div class="label ct" style="color:#c9a7ff">Top 5 attacks (<span id="topSpan">last 24 hours</span>)</div><ol class="top5" id="top5"></ol></div>
+
+  <div class="card c12 sec" id="histCard"><div class="label ct" style="color:#7fd1ff">Number history (last hour)</div><table class="hist"><thead><tr><th>Time</th><th>Attacks in 24 hours</th><th>Attacks today</th><th>Since then</th></tr></thead><tbody id="hist"></tbody></table><ul class="added" id="added"></ul></div>
 </div>
 
 <script src="../assets/js/attacks.js?v=20261231d"></script>
@@ -432,6 +444,27 @@ function triggers(attacks, adv, todayCount, usual) {
   ];
 }
 
+// ---- Number history: what this page counted some minutes ago ----
+// When our system got a card. found_iso cannot be used: for news that was found late it holds the time of publishing.
+const MON = Object.keys(MONIDX);
+function collectedAt(i) {
+  const m = /^(\d{2}) (\w{3}) (\d{4}), (\d{2}):(\d{2})/.exec(i.found_at || '');
+  return m ? Date.UTC(+m[3], MON.indexOf(m[2]), +m[1], +m[4] - 6, +m[5]) : Date.parse(i.found_iso) || 0;
+}
+function drawHistory(attacks) {
+  const now = Date.now(), list = attacks.map(a => ({ a, seen: Math.min(...a.cards.filter(isNewAttack).map(collectedAt)), t: Date.parse(effIso(a)) }));
+  const count = at => { const day = dayKey(new Date(at).toISOString()), known = list.filter(x => x.seen <= at);
+    return { day24: known.filter(x => x.t > at - DAY).length, today: known.filter(x => dayKey(effIso(x.a)) === day).length }; };
+  const added = since => list.filter(x => x.seen > since && x.seen <= now), here = count(now);
+  const change = n => n > 0 ? '<span class="up">+' + n + '</span>' : n < 0 ? '<span class="down">' + n + '</span>' : '<span class="same">same</span>';
+  const row = (name, at) => { const c = count(at); return '<tr><td>' + name + ' <span style="color:var(--muted)">' + hhmm(new Date(at).toISOString()) + '</span></td><td>' + c.day24 + '</td><td>' + c.today + '</td><td>' +
+    (at === now ? '' : change(here.day24 - c.day24) + ' <span class="same">(' + added(at).length + ' added)</span>') + '</td></tr>'; };
+  document.getElementById('hist').innerHTML = row('Now', now) + [5, 10, 30, 60].map(m => row(m === 60 ? '1 hour ago' : m + ' minutes ago', now - m * MIN)).join('');
+  const late = added(now - HOUR).sort((x, y) => y.seen - x.seen);
+  document.getElementById('added').innerHTML = late.length ? late.slice(0, 10).map(x => '<li><b>' + hhmm(new Date(x.seen).toISOString()) + '</b> ' + linkTo(x.a) + (dayKey(effIso(x.a)) === dayKey(new Date(now).toISOString()) ? '' : ' <span class="same">(published ' + esc(x.a.first.date || '') + ')</span>') + '</li>').join('') + (late.length > 10 ? '<li>and ' + (late.length - 10) + ' more</li>' : '')
+    : '<li>No new attack was added in the last hour. The 24-hour number can still go down, when an attack becomes older than 24 hours.</li>';
+}
+
 function draw(inc, adv) {
   const attacks = attacksOf(inc);   // attacks, not cards; each stands on the day of its first report
   const days = [];
@@ -469,6 +502,8 @@ function draw(inc, adv) {
   const cty = {}; todayInc.forEach(i => { const c = countryOf(i); if (c && c !== 'Multiple countries') cty[c] = (cty[c] || 0) + 1; });
   const most = Object.entries(cty).sort((a, b) => b[1] - a[1]).slice(0, 3);
   setT('kCty', num(Object.keys(cty).length)); setN('nCty', noData || !most.length ? '' : 'Most: ' + most.map(c => c[0] + ' ' + c[1]).join(', '));
+
+  drawHistory(attacks);
 
   // Top 5
   let top = topFive(inc, DAY), span = 'last 24 hours';
@@ -544,8 +579,20 @@ function draw(inc, adv) {
 // ---- Always on ----
 let data = null, busy = false;
 const get = f => fetch('../data/' + f, { cache: 'no-cache', signal: AbortSignal.timeout(90e3) }).then(r => { if (loginEnded(r)) throw new Error('login'); if (!r.ok) throw new Error(f); return r.json(); });
+// A screen that stays open would keep the old page for ever: when the site has a new version, the page loads itself again, once.
+const versionsIn = html => (html.match(/\?v=\w+/g) || []).join() + (html.match(/<meta name="page-version" content="[^"]*"/) || [''])[0];
+const VERSION = versionsIn(document.documentElement.outerHTML);
+async function newVersion() {
+  try {
+    const r = await fetch(location.pathname, { cache: 'no-cache', signal: AbortSignal.timeout(30e3) });
+    if (!r.ok || loginEnded(r)) return;
+    const v = versionsIn(await r.text());
+    if (v && v !== VERSION && sessionStorage.getItem('cw_live_v') !== v) { sessionStorage.setItem('cw_live_v', v); location.reload(); }
+  } catch (e) {}   // no answer: the page stays as it is
+}
 async function load() {
   if (busy) return;
+  newVersion();
   busy = true;
   try {
     const [incRaw, advRaw, st] = await Promise.all([get('incidents.json'), get('advisories.json').catch(() => null), get('status.json').catch(() => null)]);
