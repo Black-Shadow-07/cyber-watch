@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:43:05Z",
+ "updated": "2027-01-01T11:38:44Z",
  "countries": {
   "BD": {
    "portals": [
@@ -56,13 +56,13 @@
        "bd_mention": false
       },
       {
-       "title": "Joint forces detain 10 in Gopalganj, including former municipality mayor",
-       "url": "https://www.thedailystar.net/news/crime-justice/news/joint-forces-detain-10-gopalganj-including-former-municipality-mayor-4375156",
+       "title": "Israeli strikes in Gaza kill 13 including two children",
+       "url": "https://www.thedailystar.net/news/world/middle-east/news/israeli-strikes-gaza-kill-13-including-two-children-4375176",
        "bd_mention": false
       },
       {
-       "title": "World welcomes 2027 with hopes and reflection",
-       "url": "https://www.thedailystar.net/news/world/news/world-welcomes-2027-hopes-and-reflection-4375141",
+       "title": "Joint forces detain 10 in Gopalganj, including former municipality mayor",
+       "url": "https://www.thedailystar.net/news/crime-justice/news/joint-forces-detain-10-gopalganj-including-former-municipality-mayor-4375156",
        "bd_mention": false
       }
      ]
@@ -78,23 +78,23 @@
        "bd_mention": true
       },
       {
-       "title": "Reserves slide again as 2027 opens A six-month fall of $4.27 billion is leaving the country with a thinner cushion",
+       "title": "689 emergency calls over New Year noise, fires Dhaka accounts for 267 of the calls received from across the country",
+       "url": "https://bdnews24.com/bangladesh/p0vl751pbj",
+       "bd_mention": true
+      },
+      {
+       "title": "Mild earthquake shakes Bangladesh on first day of New Year “Light tremors were felt in parts of Rangpur,” says Assistant Meteorologist Farzana Sultana",
+       "url": "https://bdnews24.com/bangladesh/xqojnt3ptl",
+       "bd_mention": true
+      },
+      {
+       "title": "Hasina’s 2 uncles held in Gopalganj The arrests follow overnight operations in Kashiani Upazila",
+       "url": "https://bdnews24.com/bangladesh/97biw8okxn",
+       "bd_mention": false
+      },
+      {
+       "title": "Reserves slide again as 2027 opens",
        "url": "https://bdnews24.com/economy/sxuj9vemua",
-       "bd_mention": false
-      },
-      {
-       "title": "Israeli strikes kill 12 in Gaza: Palestinian officials The latest attacks come amid continued pressure on Hamas to disarm",
-       "url": "https://bdnews24.com/world/middle-east/462kl9jnfi",
-       "bd_mention": false
-      },
-      {
-       "title": "Ctg Port handles record 3.5mn containers Cargo volumes and ship arrivals also climb to new milestones in 2026",
-       "url": "https://bdnews24.com/business/pms9t1d857",
-       "bd_mention": false
-      },
-      {
-       "title": "No security trouble expected at Bishwa Ijtema: state minister",
-       "url": "https://bdnews24.com/bangladesh/7694131jil",
        "bd_mention": false
       }
      ]
@@ -105,19 +105,9 @@
      "status": "ok",
      "items": [
       {
-       "title": "No more long wait. You can start your business in just 14 days from January!",
-       "url": "https://www.tbsnews.net/economy/no-more-long-wait-you-can-start-your-business-just-14-days-january-1648661",
+       "title": "Lighter vessel crunch, container congestion may fuel price hike ahead of Ramadan",
+       "url": "https://www.tbsnews.net/bangladesh/lighter-vessel-crunch-container-congestion-may-fuel-price-hike-ahead-ramadan-1648686",
        "bd_mention": false
-      },
-      {
-       "title": "Govt forms 22-member taskforce to cut red tape, ease doing business",
-       "url": "https://www.tbsnews.net/bangladesh/govt-forms-22-member-taskforce-cut-red-tape-ease-doing-business-1511691",
-       "bd_mention": false
-      },
-      {
-       "title": "What it takes to revive Bangladesh’s economy in 2027",
-       "url": "https://www.tbsnews.net/economy/what-it-takes-revive-bangladeshs-economy-2027-1648656",
-       "bd_mention": true
       },
       {
        "title": "Looking back at 2026: High edible oil, spice and vegetable prices squeeze consumers",
@@ -125,8 +115,18 @@
        "bd_mention": false
       },
       {
+       "title": "No more long wait. You can start your business in just 14 days from January!",
+       "url": "https://www.tbsnews.net/economy/no-more-long-wait-you-can-start-your-business-just-14-days-january-1648661",
+       "bd_mention": false
+      },
+      {
        "title": "Around the town: Events happening in Dhaka",
        "url": "https://www.tbsnews.net/splash/around-town-events-happening-dhaka-1648376",
+       "bd_mention": true
+      },
+      {
+       "title": "What it takes to revive Bangladesh’s economy in 2027",
+       "url": "https://www.tbsnews.net/economy/what-it-takes-revive-bangladeshs-economy-2027-1648656",
        "bd_mention": true
       }
      ]
@@ -139,6 +139,11 @@
       {
        "title": "Chittagong Port handles record 3.5mn containers",
        "url": "https://thefinancialexpress.com.bd/trade/chittagong-port-handles-record-35mn-containers",
+       "bd_mention": false
+      },
+      {
+       "title": "689 emergency calls over New Year noise, fires",
+       "url": "https://thefinancialexpress.com.bd/national/new-year-celebrations-689-calls-hit-emergency-line-over-noise-complaints-lantern-fires",
        "bd_mention": false
       },
       {
@@ -155,11 +160,6 @@
        "title": "Train services from Khulna resume after 5-day suspension",
        "url": "https://thefinancialexpress.com.bd/trade/train-services-from-khulna-resume-after-5-day-suspension",
        "bd_mention": false
-      },
-      {
-       "title": "Fiji seeks Bangladesh pact as migrant ‘exploitation’ complaints mount",
-       "url": "https://thefinancialexpress.com.bd/national/fiji-seeks-bangladesh-pact-as-migrant-exploitation-complaints-mount",
-       "bd_mention": true
       }
      ]
     }
@@ -168,20 +168,67 @@
     "latest_day": "2027-01-01",
     "items": [
      {
+      "title": "তেঁতুলিয়া সীমান্তে বিএসএফ সদস্যের অনুপ্রবেশ, আটক করলো বিজিবি",
+      "url": "https://www.mzamin.com/article/76136",
+      "portal": "Manab Zamin",
+      "media": [
+       "Prothom Alo",
+       "The Daily Star",
+       "bdnews24.com",
+       "The Financial Express",
+       "Manab Zamin",
+       "Naya Diganta",
+       "Ajker Patrika",
+       "NTV"
+      ],
+      "day": "2027-01-01",
+      "newest": "2027-01-01T17:00:00+06:00",
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 8.402
+     },
+     {
       "title": "ছাত্রদলের প্রতিষ্ঠাবার্ষিকীর অনুষ্ঠানে প্রধানমন্ত্রী",
       "url": "https://www.mzamin.com/article/76134",
       "portal": "Manab Zamin",
       "media": [
        "Manab Zamin",
        "Dhaka Mail",
-       "Naya Diganta",
-       "Ajker Patrika",
-       "NTV"
+       "Naya Diganta"
       ],
       "day": "2027-01-01",
       "newest": "2027-01-01T16:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 6.002
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 5.555
+     },
+     {
+      "title": "গোপালগঞ্জে যৌথবাহিনীর অভিযানে শেখ হাসিনার দুই চাচাসহ গ্রেপ্তার ১০",
+      "url": "https://www.mzamin.com/article/76135",
+      "portal": "Manab Zamin",
+      "media": [
+       "bdnews24.com",
+       "Manab Zamin",
+       "Dhaka Mail",
+       "Naya Diganta"
+      ],
+      "day": "2027-01-01",
+      "newest": "2027-01-01T17:00:00+06:00",
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 4.495
+     },
+     {
+      "title": "PM greets children on New Year",
+      "url": "https://bdnews24.com/bangladesh/4rvbo7s31r",
+      "portal": "bdnews24.com",
+      "media": [
+       "bdnews24.com",
+       "The Business Standard",
+       "The Financial Express",
+       "UNB"
+      ],
+      "day": "2027-01-01",
+      "newest": "2027-01-01T17:00:00+06:00",
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 4.372
      },
      {
       "title": "জানুয়ারিতেই পদ্মা ব্যাংকের ৮৯ শতাংশ আমানতকারী টাকা ফেরত পাবেন",
@@ -194,8 +241,8 @@
       ],
       "day": "2027-01-01",
       "newest": "2027-01-01T01:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 4.661
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 4.314
      },
      {
       "title": "PM at Chhatra Dal anniversary rally",
@@ -203,44 +250,13 @@
       "portal": "bdnews24.com",
       "media": [
        "bdnews24.com",
-       "The Business Standard",
        "The Financial Express",
        "UNB"
       ],
       "day": "2027-01-01",
       "newest": "2027-01-01T16:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 4.628
-     },
-     {
-      "title": "গোপালগঞ্জে যৌথবাহিনীর অভিযানে শেখ হাসিনার দুই চাচাসহ গ্রেপ্তার ১০",
-      "url": "https://www.mzamin.com/article/76135",
-      "portal": "Manab Zamin",
-      "media": [
-       "Dhaka Post",
-       "Manab Zamin",
-       "Dhaka Mail",
-       "Naya Diganta"
-      ],
-      "day": "2027-01-01",
-      "newest": "2027-01-01T15:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 4.497
-     },
-     {
-      "title": "কাশ্মীরে তুষারধসে নিশ্চিহ্ন গ্রাম, ৬৫ জনের মৃত্যু",
-      "url": "https://www.channelionline.com/kashmir-avalanche-65-dead/",
-      "portal": "Channel i",
-      "media": [
-       "Channel i",
-       "Manab Zamin",
-       "BBC Bangla",
-       "Naya Diganta"
-      ],
-      "day": "2027-01-01",
-      "newest": "2027-01-01T14:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 4.376
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 4.283
      },
      {
       "title": "কানাডার ওপর ট্রাম্পের নতুন শুল্ক, বাড়ছে বাণিজ্য উত্তেজনা",
@@ -254,8 +270,22 @@
       ],
       "day": "2027-01-01",
       "newest": "2027-01-01T15:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 4.321
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 4.261
+     },
+     {
+      "title": "কাশ্মীরে তুষারধসে নিশ্চিহ্ন গ্রাম, ৬৫ জনের মৃত্যু",
+      "url": "https://www.channelionline.com/kashmir-avalanche-65-dead/",
+      "portal": "Channel i",
+      "media": [
+       "Channel i",
+       "Manab Zamin",
+       "BBC Bangla"
+      ],
+      "day": "2027-01-01",
+      "newest": "2027-01-01T14:00:00+06:00",
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 4.05
      },
      {
       "title": "আওয়ামী লীগের ভবিষ্যৎ এখন কী?",
@@ -268,53 +298,25 @@
       ],
       "day": "2027-01-01",
       "newest": "2027-01-01T15:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 3.694
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 3.638
      },
      {
-      "title": "জুমার নামাজ শেষে শিশুদের সঙ্গে নববর্ষের শুভেচ্ছা বিনিময় প্রধানমন্ত্রীর",
-      "url": "https://www.channelionline.com/pm-exchanges-eid-greetings-children/",
-      "portal": "Channel i",
+      "title": "Chittagong Port handles record 3.5mn containers",
+      "url": "https://thefinancialexpress.com.bd/trade/chittagong-port-handles-record-35mn-containers",
+      "portal": "The Financial Express",
       "media": [
-       "Channel i",
-       "Manab Zamin",
-       "Naya Diganta"
+       "bdnews24.com",
+       "The Business Standard",
+       "The Financial Express"
       ],
       "day": "2027-01-01",
-      "newest": "2027-01-01T16:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 3.63
-     },
-     {
-      "title": "তেঁতুলিয়া সীমান্তে বিএসএফ সদস্যের অনুপ্রবেশ, আটক করলো বিজিবি",
-      "url": "https://www.mzamin.com/article/76136",
-      "portal": "Manab Zamin",
-      "media": [
-       "Manab Zamin",
-       "Dhaka Mail",
-       "Naya Diganta"
-      ],
-      "day": "2027-01-01",
-      "newest": "2027-01-01T16:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 3.591
-     },
-     {
-      "title": "বাংলাদেশ ইসলামী ছাত্রশিবিরের নতুন কেন্দ্রীয় সভাপতি সিবগাতুল্লাহ",
-      "url": "https://www.dhakapost.com/politics/509666",
-      "portal": "Dhaka Post",
-      "media": [
-       "Dhaka Post",
-       "Dhaka Mail",
-       "Naya Diganta"
-      ],
-      "day": "2027-01-01",
-      "newest": "2027-01-01T16:00:00+06:00",
-      "scored": "2027-01-01T16:43:21+06:00",
-      "score": 3.579
+      "newest": "2027-01-01T17:00:00+06:00",
+      "scored": "2027-01-01T17:39:02+06:00",
+      "score": 3.636
      }
     ],
-    "checked_at": "2027-01-01T16:43:21+06:00",
+    "checked_at": "2027-01-01T17:39:02+06:00",
     "links": {
      "fc832d64c1": 499473,
      "5ad7644108": 499473,
@@ -364,92 +366,6 @@
      "2ad28b3f73": 499490,
      "56f91d38a1": 499492,
      "fed4900b53": 499492,
-     "ad1d8b6445": 499498,
-     "d2bf03a1d8": 499498,
-     "bb403e2452": 499498,
-     "875b7bfb7d": 499498,
-     "af70eb0204": 499498,
-     "883d95b829": 499498,
-     "5a5ba340e7": 499498,
-     "f9b4b76fb1": 499498,
-     "e26fa6479e": 499498,
-     "21a6e0cb06": 499498,
-     "c0c1bcb372": 499498,
-     "ad1fd8503a": 499498,
-     "0b1a45bf1b": 499498,
-     "ded880cf3b": 499498,
-     "14bd40b540": 499498,
-     "96e0bbcc88": 499498,
-     "88cd6d4c13": 499498,
-     "bf64ec0b16": 499498,
-     "d7cad06cc5": 499498,
-     "7711909711": 499498,
-     "85f3f8bd03": 499498,
-     "9e17da0a1e": 499498,
-     "bde527390d": 499498,
-     "eaff367bea": 499498,
-     "70f33a1495": 499498,
-     "5b74e58d0b": 499498,
-     "222a99d8fa": 499498,
-     "fc87ca42d6": 499498,
-     "cd0e160f15": 499498,
-     "71fb1f8a0a": 499498,
-     "7e9d348b9b": 499498,
-     "c3e4705155": 499498,
-     "cf803fc798": 499498,
-     "de0a41f330": 499498,
-     "5893b9492f": 499498,
-     "98381e3c8c": 499498,
-     "fe6cefb8b7": 499498,
-     "6453785fde": 499498,
-     "95467793ae": 499498,
-     "e962a2431b": 499498,
-     "96bf55ac3f": 499498,
-     "d8f1828560": 499498,
-     "0f801cdcc9": 499498,
-     "43ffbda2c1": 499498,
-     "fe4037b798": 499498,
-     "cb04e448a5": 499498,
-     "fa88c07f01": 499498,
-     "63e40e0757": 499498,
-     "8bfb1fb30f": 499498,
-     "a29422afcb": 499498,
-     "f0e64d5ab5": 499498,
-     "58daf95dc9": 499498,
-     "27af4138d1": 499498,
-     "e62f4d4403": 499498,
-     "66bc1b545c": 499498,
-     "e92b638628": 499498,
-     "e96fdab922": 499498,
-     "0f2e3c9fc1": 499498,
-     "0298d64e11": 499498,
-     "8bd85bf364": 499498,
-     "65e8ab081b": 499498,
-     "9b2839f84f": 499498,
-     "b7725c7907": 499498,
-     "cf77cfd1a6": 499498,
-     "881535e43f": 499498,
-     "dd3fbcd4e6": 499498,
-     "d345d8e6a9": 499498,
-     "6159aaab85": 499498,
-     "f76f2b2d2a": 499498,
-     "0231ab8e07": 499498,
-     "04c1895ffa": 499498,
-     "c1f73df045": 499498,
-     "64acd15094": 499498,
-     "cb3cda9da2": 499498,
-     "164565e1c0": 499498,
-     "cb23e966c0": 499498,
-     "98796b5862": 499498,
-     "8319936665": 499498,
-     "8abd3426c9": 499498,
-     "1a1c7659dc": 499498,
-     "4aff7d3ad3": 499498,
-     "1d04e7ebac": 499498,
-     "cdc1dc82b4": 499498,
-     "1be614f573": 499498,
-     "ad15a69ed7": 499498,
-     "8c232bc3ba": 499498,
      "756b9a1811": 499499,
      "f28af7d2f2": 499499,
      "de685404d3": 499499,
@@ -10896,7 +10812,73 @@
      "4cf67fb577": 499666,
      "835055261b": 499666,
      "cc3902d3f5": 499666,
-     "966f2dcf1b": 499666
+     "966f2dcf1b": 499666,
+     "a279ca0c0c": 499667,
+     "a064878e3a": 499667,
+     "69ad5c581f": 499667,
+     "1a508ae818": 499667,
+     "a2ca64f58c": 499667,
+     "488f3766eb": 499667,
+     "bb8c0d4020": 499667,
+     "6705fe8dbe": 499667,
+     "c242459111": 499667,
+     "ab9dcd49e3": 499667,
+     "f5ee574d56": 499667,
+     "572023ca86": 499667,
+     "1e5fc5d2a4": 499667,
+     "94536ef826": 499667,
+     "c7dc10df66": 499667,
+     "39f19cae39": 499667,
+     "acd33a55ef": 499667,
+     "6e3cd54113": 499667,
+     "bd3848c467": 499667,
+     "79ec4512f2": 499667,
+     "5be8b31fa0": 499667,
+     "7ba6937f08": 499667,
+     "786e68729b": 499667,
+     "ebf494cdae": 499667,
+     "6623658837": 499667,
+     "d945ed52c4": 499667,
+     "7e4d5c4efe": 499667,
+     "36bd18d374": 499667,
+     "ef15736f1a": 499667,
+     "28e4544823": 499667,
+     "108cbe49e4": 499667,
+     "06991b8b59": 499667,
+     "8f3e8fccf3": 499667,
+     "3825d0dc99": 499667,
+     "876cffa364": 499667,
+     "d088b846d2": 499667,
+     "6e15bbb04b": 499667,
+     "14e2794a1c": 499667,
+     "6827140ed2": 499667,
+     "a918984950": 499667,
+     "dd9cb9bc83": 499667,
+     "2f030585d3": 499667,
+     "bb754d9c04": 499667,
+     "bd9b2900a5": 499667,
+     "7eb340d3d3": 499667,
+     "c666b43749": 499667,
+     "3ac943250a": 499667,
+     "5536627fac": 499667,
+     "5c7c4169da": 499667,
+     "f7d73f013f": 499667,
+     "602163d5f8": 499667,
+     "e71e41beb8": 499667,
+     "d0644e2cbb": 499667,
+     "b4d5b422c8": 499667,
+     "ccdd735f6d": 499667,
+     "8b9ea4bc07": 499667,
+     "4f86c635f8": 499667,
+     "24ac578ee3": 499667,
+     "68da1271ba": 499667,
+     "6c8a17363d": 499667,
+     "e6bf5e159d": 499667,
+     "5c5a35433a": 499667,
+     "d278b8a4df": 499667,
+     "236ef5694c": 499667,
+     "340532486d": 499667,
+     "8fa099fdb5": 499667
     },
     "media_read": [
      "Prothom Alo",
@@ -10935,6 +10917,21 @@
      "status": "ok",
      "items": [
       {
+       "title": "'Reject, refute, condemn': India hits back at Pakistan over Bangladesh claim",
+       "url": "https://timesofindia.indiatimes.com/india/reject-refute-condemn-india-hits-back-at-pakistan-over-bangladesh-claim/articleshow/137222610.cms",
+       "bd_mention": true
+      },
+      {
+       "title": "Telangana Police issue LOC against KTR's wife in alleged IVF racket case",
+       "url": "https://timesofindia.indiatimes.com/india/telangana-police-issue-loc-against-ktrs-wife-in-alleged-ivf-racket-case/articleshow/137219780.cms",
+       "bd_mention": false
+      },
+      {
+       "title": "Have Rs 10 lakh to invest? 3 wealth managers suggest the best bets in 2027",
+       "url": "https://timesofindia.indiatimes.com/toi-plus/wealth/have-rs-10-lakh-to-invest-three-wealth-managers-suggest-the-best-bets-in-2027/articleshow/137132181.cms",
+       "bd_mention": false
+      },
+      {
        "title": "India, Pakistan swap nuclear info: Inside the 36-yr-old tradition",
        "url": "https://timesofindia.indiatimes.com/india/india-pakistan-to-swap-nuclear-info-today-inside-the-36-yr-old-tradition/articleshow/137214261.cms",
        "bd_mention": false
@@ -10942,21 +10939,6 @@
       {
        "title": "RBI to issue new Rs 10, Rs 20 notes with enhanced security features: 3 changes",
        "url": "https://timesofindia.indiatimes.com/business/india-business/rbi-to-issue-new-rs-10-rs-20-notes-with-enhanced-security-features-3-changes-to-know/articleshow/137220166.cms",
-       "bd_mention": false
-      },
-      {
-       "title": "Nitin Gadkari lost 50 kilos. You can too. Here’s the trick he followed",
-       "url": "https://timesofindia.indiatimes.com/toi-plus/health/from-six-samosas-to-one-what-nitin-gadkaris-weight-loss-journey-tells-us-about-portion-control/articleshow/137171655.cms",
-       "bd_mention": false
-      },
-      {
-       "title": "Mumbai's New Year party turns ugly as organisers vanish after selling costly",
-       "url": "https://timesofindia.indiatimes.com/city/mumbai/paid-rs-5000-for-new-year-party-got-chaos-instead-scenes-at-mumbais-sahara-star-hotel-as-organisers-fail-to-turn-up-watch/articleshow/137219528.cms",
-       "bd_mention": false
-      },
-      {
-       "title": "J&K avalanche rescue ops: IAF's AN-32 lands in Kargil with aid, food",
-       "url": "https://timesofindia.indiatimes.com/india/jk-avalanche-rescue-ops-iafs-an-32-lands-in-kargil-with-aid-food-supplies/articleshow/137215375.cms",
        "bd_mention": false
       }
      ]
@@ -11031,7 +11013,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "SP's 44-seat offer unacceptable, preparing for 403: UP Congress's Rajendra Pal Gautam",
+       "title": "SP's 44-seat offer unacceptable, preparing for 403: UP Congress in-charge",
        "url": "https://www.indiatoday.in/elections/assembly/story/sps-44-seat-offer-unacceptable-congress-preparing-for-all-seats-partys-up-in-charge-rajendra-pal-gautam-3073131-2027-01-01",
        "bd_mention": false
       },
@@ -11041,8 +11023,8 @@
        "bd_mention": false
       },
       {
-       "title": "He is a great cricketer, but not a good human, says Shami's estranged wife",
-       "url": "https://www.indiatoday.in/elections/assembly/story/mohammed-shami-rld-hasin-jahan-fraud-allegations-congress-bjp-nda-3073085-2027-01-01",
+       "title": "Bank of Maharashtra cyber fraud accused linked to Chinese national, crypto trail emerges",
+       "url": "https://www.indiatoday.in/india/story/bank-of-maharashtra-cyberattack-accused-linked-to-chinese-national-converted-stolen-funds-into-cryptocurrency-3073156-2027-01-01",
        "bd_mention": false
       },
       {
@@ -11063,13 +11045,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Are Kashmir’s avalanche warnings reaching those at risk?",
-       "url": "https://www.deccanherald.com/india/jammu-and-kashmir/are-kashmirs-avalanche-warnings-reaching-those-at-risk-4274307",
+       "title": "IVF racket case: Look Out Circular issued against KTR's wife",
+       "url": "https://www.deccanherald.com/india/telangana/telangana-police-issue-look-out-circular-against-ktrs-wife-in-illegal-oocyte-extraction-racket-4274234",
        "bd_mention": false
       },
       {
-       "title": "'This is an insult to farmers': DK Shivakumar on drought aid",
-       "url": "https://www.deccanherald.com/india/karnataka/drought-relief-karnataka-to-consider-legal-action-against-centre-says-shivakumar-4274287",
+       "title": "Are Kashmir’s avalanche warnings reaching those at risk?",
+       "url": "https://www.deccanherald.com/india/jammu-and-kashmir/are-kashmirs-avalanche-warnings-reaching-those-at-risk-4274307",
        "bd_mention": false
       },
       {
@@ -11131,8 +11113,8 @@
        "bd_mention": false
       },
       {
-       "title": "Pakistan, India exchange lists of prisoners, nuclear facilities: FO",
-       "url": "https://www.dawn.com/news/2055213/pakistan-india-exchange-lists-of-prisoners-nuclear-facilities-fo",
+       "title": "Dar directs timely fulfilment of commitments to sustain GSP+ framework",
+       "url": "https://www.dawn.com/news/2055222/dar-directs-timely-fulfilment-of-commitments-to-sustain-gsp-framework",
        "bd_mention": false
       }
      ]
@@ -11143,28 +11125,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "China pledges countermeasures over US law banning Chinese cars through 2042",
-       "url": "https://www.thenews.com.pk/latest/1429857-china-pledges-countermeasures-over-us-law-banning-chinese-cars-through-2042",
+       "title": "Britian begins generational sales ban on tobacco",
+       "url": "https://www.thenews.com.pk/latest/1429877-britian-begins-generational-sales-ban-on-tobacco",
        "bd_mention": false
       },
       {
-       "title": "New York's children’s online safety laws hit federal court: What to know",
-       "url": "https://www.thenews.com.pk/latest/1429845-new-yorks-childrens-online-safety-laws-hit-federal-court-what-to-know",
+       "title": "Mayor Zohran Mamdani and wife join New York's new year celebrations",
+       "url": "https://www.thenews.com.pk/latest/1429881-mayor-zohran-mamdani-and-wife-join-new-yorks-new-year-celebrations",
        "bd_mention": false
       },
       {
-       "title": "Anthropic to audit data practices and vendor ties after Claude privacy incidents",
-       "url": "https://www.thenews.com.pk/latest/1429853-anthropic-to-audit-data-practices-and-vendor-ties-after-claude-privacy-incidents",
+       "title": "BYD releases sales growth update: Report",
+       "url": "https://www.thenews.com.pk/latest/1429876-byd-releases-sales-growth-update-report",
        "bd_mention": false
       },
       {
-       "title": "California Supreme Court rejects Newsom’s historic death row clemency plan",
-       "url": "https://www.thenews.com.pk/latest/1429852-california-supreme-court-rejects-newsoms-historic-death-row-clemency-plan",
+       "title": "Grok 5 beta unveiled for select beta testers with THESE key features: Pricing, more",
+       "url": "https://www.thenews.com.pk/latest/1429883-grok-5-beta-unveiled-for-select-beta-testers-with-these-key-features-pricing-more",
        "bd_mention": false
       },
       {
-       "title": "Trump gets green light to transform historic Washington park into golf course",
-       "url": "https://www.thenews.com.pk/latest/1429841-trump-gets-green-light-to-transform-historic-washington-park-into-golf-course",
+       "title": "Inside Pope Leo’s 2027 his New Year's Day address",
+       "url": "https://www.thenews.com.pk/latest/1429878-inside-pope-leos-2027-his-new-years-day-address",
        "bd_mention": false
       }
      ]
@@ -11174,6 +11156,11 @@
      "url": "https://www.geo.tv/",
      "status": "ok",
      "items": [
+      {
+       "title": "ISPR chief issues stern warning to Taliban regime over harbouring terrorist groups",
+       "url": "https://www.geo.tv/latest/697298-ispr-chief-issues-stern-warning-to-taliban-regime-over-harbouring-terrorist-groups",
+       "bd_mention": false
+      },
       {
        "title": "Pakistan, India exchange nuclear installations, prisoners' lists: FO",
        "url": "https://www.geo.tv/latest/697297-pakistan-india-exchange-nuclear-installations-prisoners-lists-fo",
@@ -11190,13 +11177,8 @@
        "bd_mention": false
       },
       {
-       "title": "Iran likely to host Pakistan, Qatar, Egypt, Saudi Arabia and Turkiye FMs for 'security talks'",
-       "url": "https://www.geo.tv/latest/697261-iran-to-host-pakistan-qatar-egypt-saudi-arabia-and-turkiye-fms-on-sunday",
-       "bd_mention": false
-      },
-      {
-       "title": "Petrol price raised by Rs2, diesel rate cut by Rs2 per litre",
-       "url": "https://www.geo.tv/latest/673967-petroleum-rates-in-pakistan-today",
+       "title": "Aerial firing on New Year Eve claims two lives, injures 23 in Karachi",
+       "url": "https://www.geo.tv/latest/697257-aerial-firing-on-new-year-night-claims-two-lives-injures-23-in-karachi-111-arrested",
        "bd_mention": false
       }
      ]
@@ -11239,6 +11221,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "Pakistan declares national security non-negotiable in Afghanistan policy",
+       "url": "https://www.samaa.tv/2087363210-pakistan-declares-national-security-non-negotiable-in-afghanistan-policy",
+       "bd_mention": false
+      },
+      {
        "title": "Weather alert: Rain, snowfall, avalanches threaten Pakistan",
        "url": "https://www.samaa.tv/2087363208-weather-alert-rain-snowfall-avalanches-threaten-pakistan",
        "bd_mention": false
@@ -11256,11 +11243,6 @@
       {
        "title": "Trump says no immediate strikes planned against Iran, warns Tehran over conduct",
        "url": "https://www.samaa.tv/2087363200-trump-says-no-immediate-strikes-planned-against-iran-warns-tehran-over-conduct",
-       "bd_mention": false
-      },
-      {
-       "title": "Two terrorists killed in Balochistan's Kachhi operation",
-       "url": "https://www.samaa.tv/2087363198-two-terrorists-killed-in-balochistan-s-kachhi-operation",
        "bd_mention": false
       }
      ]
@@ -11290,34 +11272,8 @@
     {
      "name": "Xinhua",
      "url": "https://english.news.cn/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Xi Focus: Leading China to a good start under 15th Five-Year Plan",
-       "url": "https://english.news.cn/20270101/56dcf6fe6b964f079179ef5872e95f75/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Xi stresses unity, hard work in advancing national rejuvenation",
-       "url": "https://english.news.cn/20261231/11fdeaede9974d0489866e3cb9667c87/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Xi congratulates Cassis on assuming Swiss presidency",
-       "url": "https://english.news.cn/20270101/cb95a6f28d2f4b5b81b9b7c0ea7ac44c/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Xinhua Commentary: The world deserves a better way forward in the new year",
-       "url": "https://english.news.cn/20270101/f3bd184e83f24a9cb967d8cbf928114e/c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Three astronauts send New Year greetings from space",
-       "url": "https://english.news.cn/20270101/d030ee1fcaaa4ccab08748f994819a04/c.html",
-       "bd_mention": false
-      }
-     ]
+     "status": "no_headlines",
+     "items": []
     },
     {
      "name": "CGTN",
@@ -11347,28 +11303,28 @@
      "status": "ok",
      "items": [
       {
+       "title": "China to keep up energy aid to Cuba in aftermath of US air strikes",
+       "url": "https://www.scmp.com/news/china/diplomacy/article/3380078/china-keep-energy-aid-cuba-aftermath-us-air-strikes?module=top_story&pgtype=homepage",
+       "bd_mention": false
+      },
+      {
+       "title": "How the US Porcupine Act will fast-track Taiwan arms sales and allied transfers",
+       "url": "https://www.scmp.com/news/china/diplomacy/article/3380031/how-us-porcupine-act-will-fast-track-taiwan-arms-sales-and-allied-transfers?module=top_story&pgtype=homepage",
+       "bd_mention": false
+      },
+      {
+       "title": "Fatal Kowloon Peak landslide: 9 more charged",
+       "url": "https://www.scmp.com/news/hong-kong/law-and-crime/article/3380080/fatal-kowloon-peak-landslide-9-more-charged?module=top_story&pgtype=homepage",
+       "bd_mention": false
+      },
+      {
        "title": "Why China’s air force has turned to Russia to ease its tanker shortage",
        "url": "https://www.scmp.com/news/china/military/article/3380035/why-chinas-air-force-has-turned-russia-ease-its-tanker-shortage?module=top_story&pgtype=homepage",
        "bd_mention": false
       },
       {
-       "title": "Death of doctor arrested over ‘poison’ post revives rule-of-law debate in China",
-       "url": "https://www.scmp.com/news/china/politics/article/3380027/death-doctor-arrested-over-poison-liquor-post-revives-rule-law-debate-china?module=top_story&pgtype=homepage",
-       "bd_mention": false
-      },
-      {
        "title": "2027 is shaping up as a pivotal year for Hong Kong politics: 5 things to watch",
        "url": "https://www.scmp.com/news/hong-kong/politics/article/3379996/2027-shaping-pivotal-year-hong-kong-politics-5-things-watch?module=top_story&pgtype=homepage",
-       "bd_mention": false
-      },
-      {
-       "title": "China’s lifestyle app Rednote quietly makes AI push with Dots models",
-       "url": "https://www.scmp.com/tech/tech-trends/article/3379950/chinas-lifestyle-app-rednote-quietly-makes-ai-push-dots-models?module=top_story&pgtype=homepage",
-       "bd_mention": false
-      },
-      {
-       "title": "New Year travellers stuck for over 10 hours as Cathay flight from Taipei delayed",
-       "url": "https://www.scmp.com/news/hong-kong/transport/article/3380071/new-year-travellers-stuck-over-10-hours-cathay-flight-taipei-delayed?module=top_story&pgtype=homepage",
        "bd_mention": false
       }
      ]
@@ -11416,13 +11372,13 @@
        "bd_mention": false
       },
       {
-       "title": "China's top legislature passes financial law, revises banking supervision and regulation law",
-       "url": "https://www.globaltimes.cn/page/202701/1377263.shtml",
+       "title": "Chinese Commerce Ministry, industry associations voice firm opposition to US bill targeting Chinese cars, back countermeasures",
+       "url": "https://www.globaltimes.cn/page/202701/1377269.shtml",
        "bd_mention": false
       },
       {
-       "title": "Chinese Commerce Ministry, industry associations voice firm opposition to US bill targeting Chinese cars, back countermeasures",
-       "url": "https://www.globaltimes.cn/page/202701/1377269.shtml",
+       "title": "Chinese ambassador warns US 'washing powder' episode is being repeated in Cuba in a different form",
+       "url": "https://www.globaltimes.cn/page/202701/1377275.shtml",
        "bd_mention": false
       },
       {
@@ -11775,6 +11731,16 @@
        "bd_mention": false
       },
       {
+       "title": "Sri Lanka Cricket gets new acting CEO",
+       "url": "https://www.dailymirror.lk/breaking-news/Sri-Lanka-Cricket-gets-new-acting-CEO/108-358534",
+       "bd_mention": false
+      },
+      {
+       "title": "Over 90 Sri Lankans arrested in Malaysian Police raid",
+       "url": "https://www.dailymirror.lk/breaking-news/Over-90-Sri-Lankans-arrested-in-Malaysian-Police-raid/108-358533",
+       "bd_mention": false
+      },
+      {
        "title": "Former MP Buddhika Pathirana further remanded",
        "url": "https://www.dailymirror.lk/breaking-news/Former-MP-Buddhika-Pathirana-further-remanded/108-358532",
        "bd_mention": false
@@ -11782,16 +11748,6 @@
       {
        "title": "China ready to work with Sri Lanka to overcome interference, meet challenges: Chinese Ambassador",
        "url": "https://www.dailymirror.lk/breaking-news/China-ready-to-work-with-Sri-Lanka-to-overcome-interference-meet-challenges-Chinese-Ambassador/108-358530",
-       "bd_mention": false
-      },
-      {
-       "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
-       "url": "https://www.dailymirror.lk/breaking-news/Actor-Kiefer-Sutherland-facing-charges-in-alleged-assault-on-Uber-driver/108-358528",
-       "bd_mention": false
-      },
-      {
-       "title": "British High Commissioner welcomes government’s anti-narcotics campaign",
-       "url": "https://www.dailymirror.lk/breaking-news/British-High-Commissioner-welcomes-governments-anti-narcotics-campaign/108-358520",
        "bd_mention": false
       }
      ]
@@ -11903,23 +11859,23 @@
        "bd_mention": false
       },
       {
-       "title": "Rs. 729M project to upgrade Slave Island railway bridge launched",
-       "url": "https://www.newswire.lk/2027/01/01/rs-729m-project-to-upgrade-slave-island-railway-bridge-launched/",
+       "title": "Sri Lanka confirms Malaysia arrests, nationality of detainees being verified",
+       "url": "https://www.newswire.lk/2027/01/01/sri-lanka-confirms-malaysia-arrests-nationality-of-detainees-being-verified/",
        "bd_mention": false
       },
       {
-       "title": "Chinthaka Edirimanne appointed Acting CEO of Sri Lanka Cricket",
-       "url": "https://www.newswire.lk/2027/01/01/chinthaka-edirimanne-appointed-acting-ceo-of-sri-lanka-cricket/",
+       "title": "Air Marshal Lasitha Sumanaweera assumes duties as new SLAF Commander",
+       "url": "https://www.newswire.lk/2027/01/01/air-marshal-lasitha-sumanaweera-assumes-duties-as-new-slaf-commander/",
        "bd_mention": false
       },
       {
-       "title": "Ashley de Silva ends nearly 14-year stint as Sri Lanka Cricket CEO",
-       "url": "https://www.newswire.lk/2027/01/01/ashley-de-silva-ends-nearly-14-year-stint-as-sri-lanka-cricket-ceo/",
+       "title": "Dudley Sirisena urges President to address agricultural crisis, slams negative politics",
+       "url": "https://www.newswire.lk/2027/01/01/dudley-sirisena-urges-president-to-address-agricultural-crisis-slams-negative-politics/",
        "bd_mention": false
       },
       {
-       "title": "UK imposes lifelong smoking ban for those born after 2008 Dec",
-       "url": "https://www.newswire.lk/2027/01/01/uk-imposes-lifelong-smoking-ban-for-those-born-after-2008-dec/",
+       "title": "Two children among 10 killed in Israeli New Year attacks on Gaza",
+       "url": "https://www.newswire.lk/2027/01/01/two-children-among-10-killed-in-israeli-new-year-attacks-on-gaza/",
        "bd_mention": false
       }
      ]
@@ -12081,23 +12037,23 @@
        "bd_mention": false
       },
       {
-       "title": "Fireworks, drones and bell tolling at new year celebrations across the worldRevellers in Asia, the Middle East, Africa and Europe have welcomed in 2027.13 hrs agoWorld",
+       "title": "Fireworks, drones and bell tolling at new year celebrations across the worldRevellers in Asia, the Middle East, Africa and Europe have welcomed in 2027.14 hrs agoWorld",
        "url": "https://www.bbc.com/news/videos/c3qjj4x7vvjeo",
        "bd_mention": false
       },
       {
-       "title": "More than 40 dead and dozens missing in Kashmir avalanche that buried villageThe death toll is expected to go up as rescue operations at the remote village in Gurez valley enter the second day.30 mins agoIndia",
-       "url": "https://www.bbc.com/news/articles/cw0778394981o",
+       "title": "Lifelong smoking ban for under-18s starts in UKAnyone who turns 18 from Friday onwards will never be sold cigarettes or tobacco legally as the government aims to create a generation of non-smokers.12 hrs agoHealth",
+       "url": "https://www.bbc.com/news/articles/cvy0ee88rwpxo",
        "bd_mention": false
       },
       {
-       "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver Sutherland has previously denied the allegations, arguing he was acting in self-defence in the Hollywood incident.9 hrs agoUS & Canada",
-       "url": "https://www.bbc.com/news/articles/cmwyynz2qyvlo",
+       "title": "Lana Del Rey reveals release date for two new albumsThe US star has also shared the tracklists on what will be her first studio albums since 2023.14 mins agoCulture",
+       "url": "https://www.bbc.com/news/articles/c86229g1n7deo",
        "bd_mention": false
       },
       {
-       "title": "Trump raises US auto tariffs on Canada in trade war escalationExperts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.6 hrs agoUS & Canada",
-       "url": "https://www.bbc.com/news/articles/cxr556j571y1o",
+       "title": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave countryPresident Trump says he expects Castro family \"would be leaving\" Cuba and \"all options\" remain on the table.52 mins agoUS & Canada",
+       "url": "https://www.bbc.com/news/articles/c6d99l5721g3o",
        "bd_mention": false
       }
      ]
@@ -12123,8 +12079,8 @@
        "bd_mention": false
       },
       {
-       "title": "LiveWorld welcomes in 2027 with sparkling New Year’s Eve celebrations",
-       "url": "https://www.theguardian.com/lifeandstyle/live/2026/dec/31/new-years-eve-around-the-world-2027-arrives-latest-news-updates",
+       "title": "Revellers cheer in Times Square, New York",
+       "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
        "bd_mention": false
       },
       {
@@ -12341,28 +12297,28 @@
      "status": "ok",
      "items": [
       {
+       "title": "В ЕС увидели угрозу в учениях Китая близ Тайваня",
+       "url": "https://www.kommersant.ru/doc/9227766",
+       "bd_mention": false
+      },
+      {
+       "title": "Фильмы «Дракула» и «Франкенштейн» перешли в общественное достояние в США",
+       "url": "https://www.kommersant.ru/doc/9227762",
+       "bd_mention": false
+      },
+      {
+       "title": "Часть пригорода Владивостока обесточена из-за аварии",
+       "url": "https://www.kommersant.ru/doc/9227754",
+       "bd_mention": false
+      },
+      {
+       "title": "Матвиенко: более 100 законов вступили в силу с 1 января",
+       "url": "https://www.kommersant.ru/doc/9227755",
+       "bd_mention": false
+      },
+      {
        "title": "В Ульяновске жители 513 домов в новогоднюю ночь остались без электричества",
        "url": "https://www.kommersant.ru/doc/9227750",
-       "bd_mention": false
-      },
-      {
-       "title": "Путин поздравил Шакурова с 85-летием",
-       "url": "https://www.kommersant.ru/doc/9227749",
-       "bd_mention": false
-      },
-      {
-       "title": "В Дудинке восстановили теплоснабжение в 121 жилом доме",
-       "url": "https://www.kommersant.ru/doc/9227747",
-       "bd_mention": false
-      },
-      {
-       "title": "Как поставщики будут приспосабливаться к новым условиям ввоза иномарок",
-       "url": "https://www.kommersant.ru/doc/9227737",
-       "bd_mention": false
-      },
-      {
-       "title": "Минобороны сообщило о 4 тыс. нарушениях перемирия ВСУ на 1 января",
-       "url": "https://www.kommersant.ru/doc/9227745",
        "bd_mention": false
       }
      ]
@@ -12411,34 +12367,8 @@
     {
      "name": "Haaretz",
      "url": "https://www.haaretz.com/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Israeli Liberals, There Is No Going Back to the Before-Times",
-       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-31/ty-article-magazine/.highlight/there-is-no-going-back-to-the-before-times/000001a2-cca6-d295-a7ef-deefd3dc0000",
-       "bd_mention": false
-      },
-      {
-       "title": "After 36 Years at Haaretz, I Wish I Could End on a More Hopeful Note",
-       "url": "https://www.haaretz.com/opinion/2026-12-31/ty-article-magazine/.premium/after-36-years-at-haaretz-i-wish-i-could-end-on-a-more-hopeful-note/000001a2-c6cd-d3ed-a5bb-d6cfa5b20000",
-       "bd_mention": false
-      },
-      {
-       "title": "Israeli Strikes Kill 13 in Gaza, Including Seven From One Family, Medics Say",
-       "url": "https://www.haaretz.com/gaza/2027-01-01/ty-article/.premium/israeli-strikes-kill-13-in-gaza-including-seven-from-one-family/000001a2-d068-d607-a7ff-fa7db2510000",
-       "bd_mention": false
-      },
-      {
-       "title": "'You're Not Getting Out of Here Alive': Jewish Youth Attack Arab Bus Driver",
-       "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-01/ty-article/.premium/youre-not-getting-out-of-here-alive-jewish-youth-attack-arab-bus-driver/000001a2-d088-d295-a7ef-dec952170000",
-       "bd_mention": false
-      },
-      {
-       "title": "Jerusalem Grants Tax Breaks to Right-Wing Groups While Rejecting Leftist NGOs",
-       "url": "https://www.haaretz.com/israel-news/2027-01-01/ty-article/.premium/jerusalem-grants-tax-breaks-to-right-wing-groups-while-rejecting-leftist-ngos/000001a2-cc32-d295-a7ef-defb603e0000",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_403",
+     "items": []
     },
     {
      "name": "The Jerusalem Post",
@@ -12446,8 +12376,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "A year of paradoxes: Four lessons from 2026 that will shape Israel in 2027",
-       "url": "https://www.jpost.com/israel-news/article-919994",
+       "title": "Israel unveils sweeping 2027-2028 economic plan to cut reserve duty, lower cost of living",
+       "url": "https://www.jpost.com/israel-news/article-920039",
        "bd_mention": false
       },
       {
@@ -12456,8 +12386,8 @@
        "bd_mention": false
       },
       {
-       "title": "Israel unveils sweeping 2027-2028 economic plan to cut reserve duty, lower cost of living",
-       "url": "https://www.jpost.com/israel-news/article-920039",
+       "title": "A year of paradoxes: Four lessons from 2026 that will shape Israel in 2027",
+       "url": "https://www.jpost.com/israel-news/article-919994",
        "bd_mention": false
       },
       {
@@ -12478,8 +12408,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Potest groups unite against anti-Arab racismOrganizations are launching a solidarity campaign supporting Arab-owned businessesRoy Rubinstein",
-       "url": "https://www.ynetnews.com/article/sjtjo0vg7x",
+       "title": "The Donroe Doctrine: Why Trump bombed Cuba and who could be nextAnalysis: From Iranian drones and Israeli intelligence to Cuban-American voters and an incoming Democratic Congress, the strike on Havana reflects Trump's broader strategy to restore US dominance in the Western Hemisphere and push out rival powersDr. Kobi Barda",
+       "url": "https://www.ynetnews.com/article/h1c0sbhgxg",
+       "bd_mention": false
+      },
+      {
+       "title": "Missing Haymanot: Three years without answersWhy Israel's Shin Bet should help investigate child disappearancesDoron Hadar",
+       "url": "https://www.ynetnews.com/article/b1wkxwhmxl",
        "bd_mention": false
       },
       {
@@ -12488,18 +12423,13 @@
        "bd_mention": false
       },
       {
-       "title": "The home design trends of 2027From AI-powered design and richly textured materials to bold colors, homes of 2027 aremoving away from minimalismynet Global",
-       "url": "https://www.ynetnews.com/real-estate/article/byop4qxfxl",
+       "title": "2026 was one of the worst years for pop music Global pop may have turned its back on Israel, but this year it had little to offer anywayEinav Schiff",
+       "url": "https://www.ynetnews.com/culture/article/ry2xcehzxg",
        "bd_mention": false
       },
       {
        "title": "Life is good, so why isn't it enough? It's FOMOThirty years after identifying the fear of missing out, Dr. Dan Herman explains why FOMO goes far beyond social mediaDr. Dan Herman",
        "url": "https://www.ynetnews.com/culture/lifestyle/article/rkxj0ewg7g",
-       "bd_mention": false
-      },
-      {
-       "title": "Israel looks beyond its borders to secure its AI future",
-       "url": "https://www.ynetnews.com/opinions-analysis/article/s1xo6znmql",
        "bd_mention": false
       }
      ]
@@ -12510,8 +12440,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "Ra’am said to give Eisenkot 30-day ultimatum",
-       "url": "https://www.jns.org/news/israel-news/raam-said-to-give-eisenkot-30-day-ultimatum",
+       "title": "Report: IDF to cut 66% of wartime bonuses for career soldiers",
+       "url": "https://www.jns.org/news/israel-news/report-idf-to-cut-66-of-wartime-bonuses-for-career-soldiers",
        "bd_mention": false
       },
       {
@@ -12684,6 +12614,16 @@
        "bd_mention": false
       },
       {
+       "title": "فرمانده پیشین سپاه: بسیاری از اعضای خبرگان مجتبی خامنه‌ای را نمی‌شناختند، خدا او را برگزید",
+       "url": "https://www.iranintl.com/202701019722",
+       "bd_mention": false
+      },
+      {
+       "title": "انتشار «تصویر جدید» مجتبی خامنه‌ای دستمایه طنز کاربران شد",
+       "url": "https://www.iranintl.com/202612310366",
+       "bd_mention": false
+      },
+      {
        "title": "شبکه کان: اسرائیل در آستانه تصمیم احتمالی ترامپ درباره حمله به ایران در آماده‌باش است",
        "url": "https://www.iranintl.com/202701010258",
        "bd_mention": false
@@ -12691,16 +12631,6 @@
       {
        "title": "بسنت با تشبیه پزشکیان به موگابه، درباره سرنوشت اقتصادی جمهوری اسلامی هشدار داد",
        "url": "https://www.iranintl.com/202612313348",
-       "bd_mention": false
-      },
-      {
-       "title": "تهدید تهران به گسترش «جنگی دردناک در سراسر خاورمیانه» در صورت حمله آمریکا",
-       "url": "https://www.iranintl.com/202612310617",
-       "bd_mention": false
-      },
-      {
-       "title": "سنتکام از توقیف نزدیک به ۴۷۵ میلیون دلار رمزارز مرتبط با بانک مرکزی ایران خبر داد",
-       "url": "https://www.iranintl.com/202612314638",
        "bd_mention": false
       }
      ]
@@ -12711,6 +12641,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "Trump Says 'Nothing Imminent' On Iran As Regional Powers Prepare To Meet",
+       "url": "https://en.radiofarda.com/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html",
+       "bd_mention": false
+      },
+      {
        "title": "Iran's Energy Crisis Forces Small Business To Close, Workers Onto Unemployment",
        "url": "https://en.radiofarda.com/a/iran-energy-shortage-unemployement-industry/33930703.html",
        "bd_mention": false
@@ -12718,11 +12653,6 @@
       {
        "title": "US Opens New Front Against Cuba. Russia, China, Iran Ties Raise Stakes",
        "url": "https://en.radiofarda.com/a/us-cuba-strikes-trump-russia-china-iran/33929518.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Trump Warns US 'Not Finished' After Attack On Cuba Amid Reports Of Military Assistance From Russia, Iran",
-       "url": "https://en.radiofarda.com/a/us-attack--cuba-russia-iran-drones-havana/33929186.html",
        "bd_mention": false
       },
       {
@@ -12752,6 +12682,16 @@
      "status": "ok",
      "items": [
       {
+       "title": "Zelensky: Putin uses holiday ceasefires to influence Trump",
+       "url": "https://www.ukrinform.net/rubric-polytics/4200922-zelensky-putin-uses-holiday-ceasefires-to-influence-trump.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Ukraine ready to help Baltic states in case of Russian attack – Zelensky",
+       "url": "https://www.ukrinform.net/rubric-polytics/4200915-ukraine-ready-to-help-baltic-states-in-case-of-russian-attack-zelensky.html",
+       "bd_mention": false
+      },
+      {
        "title": "Russians attack rescuers in Zaporizhzhia, Donetsk regions, one injured",
        "url": "https://www.ukrinform.net/rubric-ato/4200913-russians-attack-rescuers-in-zaporizhzhia-donetsk-regions-one-injured.html",
        "bd_mention": false
@@ -12765,16 +12705,6 @@
        "title": "Russian army violated ceasefire, shelled border guard positions about 140 times over past day – Demchenko",
        "url": "https://www.ukrinform.net/rubric-ato/4200904-russian-army-violated-ceasefire-shelled-border-guard-positions-about-140-times-over-past-day-demchenko.html",
        "bd_mention": false
-      },
-      {
-       "title": "Three people, including two children, killed in high-rise fire in Kyiv",
-       "url": "https://www.ukrinform.net/rubric-emergencies/4200887-three-people-including-two-children-killed-in-highrise-fire-in-kyiv.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Lithuania takes over presidency of the Council of the EU",
-       "url": "https://www.ukrinform.net/rubric-polytics/4200872-lithuania-takes-over-presidency-of-the-council-of-the-eu.html",
-       "bd_mention": false
       }
      ]
     },
@@ -12783,6 +12713,11 @@
      "url": "https://kyivindependent.com/",
      "status": "ok",
      "items": [
+      {
+       "title": "General Staff: Russia has lost 1,715,836 troops in Ukraine since Feb. 24, 2022",
+       "url": "https://kyivindependent.com/general-staff-russia-has-lost-1-715-836-troops-in-ukraine-since-feb-24-2022/",
+       "bd_mention": false
+      },
       {
        "title": "Moscow violates New Year ceasefire over 5,000 times as Russian attacks kill at least 6, injure 15 across Ukraine over past day.",
        "url": "https://kyivindependent.com/moscow-violates-new-year-ceasefire-over-5-000-times-as-russian-attacks-kill-at-least-6-injure-15-across-ukraine-over-past-day/",
@@ -12802,11 +12737,6 @@
        "title": "Zelensky formally dismisses Zaluzhnyi from UK ambassador post.",
        "url": "https://kyivindependent.com/zelensky-formally-dismisses-zaluzhnyi-from-uk-ambassador-post/",
        "bd_mention": false
-      },
-      {
-       "title": "Zelensky dismisses head of State Investigation Bureau.",
-       "url": "https://kyivindependent.com/zelensky-dismisses-head-of-state-investigation-bureau/",
-       "bd_mention": false
       }
      ]
     },
@@ -12816,13 +12746,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "US Extends Temporary Protected Status for Ukrainians to April",
-       "url": "https://www.kyivpost.com/post/94315",
+       "title": "230 Evacuated From Sloviansk, Kramatorsk Amid Russian Strikes – Volunteers",
+       "url": "https://www.kyivpost.com/post/94332",
        "bd_mention": false
       },
       {
-       "title": "‘They’re Misbehaving’ – Trump Says No Immediate Plans to Strike Iran",
-       "url": "https://www.kyivpost.com/post/94329",
+       "title": "Zelensky: Putin Using Christmas Ceasefires as a Ploy to Keep Trump on Board",
+       "url": "https://www.kyivpost.com/post/94333",
        "bd_mention": false
       },
       {
@@ -12831,8 +12761,8 @@
        "bd_mention": false
       },
       {
-       "title": "Ukraine Doubles Strikes on Russian Oil Refineries in 2026, Analyst Says",
-       "url": "https://www.kyivpost.com/post/94322",
+       "title": "China-made Engines Power Russia’s New Jet Drones, Experts Say",
+       "url": "https://www.kyivpost.com/post/94331",
        "bd_mention": false
       },
       {
@@ -12863,13 +12793,13 @@
        "bd_mention": false
       },
       {
-       "title": "'Escape From Reality': Ukrainians Find Strength, Hope In Books As Russia's War Continues To Rage",
-       "url": "https://www.rferl.org/a/ukraine-books-russia-war-publishing/33928341.html",
+       "title": "Trump Says 'Nothing Imminent' On Iran As Regional Powers Prepare To Meet",
+       "url": "https://www.rferl.org/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html",
        "bd_mention": false
       },
       {
-       "title": "With Grudging Acceptance Of Taliban, Afghanistan's Neighbors Put Pragmatism First",
-       "url": "https://www.rferl.org/a/afghanistan-taliban-grudging-acceptance-trade/33926694.html",
+       "title": "'Escape From Reality': Ukrainians Find Strength, Hope In Books As Russia's War Continues To Rage",
+       "url": "https://www.rferl.org/a/ukraine-books-russia-war-publishing/33928341.html",
        "bd_mention": false
       }
      ]
@@ -12921,23 +12851,23 @@
      "status": "ok",
      "items": [
       {
-       "title": "Türkiye Crowds pack Istanbul’s Galata Bridge for Gaza rally",
+       "title": "Türkiye Thousands rally in Istanbul in show of solidarity with Palestinians",
        "url": "https://www.hurriyetdailynews.com/crowds-pack-istanbuls-galata-bridge-for-gaza-rally-231265",
        "bd_mention": false
       },
       {
-       "title": "Türkiye Fidan says Türkiye’s support for Palestine will not waver",
-       "url": "https://www.hurriyetdailynews.com/fidan-says-turkiyes-support-for-palestine-will-not-waver-231280",
+       "title": "World Iran to host regional summit as US weighs new attacks",
+       "url": "https://www.hurriyetdailynews.com/iran-to-host-regional-summit-as-us-weighs-new-attacks-231284",
        "bd_mention": false
       },
       {
-       "title": "Türkiye Erdoğan calls for end to divisive politics in New Year message",
-       "url": "https://www.hurriyetdailynews.com/erdogan-calls-for-end-to-divisive-politics-in-new-year-message-231267",
+       "title": "Economy Gabar oil production reaches annual record of 86,600 barrels per day",
+       "url": "https://www.hurriyetdailynews.com/gabar-oil-production-reaches-annual-record-of-86-600-barrels-per-day-231273",
        "bd_mention": false
       },
       {
-       "title": "Economy What 2027 holds for Turkish households and businesses",
-       "url": "https://www.hurriyetdailynews.com/what-2027-holds-for-turkish-households-and-businesses-231266",
+       "title": "Türkiye Kiev sees Türkiye as key player in Russia-Ukraine peace efforts",
+       "url": "https://www.hurriyetdailynews.com/kiev-sees-turkiye-as-key-player-in-russia-ukraine-peace-efforts-231282",
        "bd_mention": false
       },
       {
@@ -12985,21 +12915,6 @@
      "status": "ok",
      "items": [
       {
-       "title": "Tens of thousands march toward Istanbul's Galata Bridge in support of Palestine",
-       "url": "https://www.aa.com.tr/en/vg/video-gallery/tens-of-thousands-march-toward-istanbuls-galata-bridge-in-support-of-palestine/160579",
-       "bd_mention": false
-      },
-      {
-       "title": "'You will not be able to destroy Palestine or prevent Palestinian statehood,' Bilal Erdogan warns Israel",
-       "url": "https://www.aa.com.tr/en/turkiye/you-will-not-be-able-to-destroy-palestine-or-prevent-palestinian-statehood-bilal-erdogan-warns-israel/4177887",
-       "bd_mention": false
-      },
-      {
-       "title": "New Year’s Day death toll from Israeli attacks in Gaza rises to 15",
-       "url": "https://www.aa.com.tr/en/middle-east/new-year-s-day-death-toll-from-israeli-attacks-in-gaza-rises-to-15/4177687",
-       "bd_mention": false
-      },
-      {
        "title": "Taiwanese leader says Taiwan 'committed' to maintaining status quo across Strait",
        "url": "https://www.aa.com.tr/en/asia-pacific/taiwanese-leader-says-taiwan-committed-to-maintaining-status-quo-across-strait/4177802",
        "bd_mention": false
@@ -13007,6 +12922,21 @@
       {
        "title": "China's Xi says he hopes Taiwan will promote peaceful cross-strait relations, 'reunification' with mainland",
        "url": "https://www.aa.com.tr/en/asia-pacific/chinas-xi-says-he-hopes-taiwan-will-promote-peaceful-cross-strait-relations-reunification-with-mainland/4176979",
+       "bd_mention": false
+      },
+      {
+       "title": "South Korea's Seoul National University hit by cyberattack, personal data leaked",
+       "url": "https://www.aa.com.tr/en/asia-pacific/south-koreas-seoul-national-university-hit-by-cyberattack-personal-data-leaked/4177899",
+       "bd_mention": false
+      },
+      {
+       "title": "Kyrgyzstan assumes Eurasian Economic Union chairmanship for 2027",
+       "url": "https://www.aa.com.tr/en/world/kyrgyzstan-assumes-eurasian-economic-union-chairmanship-for-2027/4177968",
+       "bd_mention": false
+      },
+      {
+       "title": "'You will not be able to destroy Palestine or prevent Palestinian statehood,' Bilal Erdogan warns Israel",
+       "url": "https://www.aa.com.tr/en/turkiye/you-will-not-be-able-to-destroy-palestine-or-prevent-palestinian-statehood-bilal-erdogan-warns-israel/4177887",
        "bd_mention": false
       }
      ]
@@ -13022,23 +12952,23 @@
        "bd_mention": false
       },
       {
+       "title": "Children among 14 killed in Gaza on first day of 2027 amid ongoing Israeli air strikes",
+       "url": "https://www.trtworld.com/article/54e487f3a7cb",
+       "bd_mention": false
+      },
+      {
        "title": "‘Save our children’: 5,200 sick children in Gaza await medical evacuation",
        "url": "https://www.trtworld.com/article/54a3f3a9ba67",
        "bd_mention": false
       },
       {
-       "title": "Israel killed 125 Palestinians in occupied West Bank in 2026 — Health Ministry",
-       "url": "https://www.trtworld.com/article/58721db251a5",
+       "title": "Fidan: Türkiye will continue to defend Palestinians’ rightful struggleAs hundreds of thousands rally on Istanbul’s Galata Bridge, Palestinian envoy Abu Jaish hails Türkiye’s solidarity, while Bilal Erdogan vows annual demonstrations until Gaza is free and says Palestinian statehood cannot be prevented.",
+       "url": "https://www.trtworld.com/article/8fa7d05ad52a",
        "bd_mention": false
       },
       {
-       "title": "In pictures: Fireworks and celebrations as world welcomes 2027Crowds watch fireworks and participate in celebrations around the world as people welcome the new year.",
+       "title": "In pictures: Fireworks and celebrations as world welcomes 2027",
        "url": "https://www.trtworld.com/article/5be471dbfd72",
-       "bd_mention": false
-      },
-      {
-       "title": "Two children among 10 killed as Israeli attacks hit Gaza at start of 2027",
-       "url": "https://www.trtworld.com/article/fb832a5a6d9d",
        "bd_mention": false
       }
      ]
@@ -13102,22 +13032,22 @@
        "bd_mention": false
       },
       {
-       "title": "World Tehran threatens ‘painful’ Middle East war as Trump mulls renewed strikes 20 h ago",
+       "title": "World Tehran threatens ‘painful’ Middle East war as Trump mulls renewed strikes 21 h ago",
        "url": "https://saudigazette.com.sa/article/667362/world/iran-threatens-painful-middle-east-war-as-trump-mulls-renewed-strikes",
        "bd_mention": false
       },
       {
-       "title": "World Israel killed one Palestinian every six hours, human rights group says 20 h ago",
+       "title": "World Israel killed one Palestinian every six hours, human rights group says 21 h ago",
        "url": "https://saudigazette.com.sa/article/667359/world/israel-killed-one-palestinian-every-six-hours-human-rights-group-says",
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Saudi Arabia strongly condemns Israeli attacks on Syria 20 h ago",
+       "title": "SAUDI ARABIA Saudi Arabia strongly condemns Israeli attacks on Syria 21 h ago",
        "url": "https://saudigazette.com.sa/article/667357/saudi-arabia/saudi-arabia-strongly-condemns-israeli-attacks-on-syria",
        "bd_mention": false
       },
       {
-       "title": "Saudi Arabia offers condolences over bus crash in Türkiye 12 h ago",
+       "title": "Saudi Arabia offers condolences over bus crash in Türkiye 13 h ago",
        "url": "https://saudigazette.com.sa/article/667370/saudi-arabia/saudi-arabia-offers-condolences-over-bus-crash-in-turkiye",
        "bd_mention": false
       }
@@ -13129,6 +13059,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "Germany Debates Ban after Fireworks Kill 2 Over New Year",
+       "url": "https://english.aawsat.com/varieties/5359167-germany-debates-ban-after-fireworks-kill-2-over-new-year",
+       "bd_mention": false
+      },
+      {
        "title": "Tens of Thousands Join Gaza Rally in Istanbul",
        "url": "https://english.aawsat.com/world/5359165-tens-thousands-join-gaza-rally-istanbul",
        "bd_mention": false
@@ -13136,11 +13071,6 @@
       {
        "title": "Inflation Tests Central Banks in 2027 as Battle to Tame Prices is Far From Over",
        "url": "https://english.aawsat.com/business/5359162-inflation-tests-central-banks-2027-battle-tame-prices-far-over",
-       "bd_mention": false
-      },
-      {
-       "title": "India Recorded Its Hottest Year in 2026",
-       "url": "https://english.aawsat.com/varieties/5359161-india-recorded-its-hottest-year-2026",
        "bd_mention": false
       },
       {
@@ -13176,13 +13106,13 @@
        "bd_mention": false
       },
       {
-       "title": "من التمريض إلى الهندسة.. فرص وظيفية حكومية مع مطلع 2027",
-       "url": "https://www.okaz.com.sa/local/na/2283834",
+       "title": "الحرب على إيران تقلب أسواق السلع.. النفط يقفز 48% والمعادن تنهار",
+       "url": "https://www.okaz.com.sa/economy/na/2283844",
        "bd_mention": false
       },
       {
-       "title": "مع بداية العام الجديد.. أوروبا تغلق أبوابها أمام الغاز المسال الروسي",
-       "url": "https://www.okaz.com.sa/economy/na/2283833",
+       "title": "إرهاب المليشيا يطال دور العبادة.. مجزرة حوثية في جامع عقبة بن نافع بتعز",
+       "url": "https://www.okaz.com.sa/politics/na/2283843",
        "bd_mention": false
       }
      ]
@@ -13286,8 +13216,8 @@
        "bd_mention": false
       },
       {
-       "title": "\"Vivant\" fans help drive over threefold rise in Gifu tourist numbers",
-       "url": "https://english.kyodonews.net/articles/-/95987",
+       "title": "Football: Kashima beat Gamba on penalties to capture Emperor's Cup title",
+       "url": "https://english.kyodonews.net/articles/-/96011",
        "bd_mention": false
       }
      ]
@@ -13418,13 +13348,13 @@
        "bd_mention": false
       },
       {
-       "title": "US raises tariffs on Canadian vehicles, auto parts",
-       "url": "https://www.dw.com/en/us-raises-tariffs-on-canadian-vehicles-auto-parts/a-80329986",
+       "title": "Switzerland remembers Crans-Montana bar fire victims 1 year on",
+       "url": "https://www.dw.com/en/switzerland-remembers-crans-montana-bar-fire-victims-1-year-on/a-80330454",
        "bd_mention": false
       },
       {
-       "title": "Trump revives anti-communist Cold War law",
-       "url": "https://www.dw.com/en/trump-revives-anti-communist-cold-war-law/a-80329581",
+       "title": "US raises tariffs on Canadian vehicles, auto parts",
+       "url": "https://www.dw.com/en/us-raises-tariffs-on-canadian-vehicles-auto-parts/a-80329986",
        "bd_mention": false
       }
      ]
@@ -13467,18 +13397,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "What changes for families in Germany in 2027?",
-       "url": "https://www.thelocal.de/20261209/what-changes-for-families-in-germany-in-2027",
-       "bd_mention": false
-      },
-      {
-       "title": "Ten irresistible reasons to visit Germany in 2027",
-       "url": "https://www.thelocal.de/20261217/ten-irresistible-reasons-to-visit-germany-in-2027",
-       "bd_mention": false
-      },
-      {
-       "title": "Everything that changes in Germany in January 2027",
-       "url": "https://www.thelocal.de/20261223/everything-that-changes-in-germany-in-january-2027",
+       "title": "Germany debates ban after fireworks kill two over New Year",
+       "url": "https://www.thelocal.de/20270101/germany-debates-ban-after-fireworks-kill-two-over-new-year",
        "bd_mention": false
       },
       {
@@ -13487,8 +13407,18 @@
        "bd_mention": false
       },
       {
-       "title": "German phrase of the day: Alles hat ein Ende, nur die Wurst hat zwei",
-       "url": "https://www.thelocal.de/20220610/german-phrase-of-the-day-alles-hat-ein-ende-nur-die-wurst-hat-zwei",
+       "title": "Everything that changes in Germany in January 2027",
+       "url": "https://www.thelocal.de/20261223/everything-that-changes-in-germany-in-january-2027",
+       "bd_mention": false
+      },
+      {
+       "title": "What changes for families in Germany in 2027?",
+       "url": "https://www.thelocal.de/20261209/what-changes-for-families-in-germany-in-2027",
+       "bd_mention": false
+      },
+      {
+       "title": "LISTED: All the major travel changes in Germany in 2027",
+       "url": "https://www.thelocal.de/20261208/listed-the-big-changes-for-travel-in-germany-in-2027",
        "bd_mention": false
       }
      ]
@@ -13499,28 +13429,28 @@
      "status": "ok",
      "items": [
       {
+       "title": "Nach US-Angriff auf Kuba: Panzer in Havanna – Trump rechnet mit Castro-Ende",
+       "url": "https://www.fr.de/politik/kuba-ruestet-nach-us-angriff-auf-panzer-in-havanna-trump-droht-zr-94660940.html",
+       "bd_mention": false
+      },
+      {
+       "title": "10,3 Milliarden Euro in elf Monaten: Jetzt verliert Putins Gasprojekt seinen größten Absatzmarkt",
+       "url": "https://www.fr.de/wirtschaft/russland-lng-eu-importverbot-putin-jamal-fluessiggas-tankerrussisches-lng-eu-verbot-trifft-putins-milliardengeschaeft-zr-94660849.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Neue Zahlen: So viel mehr Geld bekommen Pensionäre im Vergleich zu Rentnern",
+       "url": "https://www.fr.de/verbraucher/rente-und-pension-im-vergleich-so-gross-ist-der-unterschied-94660855.html",
+       "bd_mention": false
+      },
+      {
        "title": "„Brachte mir eine Steuergutschrift“: Trump hält bizarre Geburtstagsrede für Sohn Donald Jr.",
        "url": "https://www.fr.de/politik/trump-gratuliert-don-jr-rede-ueber-steuergutschrift-zr-94660819.html",
        "bd_mention": false
       },
       {
-       "title": "Spritpreisdeckel 2027: Warum die Preisgrenze wohl kaum Entlastung bringt",
-       "url": "https://www.fr.de/verbraucher/spritpreisdeckel-2027-was-die-neue-preisgrenze-wirklich-bringt-94660840.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Droht eine neue McCarthy-Ära? Trump macht mit Kalter-Krieg-Gesetz Jagd auf „Kommunisten“",
-       "url": "https://www.fr.de/politik/trump-reaktiviert-gesetz-aus-mccarthy-aera-gegen-us-linke-zr-94660749.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Merz geht angeschlagen ins neue Jahr: Rente und Steuern spalten die Koalition",
-       "url": "https://www.fr.de/politik/merz-2027-rente-steuern-und-wahlen-belasten-die-koalition-zr-94660706.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Eisenmangel: Warum manchen Frauen schon die halbe Dosis reichen könnte",
-       "url": "https://www.fr.de/wissen/eisenmangel-warum-manchen-frauen-schon-die-halbe-dosis-reichen-koennte-zr-94657595.html",
+       "title": "Die Mehrzahl der Fußball-Bundesligisten bleibt daheim: Türkische Riviera war gestern",
+       "url": "https://www.fr.de/sport/fussball/die-mehrzahl-der-fussball-bundesligisten-bleibt-daheim-94660959.html",
        "bd_mention": false
       }
      ]
@@ -13551,8 +13481,8 @@
        "bd_mention": false
       },
       {
-       "title": "Tagesspiegel Plus Karotten erhitzen, zu Hülsenfrüchten immer ein Spritzer Zitrone: Was Sie tun können, um sich sofort gesünder zu ernähren",
-       "url": "https://www.tagesspiegel.de/gesellschaft/genuss/karotten-erhitzen-immer-zitrone-zu-hulsenfruchten-was-sie-tun-konnen-um-sich-sofort-gesunder-zu-ernahren-16418306.html",
+       "title": "Tagesspiegel Plus Jetzt greift das Krankenkassen-Sparpaket: Was sich 2027 für gesetzlich Versicherte ändert",
+       "url": "https://www.tagesspiegel.de/politik/jetzt-greift-das-krankenkassen-sparpaket-was-sich-2027-fur-gesetzlich-versicherte-andert-16471302.html",
        "bd_mention": false
       }
      ]
@@ -13585,23 +13515,23 @@
      "status": "ok",
      "items": [
       {
-       "title": "Search operation underway after avalanche hits Indian Kashmir village",
-       "url": "https://www.euronews.com/2027/01/01/search-operation-underway-after-avalanche-buries-village-in-kashmir-amid-conflicting-repor",
+       "title": "Germans debate ban after fireworks kill at least two over New Year",
+       "url": "https://www.euronews.com/2027/01/01/germans-debate-ban-after-fireworks-kill-at-least-two-during-new-year-celebrations",
        "bd_mention": false
       },
       {
-       "title": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
-       "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+       "title": "Latest news bulletin | January 1st, 2027 – Midday",
+       "url": "https://www.euronews.com/video/2027/01/01/latest-news-bulletin-january-1st-2027-midday",
        "bd_mention": false
       },
       {
-       "title": "Cuba can 'overcome all obstacles,' former President Raúl Castro says",
-       "url": "https://www.euronews.com/2027/01/01/raul-castro-says-cuba-can-overcome-all-obstacles-in-first-remarks-since-us-attack",
+       "title": "Global AI boom fuels South Korea's fastest export growth in 53 years",
+       "url": "https://www.euronews.com/2027/01/01/global-ai-boom-fuels-south-koreas-fastest-export-growth-in-53-years",
        "bd_mention": false
       },
       {
-       "title": "Crowds fill Times Square as New York welcomes 2027 with ball drop",
-       "url": "https://www.euronews.com/video/2027/01/01/crowds-fill-times-square-as-new-york-welcomes-2027-with-ball-drop",
+       "title": "You have a right to justice, Swiss president says year after bar fire",
+       "url": "https://www.euronews.com/2027/01/01/you-have-a-right-to-justice-swiss-president-tells-victims-year-after-bar-fire-killed-41",
        "bd_mention": false
       },
       {
@@ -13649,13 +13579,18 @@
      "status": "ok",
      "items": [
       {
-       "title": "Storm Eric hits France: 1,500 electricity workers mobilised to deal with blackouts amid widespread alerts Two-thirds of mainland departments facing heightened weather warnings for gales, heavy rain and snow",
-       "url": "https://www.connexionfrance.com/weather/storm-eric-hits-france-1500-electricity-workers-mobilised-to-deal-with-blackouts-amid-widespread-alerts/838519",
+       "title": "Reasons to feel optimistic about France in 2027 France is far from perfect but let's appreciate what works, argues columnist Nick Inman",
+       "url": "https://www.connexionfrance.com/opinion/reasons-to-feel-optimistic-about-france-in-2027/836314",
        "bd_mention": false
       },
       {
        "title": "New safety sign for bars, cafés and clubs trialled in France Information on permitted activities, capacity, and official status displayed",
        "url": "https://www.connexionfrance.com/living-in-france/new-safety-sign-for-bars-cafes-and-clubs-trialled-in-france/838531",
+       "bd_mention": false
+      },
+      {
+       "title": "Storm Eric hits France: 1,500 electricity workers mobilised to deal with blackouts amid widespread alerts Two-thirds of mainland departments facing heightened weather warnings for gales, heavy rain and snow",
+       "url": "https://www.connexionfrance.com/weather/storm-eric-hits-france-1500-electricity-workers-mobilised-to-deal-with-blackouts-amid-widespread-alerts/838519",
        "bd_mention": false
       },
       {
@@ -13666,11 +13601,6 @@
       {
        "title": "Key practical and cultural dates for your diary in France for January 2027 Includes the start of the sales, tax rebates and more",
        "url": "https://www.connexionfrance.com/practical/key-practical-and-cultural-dates-for-your-diary-in-france-for-january-2027/833350",
-       "bd_mention": false
-      },
-      {
-       "title": "What do French people mean when they talk about humour anglais? People in France most often describe British humour as being absurd",
-       "url": "https://www.connexionfrance.com/learning-french/what-do-french-people-mean-when-they-talk-about-humour-anglais/837138",
        "bd_mention": false
       }
      ]
@@ -13713,7 +13643,17 @@
      "status": "ok",
      "items": [
       {
-       "title": "EN DIRECT - Tempête Eric : des rafales à plus de 130 km/h enregistrées, les Landes et la Gironde basculent en vigilance rouge pluie-inondation",
+       "title": "Où voyager en 2027 ? Notre sélection de 30 destinations incontournables",
+       "url": "https://www.lefigaro.fr/voyages/ou-voyager-en-2027-notre-selection-de-30-destinations-incontournables-20270101",
+       "bd_mention": false
+      },
+      {
+       "title": "Notre sélection de 60 hôtels magiques et inattendus qui vont ouvrir en 2027 dans le monde",
+       "url": "https://www.lefigaro.fr/voyages/hotels/hotels-notre-tour-du-monde-des-60-ouvertures-les-plus-attendues-en-2027-20261226",
+       "bd_mention": false
+      },
+      {
+       "title": "EN DIRECT - Tempête Eric : des rafales à plus de 130 km/h à Belle-Île, les Landes et la Gironde basculent en vigilance rouge pluie-inondation",
        "url": "https://www.lefigaro.fr/meteo/en-direct-tempete-eric-les-appels-a-la-vigilance-se-multiplient-dans-la-plupart-des-regions-de-l-hexagone-20270101",
        "bd_mention": false
       },
@@ -13725,16 +13665,6 @@
       {
        "title": "Tempête Eric : 68 départements en vigilance orange pour la journée de vendredi, toute l’Île-de-France concernée",
        "url": "https://www.lefigaro.fr/meteo/tempete-eric-une-grande-partie-du-pays-en-vigilance-orange-vendredi-toute-l-ile-de-france-concernee-20261231",
-       "bd_mention": false
-      },
-      {
-       "title": "Tempête Eric : trains interrompus, aéroports surveillés et conduite difficile... Les transports lourdement perturbés le 1er janvier",
-       "url": "https://www.lefigaro.fr/conjoncture/tempete-eric-trains-interrompus-aeroports-surveilles-et-conduite-difficile-les-transports-lourdement-perturbes-ce-1er-janvier-20261231",
-       "bd_mention": false
-      },
-      {
-       "title": "Nouvel An : 20 blessés dont six graves dans l’explosion d’un feu de joie dans l’Oise",
-       "url": "https://www.lefigaro.fr/flash-actu/nouvel-an-une-vingtaine-de-blesses-dans-l-explosion-d-un-feu-de-joie-dans-l-oise-20270101",
        "bd_mention": false
       }
      ]
@@ -13754,23 +13684,23 @@
      "status": "ok",
      "items": [
       {
-       "title": "Yemeni forces say at least 142 Houthi fighters killed in recent fighting",
-       "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296508",
+       "title": "US can only wage psychological war on Iran, not a ground attack: IRGC spokesperson",
+       "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296668",
        "bd_mention": false
       },
       {
-       "title": "Armed Israeli settlers steal property from home near Yatta, south of Hebron",
-       "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296305",
+       "title": "IRGC says two tankers on fire in Strait of Hormuz",
+       "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296742",
        "bd_mention": false
       },
       {
-       "title": "Uncertainty over Trump’s next move towards Iran",
-       "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296295",
+       "title": "Trauma and fear as deadly Israeli fighter jets fly at low level over Gaza",
+       "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296636",
        "bd_mention": false
       },
       {
-       "title": "If you’re just joining us",
-       "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296552",
+       "title": "Dozens of casualties in Houthi shelling of Taiz mosque: Local officials",
+       "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296697",
        "bd_mention": false
       },
       {
@@ -14007,8 +13937,8 @@
        "bd_mention": false
       },
       {
-       "title": "A new dawn: Koreans welcome 2027 with the rising sun despite bitter cold — in pictures",
-       "url": "https://koreajoongangdaily.joins.com/korea/a-new-dawn-koreans-welcome-2027-with-the-rising-sun-despite-bitter-coldnbsp-in-pictures/13049915",
+       "title": "Trump’s auto curbs on China and Canada bring opportunity, uncertainty for Korean carmakers",
+       "url": "https://koreajoongangdaily.joins.com/business/trumps-auto-curbs-on-china-and-canada-bring-opportunity-uncertainty-for-korean-carmakers/13050318",
        "bd_mention": false
       }
      ]
@@ -14056,7 +13986,7 @@
        "bd_mention": false
       },
       {
-       "title": "Democratic Party Leader Kim Min-seok Asks AI About Impeachment Withdrawal and Constitutional Court Ruling",
+       "title": "Democratic Party Leader Kim Min-seok Asks AI About Impeachment Logic",
        "url": "https://www.chosun.com/english/national-en/2027/01/01/LE2JRLHU4VFYDGI3ZATOBBJD4Y/",
        "bd_mention": false
       },
@@ -14092,28 +14022,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Carney decries U.S. tariff hike on Canadian automobiles as 'entirely unjustified'",
-       "url": "https://www.cbc.ca/news/world/white-house-plans-tariffs-hike-on-canadian-automobiles-parts-to-35-9.7478575",
-       "bd_mention": false
-      },
-      {
-       "title": "Trump imposes 15% tariff on refined copperJanuary 1, 1970",
-       "url": "https://www.cbc.ca/news/business/trump-us-copper-tariff-9.7477981",
-       "bd_mention": false
-      },
-      {
-       "title": "AnalysisU.S. auto sector dreads Trump's 'catastrophic' tariffsJanuary 1, 1970",
-       "url": "https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854",
-       "bd_mention": false
-      },
-      {
-       "title": "New year, new tax measures: What to expect in 2027New measures include steps to simplify tax code and tax breaks on investment, capital gainsCanada |2 hours ago",
+       "title": "New year, new tax measures: What to expect in 2027",
        "url": "https://www.cbc.ca/news/politics/tax-changes-new-2027-9.7467125",
        "bd_mention": false
       },
       {
-       "title": "AnalysisWhy Trump can't use the Venezuela model for regime change in CubaCuba is a 'totally different political system' expert saysWorld |2 hours ago",
-       "url": "https://www.cbc.ca/news/world/cuba-venezuela-change-trump-9.7477921",
+       "title": "Food prices could increase in 2027 but more moderately, researchers predictJanuary 1, 1970",
+       "url": "https://www.cbc.ca/news/business/food-prices-2027-outlook-report-9.7445732",
+       "bd_mention": false
+      },
+      {
+       "title": "Canada Revenue Agency moves to reduce common tax irritants for small businessesJanuary 1, 1970",
+       "url": "https://www.cbc.ca/news/politics/cra-tax-measures-plan-9.7451416",
+       "bd_mention": false
+      },
+      {
+       "title": "Carney decries U.S. tariff hike on Canadian automobiles as 'entirely unjustified'Canada will take 'appropriate actions' to protect workers, businesses if hike implemented, PM says1 hour ago",
+       "url": "https://www.cbc.ca/news/world/white-house-plans-tariffs-hike-on-canadian-automobiles-parts-to-35-9.7478575",
+       "bd_mention": false
+      },
+      {
+       "title": "Israeli strikes kill 14 people in Gaza, health officials say, including 7 members of same familyIsraeli strikes killed at least 14 people across Gaza early Friday morning, including seven members of one family, health officials said.World |44 minutes ago",
+       "url": "https://www.cbc.ca/news/world/israeli-strikes-gaza-january-1-9.7478867",
        "bd_mention": false
       }
      ]
@@ -14153,34 +14083,8 @@
     {
      "name": "Toronto Star",
      "url": "https://www.thestar.com/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Trump slaps 35 per cent tariff on Canadian cars and parts just hours before New Year",
-       "url": "https://www.thestar.com/business/canada-braces-for-a-new-year-s-wave-of-trump-tariffs-on-copper-and-wood-product-exports/article_10c45ff6-a358-426d-ac22-6cb83d08664b.html",
-       "bd_mention": false
-      },
-      {
-       "title": "This couple missed out on the HST rebate. But they still don’t have their new home",
-       "url": "https://www.thestar.com/real-estate/this-couple-missed-out-on-the-hst-rebate-but-they-still-don-t-have-their-new-home/article_9b20a14f-bc97-4482-9fac-88ab096b9209.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Pierre Poilievre’s year went sideways, and his caucus is asking what comes next",
-       "url": "https://www.thestar.com/politics/pierre-poilievre-s-year-went-sideways-and-his-caucus-is-asking-what-comes-next/article_c14ccea6-0d24-4072-a29b-46bd948f7c4a.html",
-       "bd_mention": false
-      },
-      {
-       "title": "A Toronto cyclist’s 2011 death led to a push for safer trucks. Here’s what’s changed",
-       "url": "https://www.thestar.com/news/gta/a-toronto-cyclist-s-2011-death-led-to-a-push-for-safer-trucks-here-s-what-s-changed/article_66fa92df-27b0-4c8a-8556-84a62245d35a.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Danforth building being demolished after four-alarm fire destroys businesses, apartment units",
-       "url": "https://www.thestar.com/news/gta/danforth-building-to-be-demolished-after-heavy-four-alarm-fire-destroys-businesses-apartment-units/article_8ae94367-7852-4615-8185-73a8f979e29d.html",
-       "bd_mention": false
-      }
-     ]
+     "status": "blocked_429",
+     "items": []
     },
     {
      "name": "Global News",
@@ -14188,7 +14092,12 @@
      "status": "ok",
      "items": [
       {
-       "title": "What a smuggled hard drive revealed about AI in the lucrative scam industry What a smuggled hard drive revealed about AI in the lucrative scam industry A Chinese man fled a scam compound in Cambodia with the help of ChatGPT and took the internal storage drive from his work computer with him. Investigations 37 mins 6 min read",
+       "title": "6 in 10 Canadians optimistic about their finances in 2027: Ipsos poll",
+       "url": "https://globalnews.ca/news/12202735/finances-outlook-2027-ipsos-poll/",
+       "bd_mention": false
+      },
+      {
+       "title": "What a smuggled hard drive revealed about AI in the lucrative scam industry Investigations 2 hours 6 min read",
        "url": "https://globalnews.ca/news/12211726/scammer-hard-drive-artificial-intelligence/",
        "bd_mention": false
       },
@@ -14198,18 +14107,13 @@
        "bd_mention": false
       },
       {
-       "title": "Canada beats Czechia 5-1 on New Year’s Eve at World Juniors Sports 7 hours 3 min read",
+       "title": "Canada beats Czechia 5-1 on New Year’s Eve at World Juniors Sports 8 hours 3 min read",
        "url": "https://globalnews.ca/news/12211703/canada-czechia-5-1-world-juniors-new-years-eve/",
        "bd_mention": false
       },
       {
        "title": "Trump increases tariffs on cars, auto parts to 35%, omits steel, trucks Economy Dec 31, 2026 5 min read",
        "url": "https://globalnews.ca/news/12210975/us-tariffs-canada-jan-1/",
-       "bd_mention": false
-      },
-      {
-       "title": "Hilary Duff ad sparks conversation around strength training for women Health Dec 31, 2026 5 min read",
-       "url": "https://globalnews.ca/news/12211286/hilary-duff-strength-training-women/",
        "bd_mention": false
       }
      ]
@@ -14345,8 +14249,8 @@
        "bd_mention": false
       },
       {
-       "title": "PM praises Cummins’ leadership – on the field and behind the mic",
-       "url": "https://www.theage.com.au/sport/cricket/pm-praises-cummins-leadership-on-the-field-and-behind-microphone-20270101-p61pnu.html",
+       "title": "Trump never admits he is wrong and never retreats – it’s clear he’s only interested in one thing",
+       "url": "https://www.theage.com.au/world/north-america/from-iran-to-cuba-trump-s-taste-for-blood-is-replacing-diplomacy-with-war-20270101-p61phs.html",
        "bd_mention": false
       }
      ]
@@ -14430,28 +14334,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "UAE fuel prices fall: How much you will save in JanuaryTwo petrol grades fall below Dh3 per litre, while diesel prices decline by 16.5%2m read",
-       "url": "https://gulfnews.com/your-money/saving-investment/uae-fuel-prices-fall-again-how-much-will-you-save-on-petrol-diesel-in-january-1.500802193",
+       "title": "Iran to host regional summit as US weighs fresh attacks48m ago5m read",
+       "url": "https://gulfnews.com/world/mena/middle-east-war-trump-says-iran-misbehaving-as-tehran-turns-locked-and-loaded-threat-on-us-tanker-explosion-off-oman-1.500802199",
        "bd_mention": false
       },
       {
-       "title": "UAE confirms recalled canned tuna not in local marketsUS seafood company recalled certain batches over suspected contamination26m ago1m read",
-       "url": "https://gulfnews.com/uae/health/uae-confirms-recalled-genova-canned-tuna-batches-are-not-in-local-markets-1.500802487",
+       "title": "Gargash urges Iran to choose diplomacy over escalation2m read",
+       "url": "https://gulfnews.com/uae/government/gargash-urges-iran-to-pursue-diplomacy-says-escalation-has-failed-to-resolve-crisis-1.500802340",
        "bd_mention": false
       },
       {
-       "title": "Nine changes coming to UAE schools in 2027Changes include social media age restrictions and tougher student protection rules2h ago5m read",
-       "url": "https://gulfnews.com/uae/education/uae-schools-in-2027-nine-major-changes-parents-and-students-need-to-know-1.500802371",
+       "title": "US seizes $475 million in Iran-linked cryptocurrency2m read",
+       "url": "https://gulfnews.com/world/mena/475-million-in-iran-linked-cryptocurrency-seized-funds-used-to-compensate-attack-victims-us-1.500802164",
        "bd_mention": false
       },
       {
-       "title": "Dh99 cheaper: Is this your moment to buy gold?38m ago2m read",
-       "url": "https://gulfnews.com/business/retail/gold-starts-2027-far-cheaper-for-buyers-in-the-uae-1.500802445",
+       "title": "US-Iran war: 7 things UAE residents need to know today4m read",
+       "url": "https://gulfnews.com/world/mena/us-iran-war-7-things-uae-residents-need-to-know-today-jan-1-2027-1.500802207",
        "bd_mention": false
       },
       {
-       "title": "PARTNER CONTENTHow Cyberport connects the Gulf, Asia, and China 4m read",
-       "url": "https://gulfnews.com/business/how-cyberport-connects-the-gulf-asia-and-mainland-china-through-innovation-1.500784328",
+       "title": "Ride an e-scooter in the UAE? Know the new rulesFrom three-year permits to road restrictions, here is what every rider needs to know1h ago4m read",
+       "url": "https://gulfnews.com/uae/transport/ride-an-e-scooter-in-the-uae-new-rules-take-effect-today-what-you-need-to-know-1.500802503",
        "bd_mention": false
       }
      ]
@@ -14482,8 +14386,8 @@
        "bd_mention": false
       },
       {
-       "title": "Setting kill criteria for corporate innovation and new business ventures",
-       "url": "https://www.khaleejtimes.com/business/talabat/setting-kill-criteria-for-corporate-innovation-and-new-business-ventures?utm_source=talabat&utm_medium=&utm_campaign=kt-talks",
+       "title": "Be careful what you prompt for: Great training takes more than AI",
+       "url": "https://www.khaleejtimes.com/uae/galadari-brothers/be-careful-what-you-prompt-for-great-training-takes-more-than-ai?utm_source=galadari-brothers&utm_medium=&utm_campaign=kt-talks",
        "bd_mention": false
       }
      ]
