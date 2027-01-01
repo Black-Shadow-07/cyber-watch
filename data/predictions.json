@@ -1,16 +1,16 @@
 {
-  "generated_at": "2027-01-01T12:40:02+06:00",
+  "generated_at": "2027-01-01T13:53:14+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2027-01",
-    "reports": 8861
+    "reports": 8863
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8861,
-      "events": 8861,
+      "reports": 8863,
+      "events": 8863,
       "months": [
         "2026-01",
         "2026-02",
@@ -39,7 +39,7 @@
         460,
         417,
         4698,
-        55
+        57
       ],
       "status": "ok",
       "trends": [
@@ -64,9 +64,9 @@
             },
             {
               "name": "AI-assisted attack",
-              "last_3_months": 722,
+              "last_3_months": 721,
               "previous_3_months": 153,
-              "change_pct": 372,
+              "change_pct": 371,
               "direction": "rising",
               "precaution": ""
             },
@@ -133,9 +133,9 @@
             },
             {
               "name": "Retail / e-commerce",
-              "last_3_months": 347,
+              "last_3_months": 348,
               "previous_3_months": 30,
-              "change_pct": 1057,
+              "change_pct": 1060,
               "direction": "rising",
               "precaution": ""
             },
@@ -157,9 +157,9 @@
             },
             {
               "name": "Energy & utilities",
-              "last_3_months": 113,
+              "last_3_months": 114,
               "previous_3_months": 30,
-              "change_pct": 277,
+              "change_pct": 280,
               "direction": "rising",
               "precaution": ""
             },
@@ -210,9 +210,9 @@
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 215,
+              "last_3_months": 214,
               "previous_3_months": 24,
-              "change_pct": 796,
+              "change_pct": 792,
               "direction": "rising",
               "precaution": ""
             },
@@ -226,9 +226,9 @@
             },
             {
               "name": "Medical records",
-              "last_3_months": 157,
+              "last_3_months": 156,
               "previous_3_months": 52,
-              "change_pct": 202,
+              "change_pct": 200,
               "direction": "rising",
               "precaution": ""
             },
@@ -242,20 +242,20 @@
             },
             {
               "name": "Source code & system data",
-              "last_3_months": 67,
+              "last_3_months": 68,
               "previous_3_months": 10,
-              "change_pct": 570,
+              "change_pct": 580,
               "direction": "rising",
               "precaution": ""
             }
           ]
         }
       ],
-      "note": "Confidence: Medium (8861 events over 13 months, but collection is uneven (fewest 55, most 4698 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8863 events over 13 months, but collection is uneven (fewest 57, most 4698 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8861 events over 13 months, but collection is uneven (fewest 55, most 4698 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8863 events over 13 months, but collection is uneven (fewest 57, most 4698 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5170,
+        "last_3_months": 5172,
         "previous_3_months": 1306,
         "change_pct": 296
       }
@@ -674,8 +674,8 @@
     },
     "myanmar": {
       "label": "Myanmar",
-      "reports": 8,
-      "events": 8,
+      "reports": 9,
+      "events": 9,
       "months": [
         "2026-06",
         "2026-07",
@@ -683,7 +683,8 @@
         "2026-09",
         "2026-10",
         "2026-11",
-        "2026-12"
+        "2026-12",
+        "2027-01"
       ],
       "monthly_events": [
         1,
@@ -692,7 +693,8 @@
         0,
         1,
         0,
-        3
+        3,
+        1
       ],
       "status": "ok",
       "trends": [
@@ -730,18 +732,26 @@
           "rows": [
             {
               "name": "Government / military",
-              "last_3_months": 2,
-              "previous_3_months": 1,
-              "change_pct": 100,
+              "last_3_months": 1,
+              "previous_3_months": 2,
+              "change_pct": -50,
+              "direction": "falling",
+              "precaution": ""
+            },
+            {
+              "name": "Healthcare",
+              "last_3_months": 1,
+              "previous_3_months": 0,
+              "change_pct": null,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Banking / finance",
-              "last_3_months": 1,
-              "previous_3_months": 0,
-              "change_pct": null,
-              "direction": "rising",
+              "last_3_months": 0,
+              "previous_3_months": 1,
+              "change_pct": -100,
+              "direction": "falling",
               "precaution": ""
             }
           ]
@@ -749,14 +759,6 @@
         {
           "group": "Data type",
           "rows": [
-            {
-              "name": "Payment / card / financial data",
-              "last_3_months": 1,
-              "previous_3_months": 0,
-              "change_pct": null,
-              "direction": "rising",
-              "precaution": ""
-            },
             {
               "name": "Personal information",
               "last_3_months": 1,
@@ -772,17 +774,25 @@
               "change_pct": -100,
               "direction": "falling",
               "precaution": ""
+            },
+            {
+              "name": "Payment / card / financial data",
+              "last_3_months": 0,
+              "previous_3_months": 1,
+              "change_pct": -100,
+              "direction": "falling",
+              "precaution": ""
             }
           ]
         }
       ],
-      "note": "Confidence: Low (only 8 event(s) over 7 month(s); treat this as an early sign, not a trend). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Low (only 9 event(s) over 8 month(s); treat this as an early sign, not a trend). Based on past reported news only; not a certain forecast.",
       "confidence": "Low",
-      "confidence_reason": "only 8 event(s) over 7 month(s); treat this as an early sign, not a trend",
+      "confidence_reason": "only 9 event(s) over 8 month(s); treat this as an early sign, not a trend",
       "trend_events": {
         "last_3_months": 4,
-        "previous_3_months": 3,
-        "change_pct": 33
+        "previous_3_months": 4,
+        "change_pct": 0
       }
     }
   }
