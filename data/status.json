@@ -1,8 +1,7 @@
 {
-  "last_run": "01 Jan 2027, 21:51 (Dhaka)",
-  "last_new_count": 2,
+  "last_run": "01 Jan 2027, 22:32 (Dhaka)",
+  "last_new_count": 4,
   "runs": [
-    "2026-12-26T11:23:13.518961+00:00",
     "2026-12-26T11:54:42.523582+00:00",
     "2026-12-26T12:28:23.713916+00:00",
     "2026-12-26T13:20:23.357844+00:00",
@@ -201,7 +200,8 @@
     "2027-01-01T13:27:53.633916+00:00",
     "2027-01-01T14:18:52.024489+00:00",
     "2027-01-01T15:06:37.417249+00:00",
-    "2027-01-01T15:51:07.375082+00:00"
+    "2027-01-01T15:51:07.375082+00:00",
+    "2027-01-01T16:32:37.678439+00:00"
   ],
   "feed_stats": {
     "www.bleepingcomputer.com": {
@@ -260,13 +260,13 @@
       "error": ""
     },
     "GN government cyberattack": {
-      "items": 41,
-      "new": 4,
+      "items": 39,
+      "new": 0,
       "error": ""
     },
     "GN ministry hacked": {
-      "items": 3,
-      "new": 0,
+      "items": 2,
+      "new": 1,
       "error": ""
     },
     "GN military cyberattack": {
@@ -275,7 +275,7 @@
       "error": ""
     },
     "GN defence ministry hackers": {
-      "items": 1,
+      "items": 0,
       "new": 0,
       "error": ""
     },
@@ -285,12 +285,12 @@
       "error": ""
     },
     "GN hackers target government": {
-      "items": 11,
+      "items": 9,
       "new": 0,
       "error": ""
     },
     "GN army hacked": {
-      "items": 3,
+      "items": 2,
       "new": 0,
       "error": ""
     },
@@ -330,22 +330,22 @@
       "error": ""
     },
     "GN cyberattack": {
-      "items": 77,
-      "new": 9,
+      "items": 79,
+      "new": 2,
       "error": ""
     },
     "GN data breach": {
-      "items": 66,
-      "new": 7,
+      "items": 65,
+      "new": 8,
       "error": ""
     },
     "GN ransomware attack": {
       "items": 3,
-      "new": 1,
+      "new": 0,
       "error": ""
     },
     "GN hackers breach": {
-      "items": 15,
+      "items": 12,
       "new": 2,
       "error": ""
     },
@@ -355,7 +355,7 @@
       "error": ""
     },
     "GN (\"Indian Army\" OR \"Indian Navy\" OR DRDO OR \"Pakistan Army\" OR \"Pakistani military\") (hacked OR cyberattack OR breach OR leak)": {
-      "items": 1,
+      "items": 0,
       "new": 0,
       "error": ""
     },
@@ -365,8 +365,8 @@
       "error": ""
     },
     "GN (\"Cyber Command\" OR Pentagon OR \"National Security Agency\" OR CIA) (hacked OR cyberattack OR breach OR leak)": {
-      "items": 4,
-      "new": 2,
+      "items": 6,
+      "new": 0,
       "error": ""
     },
     "GN (FSB OR GRU OR SVR OR Mossad OR \"Unit 8200\" OR MI6 OR GCHQ) (hacked OR cyberattack OR breach OR leak)": {
@@ -440,7 +440,7 @@
       "error": ""
     },
     "GN gov.bd hacked": {
-      "items": 4,
+      "items": 3,
       "new": 0,
       "error": ""
     },
@@ -505,13 +505,13 @@
       "error": ""
     },
     "ADV CISA warns": {
-      "items": 1,
+      "items": 2,
       "new": 0,
       "error": ""
     },
     "ADV CISA advisory": {
-      "items": 4,
-      "new": 1,
+      "items": 3,
+      "new": 0,
       "error": ""
     },
     "ADV NCSC warns cyber": {
@@ -535,8 +535,8 @@
       "error": ""
     },
     "ADV cyber security alert government": {
-      "items": 32,
-      "new": 1,
+      "items": 36,
+      "new": 2,
       "error": ""
     }
   }
