@@ -1,8 +1,7 @@
 {
-  "last_run": "01 Jan 2027, 21:06 (Dhaka)",
-  "last_new_count": 3,
+  "last_run": "01 Jan 2027, 21:51 (Dhaka)",
+  "last_new_count": 2,
   "runs": [
-    "2026-12-26T10:56:30.410525+00:00",
     "2026-12-26T11:23:13.518961+00:00",
     "2026-12-26T11:54:42.523582+00:00",
     "2026-12-26T12:28:23.713916+00:00",
@@ -201,7 +200,8 @@
     "2027-01-01T12:26:15.892667+00:00",
     "2027-01-01T13:27:53.633916+00:00",
     "2027-01-01T14:18:52.024489+00:00",
-    "2027-01-01T15:06:37.417249+00:00"
+    "2027-01-01T15:06:37.417249+00:00",
+    "2027-01-01T15:51:07.375082+00:00"
   ],
   "feed_stats": {
     "www.bleepingcomputer.com": {
@@ -260,8 +260,8 @@
       "error": ""
     },
     "GN government cyberattack": {
-      "items": 44,
-      "new": 2,
+      "items": 41,
+      "new": 4,
       "error": ""
     },
     "GN ministry hacked": {
@@ -270,7 +270,7 @@
       "error": ""
     },
     "GN military cyberattack": {
-      "items": 3,
+      "items": 4,
       "new": 0,
       "error": ""
     },
@@ -285,7 +285,7 @@
       "error": ""
     },
     "GN hackers target government": {
-      "items": 8,
+      "items": 11,
       "new": 0,
       "error": ""
     },
@@ -300,7 +300,7 @@
       "error": ""
     },
     "GN air force hackers": {
-      "items": 0,
+      "items": 1,
       "new": 0,
       "error": ""
     },
@@ -315,12 +315,12 @@
       "error": ""
     },
     "GN Pakistan government hackers": {
-      "items": 1,
+      "items": 2,
       "new": 0,
       "error": ""
     },
     "GN Ukraine government cyberattack": {
-      "items": 2,
+      "items": 7,
       "new": 0,
       "error": ""
     },
@@ -330,18 +330,18 @@
       "error": ""
     },
     "GN cyberattack": {
-      "items": 73,
-      "new": 7,
+      "items": 77,
+      "new": 9,
       "error": ""
     },
     "GN data breach": {
-      "items": 64,
-      "new": 11,
+      "items": 66,
+      "new": 7,
       "error": ""
     },
     "GN ransomware attack": {
       "items": 3,
-      "new": 0,
+      "new": 1,
       "error": ""
     },
     "GN hackers breach": {
@@ -355,7 +355,7 @@
       "error": ""
     },
     "GN (\"Indian Army\" OR \"Indian Navy\" OR DRDO OR \"Pakistan Army\" OR \"Pakistani military\") (hacked OR cyberattack OR breach OR leak)": {
-      "items": 2,
+      "items": 1,
       "new": 0,
       "error": ""
     },
@@ -365,8 +365,8 @@
       "error": ""
     },
     "GN (\"Cyber Command\" OR Pentagon OR \"National Security Agency\" OR CIA) (hacked OR cyberattack OR breach OR leak)": {
-      "items": 2,
-      "new": 0,
+      "items": 4,
+      "new": 2,
       "error": ""
     },
     "GN (FSB OR GRU OR SVR OR Mossad OR \"Unit 8200\" OR MI6 OR GCHQ) (hacked OR cyberattack OR breach OR leak)": {
@@ -375,17 +375,17 @@
       "error": ""
     },
     "GN (\"defence ministry\" OR \"defense ministry\" OR \"armed forces\" OR \"intelligence agency\") (hacked OR cyberattack OR breach OR leak)": {
-      "items": 2,
+      "items": 1,
       "new": 0,
       "error": ""
     },
     "GN Bangladesh cyberattack": {
-      "items": 2,
+      "items": 0,
       "new": 0,
       "error": ""
     },
     "GN Bangladesh hackers": {
-      "items": 1,
+      "items": 2,
       "new": 0,
       "error": ""
     },
@@ -415,7 +415,7 @@
       "error": ""
     },
     "GN Bangladesh Bank cyber": {
-      "items": 6,
+      "items": 4,
       "new": 0,
       "error": ""
     },
@@ -440,7 +440,7 @@
       "error": ""
     },
     "GN gov.bd hacked": {
-      "items": 2,
+      "items": 4,
       "new": 0,
       "error": ""
     },
@@ -455,7 +455,7 @@
       "error": ""
     },
     "GN Bangladesh cyber alert": {
-      "items": 2,
+      "items": 1,
       "new": 0,
       "error": ""
     },
@@ -500,27 +500,27 @@
       "error": ""
     },
     "ADV FBI warns cyber": {
-      "items": 1,
+      "items": 2,
       "new": 0,
       "error": ""
     },
     "ADV CISA warns": {
-      "items": 2,
+      "items": 1,
       "new": 0,
       "error": ""
     },
     "ADV CISA advisory": {
       "items": 4,
-      "new": 0,
+      "new": 1,
       "error": ""
     },
     "ADV NCSC warns cyber": {
-      "items": 2,
+      "items": 4,
       "new": 0,
       "error": ""
     },
     "ADV CERT-In advisory": {
-      "items": 3,
+      "items": 2,
       "new": 0,
       "error": ""
     },
@@ -535,8 +535,8 @@
       "error": ""
     },
     "ADV cyber security alert government": {
-      "items": 33,
-      "new": 0,
+      "items": 32,
+      "new": 1,
       "error": ""
     }
   }
