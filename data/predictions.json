@@ -1,16 +1,16 @@
 {
-  "generated_at": "2027-01-02T01:53:11+06:00",
+  "generated_at": "2027-01-02T02:24:35+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2027-01",
-    "reports": 8921
+    "reports": 8925
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8921,
-      "events": 8921,
+      "reports": 8925,
+      "events": 8925,
       "months": [
         "2026-01",
         "2026-02",
@@ -39,7 +39,7 @@
         460,
         417,
         4699,
-        114
+        118
       ],
       "status": "ok",
       "trends": [
@@ -48,7 +48,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2621,
+              "last_3_months": 2623,
               "previous_3_months": 503,
               "change_pct": 421,
               "direction": "rising",
@@ -117,17 +117,17 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 959,
+              "last_3_months": 960,
               "previous_3_months": 63,
-              "change_pct": 1422,
+              "change_pct": 1424,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Government / military",
-              "last_3_months": 803,
+              "last_3_months": 805,
               "previous_3_months": 255,
-              "change_pct": 215,
+              "change_pct": 216,
               "direction": "rising",
               "precaution": ""
             },
@@ -165,9 +165,9 @@
             },
             {
               "name": "Transport & logistics",
-              "last_3_months": 87,
+              "last_3_months": 88,
               "previous_3_months": 28,
-              "change_pct": 211,
+              "change_pct": 214,
               "direction": "rising",
               "precaution": ""
             },
@@ -186,17 +186,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 1066,
+              "last_3_months": 1067,
               "previous_3_months": 60,
-              "change_pct": 1677,
+              "change_pct": 1678,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 695,
+              "last_3_months": 696,
               "previous_3_months": 39,
-              "change_pct": 1682,
+              "change_pct": 1685,
               "direction": "rising",
               "precaution": ""
             },
@@ -251,13 +251,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8921 events over 13 months, but collection is uneven (fewest 114, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8925 events over 13 months, but collection is uneven (fewest 118, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8921 events over 13 months, but collection is uneven (fewest 114, most 4699 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8925 events over 13 months, but collection is uneven (fewest 118, most 4699 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5230,
+        "last_3_months": 5234,
         "previous_3_months": 1306,
-        "change_pct": 300
+        "change_pct": 301
       }
     },
     "bangladesh": {
