@@ -1,16 +1,16 @@
 {
-  "generated_at": "2027-01-02T16:04:21+06:00",
+  "generated_at": "2027-01-02T16:37:19+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2027-01",
-    "reports": 8991
+    "reports": 8992
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8991,
-      "events": 8991,
+      "reports": 8992,
+      "events": 8992,
       "months": [
         "2026-01",
         "2026-02",
@@ -39,7 +39,7 @@
         460,
         417,
         4699,
-        184
+        185
       ],
       "status": "ok",
       "trends": [
@@ -48,7 +48,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2667,
+              "last_3_months": 2668,
               "previous_3_months": 503,
               "change_pct": 430,
               "direction": "rising",
@@ -202,9 +202,9 @@
             },
             {
               "name": "Login credentials",
-              "last_3_months": 298,
+              "last_3_months": 299,
               "previous_3_months": 12,
-              "change_pct": 2383,
+              "change_pct": 2392,
               "direction": "rising",
               "precaution": ""
             },
@@ -251,11 +251,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8991 events over 13 months, but collection is uneven (fewest 184, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8992 events over 13 months, but collection is uneven (fewest 185, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8991 events over 13 months, but collection is uneven (fewest 184, most 4699 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8992 events over 13 months, but collection is uneven (fewest 185, most 4699 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5300,
+        "last_3_months": 5301,
         "previous_3_months": 1306,
         "change_pct": 306
       }
