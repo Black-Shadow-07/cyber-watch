@@ -1,16 +1,16 @@
 {
-  "generated_at": "2027-01-02T14:55:36+06:00",
+  "generated_at": "2027-01-02T15:27:37+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2027-01",
-    "reports": 8981
+    "reports": 8986
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8981,
-      "events": 8981,
+      "reports": 8986,
+      "events": 8986,
       "months": [
         "2026-01",
         "2026-02",
@@ -39,7 +39,7 @@
         460,
         417,
         4699,
-        174
+        179
       ],
       "status": "ok",
       "trends": [
@@ -48,7 +48,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2661,
+              "last_3_months": 2663,
               "previous_3_months": 503,
               "change_pct": 429,
               "direction": "rising",
@@ -56,9 +56,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 792,
+              "last_3_months": 793,
               "previous_3_months": 82,
-              "change_pct": 866,
+              "change_pct": 867,
               "direction": "rising",
               "precaution": ""
             },
@@ -72,9 +72,9 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 322,
+              "last_3_months": 323,
               "previous_3_months": 190,
-              "change_pct": 69,
+              "change_pct": 70,
               "direction": "rising",
               "precaution": "Keep offline backups and apply system updates on time."
             },
@@ -117,17 +117,17 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 976,
+              "last_3_months": 979,
               "previous_3_months": 63,
-              "change_pct": 1449,
+              "change_pct": 1454,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Government / military",
-              "last_3_months": 807,
+              "last_3_months": 808,
               "previous_3_months": 255,
-              "change_pct": 216,
+              "change_pct": 217,
               "direction": "rising",
               "precaution": ""
             },
@@ -173,9 +173,9 @@
             },
             {
               "name": "Industry / manufacturing",
-              "last_3_months": 64,
+              "last_3_months": 65,
               "previous_3_months": 16,
-              "change_pct": 300,
+              "change_pct": 306,
               "direction": "rising",
               "precaution": ""
             }
@@ -194,9 +194,9 @@
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 708,
+              "last_3_months": 711,
               "previous_3_months": 39,
-              "change_pct": 1715,
+              "change_pct": 1723,
               "direction": "rising",
               "precaution": ""
             },
@@ -251,11 +251,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8981 events over 13 months, but collection is uneven (fewest 174, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8986 events over 13 months, but collection is uneven (fewest 179, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8981 events over 13 months, but collection is uneven (fewest 174, most 4699 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8986 events over 13 months, but collection is uneven (fewest 179, most 4699 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5290,
+        "last_3_months": 5295,
         "previous_3_months": 1306,
         "change_pct": 305
       }
@@ -429,8 +429,8 @@
     },
     "india": {
       "label": "India",
-      "reports": 185,
-      "events": 185,
+      "reports": 187,
+      "events": 187,
       "months": [
         "2026-01",
         "2026-02",
@@ -459,7 +459,7 @@
         5,
         2,
         141,
-        8
+        10
       ],
       "status": "ok",
       "trends": [
@@ -492,7 +492,7 @@
             },
             {
               "name": "Ransomware",
-              "last_3_months": 15,
+              "last_3_months": 16,
               "previous_3_months": 0,
               "change_pct": null,
               "direction": "rising",
@@ -572,6 +572,14 @@
               "last_3_months": 2,
               "previous_3_months": 1,
               "change_pct": 100,
+              "direction": "rising",
+              "precaution": ""
+            },
+            {
+              "name": "Industry / manufacturing",
+              "last_3_months": 1,
+              "previous_3_months": 0,
+              "change_pct": null,
               "direction": "rising",
               "precaution": ""
             },
@@ -663,13 +671,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (185 events over 13 months, but collection is uneven (fewest 2, most 141 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (187 events over 13 months, but collection is uneven (fewest 2, most 141 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "185 events over 13 months, but collection is uneven (fewest 2, most 141 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "187 events over 13 months, but collection is uneven (fewest 2, most 141 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 151,
+        "last_3_months": 153,
         "previous_3_months": 10,
-        "change_pct": 1410
+        "change_pct": 1430
       }
     },
     "myanmar": {
