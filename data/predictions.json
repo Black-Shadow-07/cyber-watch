@@ -1,16 +1,16 @@
 {
-  "generated_at": "2027-01-02T17:39:21+06:00",
+  "generated_at": "2027-01-02T18:10:07+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2027-01",
-    "reports": 8998
+    "reports": 8999
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8998,
-      "events": 8998,
+      "reports": 8999,
+      "events": 8999,
       "months": [
         "2026-01",
         "2026-02",
@@ -39,7 +39,7 @@
         460,
         417,
         4699,
-        191
+        192
       ],
       "status": "ok",
       "trends": [
@@ -56,9 +56,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 795,
+              "last_3_months": 796,
               "previous_3_months": 82,
-              "change_pct": 870,
+              "change_pct": 871,
               "direction": "rising",
               "precaution": ""
             },
@@ -141,9 +141,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 319,
+              "last_3_months": 320,
               "previous_3_months": 105,
-              "change_pct": 204,
+              "change_pct": 205,
               "direction": "rising",
               "precaution": ""
             },
@@ -251,11 +251,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8998 events over 13 months, but collection is uneven (fewest 191, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8999 events over 13 months, but collection is uneven (fewest 192, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8998 events over 13 months, but collection is uneven (fewest 191, most 4699 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8999 events over 13 months, but collection is uneven (fewest 192, most 4699 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5307,
+        "last_3_months": 5308,
         "previous_3_months": 1306,
         "change_pct": 306
       }
