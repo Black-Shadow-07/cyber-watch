@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T02:42:06Z",
+ "updated": "2027-01-02T03:40:35Z",
  "countries": {
   "BD": {
    "portals": [
@@ -9,7 +9,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "সরাসরি মোজতবা খামেনির উপদেষ্টা সাইদ জলিলি–স্ত্রী ও ছেলেসহ হামলায় নিহত",
+       "title": "সরাসরি মোজতবা খামেনিকে ‘লক্ষ্য করেই হামলা, তিনি কোথায় জানা যায়নি’",
        "url": "https://www.prothomalo.com/world/middle-east/wosa7igx34",
        "bd_mention": false
       },
@@ -56,14 +56,14 @@
        "bd_mention": false
       },
       {
-       "title": "Two clubs eye crores in rent from JS land",
-       "url": "https://www.thedailystar.net/news/bangladesh/news/two-clubs-eye-crores-rent-js-land-4375546",
+       "title": "Trump's renewed Iran attack sets up clash with Democratic Congress",
+       "url": "https://www.thedailystar.net/news/world/united-states/news/trumps-renewed-iran-attack-sets-clash-democratic-congress-4375606",
        "bd_mention": false
       },
       {
-       "title": "Living at the fault line: How women in Dhaka’s informal settlements remain trapped in climate risk",
-       "url": "https://www.thedailystar.net/slow-reads/unheard-voices/news/living-the-fault-line-how-women-dhakas-informal-settlements-remain-trapped-climate-risk-4374696",
-       "bd_mention": true
+       "title": "Reform rift shows no sign of easing",
+       "url": "https://www.thedailystar.net/news/bangladesh/news/reform-rift-shows-no-sign-easing-4375541",
+       "bd_mention": false
       }
      ]
     },
@@ -73,28 +73,28 @@
      "status": "ok",
      "items": [
       {
+       "title": "Live: US, Israel launch fresh strikes on Iran The operation could last for days, with strikes reported across multiple Iranian cities",
+       "url": "https://bdnews24.com/world/s6szd2w00n",
+       "bd_mention": false
+      },
+      {
        "title": "US, Israel resume airstrikes on Iran Tehran has vowed a forceful response, while air raid sirens have sounded across Israel",
        "url": "https://bdnews24.com/world/l423npq2m3",
        "bd_mention": false
       },
       {
-       "title": "6 die in AL-law enforcer clash, Section 144 imposed in Gopalganj A total of 20 others injured in the incident are currently undergoing treatment at Gopalganj Medical College Hospital",
+       "title": "Iran assault will take time: Israel The military says the campaign will target Tehran's defence industry and economic infrastructure",
+       "url": "https://bdnews24.com/world/middle-east/h5itm242d4",
+       "bd_mention": false
+      },
+      {
+       "title": "Trump signals more US strikes on Iran: report The US president says reaching a deal with Tehran is harder than defeating it",
+       "url": "https://bdnews24.com/world/k8q76mhcnw",
+       "bd_mention": false
+      },
+      {
+       "title": "6 die in AL-law enforcer clash, Section 144 imposed in Gopalganj",
        "url": "https://bdnews24.com/bangladesh/ts8lfzuvtr",
-       "bd_mention": false
-      },
-      {
-       "title": "Gear up to fight ‘fascism’: Tarique to Chhatra Dal The struggle for democracy is far from over, the prime minister warns",
-       "url": "https://bdnews24.com/politics/umknjt0999",
-       "bd_mention": false
-      },
-      {
-       "title": "Families in uncertainty as 183 Bangladeshis detained in Vietnam The families of the expatriates have been forced out of their homes due to strain from loan payments and their children's schooling has been suspended",
-       "url": "https://bdnews24.com/bangladesh/vietnam",
-       "bd_mention": true
-      },
-      {
-       "title": "Israeli strikes in Gaza kill 20",
-       "url": "https://bdnews24.com/world/vrtb96pwv4",
        "bd_mention": false
       }
      ]
@@ -102,34 +102,8 @@
     {
      "name": "The Business Standard",
      "url": "https://www.tbsnews.net/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
-       "url": "https://www.tbsnews.net/worldbiz/middle-east/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-fighting",
-       "bd_mention": false
-      },
-      {
-       "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-       "url": "https://www.tbsnews.net/worldbiz/middle-east/trump-says-nothing-imminent-iran-strikes-tehran-seeks-regional-talks-1648676",
-       "bd_mention": false
-      },
-      {
-       "title": "Low returns push hill districts to shift from banana farming to coffee and cashew nuts",
-       "url": "https://www.tbsnews.net/agriculture/low-returns-push-hill-districts-shift-banana-farming-coffee-and-cashew-nuts-1649131",
-       "bd_mention": false
-      },
-      {
-       "title": "US-Israel attacks raise question over fate of Iran’s new supreme leader",
-       "url": "https://www.tbsnews.net/worldbiz/middle-east/us-israel-attacks-raise-question-over-fate-irans-new-supreme-leader-1649136",
-       "bd_mention": false
-      },
-      {
-       "title": "Update | Death toll in Gopalganj clash rises to six, 20 injured",
-       "url": "https://www.tbsnews.net/bangladesh/death-toll-gopalganj-clash-rises-six-20-injured-1649086",
-       "bd_mention": false
-      }
-     ]
+     "status": "error_TimeoutError",
+     "items": []
     },
     {
      "name": "The Financial Express",
@@ -142,8 +116,8 @@
        "bd_mention": false
       },
       {
-       "title": "$1.0t economy milestone faces formidable headwinds",
-       "url": "https://thefinancialexpress.com.bd/economy/10t-economy-milestone-faces-formidable-headwinds",
+       "title": "US, Israel launch new airstrikes against Iran",
+       "url": "https://thefinancialexpress.com.bd/world/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-in-fighting",
        "bd_mention": false
       },
       {
@@ -175,13 +149,12 @@
        "Prothom Alo",
        "BBC Bangla",
        "Dhaka Mail",
-       "Ajker Patrika",
-       "Banglanews24"
+       "Ajker Patrika"
       ],
       "day": "2027-01-02",
-      "newest": "2027-01-02T03:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 8.029
+      "newest": "2027-01-02T01:00:00+06:00",
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 7.395
      },
      {
       "title": "গোপালগঞ্জে যৌথ বাহিনীর অভিযানে নিহতের সংখ্যা বেড়ে ৬",
@@ -189,35 +162,26 @@
       "portal": "Dhaka Post",
       "media": [
        "Dhaka Post",
-       "Channel i",
-       "Manab Zamin",
-       "Dhaka Mail",
-       "Naya Diganta",
-       "Ajker Patrika",
-       "Banglanews24"
+       "NTV"
       ],
       "day": "2027-01-02",
-      "newest": "2027-01-02T03:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 7.462
+      "newest": "2027-01-02T01:00:00+06:00",
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 6.873
      },
      {
-      "title": "মোদিকে নববর্ষের শুভেচ্ছা তারেক রহমানের, সম্পর্কে নতুন শুরুর আশা",
-      "url": "https://www.prothomalo.com/bangladesh/w1ok9unwr2",
-      "portal": "Prothom Alo",
+      "title": "নতুন বছরে প্রধানমন্ত্রী তারেক রহমানকে পাল্টা শুভেচ্ছা জানালেন মোদি",
+      "url": "https://www.dhakapost.com/international/509709",
+      "portal": "Dhaka Post",
       "media": [
-       "Prothom Alo",
-       "The Business Standard",
        "Dhaka Post",
        "Manab Zamin",
-       "Ajker Patrika",
-       "NTV",
-       "Banglanews24"
+       "NTV"
       ],
       "day": "2027-01-02",
-      "newest": "2027-01-02T03:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 7.292
+      "newest": "2027-01-02T00:00:00+06:00",
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 6.716
      },
      {
       "title": "টুঙ্গিপাড়ায় আওয়ামী লীগের মিছিল ঘিরে সংঘর্ষ, নিহত ৬",
@@ -229,23 +193,23 @@
       ],
       "day": "2027-01-02",
       "newest": "2027-01-02T02:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 6.176
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 5.689
      },
      {
-      "title": "6 die in AL-law enforcer clash, Section 144 imposed in Gopalganj",
-      "url": "https://bdnews24.com/bangladesh/ts8lfzuvtr",
-      "portal": "bdnews24.com",
+      "title": "গোপালগঞ্জে সংঘর্ষে নিহত বেড়ে ৬",
+      "url": "https://www.mzamin.com/article/76481",
+      "portal": "Manab Zamin",
       "media": [
-       "The Daily Star",
-       "bdnews24.com",
-       "The Business Standard",
-       "UNB"
+       "Manab Zamin",
+       "Dhaka Mail",
+       "Naya Diganta",
+       "Ajker Patrika"
       ],
       "day": "2027-01-02",
       "newest": "2027-01-02T02:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 4.562
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 4.383
      },
      {
       "title": "অর্থনীতিকে এগিয়ে নিতে রাজনৈতিক স্থিতিশীলতা নিশ্চিত করা জরুরি: রাষ্ট্রপতি",
@@ -259,22 +223,36 @@
       ],
       "day": "2027-01-02",
       "newest": "2027-01-02T00:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 4.547
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 4.279
      },
      {
-      "title": "ছাত্রদলের সমাবেশে প্রধানমন্ত্রী গণতন্ত্র প্রতিষ্ঠার যুদ্ধ এখনো চলমান রয়েছে",
-      "url": "https://www.mzamin.com/article/76479",
-      "portal": "Manab Zamin",
+      "title": "6 die in AL-law enforcer clash, Section 144 imposed in Gopalganj",
+      "url": "https://bdnews24.com/bangladesh/ts8lfzuvtr",
+      "portal": "bdnews24.com",
       "media": [
-       "Prothom Alo",
-       "Manab Zamin",
-       "Banglanews24"
+       "The Daily Star",
+       "bdnews24.com",
+       "UNB"
       ],
       "day": "2027-01-02",
-      "newest": "2027-01-02T03:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 3.522
+      "newest": "2027-01-02T02:00:00+06:00",
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 4.202
+     },
+     {
+      "title": "গভীর রাতে মাটি পাচারকালে মাটিবাহী ট্রাক খাদে পড়ে চালক-হেলপার নিহত",
+      "url": "https://www.channelionline.com/driver-helper-kill-ed-as-truck-carrying-illeg/",
+      "portal": "Channel i",
+      "media": [
+       "Channel i",
+       "Naya Diganta",
+       "Ajker Patrika"
+      ],
+      "day": "2027-01-02",
+      "newest": "2027-01-02T09:00:00+06:00",
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 3.476
      },
      {
       "title": "ছাত্রশিবিরের নতুন সভাপতি সিবগাতুল্লাহ, সেক্রেটারি আজাদ",
@@ -287,22 +265,8 @@
       ],
       "day": "2027-01-01",
       "newest": "2027-01-01T22:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 3.469
-     },
-     {
-      "title": "রাজধানীর ডেমরায় সড়ক দুর্ঘটনায় মোটরসাইকেল আরোহী দুই যুবক নিহত",
-      "url": "https://www.ajkerpatrika.com/bangladesh/dhaka/ajp0d9jtszw8w",
-      "portal": "Ajker Patrika",
-      "media": [
-       "Dhaka Mail",
-       "Ajker Patrika",
-       "Banglanews24"
-      ],
-      "day": "2027-01-02",
-      "newest": "2027-01-02T08:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 3.418
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 3.452
      },
      {
       "title": "আজ পটুয়াখালী সফরে যাচ্ছেন প্রধানমন্ত্রী",
@@ -310,16 +274,16 @@
       "portal": "Channel i",
       "media": [
        "The Financial Express",
-       "Channel i",
-       "NTV"
+       "UNB",
+       "Channel i"
       ],
       "day": "2027-01-02",
-      "newest": "2027-01-02T07:00:00+06:00",
-      "scored": "2027-01-02T08:42:21+06:00",
-      "score": 3.38
+      "newest": "2027-01-02T09:00:00+06:00",
+      "scored": "2027-01-02T09:41:30+06:00",
+      "score": 3.372
      }
     ],
-    "checked_at": "2027-01-02T08:42:21+06:00",
+    "checked_at": "2027-01-02T09:41:30+06:00",
     "links": {
      "fc832d64c1": 499473,
      "5ad7644108": 499473,
@@ -327,7 +291,6 @@
      "824af6be36": 499473,
      "ca4bec7cea": 499473,
      "3b83083c85": 499473,
-     "7b0dd09e02": 499473,
      "ed01cf07ec": 499473,
      "30ae5a80ff": 499473,
      "f1856e7659": 499473,
@@ -339,7 +302,6 @@
      "aedb5b35ae": 499473,
      "9195361499": 499473,
      "f0440e8b79": 499473,
-     "7342b6e08c": 499473,
      "1a568cd731": 499473,
      "bee76be559": 499473,
      "ba017db0af": 499473,
@@ -360,54 +322,14 @@
      "601511b1e4": 499473,
      "05fa657e91": 499473,
      "6a00997c6b": 499473,
-     "c681d68c7e": 499476,
      "126822e890": 499482,
      "8674601277": 499482,
      "2ad28b3f73": 499490,
      "56f91d38a1": 499492,
-     "fed4900b53": 499492,
      "48bf3d6204": 499501,
      "605d3d8536": 499513,
-     "e1fe31d39a": 499514,
-     "10fe8eaf13": 499514,
-     "1413314895": 499514,
-     "1b8145c1f4": 499514,
-     "ec3cca2558": 499514,
-     "f753ffe758": 499514,
-     "3e0da12767": 499514,
-     "c2e5cd80ae": 499514,
-     "4b0be2d8a0": 499514,
-     "d2125b9141": 499514,
-     "64fc2d9c90": 499514,
-     "e084a0da3f": 499514,
-     "ff5fc0cac1": 499514,
-     "bcd71b1c34": 499514,
-     "11a1c40bb1": 499514,
-     "06d610d112": 499514,
      "36ac2fe3d8": 499514,
-     "c32bb6d7b3": 499514,
-     "c4dc1e86a8": 499514,
-     "81340e554c": 499514,
-     "06bd3c84f6": 499514,
-     "2155c238e8": 499514,
-     "9301618468": 499514,
-     "bf3ad3aded": 499514,
-     "a844b3dc5b": 499514,
-     "83012b858f": 499514,
-     "0a13e3a03c": 499514,
-     "5f3fe855cb": 499514,
-     "a70ff24215": 499514,
-     "7470aea5de": 499514,
-     "fe1f4c85d9": 499514,
-     "d336fbaed7": 499514,
      "259cb3b2fc": 499514,
-     "265aaaf3fe": 499514,
-     "8d0ce11763": 499514,
-     "ae71c2ee85": 499514,
-     "88b242754b": 499514,
-     "8628ba1e35": 499514,
-     "308784f891": 499514,
-     "1a51be916d": 499514,
      "a74a67cc09": 499515,
      "b407b141bf": 499515,
      "de79872b45": 499515,
@@ -10973,13 +10895,74 @@
      "313309d44e": 499682,
      "0ac97ff950": 499682,
      "111bec197d": 499682,
-     "71619a3945": 499682
+     "71619a3945": 499682,
+     "50a4696daa": 499683,
+     "8e54c1be6a": 499683,
+     "9c1f767717": 499683,
+     "7a1e0fb0f2": 499683,
+     "48fc31a07d": 499683,
+     "943aaf60ff": 499683,
+     "f17ef3068b": 499683,
+     "06deb29c85": 499683,
+     "c1cb7fc829": 499683,
+     "8e40cbe178": 499683,
+     "bebf531d7b": 499683,
+     "f49d70b19d": 499683,
+     "01426cc49d": 499683,
+     "c7e66e1421": 499683,
+     "8439d60eb8": 499683,
+     "155c2a35fc": 499683,
+     "650da8e4ee": 499683,
+     "d57fd7ebc2": 499683,
+     "a4e0ca2483": 499683,
+     "01fc675661": 499683,
+     "9af8e989d2": 499683,
+     "7d52ba4d53": 499683,
+     "7a68dda7e6": 499683,
+     "1fdfcca25a": 499683,
+     "b422fd7b48": 499683,
+     "8c28885694": 499683,
+     "06cca26c8f": 499683,
+     "60c34ded41": 499683,
+     "35c4d0e878": 499683,
+     "49798ffff2": 499683,
+     "90248c4ef3": 499683,
+     "bf45a071d2": 499683,
+     "1e56c6ecea": 499683,
+     "74bcf8ab47": 499683,
+     "57ebff2f93": 499683,
+     "f5ac649a03": 499683,
+     "06f7dbfd6b": 499683,
+     "6a3807d39a": 499683,
+     "ad6dbeef10": 499683,
+     "32ed73a19c": 499683,
+     "92c9ad6e8e": 499683,
+     "6331c54623": 499683,
+     "026cfa66bf": 499683,
+     "ee09a53bad": 499683,
+     "9596a32be4": 499683,
+     "c87e28c559": 499683,
+     "631c7651ea": 499683,
+     "ba0521a44a": 499683,
+     "64aa72de07": 499683,
+     "ba6b1f9478": 499683,
+     "0716aeeb37": 499683,
+     "4efe307f1c": 499683,
+     "f5ec625696": 499683,
+     "1dee47d971": 499683,
+     "2d46212559": 499683,
+     "627a9c2b14": 499683,
+     "fadc664f85": 499683,
+     "09a2ddfadd": 499683,
+     "8045c643a3": 499683,
+     "ef8d155944": 499683,
+     "0c13c77a5a": 499683,
+     "3d993ce2f3": 499683
     },
     "media_read": [
      "Prothom Alo",
      "The Daily Star",
      "bdnews24.com",
-     "The Business Standard",
      "The Financial Express",
      "Dhaka Post",
      "UNB",
@@ -10989,10 +10972,11 @@
      "Dhaka Mail",
      "Naya Diganta",
      "Ajker Patrika",
-     "NTV",
-     "Banglanews24"
+     "NTV"
     ],
     "media_refused": [
+     "The Business Standard",
+     "Banglanews24",
      "Jugantor",
      "Samakal",
      "Kaler Kantho",
@@ -11012,13 +10996,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "US dropped 'Mother of all bombs' on island used by IRGC during strikes against",
-       "url": "https://timesofindia.indiatimes.com/world/middle-east/iran-war-escalates-eisenkot-joins-us-in-fresh-strikes-supreme-leader-mojtaba-targeted-top-developments/articleshow/137236778.cms",
-       "bd_mention": false
-      },
-      {
-       "title": "Israel tried to assassinate Iran's Mojtaba Khamenei during fresh strikes:",
-       "url": "https://timesofindia.indiatimes.com/world/middle-east/israel-tries-to-assassinate-mojtaba-khamenei-as-us-iran-war-intensifies-report/articleshow/137237121.cms",
+       "title": "Watch: US drops 'mother of all bombs' on island used by IRGC",
+       "url": "https://timesofindia.indiatimes.com/world/us/us-drops-mother-of-all-bombs-in-fresh-strikes-on-iran/articleshow/137237389.cms",
        "bd_mention": false
       },
       {
@@ -11027,13 +11006,18 @@
        "bd_mention": false
       },
       {
-       "title": "Teenager rescued after 5 days buried under snow, wreckage in north Kashmir",
-       "url": "https://timesofindia.indiatimes.com/india/teenager-rescued-after-5-days-buried-under-snow-wreckage-in-north-kashmir/articleshow/137232328.cms",
+       "title": "Mojtaba aide and Iran's former chief nuclear negotiator killed in US strikes",
+       "url": "https://timesofindia.indiatimes.com/world/middle-east/iran-war-escalates-eisenkot-joins-us-in-fresh-strikes-supreme-leader-mojtaba-targeted-top-developments/articleshow/137236778.cms",
        "bd_mention": false
       },
       {
-       "title": "Watch: Israel, US release footage of jets taking off for fresh strikes against",
-       "url": "https://timesofindia.indiatimes.com/world/middle-east/watch-israel-us-release-footage-of-jets-taking-off-for-fresh-strikes-against-iran/articleshow/137237436.cms",
+       "title": "Michael Schumacher 'no longer bedridden', can move around in wheelchair",
+       "url": "https://timesofindia.indiatimes.com/sports/racing/top-stories/no-longer-bedridden-rare-update-on-michael-schumachers-health-emerges-13-years-after-skiing-accident/articleshow/137237783.cms",
+       "bd_mention": false
+      },
+      {
+       "title": "RBI launches 4 initiatives to simplify banking: What changes for banks and",
+       "url": "https://timesofindia.indiatimes.com/business/india-business/rbi-launches-4-digital-initiatives-to-simplify-banking-what-changes-for-banks-and-customers/articleshow/137237753.cms",
        "bd_mention": false
       }
      ]
@@ -11081,8 +11065,13 @@
        "bd_mention": false
       },
       {
-       "title": "Israel attempted to assassinate Iran’s Supreme Leader Mojtaba Khamenei in Mashhad",
-       "url": "https://www.hindustantimes.com/world-news/israel-attempted-to-assassinate-iran-s-supreme-leader-mojtaba-khamenei-in-mashhad-report-101798845205041.html",
+       "title": "US strikes Iran with ‘Mother of All Bombs’ for the first time in ongoing conflict: Report",
+       "url": "https://www.hindustantimes.com/world-news/us-news/us-strikes-iran-with-mother-of-all-bombs-for-first-time-in-nearly-a-decade-report-101798856885272.html",
+       "bd_mention": false
+      },
+      {
+       "title": "‘70-30 chance’ US strikes on Iran killed Supreme Leader Mojtaba Khamenei, Trump says",
+       "url": "https://www.hindustantimes.com/world-news/7030-chance-us-strikes-on-iran-killed-supreme-leader-mojtaba-khamenei-donald-trump-says-101798859156027.html",
        "bd_mention": false
       },
       {
@@ -11094,11 +11083,6 @@
        "title": "‘Find secure location, stock food and water’: US issues advisory for personnel in UAE",
        "url": "https://www.hindustantimes.com/world-news/find-secure-location-keep-travel-documents-handy-us-issues-stay-home-advisory-for-personnel-in-uae-after-iran-strikes-101798856295343.html",
        "bd_mention": false
-      },
-      {
-       "title": "Will Sooryavanshi need a domestic reset to fulfill all-format ambitions?",
-       "url": "https://www.hindustantimes.com/cricket/will-vaibhav-sooryavanshi-need-a-domestic-reset-to-fulfill-all-format-ambitions-101798855145471.html",
-       "bd_mention": false
       }
      ]
     },
@@ -11108,8 +11092,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Live: Mojtaba's aide, ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes",
+       "title": "Live: US drops 21,700-pound 'mother of all bombs' on Iran island in fresh round of strikes",
        "url": "https://www.indiatoday.in/world/story/iran-war-live-us-israel-launch-new-wave-of-air-strikes-missiles-tehran-trump-middle-east-uae-explosions-3073602-2027-01-02",
+       "bd_mention": false
+      },
+      {
+       "title": "Mojtaba Khamenei 'targeted' in US-Israeli strikes, nuclear negotiator Saeed Jalili killed",
+       "url": "https://www.indiatoday.in/world/story/mojtaba-khamenei-top-iran-leaders-among-targets-in-us-israeli-strikes-reports-israel-assassination-attempt-3073607-2027-01-02",
        "bd_mention": false
       },
       {
@@ -11120,11 +11109,6 @@
       {
        "title": "This cancer must be eradicated: Trump after US-Israeli joint strikes on Iran",
        "url": "https://www.indiatoday.in/world/story/iran-strikes-trump-mar-a-lago-briefing-us-israeli-attack-this-cancer-must-be-eradicated-trump-after-us-israeli-joint-strikes-on-iran-3073605-2027-01-02",
-       "bd_mention": false
-      },
-      {
-       "title": "Villages swallowed by snow, houses crushed: How avalanches ravaged Gurez",
-       "url": "https://www.indiatoday.in/india/story/jammu-kashmir-gurez-valley-avalanches-64-dead-23-missing-3073323-2027-01-01",
        "bd_mention": false
       },
       {
@@ -11208,8 +11192,8 @@
        "bd_mention": false
       },
       {
-       "title": "National cybersecurity capabilities must be aligned with modern requirements, PM says",
-       "url": "https://www.dawn.com/news/2055209/national-cybersecurity-capabilities-must-be-aligned-with-modern-requirements-pm-says",
+       "title": "Regional FMs to meet Iranian leaders tomorrow",
+       "url": "https://www.dawn.com/news/2055357/regional-fms-to-meet-iranian-leaders-tomorrow",
        "bd_mention": false
       }
      ]
@@ -11370,28 +11354,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Xi Focus: Leading China to a good start under 15th Five-Year Plan",
-       "url": "https://english.news.cn/20270101/0ba0933a34b644599e915dd49adf406d/c.html",
+       "title": "Chinese President Xi Jinping to deliver 2027 New Year message",
+       "url": "https://english.news.cn/20261230/cddac341db68421bbc36bdd2d3242b2e/c.html",
        "bd_mention": false
       },
       {
-       "title": "Xiplomacy: Xi's New Year message inspires China to forge ahead, calls for stronger global cooperation",
-       "url": "https://english.news.cn/20270101/c839e7eb8b2744c48097be367642480d/c.html",
+       "title": "China to refine trade-in policies in 2027 to boost domestic demand, improve livelihoods",
+       "url": "https://english.news.cn/20261229/78fb550cecbb4716ab86d2f799583261/c.html",
        "bd_mention": false
       },
       {
-       "title": "Chinese welcome 2027 with pride, aspirations",
-       "url": "https://english.news.cn/20270101/e0ba18893ff94a55adab57cdbaded443/c.html",
+       "title": "China's top diplomat outlines foreign policy priorities for 2027",
+       "url": "https://english.news.cn/20261229/51b0e4be54b14614b3a50acf02753d38/c.html",
        "bd_mention": false
       },
       {
-       "title": "China vows resolute countermeasures over U.S. connected vehicle law: commerce ministry",
-       "url": "https://english.news.cn/20270101/f1710d1da1b946e8a98cb596906d420f/c.html",
+       "title": "China conducts military patrols around Huangyan Dao",
+       "url": "https://english.news.cn/20261230/5be76553ab7d40c6a2cb2a251b6fb1fb/c.html",
        "bd_mention": false
       },
       {
-       "title": "Explosions reported across Middle East after latest U.S.-Israel attack on Iran",
-       "url": "https://english.news.cn/20270102/67a3e4e0b8b74f0b9a0362fc838ca5e1/c.html",
+       "title": "Trump says Rubio holds \"very good talks\" with Cuba",
+       "url": "https://english.news.cn/20261230/ea76536f8c98406cb97aeeadfbb37476/c.html",
        "bd_mention": false
       }
      ]
@@ -11429,11 +11413,6 @@
      "status": "ok",
      "items": [
       {
-       "title": "US and Israel launch fresh strikes on Iran as Tehran fires back",
-       "url": "https://www.scmp.com/news/us/diplomacy/article/3380099/explosions-reported-iran-including-tehran-tensions-us-spike?module=top_story&pgtype=homepage",
-       "bd_mention": false
-      },
-      {
        "title": "Beijing’s South China Sea outpost reports rising number of pupils in only school",
        "url": "https://www.scmp.com/news/china/diplomacy/article/3380073/beijings-south-china-sea-outpost-reports-rising-number-pupils-only-school?module=top_story&pgtype=homepage",
        "bd_mention": false
@@ -11452,6 +11431,11 @@
        "title": "Hong Kong’s New Year’s Day buzzes with drones, lion dances, babies and PLA open day",
        "url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3380028/hong-kongs-security-remains-priority-30th-year-return-chinese-rule-paul-chan?module=top_story&pgtype=homepage",
        "bd_mention": false
+      },
+      {
+       "title": "From Anta to Bingxue: Chinese brands rapidly expand in US despite tensions",
+       "url": "https://www.scmp.com/economy/china-economy/article/3380058/anta-bingxue-chinese-brands-rapidly-expand-us-despite-tensions?module=top_story&pgtype=homepage",
+       "bd_mention": false
       }
      ]
     },
@@ -11466,16 +11450,6 @@
        "bd_mention": false
       },
       {
-       "title": "2027: From summit hall to expo floor",
-       "url": "https://www.chinadaily.com.cn/a/202701/02/WS6b382ffae4b03ebf851a595c.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Torch relay ignites winter sports drive",
-       "url": "https://www.chinadaily.com.cn/a/202701/02/WS6b382f49e4b03ebf851a5958.html",
-       "bd_mention": false
-      },
-      {
        "title": "US, Israel launch major new strikes against Iran",
        "url": "https://www.chinadaily.com.cn/a/202701/02/WS6b382effe4b03ebf851a5951.html",
        "bd_mention": false
@@ -11483,6 +11457,16 @@
       {
        "title": "Live: US prepares for possible 2nd round of strikes on Cuba: Media",
        "url": "https://www.chinadaily.com.cn/a/202612/28/WS6b324bf0e4b03ebf851a4d24.html",
+       "bd_mention": false
+      },
+      {
+       "title": "2027: From summit hall to expo floor",
+       "url": "https://www.chinadaily.com.cn/a/202701/02/WS6b382ffae4b03ebf851a595c.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Torch relay ignites winter sports drive",
+       "url": "https://www.chinadaily.com.cn/a/202701/02/WS6b382f49e4b03ebf851a5958.html",
        "bd_mention": false
       }
      ]
@@ -11498,18 +11482,18 @@
        "bd_mention": false
       },
       {
-       "title": "Chinese Commerce Ministry, industry associations voice firm opposition to US bill targeting Chinese cars, back countermeasures",
-       "url": "https://www.globaltimes.cn/page/202701/1377269.shtml",
+       "title": "US, Israel launch fresh strikes on Iran, Tehran retaliates",
+       "url": "https://www.globaltimes.cn/page/202701/1377310.shtml",
        "bd_mention": false
       },
       {
-       "title": "Boom in \"cations\": rise of themed getaways fuels new growth engines",
-       "url": "https://www.globaltimes.cn/page/202701/1377292.shtml",
+       "title": "Main cable installation begins on world's first double-deck suspension bridge with a main span of over 2,000 meters",
+       "url": "https://www.globaltimes.cn/page/202701/1377312.shtml",
        "bd_mention": false
       },
       {
-       "title": "Iran launches retaliatory strikes against Israeli, US targets",
-       "url": "https://www.globaltimes.cn/page/202701/1377291.shtml",
+       "title": "China completes 10,000-meter-class verification test for airborne wind energy system on the first day of 2027",
+       "url": "https://www.globaltimes.cn/page/202701/1377309.shtml",
        "bd_mention": false
       },
       {
@@ -11563,7 +11547,7 @@
     {
      "name": "Myanmar Now",
      "url": "https://myanmar-now.org/",
-     "status": "blocked_403",
+     "status": "no_headlines",
      "items": []
     },
     {
@@ -11722,8 +11706,8 @@
        "bd_mention": false
       },
       {
-       "title": "Nepal draws record tourists despite a turbulent year",
-       "url": "https://kathmandupost.com/money/2027/01/02/nepal-draws-record-tourists-despite-a-turbulent-year",
+       "title": "Sundhara hotel death: Police conclude woman was raped and strangled",
+       "url": "https://kathmandupost.com/national/2027/01/02/sundhara-hotel-death-police-conclude-woman-was-raped-and-strangled",
        "bd_mention": false
       }
      ]
@@ -11734,16 +11718,6 @@
      "status": "ok",
      "items": [
       {
-       "title": "Nepal to see mainly fair weather on New Year's Day, fog likely in Terai",
-       "url": "https://thehimalayantimes.com/kathmandu/nepal-to-see-mainly-fair-weather-on-new-years-day-fog-likely-in-terai",
-       "bd_mention": false
-      },
-      {
-       "title": "Around 200 students in Bara receive winter sweaters through charity initiative",
-       "url": "https://thehimalayantimes.com/nepal/around-200-students-in-bara-receive-winter-sweaters-through-charity-initiative",
-       "bd_mention": false
-      },
-      {
        "title": "Chinese tourist dies, another rescued after drowning in Phewa Lake",
        "url": "https://thehimalayantimes.com/nepal/chinese-tourist-dies-another-rescued-after-drowning-in-phewa-lake",
        "bd_mention": false
@@ -11751,6 +11725,16 @@
       {
        "title": "Nepal records all-time high 1.23 million international visitor arrivals in 2026",
        "url": "https://thehimalayantimes.com/kathmandu/nepal-records-all-time-high-123-million-international-visitor-arrivals-in-2026",
+       "bd_mention": false
+      },
+      {
+       "title": "Nagdhunga-Naubise road upgrade reaches final stage, completion targeted in three months",
+       "url": "https://thehimalayantimes.com/kathmandu/nagdhunga-naubise-road-upgrade-reaches-final-stage-completion-targeted-in-three-months",
+       "bd_mention": false
+      },
+      {
+       "title": "Snow blankets Muktinath, raising hopes for off-season tourism in Mustang",
+       "url": "https://thehimalayantimes.com/nepal/snow-blankets-muktinath-raising-hopes-for-off-season-tourism-in-mustang",
        "bd_mention": false
       },
       {
@@ -11852,8 +11836,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Sri Lanka Cricket gets new acting CEO",
-       "url": "https://www.dailymirror.lk/breaking-news/Sri-Lanka-Cricket-gets-new-acting-CEO/108-358534",
+       "title": "CBSL introduces new USD/LKR Spot Reference Exchange Rate",
+       "url": "https://www.dailymirror.lk/breaking-news/CBSL-introduces-new-USDLKR-Spot-Reference-Exchange-Rate/108-358555",
+       "bd_mention": false
+      },
+      {
+       "title": "Iran confirms former chief nuclear negotiator Saeed Jalili killed in US-Israeli strikes",
+       "url": "https://www.dailymirror.lk/international/Iran-confirms-former-chief-nuclear-negotiator-Saeed-Jalili-killed-in-US-Israeli-strikes/107-358554",
        "bd_mention": false
       },
       {
@@ -11863,17 +11852,12 @@
       },
       {
        "title": "Turning 18 in the UK this year? You’ll never be able to buy cigarettes",
-       "url": "https://www.dailymirror.lk/breaking-news/Turning-18-in-the-UK-this-year-Youll-never-be-able-to-buy-cigarettes/108-358551",
+       "url": "https://www.dailymirror.lk/international/Turning-18-in-the-UK-this-year-Youll-never-be-able-to-buy-cigarettes/107-358551",
        "bd_mention": false
       },
       {
        "title": "Retired High Court Judge Thennakoon assumes duties as CIABOC Commissioner",
        "url": "https://www.dailymirror.lk/breaking-news/Retired-High-Court-Judge-Thennakoon-assumes-duties-as-CIABOC-Commissioner/108-358550",
-       "bd_mention": false
-      },
-      {
-       "title": "Pavan Rathnayake to captain Sri Lanka in New Zealand T20I series",
-       "url": "https://www.dailymirror.lk/breaking-news/Pavan-Rathnayake-to-captain-Sri-Lanka-in-New-Zealand-T20I-series/108-358549",
        "bd_mention": false
       }
      ]
@@ -11980,28 +11964,28 @@
      "status": "ok",
      "items": [
       {
+       "title": "Explosions reported in UAE, Qatar, Saudi Arabia, Bahrain and Kuwait.",
+       "url": "https://www.newswire.lk/2027/01/02/explosions-reported-in-uae-qatar-saudi-arabia-bahrain-and-kuwait/",
+       "bd_mention": false
+      },
+      {
+       "title": "PM warns: Schools cannot collect money from parents to set up smart classrooms",
+       "url": "https://www.newswire.lk/2027/01/02/pm-warns-schools-cannot-collect-money-from-parents-to-set-up-smart-classrooms/",
+       "bd_mention": false
+      },
+      {
+       "title": "Senior Iranian adviser Saeed Jalili reportedly killed in US-Israeli strikes",
+       "url": "https://www.newswire.lk/2027/01/02/senior-iranian-adviser-saeed-jalili-reportedly-killed-in-us-israeli-strikes/",
+       "bd_mention": false
+      },
+      {
+       "title": "Emirates suspends Dubai flight check-in amid Middle East tensions",
+       "url": "https://www.newswire.lk/2027/01/02/emirates-suspends-dubai-flight-check-in-amid-middle-east-tensions/",
+       "bd_mention": false
+      },
+      {
        "title": "Sri Lanka’s new personal data protection rules come into effect from January 1",
        "url": "https://www.newswire.lk/2027/01/01/sri-lankas-new-personal-data-protection-rules-come-into-effect-from-january-1/",
-       "bd_mention": false
-      },
-      {
-       "title": "Indrani Samarage takes oath as Audit Service Commission member",
-       "url": "https://www.newswire.lk/2027/01/01/indrani-samarage-takes-oath-as-audit-service-commission-member/",
-       "bd_mention": false
-      },
-      {
-       "title": "Police warn of A4 road delays for Jan. 2 cycling event",
-       "url": "https://www.newswire.lk/2027/01/01/police-warn-of-a4-road-delays-for-jan-2-cycling-event/",
-       "bd_mention": false
-      },
-      {
-       "title": "Senior Journalist Gagani Weerakoon assumes duties as Editor of Newswire",
-       "url": "https://www.newswire.lk/2027/01/01/senior-journalist-gagani-weerakoon-assumes-duties-as-editor-of-newswire/",
-       "bd_mention": false
-      },
-      {
-       "title": "No OTP, 24 transactions: Rs. 300 million stolen from Indian bank accounts",
-       "url": "https://www.newswire.lk/2027/01/01/no-otp-24-transactions-rs-300-million-stolen-from-indian-bank-accounts/",
        "bd_mention": false
       }
      ]
@@ -12041,8 +12025,8 @@
        "bd_mention": false
       },
       {
-       "title": "Video Severe weather forces historic Rose Bowl postponement 0:58",
-       "url": "https://edition.cnn.com/2027/01/01/weather/video/severe-weather-rose-bowl-postponement-digvid-vrtc",
+       "title": "• Health Courtesy Jack Yang",
+       "url": "https://edition.cnn.com/2027/01/01/health/dopamine-shopping-fadcheck-wellness",
        "bd_mention": false
       }
      ]
@@ -12054,12 +12038,12 @@
      "items": [
       {
        "title": "U.S. and Israel launch new attack on Iran",
-       "url": "https://www.nbcnews.com/world/live-blog/explosions-reported-iran-trump-signaled-us-israel-launch-major-new-att-rcna617414",
+       "url": "https://www.nbcnews.com/world/middle-east/live-blog/live-updates-iran-trump-us-israel-launch-attack-mojtaba-khamenei-rcna617414",
        "bd_mention": false
       },
       {
-       "title": "Iranian politician Saeed Jalili killed in US-Israel attacks, news outlet reportsJust now9m agoIranian politician Saeed Jalili, who is the representative of Iran’s supreme leader on that country’s national security council, was killed in the U.S. and Israeli attacks, a semi-official news agency reported.",
-       "url": "https://www.nbcnews.com/world/middle-east/live-blog/live-updates-iran-trump-us-israel-launch-attack-mojtaba-khamenei-rcna617414",
+       "title": "NBC News’ Yamiche Alcindor on Trump previewing military action in Iran",
+       "url": "https://www.nbcnews.com/video/u-s-and-israel-launched-multiple-strikes-against-iran-per-a-u-s-official-276182085520",
        "bd_mention": false
       },
       {
@@ -12068,7 +12052,7 @@
        "bd_mention": false
       },
       {
-       "title": "People at a nearby shrine run to safety after hearing explosions",
+       "title": "People at a nearby shrine run to safety after hearing blasts",
        "url": "https://www.nbcnews.com/video/shorts/video-shows-people-running-away-after-explosions-in-iran-276184133891",
        "bd_mention": false
       },
@@ -12122,13 +12106,13 @@
        "bd_mention": false
       },
       {
-       "title": "JetBlue Plane Lands Without Nose Gear, Five Passengers Hospitalized",
-       "url": "https://www.newsweek.com/jetblue-plane-lands-without-nose-gear-at-florida-airport-reports-12911548",
+       "title": "Democrats Vow ‘Every Constitutional Tool’ to Stop Trump on New Iran Strikes",
+       "url": "https://www.newsweek.com/democrats-vow-every-constitutional-tool-to-stop-trump-on-new-iran-strikes-12912258",
        "bd_mention": false
       },
       {
-       "title": "Happy New Year, America: Turns Out, You’re Less Miserable Than You Think",
-       "url": "https://www.newsweek.com/americans-happiness-political-pessimism-survey-12897278",
+       "title": "JetBlue Plane Lands Without Nose Gear, Five Passengers Hospitalized",
+       "url": "https://www.newsweek.com/jetblue-plane-lands-without-nose-gear-at-florida-airport-reports-12911548",
        "bd_mention": false
       },
       {
@@ -12158,27 +12142,27 @@
      "status": "ok",
      "items": [
       {
-       "title": "US and Israel launch waves of strikes across Iran with Trump saying attacks not over 'by a long shot'Iran has vowed a \"crushing and decisive response\" to the attack, which targeted military leaders and launch sites.",
+       "title": "Countries across Middle East report missile threats as Iran retaliates after US-Israeli attacksUS President Trump says one of the strikes targeted Iran's Supreme Leader, though it was unclear if he was killed",
        "url": "https://www.bbc.com/news/live/cm9wwgg2vnk9t",
        "bd_mention": false
       },
       {
-       "title": "'We're hearing sirens sound' - BBC reporter in JerusalemThe BBC's Shaimaa Khalil says alerts have been sent to people in Israel, warning of the possibility of incoming missiles.2 hrs ago",
-       "url": "https://www.bbc.com/news/videos/cw8dd17gjn0jo",
+       "title": "Inside Havana shipyard targeted by US strikesBBC correspondent Will Grant sees inside the destroyed Cuban military facility and naval shipyard, days after a US strike.10 hrs agoUS & Canada",
+       "url": "https://www.bbc.com/news/videos/c6pww7z5782ko",
        "bd_mention": false
       },
       {
-       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 saysBBC News has been told British bases were not used in the US strikes on Friday evening.3 hrs agoMiddle East",
-       "url": "https://www.bbc.com/news/articles/cv4gg681zw37o",
+       "title": "Kashmir villagers tell BBC they dug for avalanche survivors for daysLocal people were left to search for survivors on their own as mobile networks were down and roads blocked.10 hrs agoIndia",
+       "url": "https://www.bbc.com/news/articles/cmx22q790zl6o",
        "bd_mention": false
       },
       {
-       "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fireAs Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.11 hrs agoWorld",
-       "url": "https://www.bbc.com/news/articles/cmy44k8v3pk1o",
+       "title": "Cuba says drones targeted in US strikes were for 'defensive' useThe head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.9 hrs agoLatin America",
+       "url": "https://www.bbc.com/news/articles/c94ggked2rzjo",
        "bd_mention": false
       },
       {
-       "title": "Truck explosion in New York City injures eight peopleThe blast, which appears to be accidental according to authorities, happened in the East Village neighbourhood at midday.6 hrs ago",
+       "title": "Truck explosion in New York City injures eight peopleThe blast, which appears to be accidental according to authorities, happened in the East Village neighbourhood at midday.7 hrs ago",
        "url": "https://www.bbc.com/news/articles/ck3008qlzrg3o",
        "bd_mention": false
       }
@@ -12286,13 +12270,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "US and Israel launch huge 'multi-day' missile and drone blitz on Iran as Trump warns ‘cancer must be eradicated’",
-       "url": "https://www.dailymail.co.uk/news/article-16406355/US-new-strikes-Iran-Trump.html",
+       "title": "US dropped 'mother of all bombs' on Iran for first time, says official as Trump makes wrath felt with fresh 'multi-day' campaign",
+       "url": "https://www.dailymail.co.uk/news/article-16406477/US-Trump-iran-strikes-live-blog.html",
        "bd_mention": false
       },
       {
-       "title": "Trump says Iran planned to blast FENTANYL over 'population centers' as plot to assassinate top US officials declassified",
-       "url": "https://www.dailymail.co.uk/news/article-16406477/US-Trump-iran-strikes-live-blog.html",
+       "title": "Iran planned to blast FENTANYL over 'population centers,' says Trump as alleged assassination plot is declassified",
+       "url": "https://www.dailymail.co.uk/news/article-16406523/Iran-planned-blast-FENTANYL-population-centers-Trump-alleged-assassination-plot-declassified.html",
        "bd_mention": false
       },
       {
@@ -12327,6 +12311,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "US and Israel strike nuclear facility in Fordow — Iran",
+       "url": "https://tass.com/world/2244233",
+       "bd_mention": false
+      },
+      {
        "title": "US-Israeli strikes on IranIsrael tried to assassinate Iran’s supreme leader — Axios",
        "url": "https://tass.com/world/2244169",
        "bd_mention": false
@@ -12337,13 +12326,8 @@
        "bd_mention": false
       },
       {
-       "title": "Military operation in UkraineNew Year ceasefire ends",
-       "url": "https://tass.com/defense/2244141",
-       "bd_mention": false
-      },
-      {
-       "title": "Europe imports record high amount of LNG in December",
-       "url": "https://tass.com/economy/2244147",
+       "title": "US-Israeli strikes on IranTrump says US strikes against Iran to last as long as it takes — Fox News",
+       "url": "https://tass.com/world/2244225",
        "bd_mention": false
       },
       {
@@ -12359,8 +12343,8 @@
      "status": "ok",
      "items": [
       {
-       "title": "Иран начал операцию \"Неоспоримая победа\" в ответ на удары США и Израиля04:04",
-       "url": "https://ria.ru/20270102/iran-2142883358.html",
+       "title": "КСИР заявил, что уничтожил здание Минобороны Израиля06:08",
+       "url": "https://ria.ru/20270102/iran-2142894862.html",
        "bd_mention": false
       },
       {
@@ -12423,6 +12407,21 @@
      "status": "ok",
      "items": [
       {
+       "title": "Axios: Израиль проинформировал США о возможной гибели Хаменеи",
+       "url": "https://www.kommersant.ru/doc/9227870",
+       "bd_mention": false
+      },
+      {
+       "title": "Иранский ядерный объект в Фордо был атакован США и Израилем",
+       "url": "https://www.kommersant.ru/doc/9227869",
+       "bd_mention": false
+      },
+      {
+       "title": "WSJ: страны Ближнего Востока пытаются возобновить переговоры с Ираном",
+       "url": "https://www.kommersant.ru/doc/9227867",
+       "bd_mention": false
+      },
+      {
        "title": "В Израиле 59 человек пострадали по пути в укрытия",
        "url": "https://www.kommersant.ru/doc/9227865",
        "bd_mention": false
@@ -12430,21 +12429,6 @@
       {
        "title": "Иранские СМИ сообщил о гибели представителя верховного лидера Ирана",
        "url": "https://www.kommersant.ru/doc/9227864",
-       "bd_mention": false
-      },
-      {
-       "title": "Трамп анонсировал пресс-конференцию по операции против Ирана",
-       "url": "https://www.kommersant.ru/doc/9227863",
-       "bd_mention": false
-      },
-      {
-       "title": "CNN: США использовали бомбы до 9,8 т при ударах по Ирану",
-       "url": "https://www.kommersant.ru/doc/9227862",
-       "bd_mention": false
-      },
-      {
-       "title": "Иран объявил о начале ответной операции против США и Израиля",
-       "url": "https://www.kommersant.ru/doc/9227861",
        "bd_mention": false
       }
      ]
@@ -12496,23 +12480,23 @@
      "status": "ok",
      "items": [
       {
-       "title": "Four killed in U.S.-Israeli attacks in southern Iran's Bandar Abbas, Mehr news agency repoprts",
-       "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/.premium/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000?liveBlogItemId=1640500734",
+       "title": "Iran's Revolutionary Guards claim strikes on military bases in Israel, Kuwait and Saudi Arabia",
+       "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/.premium/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000?liveBlogItemId=1287254582",
        "bd_mention": false
       },
       {
-       "title": "U.S. warns against travel to seven Middle Eastern countries over fears of Iranian retaliation",
-       "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/.premium/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000?liveBlogItemId=196923559",
+       "title": "U.S. and Israel struck Fordow nuclear facility, Iranian state media reported, citing Iran's atomic energy agency",
+       "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/.premium/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000?liveBlogItemId=523622110",
        "bd_mention": false
       },
       {
-       "title": "Iranian media: Second former chief nuclear negotiator Saeed Jalili killed in Israeli-U.S. strikes",
-       "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/.premium/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000?liveBlogItemId=848294456",
+       "title": "IDF says air force continues to strike across Iran, targeting launch sites, weapons depots and air defense systems",
+       "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/.premium/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000?liveBlogItemId=728239592",
        "bd_mention": false
       },
       {
-       "title": "Trump: Offensive 'not finished by a long shot,' likely U.S. will strike Pickaxe Mountain",
-       "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/.premium/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000?liveBlogItemId=674362683",
+       "title": "Saudi Arabia calls for de-escalation and return to diplomacy amid renewed U.S.-Iran hostilities",
+       "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/.premium/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000?liveBlogItemId=1730736658",
        "bd_mention": false
       },
       {
@@ -12528,7 +12512,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "Joint US-Israeli strikes on Iran's Mashhad target Supreme Leader Mojtaba Khamenei",
+       "title": "Israel, US target Iran's leader Mojtaba Khamenei in Mashhad, US official believes he was killed",
        "url": "https://www.jpost.com/middle-east/iran-news/article-920072",
        "bd_mention": false
       },
@@ -12538,18 +12522,18 @@
        "bd_mention": false
       },
       {
-       "title": "US drops ‘Mother of All Bombs’ on Iran for first time in war, US official tells CNN",
+       "title": "What Iran's initial response to US-Israeli strikes tells us about Tehran's calculations",
+       "url": "https://www.jpost.com/middle-east/article-920083",
+       "bd_mention": false
+      },
+      {
+       "title": "US confirms it dropped ‘Mother of All Bombs’ on Iran for first time in war",
        "url": "https://www.jpost.com/middle-east/article-920077",
        "bd_mention": false
       },
       {
-       "title": "Explosions rock Iran as US, Israel launch joint strikes, target Mojtaba Khamenei",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-920067",
-       "bd_mention": false
-      },
-      {
-       "title": "US B-1 bombers flew more than 15 hours in secret to join Iran strikes, official says",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-920074",
+       "title": "Southern Lebanon residents begin evacuating as Hezbollah weighs joining Iran attacks",
+       "url": "https://www.jpost.com/middle-east/article-920082",
        "bd_mention": false
       }
      ]
@@ -12624,7 +12608,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "🚨Red alert sirens activated in central Israel, Jerusalem area",
+       "title": "1 minInternationalIsrael and US launch Operation ‘True Alliance’ against the Iranian Regime | LIVE BLOGEisenkot: ‘The time has arrived to forge a new reality in the Mideast,’ free from the Iranian regime’s nuclear and unconventional threats i24NEWS, Ariel Oseran, Guy AzrielRead time: 1 min.",
        "url": "https://www.i24news.tv/en/news/international/artc-goodbye-2026-hello-2027-pm-eisenkot-wishes-israelis-a-year-of-health-security-and-change-live-blog",
        "bd_mention": false
       },
@@ -12639,13 +12623,13 @@
        "bd_mention": false
       },
       {
-       "title": "7 minAnalysis & OpinionGuterres leaves behind a weak, divided UN – and few in Israel will miss himAfter a decade of clashes with J'lem, the invocation of a rarely used emergency provision against Israel & scandals over UN staffers' terrorist ties, Guterres faces criticism even from within the orgRead time: 7 min.",
-       "url": "https://www.i24news.tv/en/news/analysis-opinion/artc-guterres-leaves-behind-a-weak-divided-un-and-few-in-israel-will-miss-him",
+       "title": "3 minInternationalThreats to Americans and Israelis abroad prompt security and travel warningsIsrael’s National Security Council advised against nonessential travel to the United Arab Emirates, Armenia, Azerbaijan and TurkmenistanRead time: 3 min.",
+       "url": "https://www.i24news.tv/en/news/international/artc-threats-to-americans-and-israelis-abroad-prompt-security-and-travel-warnings",
        "bd_mention": false
       },
       {
-       "title": "2 minEconomyIsrael unveils economic plan to cut reserve duty, lower cost of livingProposals include a five-day school week, housing benefits for military personnel, fewer government ministries and the removal of import barriersRead time: 2 min.",
-       "url": "https://www.i24news.tv/en/news/israel/economy/artc-israel-unveils-economic-plan-to-cut-reserve-duty-lower-cost-of-living",
+       "title": "7 minAnalysis & OpinionGuterres leaves behind a weak, divided UN – and few in Israel will miss himAfter a decade of clashes with J'lem, the invocation of a rarely used emergency provision against Israel & scandals over UN staffers' terrorist ties, Guterres faces criticism even from within the orgRead time: 7 min.",
+       "url": "https://www.i24news.tv/en/news/analysis-opinion/artc-guterres-leaves-behind-a-weak-divided-un-and-few-in-israel-will-miss-him",
        "bd_mention": false
       }
      ]
@@ -12662,40 +12646,40 @@
     {
      "name": "Tehran Times",
      "url": "https://www.tehrantimes.com/",
-     "status": "ok",
-     "items": [
-      {
-       "title": "Trump launches another war as Iran fires dozens of missiles in response",
-       "url": "https://www.tehrantimes.com/news/533714/Trump-launches-another-war-as-Iran-fires-dozens-of-missiles-in",
-       "bd_mention": false
-      },
-      {
-       "title": "No short, limited war next time",
-       "url": "https://www.tehrantimes.com/news/533709/No-short-limited-war-next-time",
-       "bd_mention": false
-      },
-      {
-       "title": "Iran is more prepared for war than ever, vows to pursue justice for Minab victims: Araghchi",
-       "url": "https://www.tehrantimes.com/news/533703/Iran-is-more-prepared-for-war-than-ever-vows-to-pursue-justice",
-       "bd_mention": false
-      },
-      {
-       "title": "IRGC cheif: Enemy has no choice but to accept defeat",
-       "url": "https://www.tehrantimes.com/news/533667/IRGC-cheif-Enemy-has-no-choice-but-to-accept-defeat",
-       "bd_mention": false
-      },
-      {
-       "title": "Foreign Ministry: US-Israeli aggression will make enemies regret their actions",
-       "url": "https://www.tehrantimes.com/news/533721/Foreign-Ministry-US-Israeli-aggression-will-make-enemies-regret",
-       "bd_mention": false
-      }
-     ]
+     "status": "error_URLError",
+     "items": []
     },
     {
      "name": "IranWire",
      "url": "https://iranwire.com/en/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "Iran in 2026: A Year Haunted by the January Massacre",
+       "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/",
+       "bd_mention": false
+      },
+      {
+       "title": "Today in the Iranian Cybersphere: December 24, 2026",
+       "url": "https://iranwire.com/en/news/162001-today-in-the-iranian-cybersphere-december-24-2026/",
+       "bd_mention": false
+      },
+      {
+       "title": "Iranian Activist Threatened After Filing Complaint Against MP",
+       "url": "https://iranwire.com/en/news/162000-iranian-activist-threatened-after-filing-complaint-against-mp/",
+       "bd_mention": false
+      },
+      {
+       "title": "Turkey’s New Customs Rules to Raise Transit Costs for Iranian Trucks",
+       "url": "https://iranwire.com/en/news/161999-turkeys-new-customs-rules-to-raise-transit-costs-for-iranian-trucks/",
+       "bd_mention": false
+      },
+      {
+       "title": "IRGC Spokesman Warns Opposition Forces Against Entering Iran Through Northwestern Borders",
+       "url": "https://iranwire.com/en/news/161983-irgc-spokesman-warns-opposition-forces-against-entering-iran-through-northwestern-borders/",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "Kayhan Life",
@@ -12735,7 +12719,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "سی‌ان‌ان: آمریکا برای نخستین بار در جنگ با ایران از «مادر همه بمب‌ها» استفاده کرد",
+       "title": "ترامپ: نشست مجتبی خامنه‌ای و احمد وحیدی را هدف قرار دادیم",
        "url": "https://www.iranintl.com/fa/liveblog/iran-conflict-january02",
        "bd_mention": false
       },
@@ -12767,18 +12751,18 @@
      "status": "ok",
      "items": [
       {
-       "title": "Updated US Renews Strikes On Iran, Blasts Rock Tehran And Other Cities",
+       "title": "Former CENTCOM Deputy: Iran's Missile, Drone Capabilities Are Key To Ending War",
+       "url": "https://en.radiofarda.com/a/centcom-iran-strikes-israel-intelligence-harward/33932019.html",
+       "bd_mention": false
+      },
+      {
+       "title": "US Renews Strikes On Iran, Blasts Rock Tehran And Other Cities",
        "url": "https://en.radiofarda.com/a/blasts-reported-tehran-israel-us/33931815.html",
        "bd_mention": false
       },
       {
        "title": "US Intel Chiefs Detail Cuba's Drone Ties To China, Russia, Iran Amid Debate Over Threat",
        "url": "https://en.radiofarda.com/a/cuba-attack-russia-iran-china-drone-intelligence/33931807.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Trump Says 'Nothing Imminent' On Iran As Regional Powers Prepare To Meet",
-       "url": "https://en.radiofarda.com/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html",
        "bd_mention": false
       },
       {
@@ -12808,6 +12792,11 @@
      "status": "ok",
      "items": [
       {
+       "title": "Government opposes scrapping National Multisubject Test, PM says",
+       "url": "https://www.ukrinform.net/rubric-society/4200969-government-opposes-scrapping-national-multisubject-test-pm-says.html",
+       "bd_mention": false
+      },
+      {
        "title": "DPR leader Pushilin sentenced in absentia to 15 years for organizing sham elections in Ukraine",
        "url": "https://www.ukrinform.net/rubric-society/4200959-dpr-leader-pushilin-sentenced-in-absentia-to-15-years-for-organizing-sham-elections-in-ukraine.html",
        "bd_mention": false
@@ -12825,11 +12814,6 @@
       {
        "title": "Ukraine evolves from aid recipient into Canada's economic partner – expert",
        "url": "https://www.ukrinform.net/rubric-economy/4200888-ukraine-evolves-from-aid-recipient-into-canadas-economic-partner-expert.html",
-       "bd_mention": false
-      },
-      {
-       "title": "Ukraine's Defense Forces neutralize over 560,000 Russian drones in 2026",
-       "url": "https://www.ukrinform.net/rubric-ato/4200847-ukraines-defense-forces-neutralize-over-560000-russian-drones-in-2026.html",
        "bd_mention": false
       }
      ]
@@ -12904,8 +12888,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Updated US Renews Strikes On Iran, Blasts Rock Tehran And Other Cities",
+       "title": "US Renews Strikes On Iran, Blasts Rock Tehran And Other Cities",
        "url": "https://www.rferl.org/a/blasts-reported-tehran-israel-us/33931815.html",
+       "bd_mention": false
+      },
+      {
+       "title": "Former CENTCOM Deputy: Iran's Missile, Drone Capabilities Are Key To Ending War",
+       "url": "https://www.rferl.org/a/centcom-iran-strikes-israel-intelligence-harward/33932019.html",
        "bd_mention": false
       },
       {
@@ -12921,11 +12910,6 @@
       {
        "title": "Ukraine, Russia Allege Truce Violations As New Year Arrives In Region",
        "url": "https://www.rferl.org/a/ukraine-russia-holiday-ceasefire-violations-prisoner-exchange/33931418.html",
-       "bd_mention": false
-      },
-      {
-       "title": "US Intel Chiefs Detail Cuba's Drone Ties To China, Russia, Iran Amid Debate Over Threat",
-       "url": "https://www.rferl.org/a/cuba-attack-russia-iran-china-drone-intelligence/33931807.html",
        "bd_mention": false
       }
      ]
@@ -13078,18 +13062,18 @@
        "bd_mention": false
       },
       {
-       "title": "Iran suspends trains to and from Mashhad after attack on railway: state media",
+       "title": "Fordow nuclear facility targeted in US-Israeli attack",
        "url": "https://www.trtworld.com/live/69a2a1d4e4ba8e89ecd092dc/",
        "bd_mention": false
       },
       {
-       "title": "US and Israel launch fresh attacks against Iran, ending months-long military lullIranian state media says Tehran started retaliatory attacks after US-Israel strikes on the country.",
-       "url": "https://www.trtworld.com/article/38fec73a45ac",
+       "title": "Trump warns Iran strikes far from over: 'Not finished by a long shot,' vows to continueUS president says renewed strikes on Iran have unleashed twice the firepower of Operation Epic Fury, with an attack on an underground facility near Natanz now ‘highly likely’ before the offensive ends.",
+       "url": "https://www.trtworld.com/article/1ace9d4cf1b3",
        "bd_mention": false
       },
       {
-       "title": "US concluded diplomacy with Iran had 'run its course' — Eisenkot",
-       "url": "https://www.trtworld.com/article/f968f0adf4fc",
+       "title": "US and Israel launch fresh attacks against Iran, ending months-long military lull",
+       "url": "https://www.trtworld.com/article/38fec73a45ac",
        "bd_mention": false
       },
       {
@@ -13158,22 +13142,22 @@
        "bd_mention": false
       },
       {
-       "title": "SAUDI ARABIA Thunderstorms forecast across most of Saudi Arabia from Saturday to Monday 13 h ago",
+       "title": "SAUDI ARABIA Thunderstorms forecast across most of Saudi Arabia from Saturday to Monday 14 h ago",
        "url": "https://saudigazette.com.sa/article/667381/saudi-arabia/thunderstorms-forecast-across-most-of-saudi-arabia-from-saturday-to-monday",
        "bd_mention": false
       },
       {
-       "title": "World Woman and children among 10 killed in Israeli strikes on Gaza 14 h ago",
+       "title": "World Woman and children among 10 killed in Israeli strikes on Gaza 15 h ago",
        "url": "https://saudigazette.com.sa/article/667378/world/woman-and-children-among-10-killed-in-israeli-strikes-on-gaza",
        "bd_mention": false
       },
       {
-       "title": "World Trump says action against Iran not imminent as Tehran seeks regional talks 14 h ago",
+       "title": "World Trump says action against Iran not imminent as Tehran seeks regional talks 15 h ago",
        "url": "https://saudigazette.com.sa/article/667377/world/trump-says-iran-strikes-not-imminent-as-tehran-seeks-regional-talks",
        "bd_mention": false
       },
       {
-       "title": "Saudi Arabia approves 2027 borrowing plan with SR253 billion in funding needs 11 h ago",
+       "title": "Saudi Arabia approves 2027 borrowing plan with SR253 billion in funding needs 12 h ago",
        "url": "https://saudigazette.com.sa/article/667388/saudi-arabia/saudi-arabia-approves-sr253-billion-borrowing-plan-for-2027",
        "bd_mention": false
       }
@@ -13232,13 +13216,13 @@
        "bd_mention": false
       },
       {
-       "title": "مقتل سعيد جليلي وأسرته.. واشنطن تلقي «أم القنابل» على إيران",
-       "url": "https://www.okaz.com.sa/politics/na/2283951",
+       "title": "بعد استهداف الخرج.. السعودية تؤكد حقها في اتخاذ كل ما يلزم لحماية أمنها",
+       "url": "https://www.okaz.com.sa/local/na/2283953",
        "bd_mention": false
       },
       {
-       "title": "وزارة الدفاع: اعتراض وتدمير 5 صواريخ باليستية أُطلقت من إيران باتجاه الخرج",
-       "url": "https://www.okaz.com.sa/local/na/2283950",
+       "title": "السعودية: نحتفظ بحق الرد على الاعتداء الإيراني في الوقت والمكان المناسبين",
+       "url": "https://www.okaz.com.sa/local/na/2283952",
        "bd_mention": false
       }
      ]
@@ -13248,6 +13232,16 @@
      "url": "https://sabq.org/en",
      "status": "ok",
      "items": [
+      {
+       "title": "Al-Maliki: Saudi Arabia Reserves Right to Respond to Blatant Attack at Appropriate Time and Place",
+       "url": "https://sabq.org/en/article/al-maliki-saudi-arabia-reserves-right-to-respond-to-blatant-attack-at",
+       "bd_mention": false
+      },
+      {
+       "title": "Ministry of Defense: Five Ballistic Missiles Launched from Iran Toward Al-Kharj Governorate Intercepted and Destroyed",
+       "url": "https://sabq.org/en/article/ministry-of-defense-five-ballistic-missiles-launched-from-iran-toward-al-kharj",
+       "bd_mention": false
+      },
       {
        "title": "UAE: Air defenses detect missile threat to the country",
        "url": "https://sabq.org/en/article/uae-air-defenses-detect-missile-threat-to-the-country",
@@ -13261,16 +13255,6 @@
       {
        "title": "Saudi Arabia Deeply Concerned by US-Iran Escalation, Calls for Resumption of Qatari and Pakistani Mediation",
        "url": "https://sabq.org/en/article/saudi-arabia-deeply-concerned-by-us-iran-escalation-calls-for-resumption-of",
-       "bd_mention": false
-      },
-      {
-       "title": "Coalition: Houthi Explosive-Laden Boat Destroyed, Imminent Terrorist Attack Foiled in Southern Red Sea",
-       "url": "https://sabq.org/en/article/coalition-houthi-explosive-laden-boat-destroyed-imminent-terrorist-attack-foiled",
-       "bd_mention": false
-      },
-      {
-       "title": "Umm Al-Qura Publishes Fundraising Rules: No Children in Ads or Staged Videos to Elicit Sympathy, 15% Cap on Costs",
-       "url": "https://sabq.org/en/article/umm-al-qura-publishes-fundraising-rules-no-children-in-ads-or-staged-videos-to",
        "bd_mention": false
       }
      ]
@@ -13305,13 +13289,13 @@
        "bd_mention": false
       },
       {
-       "title": "Trump’s higher auto tariffs create new trade dilemma for Canada’s Carney",
-       "url": "https://www.japantimes.co.jp/business/2027/01/02/economy/canada-carney-us-trade/",
+       "title": "Taiwan vice president made rare visit to Austria",
+       "url": "https://www.japantimes.co.jp/news/2027/01/02/asia-pacific/taiwan-vice-president-austria-visit/",
        "bd_mention": false
       },
       {
-       "title": "Generative AI certification test gains popularity as Japan lags in AI adoption",
-       "url": "https://www.japantimes.co.jp/news/2026/12/31/japan/science-health/ai-certification-test-japan/",
+       "title": "Trump’s higher auto tariffs create new trade dilemma for Canada’s Carney",
+       "url": "https://www.japantimes.co.jp/business/2027/01/02/economy/canada-carney-us-trade/",
        "bd_mention": false
       }
      ]
@@ -13337,7 +13321,7 @@
        "bd_mention": false
       },
       {
-       "title": "U.S. launches fresh strikes on Iran as Trump calls guard force \"cancer\"",
+       "title": "U.S., Israel launch strikes on Iran in major escalation of 10-month-war",
        "url": "https://english.kyodonews.net/articles/-/96029",
        "bd_mention": false
       },
@@ -13369,13 +13353,13 @@
        "bd_mention": false
       },
       {
-       "title": "Why sumo prize money is rising for the first time in 33 years （2027/1/1）",
-       "url": "https://mainichi.jp/english/articles/20261225/p2a/00m/0op/004000c",
+       "title": "2 flee after jewelry store robbery near Tokyo's Shibuya Crossing （2027/1/2）",
+       "url": "https://mainichi.jp/english/articles/20270102/p2g/00m/0na/016000c",
        "bd_mention": false
       },
       {
-       "title": "Japan cheese market brims with variety, from bonito flakes to sansho pepper （2027/1/1）",
-       "url": "https://mainichi.jp/english/articles/20261223/p2g/00m/0li/060000c",
+       "title": "Japan team developing AI bonsai app to blend cultivation, culture （2027/1/2）",
+       "url": "https://mainichi.jp/english/articles/20270102/p2g/00m/0sc/018000c",
        "bd_mention": false
       }
      ]
@@ -13520,8 +13504,34 @@
     {
      "name": "The Local Germany",
      "url": "https://www.thelocal.de/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "EU ban on Russian LNG imports comes into effect",
+       "url": "https://www.thelocal.de/20270101/eu-ban-on-russian-lng-imports-comes-into-effect",
+       "bd_mention": false
+      },
+      {
+       "title": "What changes for families in Germany in 2027?",
+       "url": "https://www.thelocal.de/20261209/what-changes-for-families-in-germany-in-2027",
+       "bd_mention": false
+      },
+      {
+       "title": "Everything that changes in Germany in January 2027",
+       "url": "https://www.thelocal.de/20261223/everything-that-changes-in-germany-in-january-2027",
+       "bd_mention": false
+      },
+      {
+       "title": "Germany debates ban after fireworks kill two over New Year",
+       "url": "https://www.thelocal.de/20270101/germany-debates-ban-after-fireworks-kill-two-over-new-year",
+       "bd_mention": false
+      },
+      {
+       "title": "Ten irresistible reasons to visit Germany in 2027",
+       "url": "https://www.thelocal.de/20261217/ten-irresistible-reasons-to-visit-germany-in-2027",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "Frankfurter Rundschau",
@@ -13708,8 +13718,34 @@
     {
      "name": "The Local France",
      "url": "https://www.thelocal.fr/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "EU ban on Russian LNG imports comes into effect",
+       "url": "https://www.thelocal.fr/20270101/eu-ban-on-russian-lng-imports-comes-into-effect",
+       "bd_mention": false
+      },
+      {
+       "title": "How close are you to French nationality? This app gives you an honest answer",
+       "url": "https://www.thelocal.fr/20261211/how-close-are-you-to-french-nationality-this-app-gives-you-an-honest-answer-tlccu",
+       "bd_mention": false
+      },
+      {
+       "title": "What changes in France in January 2027",
+       "url": "https://www.thelocal.fr/20261217/what-changes-in-france-in-january-2027",
+       "bd_mention": false
+      },
+      {
+       "title": "'Voting is an act of resistance,' says France's Macron in final New Year address",
+       "url": "https://www.thelocal.fr/20270101/voting-is-an-act-of-resistance-says-frances-macron-in-final-new-year-address",
+       "bd_mention": false
+      },
+      {
+       "title": "French Expression of the Day: Meilleurs vœux!",
+       "url": "https://www.thelocal.fr/20251231/french-expression-of-the-day-meilleurs-voeux",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "Le Figaro",
@@ -13717,28 +13753,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "EN DIRECT - Iran : les frappes américano-israéliennes ont visé des hauts responsables, Trump affirme que l’attaque est «loin d’être terminée»",
+       "title": "EN DIRECT - Frappes en Iran : Trump confirme que le guide suprême iranien, Mojtaba Khamenei, a été ciblé, nouvelles explosions à Téhéran",
        "url": "https://www.lefigaro.fr/international/en-direct-guerre-en-iran-de-nouvelles-frappes-americano-israeliennes-auraient-ete-lancees-20270101",
+       "bd_mention": false
+      },
+      {
+       "title": "David Khalfa : «Après les nouvelles frappes en Iran, il y a un risque réel d’escalade horizontale et d’extension géographique du conflit»",
+       "url": "https://www.lefigaro.fr/international/david-khalfa-apres-les-nouvelles-frappes-en-iran-il-y-a-un-risque-reel-d-escalade-horizontale-et-d-extension-geographique-du-conflit-20270102",
+       "bd_mention": false
+      },
+      {
+       "title": "Frappes en Iran : Washington a utilisé la «mère de toutes les bombes» contre Téhéran",
+       "url": "https://www.lefigaro.fr/international/frappes-en-iran-washington-a-utilise-la-mere-de-toutes-les-bombes-contre-teheran-20270102",
+       "bd_mention": false
+      },
+      {
+       "title": "Qui était Saïd Jalili, ancien négociateur du nucléaire iranien, tué dans les frappes américano-israéliennes ?",
+       "url": "https://www.lefigaro.fr/international/qui-etait-said-jalili-ancien-negociateur-du-nucleaire-iranien-tue-dans-les-frappes-americano-israeliennes-20270102",
        "bd_mention": false
       },
       {
        "title": "Donald Trump relance la guerre contre l’Iran et défie le Congrès démocrate",
        "url": "https://www.lefigaro.fr/international/donald-trump-relance-la-guerre-contre-l-iran-et-defie-le-congres-democrate-20270102",
-       "bd_mention": false
-      },
-      {
-       "title": "États-Unis : les démocrates présenteront une loi pour mettre fin à la guerre en Iran la semaine prochaine",
-       "url": "https://www.lefigaro.fr/international/etats-unis-les-democrates-presenteront-un-texte-pour-mettre-fin-a-la-guerre-en-iran-des-la-semaine-prochaine-20270102",
-       "bd_mention": false
-      },
-      {
-       "title": "Ukraine, Sahel, Iran, Corée du Nord… Ces conflits et crises qui menacent le monde en 2027",
-       "url": "https://www.lefigaro.fr/fig-data/ukraine-sahel-iran-coree-du-nord-ces-conflits-et-crises-qui-menacent-le-monde-en-2027-20261231/",
-       "bd_mention": false
-      },
-      {
-       "title": "EN DIRECT - Tempête Eric : 550.000 foyers privés d’électricité, cinq blessés",
-       "url": "https://www.lefigaro.fr/meteo/en-direct-tempete-eric-les-appels-a-la-vigilance-se-multiplient-dans-la-plupart-des-regions-de-l-hexagone-20270101",
        "bd_mention": false
       }
      ]
@@ -13758,28 +13794,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "US, Israel launch air strikes on Iran as blasts rock several cities",
+       "title": "Trump says US air strike may have killed Iran’s leader, rules out talks",
        "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran",
        "bd_mention": false
       },
       {
-       "title": "Iranian government says supplies of essential goods and energy remain uninterrupted",
-       "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298193",
+       "title": "Kuwait says air defences are intercepting Iranian missiles again",
+       "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298517",
        "bd_mention": false
       },
       {
-       "title": "Iran condemns US-Israeli ‘military aggression’, vows to defend sovereignty with ‘all their strength’",
-       "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298289",
+       "title": "Iran’s Red Crescent says US-Israeli attacks hit more than 27 provinces",
+       "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298397",
        "bd_mention": false
       },
       {
-       "title": "Sirens sound across Israel amid new wave of Iranian missiles",
-       "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298381",
+       "title": "Iran says US, Israel attacked Fordow nuclear facility",
+       "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298527",
        "bd_mention": false
       },
       {
-       "title": "Israel issues evacuation warning for military and nuclear sites across Iran",
-       "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298379",
+       "title": "Saudi Arabia says it reserves right to respond to Iranian missile attack",
+       "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298398",
        "bd_mention": false
       }
      ]
@@ -13819,14 +13855,50 @@
     {
      "name": "Gulf Times",
      "url": "https://www.gulf-times.com/",
-     "status": "blocked_403",
-     "items": []
+     "status": "ok",
+     "items": [
+      {
+       "title": "Busy January ahead as Qatar hosts major events",
+       "url": "https://www.gulf-times.com/article/741294/qatar/busy-january-ahead-as-qatar-hosts-major-events",
+       "bd_mention": false
+      },
+      {
+       "title": "Qatar welcomes 3.9mn international visitors in 2026",
+       "url": "https://www.gulf-times.com/article/741301/qatar/qatar-welcomes-39mn-international-visitors-in-2026",
+       "bd_mention": false
+      },
+      {
+       "title": "‘International law must adapt to emerging global challenges’",
+       "url": "https://www.gulf-times.com/article/741303/qatar/international-law-must-adapt-to-emerging-global-challenges",
+       "bd_mention": false
+      },
+      {
+       "title": "Storm Eric cuts power to hundreds of thousands in France, disrupts transport",
+       "url": "https://www.gulf-times.com/article/741297/international/ukeurope/storm-eric-cuts-power-to-hundreds-of-thousands-in-france-disrupts-transport",
+       "bd_mention": false
+      },
+      {
+       "title": "Tens of thousands join Gaza rally in Istanbul",
+       "url": "https://www.gulf-times.com/article/741298/international/turkiye/tens-of-thousands-join-gaza-rally-in-istanbul",
+       "bd_mention": false
+      }
+     ]
     },
     {
      "name": "Qatar Tribune",
      "url": "https://www.qatar-tribune.com/",
      "status": "ok",
      "items": [
+      {
+       "title": "Jan 02, 2027Iran fires missiles after new joint US-Israeli attack",
+       "url": "https://www.qatar-tribune.com/article/272422/latest-news/iran-fires-missiles-after-new-joint-us-israeli-attack",
+       "bd_mention": false
+      },
+      {
+       "title": "Jan 02, 2027Qatar says armed forces intercepting ‘hostile air attacks’",
+       "url": "https://www.qatar-tribune.com/article/272421/latest-news/qatar-says-armed-forces-intercepting-hostile-air-attacks",
+       "bd_mention": false
+      },
       {
        "title": "Jan 01, 2027Horse Racing for HH Sheikh Abdullah Bin Khalifa Al-Thani Cups, Prize to be held on Saturday",
        "url": "https://www.qatar-tribune.com/article/272420/latest-news/horse-racing-for-hh-sheikh-abdullah-bin-khalifa-al-thani-cups-prize-to-be-held-on-saturday",
@@ -13840,16 +13912,6 @@
       {
        "title": "Jan 01, 2027Qatar welcomed 3.9 mn international visitors in 2026: Qatar Tourism",
        "url": "https://www.qatar-tribune.com/article/272418/latest-news/qatar-welcomed-39-mn-international-visitors-in-2026-qatar-tourism",
-       "bd_mention": false
-      },
-      {
-       "title": "Jan 01, 2027Two Indian seafarers reported missing after Liberian-flagged tanker attacked near Strait of Hormuz",
-       "url": "https://www.qatar-tribune.com/article/272417/latest-news/two-indian-seafarers-reported-missing-after-liberian-flagged-tanker-attacked-near-strait-of-hormuz",
-       "bd_mention": false
-      },
-      {
-       "title": "Jan 01, 2027Iran to host foreign ministers of five nations for regional security talks",
-       "url": "https://www.qatar-tribune.com/article/272416/latest-news/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks",
        "bd_mention": false
       }
      ]
@@ -13948,13 +14010,13 @@
        "bd_mention": false
       },
       {
-       "title": "Savings banks still face hidden project financing risks: KISEight Korean savings banks could face an additional 196.2 billion won ($147 million) in losses from real estate development lending under a stress scenario, with most of the potential losses coming from investments in funds set up to dispose of troubled loans, according to Korea Investors Service (KIS), a local affiliate of global credit rating agency Moody's. KIS warned that the decline in reported project financing loans should not be mistaken for an equivalent reduction in risk. Much of the exposure has shifted into investments and other loan categories that fall outside the regular monitoring framework for project financing. Project financing is a form of property development financing in which lenders provide money based on the expected value of a project, leaving them exposed when construction stalls, financing dries up or properties fail to sell. Direct project financing loans held by the eight lenders fell from about 2.1 trillion won in June 2024, when tougher standards for assessing project viability were introduced, to 796.8 billion won in June 2026, a 62 percent decline. But t6 MIN READ",
-       "url": "https://www.koreatimes.co.kr/economy/marketinsight/20270102/savings-banks-still-face-hidden-project-financing-risks-kis",
+       "title": "'Avengers: Doomsday' underperforms as December cinema attendance falls to post-pandemic lowKorean movie theater attendance in December fell to its lowest level for the month since the COVID-19 pandemic, dragged down by softer-than-expected box office momentum for \"Avengers: Doomsday\" and a scarcity of local commercial releases. Market observers attribute the slump to two factors: \"Doomsday\" losing steam after a strong opening and a sharp drop in Korean commercial titles as domestic distributors avoided clashing with major foreign tentpoles, even as high-profile Hollywood blockbusters \"Doomsday\" and \"Dune: Part 3\" hit screens. 'Doomsday' loses steam after hot start Arriving seven years after the previous installment, \"Doomsday\" was widely billed as one of the year's biggest anticipated releases, drawing attention for Robert Downey Jr.'s return as Doctor Doom alongside heroes from franchises including the X-Men and Fantastic Four. However, mixed audience reactions slowed its climb. Its CGV Golden Egg score stood at 70 percent, well below the 97 percent earned by \"Avengers: Endgame.\" Released Dec. 16, \"Doomsday\" logged 1.66 million presale tickets — second only to \"Avengers: End2 MIN READ",
+       "url": "https://www.koreatimes.co.kr/entertainment/films/20270102/avengers-doomsday-underperforms-as-december-cinema-attendance-falls-to-post-pandemic-low",
        "bd_mention": false
       },
       {
-       "title": "NK may expand medium-range missile development to target Japan: analystThe Institute for National Security Strategy (INSS), which is affiliated with South Korea’s spy agency, said North Korea could preemptively step up development of medium-range missiles intended to target Japan. In an analysis released Thursday, the INSS said that North Korean leader Kim Jong-un used his Tuesday policy speech at the second session of the 15th Supreme People’s Assembly to broaden his rationale for expanding weapon capabilities to defend North Korea not only against the United States but also against perceived threats from Japan. “While North Korea has largely focused on what it describes as threats on the Korean Peninsula including U.S. nuclear weapons and joint South Korea-U.S. military exercises, this time it also singled out Japan’s military buildup as fueling a regional security crisis,” it wrote. “North Korea pointed to Japan’s consideration of introducing nuclear-powered submarines and its extended deterrence talks with Washington, calling Japan ‘the most serious security threat in the region.’” The analysis came as North Korea has denounced Japan2 MIN READ",
-       "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20270101/nk-may-expand-medium-range-missile-development-to-target-japan-analyst",
+       "title": "Savings banks still face hidden project financing risks: KISEight Korean savings banks could face an additional 196.2 billion won ($147 million) in losses from real estate development lending under a stress scenario, with most of the potential losses coming from investments in funds set up to dispose of troubled loans, according to Korea Investors Service (KIS), a local affiliate of global credit rating agency Moody's. KIS warned that the decline in reported project financing loans should not be mistaken for an equivalent reduction in risk. Much of the exposure has shifted into investments and other loan categories that fall outside the regular monitoring framework for project financing. Project financing is a form of property development financing in which lenders provide money based on the expected value of a project, leaving them exposed when construction stalls, financing dries up or properties fail to sell. Direct project financing loans held by the eight lenders fell from about 2.1 trillion won in June 2024, when tougher standards for assessing project viability were introduced, to 796.8 billion won in June 2026, a 62 percent decline. But t6 MIN READ",
+       "url": "https://www.koreatimes.co.kr/economy/marketinsight/20270102/savings-banks-still-face-hidden-project-financing-risks-kis",
        "bd_mention": false
       }
      ]
@@ -14085,12 +14147,12 @@
        "bd_mention": false
       },
       {
-       "title": "AnalysisCounting on Democrats to save Canada from Trump's tariffs? One trade lawyer calls it 'pure fantasy'U.S. president intends to boost vehicle and parts duties from 25% to 35%5 hours ago",
+       "title": "AnalysisCounting on Democrats to save Canada from Trump's tariffs? One trade lawyer calls it 'pure fantasy'U.S. president intends to boost vehicle and parts duties from 25% to 35%6 hours ago",
        "url": "https://www.cbc.ca/news/world/democrats-combat-tariffs-congress-9.7479037",
        "bd_mention": false
       },
       {
-       "title": "Baby zebra on the loose near Hamilton has been found, police sayA four-month-old zebra that was on the loose in the Hamilton area for nearly a full day has now been safely tracked down, local police say.Canada -Hamilton |1 hour ago",
+       "title": "Baby zebra on the loose near Hamilton has been found, police sayA four-month-old zebra that was on the loose in the Hamilton area for nearly a full day has now been safely tracked down, local police say.Canada -Hamilton |2 hours ago",
        "url": "https://www.cbc.ca/news/canada/hamilton/zebra-on-the-loose-new-year-s-day-flamborough-9.7478954",
        "bd_mention": false
       }
@@ -14102,28 +14164,28 @@
      "status": "ok",
      "items": [
       {
-       "title": "Steep home-price declines leave more Canadians underwater on their mortgages",
-       "url": "https://www.theglobeandmail.com/business/article-more-canadians-underwater-on-their-mortgages-equifax/",
+       "title": "U.S., Israel launch joint strikes on Iran",
+       "url": "https://www.theglobeandmail.com/world/article-iran-threats-global-economy-us-strikes-january-1/",
        "bd_mention": false
       },
       {
-       "title": "Twelve charts on where financial markets may be headed in 2027",
-       "url": "https://www.theglobeandmail.com/business/article-charts-to-watch-2027-markets-and-money/",
+       "title": "Democrats vow to challenge Trump’s tariffs on Canada as they prepare to take control of Congress",
+       "url": "https://www.theglobeandmail.com/world/us-politics/article-canada-us-tariffs-trump-carney-january-1/",
        "bd_mention": false
       },
       {
-       "title": "OpinionRoom for error: Reflections on what a columnist was wrong about in 2026Cathal Kelly",
-       "url": "https://www.theglobeandmail.com/sports/article-room-for-error-olympics-kawhi-raptors-leafs-blue-jays/",
+       "title": "New tariff threats rattle Canadian auto industry as furniture makers await clarity",
+       "url": "https://www.theglobeandmail.com/business/article-tariffs-auto-industry-furniture-makers-reaction/",
        "bd_mention": false
       },
       {
-       "title": "Ontario judge orders independent probe into allegations against guru",
-       "url": "https://www.theglobeandmail.com/canada/article-ontario-judge-orders-independent-probe-into-allegations-against-guru/",
+       "title": "Ontario’s half-trillion-dollar man reflects on province’s rising debt",
+       "url": "https://www.theglobeandmail.com/canada/article-peter-bethlenfalvy-ontario-finance-minister-half-trillion-dollar-man/",
        "bd_mention": false
       },
       {
-       "title": "Musician Reuben Bullock reflects on personal tragedy and friendship – including with Justin Trudeau",
-       "url": "https://www.theglobeandmail.com/life/article-canadian-musician-reuben-bullock-tragedy-friendships-justin-trudeau/",
+       "title": "Grounded flights to Cuba, rising U.S. aggression complicate Canada’s role as a mediating force",
+       "url": "https://www.theglobeandmail.com/canada/article-cuba-canada-mediating-force-united-states-aggression/",
        "bd_mention": false
       }
      ]
@@ -14134,7 +14196,7 @@
      "status": "ok",
      "items": [
       {
-       "title": "US military says it’s dropped what’s dubbed the ‘mother of all bombs’ on an Iranian island in the Strait of Hormuz",
+       "title": "US and Israel launch joint campaign against Iran as unpopular war intensifies anew",
        "url": "https://www.thestar.com/news/world/middle-east/iranian-state-media-reports-explosions-in-tehran-and-mashhad-as-us-iran-tensions-ratchet-up/article_c1c61739-2233-5837-a4a4-6994a3a7f636.html",
        "bd_mention": false
       },
@@ -14171,7 +14233,7 @@
        "bd_mention": false
       },
       {
-       "title": "U.S. tariff hike moves auto sector in ‘wrong direction,’ union says Canada 11 hours 4 min read",
+       "title": "U.S. tariff hike moves auto sector in ‘wrong direction,’ union says Canada 12 hours 4 min read",
        "url": "https://globalnews.ca/news/12211965/us-tariff-auto-canada-reaction/",
        "bd_mention": false
       },
@@ -14239,8 +14301,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "Trump says Iran strikes 'not over', Eisenkot warns of lengthy operation",
+       "title": "US deploys 'mother of all bombs' on Iran as Trump says strikes not over",
        "url": "https://www.abc.net.au/news/2027-01-02/explosions-heard-iran-tehran-mashhad-donald-trump-us/107551110",
+       "bd_mention": false
+      },
+      {
+       "title": "What we know about the latest US-Israel strikes against Iran",
+       "url": "https://www.abc.net.au/news/2027-01-02/us-israel-strikes-against-iran-what-we-know-why-now/107551172",
        "bd_mention": false
       },
       {
@@ -14249,18 +14316,13 @@
        "bd_mention": false
       },
       {
-       "title": "Mental health presentations hit record highs, but complex needs unmet",
-       "url": "https://www.abc.net.au/news/2027-01-02/record-number-australians-seek-mental-health-support/107528846",
-       "bd_mention": false
-      },
-      {
        "title": "Australians are flying to China to spend thousands furnishing their homes",
        "url": "https://www.abc.net.au/news/2027-01-02/australians-turn-to-china-to-buy-furniture-direct/107443080",
        "bd_mention": false
       },
       {
-       "title": "Man arrested after woman killed in random WA attack",
-       "url": "https://www.abc.net.au/news/2027-01-01/police-respond-to-serious-incident-wagin-dumbleyung-/107550250",
+       "title": "John Nicholls, 'greatest Carlton footballer ever', dies aged 87",
+       "url": "https://www.abc.net.au/news/2027-01-02/carlton-football-great-john-nicholls-dies-aged-87/107551368",
        "bd_mention": false
       }
      ]
@@ -14286,13 +14348,13 @@
        "bd_mention": false
       },
       {
-       "title": "AI may have just cracked the ‘Rosetta Stone’ of maths",
-       "url": "https://www.smh.com.au/national/ai-may-have-just-cracked-the-rosetta-stone-of-maths-20270102-p61pnc.html",
+       "title": "Beyond the Iron Age: Australia’s miners place their next big bet",
+       "url": "https://www.smh.com.au/business/companies/beyond-the-iron-age-australia-s-miners-place-their-next-big-bet-20270102-p61nhp.html",
        "bd_mention": false
       },
       {
-       "title": "Bankrupt to stay behind bars over $6 million vanishing act",
-       "url": "https://www.smh.com.au/national/nsw/bankrupt-to-stay-behind-bars-over-6-million-vanishing-act-20270102-p61npf.html",
+       "title": "Gina Rinehart and Trump show why we should bet on war, not AI, in 2027",
+       "url": "https://www.smh.com.au/business/companies/gina-rinehart-and-trump-show-why-we-should-bet-on-war-not-ai-in-2027-20270102-p61p6i.html",
        "bd_mention": false
       }
      ]
@@ -14313,13 +14375,13 @@
        "bd_mention": false
       },
       {
-       "title": "Diners once queued around the block for a meal here. 12 months later, the restaurant is deserted",
-       "url": "https://www.theage.com.au/national/victoria/too-many-tables-tighter-wallets-restaurants-and-cafes-close-across-melbourne-20270102-p616ar.html",
+       "title": "We asked every bayside council what to do about jet-skis. This is what they said",
+       "url": "https://www.theage.com.au/national/victoria/we-asked-every-bayside-council-what-to-do-about-jet-skis-this-is-what-they-said-20270102-p61pmc.html",
        "bd_mention": false
       },
       {
-       "title": "‘Very, very sick of new wars’: Trump’s high-stakes gamble on Cuba has far-reaching consequences",
-       "url": "https://www.theage.com.au/world/north-america/why-trump-s-high-stakes-gamble-on-cuba-has-consequences-for-us-all-20270102-p61p7v.html",
+       "title": "Diners once queued around the block for a meal here. 12 months later, the restaurant is deserted",
+       "url": "https://www.theage.com.au/national/victoria/too-many-tables-tighter-wallets-restaurants-and-cafes-close-across-melbourne-20270102-p616ar.html",
        "bd_mention": false
       },
       {
@@ -14334,11 +14396,6 @@
      "url": "https://www.theguardian.com/au",
      "status": "ok",
      "items": [
-      {
-       "title": "People gather to protest against Israeli and US strikes on Iran, in Tehran",
-       "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
-       "bd_mention": false
-      },
       {
        "title": "IranUS and Israel launch airstrikes against Iran as Trump reignites conflict",
        "url": "https://www.theguardian.com/world/2027/jan/01/iran-explosions-trump",
@@ -14357,6 +14414,11 @@
       {
        "title": "PoliticsOne Nation's NSW leader wants to tap into local anger at datacentres. That could put him at odds with Gina Rinehart",
        "url": "https://www.theguardian.com/australia-news/2027/jan/01/one-nation-leader-nsw-opposing-datacentres-at-odds-gina-rinehart-ntwnfb",
+       "bd_mention": false
+      },
+      {
+       "title": "Reform UKReform UK rapidly increases online ads and goes on hiring spree after £72m donation",
+       "url": "https://www.theguardian.com/politics/2027/jan/01/reform-uk-rapidly-increases-online-ads-and-goes-on-hiring-spree-after-72m-donation",
        "bd_mention": false
       }
      ]
@@ -14377,18 +14439,18 @@
        "bd_mention": false
       },
       {
-       "title": "Israeli PM claims Iran “accelerated its efforts to arm itself with nuclear and mass destruction capabilities”",
-       "url": "https://www.9news.com.au/world-news/middle-east/us-iran-war-live-donald-trump-orders-missile-drone-strikes-as-explosions-heard-in-tehran-20270102-p61pq5.html?post=p5bodp",
+       "title": "US military says it’s dropped the ‘mother of all bombs’ on Iran",
+       "url": "https://www.9news.com.au/world-news/middle-east/us-iran-war-live-donald-trump-orders-missile-drone-strikes-as-explosions-heard-in-tehran-20270102-p61pq5.html?post=p5boe6",
        "bd_mention": false
       },
       {
-       "title": "President ‘unhinged’ say politicians",
-       "url": "https://www.9news.com.au/world-news/middle-east/us-iran-war-live-donald-trump-orders-missile-drone-strikes-as-explosions-heard-in-tehran-20270102-p61pq5.html?post=p5bodk",
+       "title": "Iran says a representative of the supreme leader was killed",
+       "url": "https://www.9news.com.au/world-news/middle-east/us-iran-war-live-donald-trump-orders-missile-drone-strikes-as-explosions-heard-in-tehran-20270102-p61pq5.html?post=p5boe5",
        "bd_mention": false
       },
       {
-       "title": "Trump is targeting Iran’s leaders",
-       "url": "https://www.9news.com.au/world-news/middle-east/us-iran-war-live-donald-trump-orders-missile-drone-strikes-as-explosions-heard-in-tehran-20270102-p61pq5.html?post=p5bodg",
+       "title": "Emirates suspends flights from Dubai",
+       "url": "https://www.9news.com.au/world-news/middle-east/us-iran-war-live-donald-trump-orders-missile-drone-strikes-as-explosions-heard-in-tehran-20270102-p61pq5.html?post=p5boe3",
        "bd_mention": false
       }
      ]
@@ -14408,22 +14470,22 @@
      "status": "ok",
      "items": [
       {
-       "title": "US drops 'Mother of All Bombs' on Iran 5m ago4m read",
+       "title": "How US dropped GBU-43 bomb on IRGC island12m ago2m read",
+       "url": "https://gulfnews.com/world/mena/how-us-dropped-gbu-43-bomb-on-iran-island-used-by-irgc-to-threaten-hormuz-shipping-centcom-1.500802996",
+       "bd_mention": false
+      },
+      {
+       "title": "US drops 'Mother of All Bombs' on Iran Just now7m read",
        "url": "https://gulfnews.com/uae/middle-east-war-us-drops-mother-of-all-bombs-on-iran-uae-issues-missile-warnings-1.500802959",
        "bd_mention": false
       },
       {
-       "title": "Iran experiencing 'near-total internet blackout'1h ago1m read",
-       "url": "https://gulfnews.com/world/mena/iran-experiencing-near-total-internet-blackout-netblocks-monitor-1.500802905",
+       "title": "Emirates halts check-in for flights from Dubai40m ago1m read",
+       "url": "https://gulfnews.com/business/aviation/emirates-temporarily-suspends-check-in-for-all-flights-departing-dubai-1.500802983",
        "bd_mention": false
       },
       {
-       "title": "Blasts heard in Iran's central Isfahan city: state TV9m ago1m read",
-       "url": "https://gulfnews.com/world/americas/explosions-heard-across-iran-state-tv-1.500802879",
-       "bd_mention": false
-      },
-      {
-       "title": "Iran fires missiles at Saudi Arabia, Kuwait and Israel10m ago1m read",
+       "title": "Iran fires missiles at Saudi Arabia, Kuwait and Israel1h ago1m read",
        "url": "https://gulfnews.com/world/gulf/iran-fires-missiles-at-saudi-arabia-kuwait-and-israel-as-uae-issues-alerts-1.500802968",
        "bd_mention": false
       },
@@ -14440,8 +14502,13 @@
      "status": "ok",
      "items": [
       {
-       "title": "LiveUAE lifts emergency alert after missile threat, says residents can resume normal activities",
+       "title": "LiveUAE partially, temporarily closes airspace, DXB says as some flights impacted",
        "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-january-2-2027",
+       "bd_mention": false
+      },
+      {
+       "title": "US-Israel-Iran war: UAE, Indian airlines flights impacted after fresh Iranian attacks against GCC",
+       "url": "https://www.khaleejtimes.com/business/us-israel-iran-war-uae-indian-airlines-flights-impacted-after-fresh-iranian-attacks-against-gcc",
        "bd_mention": false
       },
       {
@@ -14450,18 +14517,13 @@
        "bd_mention": false
       },
       {
-       "title": "UAE petrol prices fall for third consecutive month as motorists welcome January savings",
-       "url": "https://www.khaleejtimes.com/uae/uae-petrol-prices-fall-third-month-motorists-january-savings",
+       "title": "Explained: What is US 'Mother of All Bombs' that Trump may use in Iran war?",
+       "url": "https://www.khaleejtimes.com/world/us-mother-of-all-bombs-explained-iran-war",
        "bd_mention": false
       },
       {
-       "title": "UAE healthcare in 2026: Faster sick leave approvals, dental checks for KG students",
-       "url": "https://www.khaleejtimes.com/lifestyle/health/uae-healthcare-2026-key-developments",
-       "bd_mention": false
-      },
-      {
-       "title": "Setting kill criteria for corporate innovation and new business ventures",
-       "url": "https://www.khaleejtimes.com/business/talabat/setting-kill-criteria-for-corporate-innovation-and-new-business-ventures?utm_source=talabat&utm_medium=&utm_campaign=kt-talks",
+       "title": "Middle East advocacy: Why local strategy matters for multinationals",
+       "url": "https://www.khaleejtimes.com/business/talabat/middle-east-advocacy-why-local-strategy-matters-for-multinationals?utm_source=talabat&utm_medium=&utm_campaign=kt-talks",
        "bd_mention": false
       }
      ]
@@ -14482,6 +14544,11 @@
        "bd_mention": false
       },
       {
+       "title": "UAE wakes up to further turmoil as strikes on Iran resume",
+       "url": "https://www.thenationalnews.com/news/uae/2027/01/02/uae-wakes-up-to-further-turmoil-as-strikes-on-iran-resume/",
+       "bd_mention": false
+      },
+      {
        "title": "'Deaths and injuries' as Houthis strike Taiz mosque during Friday prayers",
        "url": "https://www.thenationalnews.com/news/mena/2027/01/01/dozens-hurt-as-houthis-strike-taiz-mosque-during-friday-prayers-yemen-government-says/",
        "bd_mention": false
@@ -14489,11 +14556,6 @@
       {
        "title": "Israeli strikes kill at least 18 people in Gaza on New Year's Day",
        "url": "https://www.thenationalnews.com/news/mena/2027/01/01/israeli-strikes-kill-at-least-15-people-in-gaza-on-new-years-day/",
-       "bd_mention": false
-      },
-      {
-       "title": "Iraq captures three 'ISIS leaders'",
-       "url": "https://www.thenationalnews.com/news/mena/2027/01/01/iraq-captures-three-isis-leaders-after-tracking-them-across-middle-east/",
        "bd_mention": false
       }
      ]
