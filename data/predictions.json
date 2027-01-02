@@ -1,16 +1,16 @@
 {
-  "generated_at": "2027-01-02T20:14:57+06:00",
+  "generated_at": "2027-01-02T20:49:34+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2027-01",
-    "reports": 9005
+    "reports": 9008
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 9005,
-      "events": 9005,
+      "reports": 9008,
+      "events": 9008,
       "months": [
         "2026-01",
         "2026-02",
@@ -39,7 +39,7 @@
         460,
         417,
         4699,
-        198
+        201
       ],
       "status": "ok",
       "trends": [
@@ -48,7 +48,7 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2672,
+              "last_3_months": 2673,
               "previous_3_months": 503,
               "change_pct": 431,
               "direction": "rising",
@@ -56,9 +56,9 @@
             },
             {
               "name": "Service disruption",
-              "last_3_months": 797,
+              "last_3_months": 798,
               "previous_3_months": 82,
-              "change_pct": 872,
+              "change_pct": 873,
               "direction": "rising",
               "precaution": ""
             },
@@ -80,9 +80,9 @@
             },
             {
               "name": "Malware",
-              "last_3_months": 101,
+              "last_3_months": 102,
               "previous_3_months": 23,
-              "change_pct": 339,
+              "change_pct": 343,
               "direction": "rising",
               "precaution": "Install updates and avoid unknown attachments and links."
             },
@@ -117,9 +117,9 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 986,
+              "last_3_months": 987,
               "previous_3_months": 63,
-              "change_pct": 1465,
+              "change_pct": 1467,
               "direction": "rising",
               "precaution": ""
             },
@@ -165,9 +165,9 @@
             },
             {
               "name": "Transport & logistics",
-              "last_3_months": 89,
+              "last_3_months": 90,
               "previous_3_months": 28,
-              "change_pct": 218,
+              "change_pct": 221,
               "direction": "rising",
               "precaution": ""
             },
@@ -202,17 +202,17 @@
             },
             {
               "name": "Login credentials",
-              "last_3_months": 300,
+              "last_3_months": 301,
               "previous_3_months": 12,
-              "change_pct": 2400,
+              "change_pct": 2408,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Documents & internal files",
-              "last_3_months": 217,
+              "last_3_months": 218,
               "previous_3_months": 24,
-              "change_pct": 804,
+              "change_pct": 808,
               "direction": "rising",
               "precaution": ""
             },
@@ -251,11 +251,11 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (9005 events over 13 months, but collection is uneven (fewest 198, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (9008 events over 13 months, but collection is uneven (fewest 201, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "9005 events over 13 months, but collection is uneven (fewest 198, most 4699 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "9008 events over 13 months, but collection is uneven (fewest 201, most 4699 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5314,
+        "last_3_months": 5317,
         "previous_3_months": 1306,
         "change_pct": 307
       }
