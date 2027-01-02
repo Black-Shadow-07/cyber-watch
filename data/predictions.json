@@ -1,16 +1,16 @@
 {
-  "generated_at": "2027-01-02T06:18:10+06:00",
+  "generated_at": "2027-01-02T07:25:06+06:00",
   "data_window": {
     "from": "2026-01",
     "to": "2027-01",
-    "reports": 8930
+    "reports": 8936
   },
   "horizon": "3 months",
   "sections": {
     "overall": {
       "label": "Overall",
-      "reports": 8930,
-      "events": 8930,
+      "reports": 8936,
+      "events": 8936,
       "months": [
         "2026-01",
         "2026-02",
@@ -39,7 +39,7 @@
         460,
         417,
         4699,
-        123
+        129
       ],
       "status": "ok",
       "trends": [
@@ -48,9 +48,9 @@
           "rows": [
             {
               "name": "Data leak / breach",
-              "last_3_months": 2626,
+              "last_3_months": 2630,
               "previous_3_months": 503,
-              "change_pct": 422,
+              "change_pct": 423,
               "direction": "rising",
               "precaution": "Use a unique password for each account and turn on two-step login."
             },
@@ -117,15 +117,15 @@
           "rows": [
             {
               "name": "Banking / finance",
-              "last_3_months": 964,
+              "last_3_months": 966,
               "previous_3_months": 63,
-              "change_pct": 1430,
+              "change_pct": 1433,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Government / military",
-              "last_3_months": 806,
+              "last_3_months": 807,
               "previous_3_months": 255,
               "change_pct": 216,
               "direction": "rising",
@@ -141,9 +141,9 @@
             },
             {
               "name": "Healthcare",
-              "last_3_months": 311,
+              "last_3_months": 312,
               "previous_3_months": 105,
-              "change_pct": 196,
+              "change_pct": 197,
               "direction": "rising",
               "precaution": ""
             },
@@ -186,17 +186,17 @@
           "rows": [
             {
               "name": "Personal information",
-              "last_3_months": 1067,
+              "last_3_months": 1068,
               "previous_3_months": 60,
-              "change_pct": 1678,
+              "change_pct": 1680,
               "direction": "rising",
               "precaution": ""
             },
             {
               "name": "Payment / card / financial data",
-              "last_3_months": 699,
+              "last_3_months": 701,
               "previous_3_months": 39,
-              "change_pct": 1692,
+              "change_pct": 1697,
               "direction": "rising",
               "precaution": ""
             },
@@ -251,13 +251,13 @@
           ]
         }
       ],
-      "note": "Confidence: Medium (8930 events over 13 months, but collection is uneven (fewest 123, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
+      "note": "Confidence: Medium (8936 events over 13 months, but collection is uneven (fewest 129, most 4699 in a month), so part of a rise or fall may only reflect collection). Based on past reported news only; not a certain forecast.",
       "confidence": "Medium",
-      "confidence_reason": "8930 events over 13 months, but collection is uneven (fewest 123, most 4699 in a month), so part of a rise or fall may only reflect collection",
+      "confidence_reason": "8936 events over 13 months, but collection is uneven (fewest 129, most 4699 in a month), so part of a rise or fall may only reflect collection",
       "trend_events": {
-        "last_3_months": 5239,
+        "last_3_months": 5245,
         "previous_3_months": 1306,
-        "change_pct": 301
+        "change_pct": 302
       }
     },
     "bangladesh": {
